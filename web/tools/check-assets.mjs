@@ -1,6 +1,6 @@
 /** Fail a build before shipping missing content or oversized Cloudflare assets. */
 import { readdir, stat, readFile } from "node:fs/promises";
-import { resolve, relative, join } from "node:path";
+import { resolve, relative, join, sep } from "node:path";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
@@ -61,6 +61,12 @@ assert(gunzipSync(mobileCompressed).equals(mobileOriginal),'Mobile transport cha
 assert(mobileCompressed.length<mobileOriginal.length);
 const release = JSON.parse(await readFile(join(output, 'release.json'), 'utf8'));
 assert(!release.assets['/models/campus.glb']);
+const declaredFiles = new Set([
+  '/release.json', '/.assetsignore', '/models/campus.glb', ...Object.keys(release.assets),
+]);
+const unlistedFiles = files.map(file => '/' + relative(output, file).split(sep).join('/'))
+  .filter(path => !declaredFiles.has(path));
+assert(!unlistedFiles.length, `Files outside the release manifest: ${unlistedFiles.sort().slice(0, 8).join(', ')}`);
 for (const asset of Object.values(release.assets)) assert(asset.bytes < 25 * 1024 * 1024);
 const catalogue = JSON.parse(
   await readFile(join(output, "models/catalogue.json"), "utf8"),
