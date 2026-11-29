@@ -41,6 +41,14 @@ def public_interior_display_group(code, obj):
     """
     if code != 'SAW':
         return None
+    # Replacement geometry keeps the source assembly's group independently of
+    # its edition/name. Old objects retain their established name-based mapping.
+    explicit = obj.get('publicInteriorDisplayGroup')
+    if explicit is not None:
+        assert explicit in {
+            'lower-stairs', 'stair-3-4', 'stair-4-5', 'stair-5-6', 'floors', 'public',
+        }, f'Unknown SAW public display group: {explicit}'
+        return explicit
     name = obj.name
     if name.startswith('SAW242_Flight3_'):
         return 'stair-3-4'
