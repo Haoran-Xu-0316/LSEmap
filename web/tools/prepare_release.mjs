@@ -77,6 +77,13 @@ paths.push('gallery-manifest.json', 'index.html', 'favicon.svg', 'logo-lse.svg',
   'environment/daylight-1k.hdr', 'environment/daylight-sky-2k.webp', 'environment/sources.json',
   'environment/asphalt-finish-512.webp', 'environment/stone-finish-512.webp',
   'environment/asphalt-relief-512.webp', 'environment/stone-relief-512.webp');
+// Vite copies the authoring HDR alongside the runtime environment. Keep only
+// the environment files the viewer and its release manifest actually use.
+const runtimePaths = new Set(paths);
+for (const entry of await readdir(join(root, 'environment'), { withFileTypes: true })) {
+  const path = `environment/${entry.name}`;
+  if (entry.isFile() && !runtimePaths.has(path)) await rm(join(root, path));
+}
 const html = await readFile(join(root, 'index.html'), 'utf8');
 const entryScript = html.match(/<script[^>]*src="(\/assets\/[^"]+\.js)"/)?.[1];
 if (!entryScript) throw new Error('Missing application entry script');
