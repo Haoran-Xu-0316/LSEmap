@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "290",
-  "sourceModelSha256": "e136b6e512ba1967e56b7d966aea4a09210580494f16a644df07e99f1de3de7f",
+  "version": "291",
+  "sourceModelSha256": "ab0fa53c987f464c7025a8901d7aff1f565bc7ad6a6baa360b549d2d118db7e6",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -1054,29 +1054,35 @@
         "scope": "Fixed roof architecture guided by Grimshaw and Jens Willebrand project photographs. Precise capture date and 2026 furniture arrangement unverified. Pavilion footprint, placement and height retained as estimates; terrace depth photo-estimated. Historic frontage, mansard, atrium and all other buildings retained. Full meeting-room interiors and remaining elevations require review."
       },
       "latestReview": {
-        "version": 178,
-        "scope": "Read-only review of principal elevation, entrance columns, fanlight, window groups and cornices against archived Grimshaw and Willebrand built photographs. Retained164/173 glazing corrections; no reliable additional geometry correction established.",
-        "sourceURLs": [
-          "https://grimshaw.global/projects/education-and-science/london-school-of-economics-new-academic-building/",
-          "https://www.willebrand.com/en/projects/lse-london-school-of-economics-grimshaw-architects.398"
+        "version": 291,
+        "scope": "Fit the east entrance's clear glazing, recessed reveals and the two wall plaques to the September 18 photographs. Restore two rows of glazed landings for the four main atrium lifts and frame both levels in the interior view.",
+        "audits": [
+          "result/blender/ckk-entrance291/audit.json",
+          "result/blender/ckk-main-lifts291/audit.json"
         ],
-        "limitations": "Photograph dates unknown; no measured current colour target or complete rear-elevation registration. Fine column grooves unresolved.",
-        "audit": "result/blender/ckk_exterior178/audit.json",
-        "addedObjects": 0,
-        "archivedObjects": 0
+        "sourceUrls": [
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-260nw-2846553105.jpg",
+          "https://grimshaw.global/projects/education-and-science/london-school-of-economics-new-academic-building/",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/cheng-kin-ku-building"
+        ],
+        "limitations": [
+          "Entrance reveal depth and plate registration are photographic estimates. The field survey measures the lift doors and cars. Doorhead heights and car stop positions remain estimates."
+        ]
       },
       "interiorView": {
         "position": [
-          -97.4619140625,
-          4.800000190734863,
-          -68.80329895019531
+          -112.8782959,
+          4.48,
+          -75.1935349
         ],
         "target": [
-          -112.6413803100586,
-          6.388347625732422,
-          -81.728515625
+          -115.4456635,
+          5.1300001,
+          -89.9567871
         ],
-        "fov": 65
+        "fov": 38.836,
+        "minimumHorizontalFov": 42
       },
       "dormerReview": {
         "version": 124,
@@ -1122,6 +1128,18 @@
           "scope": "Eighteen roof-pavilion thin glass boxes replaced by eighteen outward single faces with original face UV; dielectric metallic0, estimated roughness0.16, transmission0.12 and retained webOpacity0.55. Original frame, floor and archived glazing retained.",
           "limitations": "Optical properties are estimates; no new unseen pavilion room layout or measured2026 condition claim.",
           "audit": "result/blender/ckk_glass173/audit.json"
+        },
+        {
+          "version": 178,
+          "scope": "Read-only review of principal elevation, entrance columns, fanlight, window groups and cornices against archived Grimshaw and Willebrand built photographs. Retained164/173 glazing corrections; no reliable additional geometry correction established.",
+          "sourceURLs": [
+            "https://grimshaw.global/projects/education-and-science/london-school-of-economics-new-academic-building/",
+            "https://www.willebrand.com/en/projects/lse-london-school-of-economics-grimshaw-architects.398"
+          ],
+          "limitations": "Photograph dates unknown; no measured current colour target or complete rear-elevation registration. Fine column grooves unresolved.",
+          "audit": "result/blender/ckk_exterior178/audit.json",
+          "addedObjects": 0,
+          "archivedObjects": 0
         }
       ],
       "glazingReview": {
@@ -1232,10 +1250,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/ckk-exterior-06b27b1c7308.glb",
-        "bytes": 2957016,
-        "triangles": 252994,
-        "sha256": "06b27b1c7308bed83fae6c7485a2bb3a6d549851756ff751ed5813de2706f70a",
+        "url": "/models/details/ckk-exterior-fd7ccdbf11b6.glb",
+        "bytes": 3034608,
+        "triangles": 258407,
+        "sha256": "fd7ccdbf11b62cf91b0e1cca3ef9803e85b35afd494e65e5d58cf5a05f73a925",
         "bounds": {
           "min": [
             -138.37171936035156,
@@ -1250,10 +1268,10 @@
         }
       },
       "detailedInterior": {
-        "url": "/models/details/ckk-interior-e87158264a4c.glb",
-        "bytes": 897320,
-        "triangles": 86892,
-        "sha256": "e87158264a4ca95ac47f36531539783e1dc452e939c52ddb02c74162cd791b88",
+        "url": "/models/details/ckk-interior-572d249af55c.glb",
+        "bytes": 912728,
+        "triangles": 87996,
+        "sha256": "572d249af55cd73576109f3fd01de282fede8bb45a2386b44e9666c4947fd405",
         "bounds": {
           "min": [
             -129.93069458007812,
@@ -4795,18 +4813,16 @@
         "scope": "April2025 As Existing elevations guide Carey, Portugal and Watkins Plaza facade rhythms and visible roof contours. Current source-backed controls remain registered to the retained GIS boundary; global datum, hidden roof returns and unlabelled sections remain estimates. Independent low service annex footprint, full current interiors and complete plant details remain unresolved. Exterior exports now identify the current public interior collection from metadata or its semantic role and trim only temporary underground public meshes. The blue strip previously visible below the isolated building was underground carpet within the GIS boundary, not an outside platform. Native LG geometry and interior derivatives are retained."
       },
       "latestReview": {
-        "version": 258,
-        "scope": "Watkins Plaza southwest facade registered to the2025 As Existing elevation and the three actual GIS boundary segments. Correct historic stone/brick divisions, fine projecting historic windows, modern wide-window cadence, Library entrance, four dormers and three source rooflights. Retain original glass finishes and other elevations, upper roof and dome. Hidden roof returns, horizontal registration and pane/frame sections remain estimates. Shared roof geometry and glazing are included in the public cutaway;35 independent room studies remain protected.",
-        "source": "data/collections/library-roof-2025/existing-sw-elevation.pdf",
-        "drawing": "4556-FBR-LR-ZZ-DR-A-111 P01 As Existing 17 April 2025",
-        "audit": "result/blender/lrb258/audit.json",
-        "addedObjects": 29,
-        "archivedObjects": 39,
+        "version": 291,
+        "scope": "Register the Watkins Plaza entrance to the as-existing elevation. Restore the projecting dark canopy, five glazed leaves, three transom lights and the brick-and-stone pier bands seen in the September photographs.",
+        "audit": "result/blender/lrb-watkins291/audit.json",
+        "sourceUrls": [
+          "https://www.flickr.com/photos/199177136@N04/55587234361/",
+          "https://unsplash.com/photos/lse-library-entrance-with-glass-doors-3WV1exEnfck",
+          "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/lionel-robbins-building"
+        ],
         "limitations": [
-          "Source2025main-building elevation and GIS footprint differ by1.19percent; source-derived outer bay registration remains an estimate.",
-          "The concealed2.5mroof-return depth is estimated and joins the actual retained20.24mplane;23.99mupper roof and dome are protected.",
-          "Five lower glazed divisions and three by two upper lights are evidenced; door operating modes are not assigned.",
-          "The0.282mthreshold bridge follows actual retainedFFL/paving levels; its width/tread depth remain a local model estimate, not a surveyed accessible route."
+          "Canopy depth and small fixtures are photo-fitted. The April 2025 elevation controls the entrance aperture and bay registration."
         ]
       },
       "interiorSections": [
@@ -4939,6 +4955,21 @@
             "Official guide supports six public-level connections, not measured ramp geometry. Profile, radii and floor pitch remain estimates.",
             "Maximum estimated centreline grade9.8873% is geometry only, not accessibility or structural certification.",
             "Full building interiors, complete rooms, unseen construction and2026condition remain unverified."
+          ]
+        },
+        {
+          "version": 258,
+          "scope": "Watkins Plaza southwest facade registered to the2025 As Existing elevation and the three actual GIS boundary segments. Correct historic stone/brick divisions, fine projecting historic windows, modern wide-window cadence, Library entrance, four dormers and three source rooflights. Retain original glass finishes and other elevations, upper roof and dome. Hidden roof returns, horizontal registration and pane/frame sections remain estimates. Shared roof geometry and glazing are included in the public cutaway;35 independent room studies remain protected.",
+          "source": "data/collections/library-roof-2025/existing-sw-elevation.pdf",
+          "drawing": "4556-FBR-LR-ZZ-DR-A-111 P01 As Existing 17 April 2025",
+          "audit": "result/blender/lrb258/audit.json",
+          "addedObjects": 29,
+          "archivedObjects": 39,
+          "limitations": [
+            "Source2025main-building elevation and GIS footprint differ by1.19percent; source-derived outer bay registration remains an estimate.",
+            "The concealed2.5mroof-return depth is estimated and joins the actual retained20.24mplane;23.99mupper roof and dome are protected.",
+            "Five lower glazed divisions and three by two upper lights are evidenced; door operating modes are not assigned.",
+            "The0.282mthreshold bridge follows actual retainedFFL/paving levels; its width/tread depth remain a local model estimate, not a surveyed accessible route."
           ]
         }
       ],
@@ -5104,10 +5135,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/lrb-exterior-adb143dca55e.glb",
-        "bytes": 6303052,
-        "triangles": 697846,
-        "sha256": "adb143dca55ec4624f62432aef752223a88257ba4f08d28ac98590e889d71e2a",
+        "url": "/models/details/lrb-exterior-996bc697d3e4.glb",
+        "bytes": 6302984,
+        "triangles": 697891,
+        "sha256": "996bc697d3e4d1e2cdda79ada9e91651ca082c1fdd1deb0fe2b64429d3dd67c1",
         "bounds": {
           "min": [
             24.86898422241211,
@@ -5172,17 +5203,17 @@
         "scope": "Nick Kane completed-building photos guide academic-wing windows and pale concrete. Previous GIS footprint, floor heights and window centres retained; aperture proportions and grid profiles estimated. Hidden elevations, rear massing, current roof works and complete interiors remain under review. Nick Kane built photographs 02 and 03 guide north podium joinery. Original aperture and pane vertices retained; only twenty generic frame rails replaced with fifteen measured replacement rails. Obsolete rear-wing sill and trim overlaps and the overhanging mezzanine slab edge cut out of the three retained north podium apertures; retained floor height and stair aperture preserved. Glass finish estimated; photo capture date unknown, whole roof and full interior structure remain unresolved. ConcreteCentre Techrete project interview (2022) specifies 38 north upper fins, 11.5m height, 0.3m street width, 0.5m depth and 2.4m return. Span, absolute level and return thickness estimated. Central north opening, lower screen and full interiors remain unresolved. North fissure and roof setback follow completed-building photographs and architect-described three-wing topology. Local depths, new opening proportions, optical finish and roof datum are estimates; full massing and complete interior remain under review. Native original walls, slabs and materials retained as archived sources."
       },
       "latestReview": {
-        "version": 275,
-        "scope": "Coordinate four source-identified main-core lift shafts across Second and Third, including the previously filled fourth shaft; add the associated walls and source door openings.",
-        "audit": "result/blender/mar273/audit.json",
-        "sourceFile": "data/collections/mar-built-registration-2026/grafton-marshall-built-plans-2022.pdf",
+        "version": 291,
+        "scope": "Use the dated Portsmouth Street photographs to separate the 22 existing high glazing bays into operable vents. Add the two photographed seating plinths on the Great Hall floor.",
+        "audit": "result/blender/mar-portsmouth291/audit.json",
         "sourceUrls": [
-          "https://www.accessable.co.uk/london-school-of-economics/access-guides/marshall-building"
+          "https://www.flickr.com/photos/199177136@N04/55587234571/",
+          "https://www.flickr.com/photos/199177136@N04/55587645845/",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-pedestrianised-2846340009",
+          "https://www.gig.at/en/project/london-school-of-economics/"
         ],
         "limitations": [
-          "The fourth shaft is not individually named as the goods lift.",
-          "Boundary offsets are compatible with drawing registration uncertainty;their cause is not proved.",
-          "The21.9mplate remains uncut;vertical datums and door-head heights are estimates. Full-height shafts and unpictured rooms remain incomplete."
+          "Blade count, opening angle and movable seating positions are photographic estimates."
         ]
       },
       "interiorView": {
@@ -5278,6 +5309,20 @@
               "url": "https://nickkane.co.uk/portfolio_page/marshall-building-lse-london-grafton-architects/",
               "supports": "Built north podium and open upper-left loggia photograph02"
             }
+          ]
+        },
+        {
+          "version": 275,
+          "scope": "Coordinate four source-identified main-core lift shafts across Second and Third, including the previously filled fourth shaft; add the associated walls and source door openings.",
+          "audit": "result/blender/mar273/audit.json",
+          "sourceFile": "data/collections/mar-built-registration-2026/grafton-marshall-built-plans-2022.pdf",
+          "sourceUrls": [
+            "https://www.accessable.co.uk/london-school-of-economics/access-guides/marshall-building"
+          ],
+          "limitations": [
+            "The fourth shaft is not individually named as the goods lift.",
+            "Boundary offsets are compatible with drawing registration uncertainty;their cause is not proved.",
+            "The21.9mplate remains uncut;vertical datums and door-head heights are estimates. Full-height shafts and unpictured rooms remain incomplete."
           ]
         }
       ],
@@ -5620,10 +5665,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/mar-exterior-84f221187226.glb",
-        "bytes": 3081484,
-        "triangles": 281371,
-        "sha256": "84f2211872263e880eb775950d50a24491f3603c01456f6393a7cd6cbed80b74",
+        "url": "/models/details/mar-exterior-caf619c1dd4a.glb",
+        "bytes": 3100652,
+        "triangles": 283319,
+        "sha256": "caf619c1dd4a1b0d48d410df8b6216c8164205794ba32f1f57f351a195f3f12e",
         "bounds": {
           "min": [
             -45.36549377441406,
@@ -5638,10 +5683,10 @@
         }
       },
       "detailedInterior": {
-        "url": "/models/details/mar-interior-e50b20d4c265.glb",
-        "bytes": 577796,
-        "triangles": 57805,
-        "sha256": "e50b20d4c265c34f522087172875e4a59d62e8f06c6ff6b02d3d6222d088e945",
+        "url": "/models/details/mar-interior-98b4609bd6c4.glb",
+        "bytes": 596916,
+        "triangles": 59753,
+        "sha256": "98b4609bd6c462e79de4df0728d7dfad73611a1381e333bad666ffefd47acfa9",
         "bounds": {
           "min": [
             -44.53135299682617,
