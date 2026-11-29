@@ -8,11 +8,11 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 290 contains 31 building records, 30 detailed exteriors, 25 interior views
+Edition 291 contains 31 building records, 30 detailed exteriors, 25 interior views
 and 35 selectable room studies. The combined editable model is
-kept locally at `result/blender/LSE_campus_detailed_v290.blend`. GitHub contains
+kept locally at `result/blender/LSE_campus_detailed_v291.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage290` acceptance records are retained with the native. Integration
+The local `stage291` acceptance records are retained with the native. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -65,6 +65,14 @@ asset, verify the complete set and replace the active model directory with
 rollback protection. Regenerate the gallery and build after promotion.
 `npm run prepare:mobile` remains available when the active full campus is already
 current. The build rejects a stale source hash or an exceeded mobile budget.
+
+Edition 291 gives Cheng Kin Ku Building a glazed east entrance and two visible
+lift landings, with four surveyed 1.18m openings at each landing. The atrium
+view accounts for narrow screens. The Marshall Great Hall shows 22 operable
+vent sections facing Portsmouth Street and two powered seats. Its glazing
+looks onto the street geometry already loaded with the campus. The Library's
+Watkins Plaza entrance follows its as-existing elevation and September photos.
+Reveal depths, vent angles, seat positions and the canopy projection are photo estimates.
 
 Edition 290 fits the Houghton Street fanlight to the September 21, 2026
 entrance photographs and the March 5 close-up. A continuous metal bead, dark
