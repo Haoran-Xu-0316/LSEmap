@@ -32,6 +32,35 @@ test('development without a segment index retains GLB validation and progress',a
  const data=await downloadCampusModel('/models/campus.glb',{fetchModel:async url=>{count++;return url.includes('parts.json')?new Response(null,{status:404}):new Response(f.bytes);}});
  assert.deepEqual(new Uint8Array(data),f.bytes);assert.equal(count,2);
 });
+
+test('a temporary HTML gateway error retries the campus index before downloading segments', async () => {
+  const {bytes, parts, manifest} = fixture();
+  const indexRequests = [];
+  const model = await downloadCampusModel('/models/campus.glb?v=current', {
+    byteCache: null,
+    async fetchModel(url, options) {
+      if (url === '/models/campus-parts.json?v=current') {
+        indexRequests.push({cache: options.cache, priority: options.priority});
+        if (indexRequests.length === 1) {
+          return new Response('<html>Temporary outage</html>', {
+            status: 503,
+            headers: {'Content-Type': 'text/html'},
+          });
+        }
+        return Response.json(manifest);
+      }
+      const segment = parts.find(part => part.path === url);
+      assert(segment, 'The download must use the recovered index');
+      return new Response(segment.data);
+    },
+  });
+  assert.deepEqual(indexRequests, [
+    {cache: 'no-cache', priority: 'high'},
+    {cache: 'reload', priority: 'high'},
+  ]);
+  assert.deepEqual(new Uint8Array(model), bytes);
+});
+
 test('an already cancelled campus request does not download segments',async()=>{
  const c=new AbortController();c.abort();let segments=0;
  await assert.rejects(downloadCampusModel('/models/campus.glb',{signal:c.signal,fetchModel:async url=>{if(url.includes('parts.json'))return Response.json(fixture().manifest);segments++;}}),{name:'AbortError'});assert.equal(segments,0);
