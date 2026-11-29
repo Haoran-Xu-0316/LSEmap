@@ -5537,7 +5537,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 284,
+  "sourceVersion": 286,
   "roomReview200": {
     "rooms": [
       "OLD.3.21",
@@ -5886,6 +5886,24 @@
         "source": "https://www.westminstertransportationservices.co.uk/projects/project_details.php?id=541",
         "limitations": "Paver dimensions and site levels are model estimates."
       }
+    }
+  },
+  "buildingReview286": {
+    "version": 286,
+    "sourceModelSha256": "6b5f14c2fa19db53e1a911e5919fcb4b3dfb7312b81859b84f11d4e39739a412",
+    "nativeProof": "result/blender/stage286/independent-verification.json",
+    "OLD": {
+      "audit": "result/blender/old-houghton286/audit.json",
+      "source": "https://webbyates.com/projects/the-old-building/",
+      "scope": "Restore the shallow relief and bevels of the twenty outer radial stones at the Houghton entrance.",
+      "projectionMetres": 0.035,
+      "projectionStatus": "Photographic estimate",
+      "triangles": 872
+    },
+    "SAWOverview": "The campus overview defers nine batches of three-millimetre openwork brick chamfers. The selected exterior retains those chamfers.",
+    "MAR": {
+      "review": "result/blender/mar-core286/actual-geometry-review.json",
+      "scope": "Reopened mesh confirms four third-floor lift openings and five doorway clearances. The 21.9m slab still covers the shaft footprints pending an independently registered Level04 record drawing."
     }
   }
 }
