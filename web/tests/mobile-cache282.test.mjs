@@ -27,6 +27,36 @@ test('missing compressed asset retries the original file with identical checksum
  }});
  assert.deepEqual(new Uint8Array(result),good);assert.deepEqual(calls,[{path:url,priority:'high'},{path:fallbackUrl,priority:'high'}]);
 });
+test('an HTTP-decoded gzip model validates without fetching the fallback', async () => {
+  const calls = [];
+  const body = new ReadableStream({ start(controller) {
+    controller.enqueue(good.subarray(0, 2));
+    controller.enqueue(good.subarray(2, 3));
+    controller.enqueue(good.subarray(3));
+    controller.close();
+  } });
+  const result = await downloadVerifiedModel(url, {
+    ...options, byteCache: null, fallbackUrl: url.slice(0, -3),
+    fetchModel: async path => {
+      calls.push(path);
+      return path === url ? new Response(body, {headers: {'Content-Encoding': 'gzip'}}) : new Response(good);
+    },
+  });
+  assert.deepEqual(new Uint8Array(result), good);
+  assert.deepEqual(calls, [url]);
+});
+test('a gzip payload inside an HTTP encoding is still unpacked once', async () => {
+  const calls = [];
+  const result = await downloadVerifiedModel(url, {
+    ...options, byteCache: null, fallbackUrl: url.slice(0, -3),
+    fetchModel: async path => {
+      calls.push(path);
+      return path === url ? new Response(packed, {headers: {'Content-Encoding': 'gzip'}}) : new Response(good);
+    },
+  });
+  assert.deepEqual(new Uint8Array(result), good);
+  assert.deepEqual(calls, [url]);
+});
 test('known-size transfer rejects truncation before decoding',async()=>{
  await assert.rejects(downloadVerifiedModel('/models/example.glb',{...options,byteCache:null,fetchModel:async()=>new Response(good.slice(0,-1))}),{name:'ModelIntegrityError'});
 });
