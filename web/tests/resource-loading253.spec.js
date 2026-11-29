@@ -8,15 +8,16 @@ test.beforeAll(async()=>{
   viewerModule=Object.keys(release.assets).find(path=>/^\/assets\/viewer-.*\.js$/.test(path));
 });
 
-async function openViewer(page) {
+async function openViewer(page, automaticExteriors = false) {
   await page.route('**/__resource253',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><link rel="icon" href="data:,"><style>body{margin:0}#stage{width:1000px;height:800px}#labels{display:none}</style><div id="stage"></div><div id="labels"></div><script type="module">
     import {CampusViewer} from '${viewerModule}';
     const catalogue=await(await fetch('/models/catalogue.json')).json();
     const viewer=new CampusViewer(document.querySelector('#stage'),document.querySelector('#labels'),catalogue.buildings,()=>{},()=>{},()=>{},catalogue.sourceModelSha256);
-    viewer.loadCampusExteriors=async()=>{};
+    if (!${automaticExteriors}) viewer.loadCampusExteriors=async()=>{};
     await viewer.load(); await viewer.environmentReady;
-    window.viewer=viewer; window.building=catalogue.buildings.find(b=>b.code==='MAR');
-    viewer.activeCode='MAR';
+    window.viewer=viewer; window.catalogue=catalogue;
+    window.building=catalogue.buildings.find(b=>b.code==='MAR');
+    if (!${automaticExteriors}) viewer.activeCode='MAR';
     const parse=viewer.loader.parseAsync.bind(viewer.loader);
     window.parses=0; viewer.loader.parseAsync=(...args)=>{window.parses++;return parse(...args);};
     window.fixtureReady=true;
@@ -82,22 +83,39 @@ for(const kind of ['initial-room','detail-upgrade']) {
   });
 }
 
-test('background exterior work pauses inside a room and resumes in the campus',async({page})=>{
-  await openViewer(page);
-  await page.evaluate(()=>{
-    viewer.mode='interior'; viewer.transition=null; viewer.interacting=false;
-    viewer.lastNavigationAt=-10000;
-    viewer.buildings=[{code:'TEST',detailedExterior:{url:'/unused.glb'}}];
-    window.backgroundStarts=0; viewer.loadExterior=async()=>{window.backgroundStarts++;};
-    delete viewer.loadCampusExteriors;
-    window.backgroundWork=viewer.loadCampusExteriors();
+test('desktop loads exterior detail on approach after camera motion has settled',async({page})=>{
+  const assets = new Map(catalogue.buildings.filter(b => b.detailedExterior)
+    .map(b => [b.detailedExterior.url, b]));
+  const downloads = [];
+  page.on('request', request => {
+    const building = assets.get(new URL(request.url()).pathname);
+    if (building) downloads.push(building);
   });
-  await page.waitForTimeout(160);
-  expect(await page.evaluate(()=>window.backgroundStarts)).toBe(0);
-  await page.evaluate(()=>{viewer.mode='campus';});
-  await expect.poll(()=>page.evaluate(()=>window.backgroundStarts)).toBe(1);
-  await page.evaluate(()=>window.backgroundWork);
-  await save('background-pause',{startedInsideRoom:0,startedAfterReturning:1});
+  await openViewer(page, true);
+  expect(await page.evaluate(() => viewer.budget.mobile)).toBe(false);
+  await expect.poll(() => page.evaluate(() => viewer.exteriorViewChanged === false && !viewer.loadingNearbyExteriors)).toBe(true);
+  expect(downloads).toHaveLength(0);
+
+  await page.evaluate(() => {
+    const building = catalogue.buildings.find(b => b.code === 'SAL');
+    const center = viewer.controls.target.clone().fromArray(building.bounds.min)
+      .lerp(viewer.camera.position.clone().fromArray(building.bounds.max), 0.5);
+    const direction = viewer.camera.position.clone().fromArray(building.exteriorDirection).normalize();
+    viewer.mode = 'interior';
+    viewer.moveCamera(center.clone().addScaledVector(direction, 25), center, false);
+  });
+  await page.waitForTimeout(300);
+  expect(downloads).toHaveLength(0);
+  await page.evaluate(() => { viewer.mode = 'campus'; });
+  await expect.poll(() => page.evaluate(() => viewer.exteriors.get('SAL')?.visible)).toBe(true);
+  await expect.poll(() => page.evaluate(() => viewer.loadingNearbyExteriors)).toBe(false);
+  expect(downloads.length).toBeLessThanOrEqual(4);
+  expect(downloads.some(b => b.code === 'SAL')).toBe(true);
+  await save('nearby-exteriors', {
+    overviewExteriorDownloads: 0,
+    exteriorDownloadsAfterApproach: downloads.map(b => b.code),
+    exteriorBytesAfterApproach: downloads.reduce((bytes,b) => bytes + b.detailedExterior.bytes, 0),
+  });
 });
 
 test.afterEach(async({page})=>{await page.evaluate(()=>window.viewer?.dispose()).catch(()=>{});});
