@@ -846,6 +846,15 @@
     }
   },
   {
+    "name": "old-clare-doors",
+    "code": "OLD",
+    "view": {
+      "position": [1.732876, 2.45, 33.718669],
+      "target": [-0.941004, 2.12, 41.10866],
+      "fov": 31
+    }
+  },
+  {
     "name": "shf-roof",
     "code": "SHF",
     "view": {
