@@ -3553,9 +3553,9 @@
         -0.16823700070381165
       ],
       "localRefinement": {
-        "description": "Two roof terraces, lower green roof, timber curtain glazing, fixed guardrails, fitted photovoltaic modules and twin high brick flues; four clipped Jatoba curtain-wall fields retained; two Sheffield Street red planter and seat units at retained native trees",
-        "newComponents": 40,
-        "scope": "LSE roof photograph guides the terrace, glazing and flue relationships; official historical areas are 115 square metres for the terrace and 254 square metres for photovoltaics. Capture date and 2026 condition unverified. Terrace boundaries, chimney placement, 159 module count and framing are estimates, not a survey or installed equipment inventory. Brick folds and complete interiors remain under review. Two photo-guided red planter and seat units reuse the accepted painted-steel and soil finishes. Root openings, supported soil, seats and twelve actual-ground bearing feet are checked against existing paving and trees. Sampled1.8m passage bands remain clear; historical and undated photographs guide estimated sections, not a current furniture survey or accessibility certificate."
+        "description": "Folded roof, terrace edges, curtain glazing, brick envelope, 110 photovoltaic modules and coordinated public floors and stairs. The Sheffield Street planter and seat units remain at the retained trees.",
+        "newComponents": 103,
+        "scope": "The D-D section sets the longitudinal roof fold. Transverse continuation, PV positions and some stair and floor details remain estimates. The represented public circulation comprises the checked floors, lower stairs, ST03 and ST04 groups. Existing independent rooms retain their geometry and collection ownership."
       },
       "latestReview": {
         "version": 206,
@@ -5537,7 +5537,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 283,
+  "sourceVersion": 284,
   "roomReview200": {
     "rooms": [
       "OLD.3.21",
@@ -5857,5 +5857,35 @@
     "independentRoomsProtected": 35,
     "excludedCandidate": "SAW single-slope roof conflicts with D-D source section; candidate remains private.",
     "limitations": "Ground heights, doorway heads and facade grid spacing remain estimates; no complete building or full-height lift acceptance."
+  },
+  "buildingReview284": {
+    "version": 284,
+    "nativeProof": "result/blender/stage284/independent-verification.json",
+    "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
+    "originalObjectsProtected": 8780,
+    "originalMaterialGraphsProtected": 2357,
+    "independentRoomsProtected": 35,
+    "components": {
+      "SAW": {
+        "audit": "result/blender/saw284/audit.json",
+        "scope": "D-D longitudinal roof fold, terraces, glazing and 110 photovoltaic modules, with coordinated public floor plates and stairs.",
+        "limitations": "Transverse roof geometry, module layout and some stair dimensions remain estimates. Complete current room layouts remain under review."
+      },
+      "CBG": {
+        "audit": "result/blender/cbg284/audit.json",
+        "scope": "400 teaching-wing closed panes use the outward surfaces for browser rendering, preserving approved glazing color and opacity and red-orange shading assemblies."
+      },
+      "LRB": {
+        "audit": "result/blender/lrb284/audit.json",
+        "scope": "Southeast low-roof railing with 24 posts along approximately 42.03 metres.",
+        "limitations": "The 2025 existing-condition drawings guide the estimated route. Subsequent plant positions remain unverified."
+      },
+      "SITE": {
+        "audit": "result/blender/portsmouth285/audit.json",
+        "scope": "Portsmouth Street Yorkstone joins have reduced surface overlap and unchanged ground heights.",
+        "source": "https://www.westminstertransportationservices.co.uk/projects/project_details.php?id=541",
+        "limitations": "Paver dimensions and site levels are model estimates."
+      }
+    }
   }
 }
