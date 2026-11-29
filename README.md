@@ -8,16 +8,16 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 292 contains 31 building records, 30 detailed exteriors, 25 interior views
+Edition 293 contains 31 building records, 30 detailed exteriors, 25 interior views
 and 35 selectable room studies. The combined editable model is
-kept locally at `result/blender/LSE_campus_detailed_v292.blend`. GitHub contains
+kept locally at `result/blender/LSE_campus_detailed_v293.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage292` acceptance records are retained with the native. Integration
+The local `stage293` acceptance records are retained with the native. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 209 gallery images use the
+finishes and public structural elements. All 210 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
@@ -65,6 +65,12 @@ asset, verify the complete set and replace the active model directory with
 rollback protection. Regenerate the gallery and build after promotion.
 `npm run prepare:mobile` remains available when the active full campus is already
 current. The build rejects a stale source hash or an exceeded mobile budget.
+
+Edition 293 gives the Old Building's Houghton Street approach grey stone courses,
+staggered slab joints and two tactile panels. The foyer has three mat sections
+and two recessed steel grilles. The Sir Arthur Lewis Building entrance carries
+its current name across a glazed transom. The northwest park entrance has a
+stone apron, a pair of twin-globe lamps and a Gothic drinking fountain.
 
 Edition 292 models two surveyed single-leaf glass doors and the reception
 sightline at the Old Building's Clare Market entrance. At the student centre,
