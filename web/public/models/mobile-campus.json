@@ -1,11 +1,11 @@
 {
-  "version": "284",
-  "url": "/models/details/campus-mobile-9dd78d8b15c8.glb",
-  "sha256": "9dd78d8b15c8756ca96cf781f90893e41e08e72a8e56098df35e156351fdcdec",
-  "bytes": 15985412,
-  "decodedBytes": 70140226,
-  "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
-  "sourceCampusSha256": "5461ceb12d17dbb21e61ebbbbe9cee7c9da65e80cc9353b5013d94a20c90b38f",
+  "version": "286",
+  "url": "/models/details/campus-mobile-df08a127e2ae.glb",
+  "sha256": "df08a127e2ae48c53129736884cac1af2e43f76519a49ccf12a0709f484ed257",
+  "bytes": 15178404,
+  "decodedBytes": 67397398,
+  "sourceModelSha256": "6b5f14c2fa19db53e1a911e5919fcb4b3dfb7312b81859b84f11d4e39739a412",
+  "sourceCampusSha256": "b8293ced185f3f23aba57655352a52c5544b73aed4916a6821ffc94ab71c1cc1",
   "buildingCodes": [
     "35L",
     "49L",
