@@ -1,5 +1,6 @@
 import {throwIfAborted} from "./abort-utils.js";
 import {campusByteCache, persistCampusBytes} from "./model-byte-cache.js";
+import {fetchStartupJson} from "./startup-metadata.js";
 
 /** A progressing download has no fixed deadline. Decoding has its own budget. */
 export function loadModelInStages(download, decode, {
@@ -154,12 +155,14 @@ export async function downloadCampusModel(url, options = {}) {
     byteCache = campusByteCache} = options;
   const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
   throwIfAborted(signal);
-  const response = await fetchModel('/models/campus-parts.json' + query, {signal, cache:'no-cache', priority});
+  const manifest = await fetchStartupJson('/models/campus-parts.json' + query, {
+    signal,
+    allowMissing: true,
+    fetchResource: (path, request) => fetchModel(path, {...request, priority}),
+  });
   // Development serves the original GLB without the release-only segment index.
-  if (response.status === 404 || response.headers.get('Content-Type')?.includes('text/html'))
+  if (manifest === undefined)
     return downloadVerifiedModel(url, options);
-  if (!response.ok) throw new Error(`Campus index request failed: HTTP${response.status}`);
-  const manifest = await response.json();
   const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
   const validCompression = part => !part.compressed || (
     part.compressed.encoding === 'gzip' &&
@@ -167,7 +170,7 @@ export async function downloadCampusModel(url, options = {}) {
     Number.isSafeInteger(part.compressed.bytes) && part.compressed.bytes > 0 &&
     part.compressed.bytes < 25 * 1024 * 1024 && validHash(part.compressed.sha256)
   );
-  if (!Number.isSafeInteger(manifest.bytes) || manifest.bytes < 20 ||
+  if (!manifest || !Number.isSafeInteger(manifest.bytes) || manifest.bytes < 20 ||
       !validHash(manifest.sha256) || !Array.isArray(manifest.parts) || !manifest.parts.length ||
       manifest.parts.length > 4 || manifest.parts.some(part =>
         !/^\/models\/campus-\d+-[a-f0-9]{12}\.bin$/.test(part.path) ||
