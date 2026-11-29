@@ -1,14 +1,16 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/LSE_campus_detailed_v292.blend。
+当前合并原生模型为result/blender/LSE_campus_detailed_v293.blend。
 
-原生SHA256为934bcd79bb4a484025a3358780bbd888ccd1a19d1f632ae81a72810d1a059664。
+原生SHA256为e4d072ce35ad01cc31acee1cd47d040378f79d3ebb7b5549db50e04215822302。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
 31栋楼有目录记录，30栋有独立外观，25个内部视图、35个可选空间研究。可加载不等于整栋实测完成；完整内部、每间房和未见立面仍未完成。未注明日期的照片不称最新实测。
 
 ## 本轮范围
+
+293版依据Old Building主入口踏勘与2026年9月21日实拍，修正Houghton Street四级石阶的灰石色、各级错缝和平台两块导向纹铺装。保留实际模型的四级高程，56处表面高程比对和18处导向板采样通过。门厅原地垫位置改为三段深色垫与两条不锈钢格栅。SAL玻璃入口依2026年踏勘采用现名，左侧1.60米双扇、右侧1.10米自动门及三个拉手，门楣保持透视。Lincoln’s Inn Fields西北门按2022年12月4日实拍及登记补石板前坪、两座双球铸铁路灯和饮水台。灯位微调、板石拼缝与格栅间距属于照片估计。
 
 292版按现场踏勘重建OLD的Clare Market入口，两道单扇玻璃门净宽0.92米和0.91米，带固定侧玻璃和长拉手。隔着玻璃可见距入口5米、高1.20米的接待台及红色背景墙。踏勘照片日期未知，门高、门厅进深和室内围合依据照片估算。SAW根据2026年6月发布的入口实照补36条深棕色Jatoba格栅，让32块低位玻璃更清透。Sheffield Street按9月21日实拍补深红色分叉灯杆及两个灯头，固定在原树池座椅上。格栅截面、透光参数和灯杆尺寸为估计。
 
@@ -255,7 +257,7 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |51L|204|6组不透明玻璃代理改为克制的中性玻璃；101个玻璃组件形状、UV和原窗组保留。未见近背衬，透明度有限；无完整内部重建。|
 |LRB|291Watkins广场入口/284低屋面栏杆/221坡道接桥|新雨棚与五门扇、三格上窗及砖石分带对齐现状立面。东南低屋面有约42.03米栏杆与24根立柱。第二机房和屋顶后续设备变化仍待核验。|
 |MAR|291Portsmouth街侧玻璃/286核心筒复核/283地面层|街侧含22组可开启玻璃及两处大厅座椅。已核验四个井孔、五处门洞与层间井壁。21.9米处四井上方结构仍待四层竣工图核验。|
-|OLD|290Houghton拱窗/286外拱/239Clare浮雕|拱窗补连续压条、密封边、缎面下口与灰色衬底。20片放射石增加约35毫米浅凸。Clare Market五块人物浮雕沿用实拍登记。外拱尺寸、衬底进深及部分屋顶仍含估计。|
+|OLD|293Houghton石阶和门厅/292Clare入口/290Houghton拱窗|Houghton四级石阶和平台使用灰石错缝及两块导向板，门厅加三段深色垫和两条金属格栅。Clare Market两道玻璃门及可见接待台、Houghton拱窗与浮雕在模型中可查看。|
 |OCS|288门槛与铺装/257上层横栏/208色彩|两处门槛与路面接实，补齐东侧Yorkstone收边。三处上层窗恢复3列4行，原厚会合横栏归中。现有店面与旧鞋店内部使用历史修缮资料。|
 |PAN|256外门楣与前庭/166玻璃|910水平菱孔与连续网面、3组灰石种植池和低座凳；24叶簇刚性移动，错侧自行车代理归档。三门外侧通行体核对，原门、玻璃及FAW立面保留，历史图不能证明当前测绘条件。|
 |PAR|180|Photographed street panes receive outward closed-box winding and independent dielectric finish. Coordinates, corner UV, inherited opaque finish and unpictured side/rear panes retained; no unsupported full interior exposed.|
@@ -265,5 +267,5 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |SAR|186|4组首层临街窗使用中性透光玻璃及浅色竖向百叶，保留原玻璃几何、UV、窗框、入口门和上层窗。依据未注明日期的官方照片及2018年街景，百叶布置与光学参数估算，完整内部仍未建立。|
 |SAW|284折形屋顶、楼板与主梯|D-D剖面约束纵向屋面折线，协调相邻玻璃、露台、光伏板与公共主梯。144处可用踏面和平台通过几何检查。横向折线和部分梯段尺寸为估计，完整井壁、门、地下空间及当前房间仍待核验。|
 |SHF|255盲墙/179屋窗|入口右下两扇假窗移除，恢复实照白色盲墙及矩形框饰；保留其他窗、原玻璃与屋面。尺寸、墙框截面和未见立面仍为估计，内部未完成。|
-|SAL|229历史窗去青与SAL.B.01/222公共环廊与主梯/184外观结构|入口亭、三处侧门、LG/G公共环廊与两组主梯连通；公共和外壳批次明确分开，旧SAL.G.01独立保留。历史导览与照片支持，尺寸估算，未见上层和完整当前内装未建。|
+|SAL|293玻璃入口/229历史窗与SAL.B.01/222公共环廊|玻璃门楣使用现名，1.60米双扇和1.10米自动门透见既有接待与闸机。入口与公共内部共用组件，原建筑的完整房间和未见上层仍待查。|
 |STC|197外观/143艺术板|Retains documented38ft by7ft6in panel and frame. A perspective-registered blue Thames curve, six coarse silver landmark silhouettes and limited muted mosaic fields replace the uniform placeholder. Border and text plaque retained. These are native polygon approximations without embedded source images; fine mosaic tesserae, contour accuracy and relief depth remain unmeasured.|
