@@ -1,14 +1,16 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/LSE_campus_detailed_v290.blend。
+当前合并原生模型为result/blender/LSE_campus_detailed_v291.blend。
 
-原生SHA256为e136b6e512ba1967e56b7d966aea4a09210580494f16a644df07e99f1de3de7f。
+原生SHA256为ab0fa53c987f464c7025a8901d7aff1f565bc7ad6a6baa360b549d2d118db7e6。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
 31栋楼有目录记录，30栋有独立外观，25个内部视图、35个可选空间研究。可加载不等于整栋实测完成；完整内部、每间房和未见立面仍未完成。未注明日期的照片不称最新实测。
 
 ## 本轮范围
+
+291版按2026年9月18日实拍重做CKK东侧入口玻璃、凹入的窗后空间和两块LSE牌。按建成照片与AccessAble记录重建中庭两层共八个净宽1.18米的厅门，补四部主电梯可见轿厢。MAR恢复Portsmouth Street侧22组可开启玻璃和两处带电源的大厅座椅。LRB根据2025年现状立面图和2026年9月实照，更新Watkins广场入口的雨棚、五扇门、三格上窗及双侧砖石分带。雨棚约1.45米进深、门廊玻璃后方深度、叶片角度和座椅位置按照片估算。
 
 290版依据2026年9月21日两张正门实拍及3月5日近照，修正OLD的Houghton Street拱窗。连续金属压条、深色密封边和缎面下口沿原玻璃安装。灰色衬底遮住Final Sale背后的蓝窗，突出原有网格人物和货架。新增两件共735个三角面。边框截面和衬底进深为照片估计，Clare Market转角按现状保留。独立重开核对8894个原对象、2358个原材质图和35个独立空间。
 
@@ -234,7 +236,7 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |---|---|---|
 |61A|222四、六层结构与玻璃/177屋面|四、六层双中庭、楼板、柱网支撑48片有限透明窗；旧历史接待厅独立保留。61A/CON共同边界仍未测绘，层高估算，不代表完整当前内部。|
 |CBG|288庭院下部遮阳/284教学翼玻璃/223公共主梯与廊板|庭院恢复65片连续跨层遮阳叶片，400块闭合玻璃使用近侧表面渲染，保留红橙配色。LG-G-1-2学术主梯、挑空、廊板和连接桥已协调。塔楼上部及第三层部分廊带仍待核验。|
-|CKK|219玻璃与窗框/209中庭|公共中庭按历史建成照片补Sounding Board橡木端墙及两层悬挑廊桥，6处楼板和8处侧廊拼接射线通过；尺寸估算，不代表当前整楼内装。外观、入口及独立教室保留。|
+|CKK|291东侧入口与中庭电梯/219玻璃与窗框/209中庭|东侧入口补透明玻璃、暗部和LSE牌。四部玻璃主电梯对应两层八个净宽1.18米厅门，160处门槛探点通过。门头高度、轿厢停靠位置和入口进深为照片估计。|
 |CLM|220剧院样本/214门楣/196饰面|统一临街灰暖白石材、深棕涂饰窗框与木门；玻璃粗糙度调整，原色值、透明度、透射、几何和旧UV保留。上层照片受树遮挡，不声称新测绘。|
 |COL|251源Houghton立面/195街角饰面|72模块Houghton窗列、檐线与闭合屋顶协调，保留已知Aldwych/Garrick；64窗有限透明，8处未明底层不透明。后部屋顶进深、饰面及未见面为估计，完整内部未建。|
 |CON|246侧立面及屋顶封闭/210会议室|Houghton89组开口及连续石材框带依据2020现状图配准；保留Aldwych入口。地图宽度拟合、侧门下缘与未见屋顶进深仍为估计，全部室内保留历史样本，不推断全层。|
@@ -249,8 +251,8 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |49L|147|Retained street and corner glazing keeps original mesh, UV and color with explicit browser opacity0.84. Corner round window backing43mm behind glass is locally opened. Latest published2025/26 LSE handbook shows the fire-exit round feature as an opaque horizontal ventilation louvre, replacing its historical glass interpretation. A separate shared upper-wall component trims only proven interference with the widened No50 window; other upper areas retained. Dimensions and optics estimated; capture dates unknown.|
 |50L|147|50A entry and opaque external round lamp are located between upper window axes using the2022 planning photograph; frame and lower panel adopt deep blue shown in latest published2025/26 LSE handbook. No50 tripartite upper window widened with true wall clearance, while its inherited4.30–6.32m vertical datum remains estimated because photo top is cropped and reference door height is not surveyed. Other upper windows and original wooden No50 portal retained. Glass browser opacity0.82; no invented complete interior. Shared49L interference is archived and replaced in49L own exterior collection.|
 |51L|204|6组不透明玻璃代理改为克制的中性玻璃；101个玻璃组件形状、UV和原窗组保留。未见近背衬，透明度有限；无完整内部重建。|
-|LRB|284低屋面栏杆/221坡道接桥/210上层屋顶|东南低屋面协调约42.03米栏杆与24根立柱。六层坡道、平接桥和既有138.03米上层栏杆均保留。第二机房和屋顶后续设备变化仍待核验。|
-|MAR|286核心筒复核/283地面层/275二、三层|核验四个井孔、五处门洞与层间井壁。21.9米楼板仍覆盖四井投影，四层竣工平面和楼层标高待取证。|
+|LRB|291Watkins广场入口/284低屋面栏杆/221坡道接桥|新雨棚与五门扇、三格上窗及砖石分带对齐现状立面。东南低屋面有约42.03米栏杆与24根立柱。第二机房和屋顶后续设备变化仍待核验。|
+|MAR|291Portsmouth街侧玻璃/286核心筒复核/283地面层|街侧含22组可开启玻璃及两处大厅座椅。已核验四个井孔、五处门洞与层间井壁。21.9米处四井上方结构仍待四层竣工图核验。|
 |OLD|290Houghton拱窗/286外拱/239Clare浮雕|拱窗补连续压条、密封边、缎面下口与灰色衬底。20片放射石增加约35毫米浅凸。Clare Market五块人物浮雕沿用实拍登记。外拱尺寸、衬底进深及部分屋顶仍含估计。|
 |OCS|288门槛与铺装/257上层横栏/208色彩|两处门槛与路面接实，补齐东侧Yorkstone收边。三处上层窗恢复3列4行，原厚会合横栏归中。现有店面与旧鞋店内部使用历史修缮资料。|
 |PAN|256外门楣与前庭/166玻璃|910水平菱孔与连续网面、3组灰石种植池和低座凳；24叶簇刚性移动，错侧自行车代理归档。三门外侧通行体核对，原门、玻璃及FAW立面保留，历史图不能证明当前测绘条件。|
