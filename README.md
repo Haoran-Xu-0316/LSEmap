@@ -8,11 +8,11 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition284 contains31 building records,30 detailed exteriors,25 interior views
+Edition286 contains31 building records,30 detailed exteriors,25 interior views
 and35 selectable room studies. The combined editable model is
-kept locally at `result/blender/LSE_campus_detailed_v284.blend`. GitHub contains
+kept locally at `result/blender/LSE_campus_detailed_v286.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage284` acceptance records are retained with the native. Integration
+The local `stage286` acceptance records are retained with the native. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -31,6 +31,8 @@ Room entry and detail presentation reuse the same prepared scene when their asse
 URL matches. Switching rooms aborts obsolete entry/detail transfers; late decoder
 results are released without blocking or overwriting the current selection.
 Background exterior refinements pause inside a room.
+The desktop segment index retries temporary gateway failures before loading the
+verified model bytes.
 Labels pass drag gestures to the map while stationary taps and keyboard activation
 still select the building. Wheel zoom and the start of a touch pinch use the actual
 surface distance, so a nearby facade can be approached without crossing it or
@@ -41,8 +43,8 @@ facade views; interior cameras keep their full range. Below the true horizon,
 neutral atmospheric distance blends with the district edge.
 
 Touch devices use a derived mobile overview and load the original full exterior
-when a building is selected. The current overview is16.0MB on disk with70.1MB of
-decoded geometry, compared with319.0MB for the desktop campus. Public ground and
+when a building is selected. The current overview is15.2MB on disk with67.4MB of
+decoded geometry, compared with292.0MB for the desktop campus. Public ground and
 landscape primitives retain their visible surfaces; the encoder removes
 zero-area faces. At most two full exterior models and two public interiors are
 retained on mobile. A single decoder and1024px shadows keep the resource budget
@@ -63,6 +65,10 @@ asset, verify the complete set and replace the active model directory with
 rollback protection. Regenerate the gallery and build after promotion.
 `npm run prepare:mobile` remains available when the active full campus is already
 current. The build rejects a stale source hash or an exceeded mobile budget.
+
+Edition286 restores shallow relief to the twenty outer radial stones at OLD's
+Houghton entrance. The35mm relief is photo-estimated. The campus overview defers
+SAW's three-millimetre brick chamfers until the full exterior is loaded.
 
 Edition284 follows the D-D section for the SAW folded roof and coordinates the
 roof glazing, terraces, 110 modelled PV modules and public stair structure.
