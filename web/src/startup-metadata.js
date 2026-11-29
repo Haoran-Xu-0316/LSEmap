@@ -2,7 +2,7 @@ import {combineAbortSignals, throwIfAborted} from './abort-utils.js';
 
 /** Bound headers and JSON-body loading without requiring newer iOS abort APIs. */
 export async function fetchStartupJson(url, {
-  signal, timeout = 8000, attempts = 2, fetchResource = fetch,
+  signal, timeout = 8000, attempts = 2, fetchResource = fetch, allowMissing = false,
 } = {}) {
   for (let attempt = 0; attempt < attempts; attempt++) {
     throwIfAborted(signal);
@@ -13,6 +13,11 @@ export async function fetchStartupJson(url, {
       const response = await fetchResource(url, {
         signal: cancellation.signal, cache: attempt ? 'reload' : 'no-cache',
       });
+      throwIfAborted(cancellation.signal);
+      if (allowMissing && (response.status === 404 ||
+          (response.ok && response.headers.get('Content-Type')?.includes('text/html')))) {
+        return undefined;
+      }
       if (!response.ok) {
         const error = new Error(`Startup request failed: HTTP${response.status}`);
         error.retryable = response.status === 408 || response.status === 429 || response.status >= 500;
