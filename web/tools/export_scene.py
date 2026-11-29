@@ -15,7 +15,7 @@ import sys
 import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from public_interior_objects import public_interior_objects, public_interior_display_group
-from web_geometry_budget import budget_web_bevels, restore_web_bevels
+from web_geometry_budget import SAW_BRICK_BATCHES, budget_web_bevels, restore_web_bevels
 from integrate_exterior_round194 import accepted_fingerprints, object_fingerprint
 import bmesh
 from mathutils import Vector
@@ -65,9 +65,23 @@ web_bevel_states = budget_web_bevels(source_scene.objects)
 modifier_states = []
 curve_resolutions = []
 full_detail = False
+overview_bevel_prefixes = (
+    '5LF_NEXT_', 'PEA_NEXT_', '49L_NEXT_', 'COW_NEXT_', 'PAN_NEXT_',
+    'STC_NEXT_ENVELOPE_', 'KSW_NEXT_', 'CLM_NEXT_', '61A_NEXT_', 'KGS_NEXT_',
+    'PAR_NEXT_', 'LAK_NEXT_', 'SHF_NEXT_', '50L_NEXT_', '51L_NEXT_',
+    'POR_NEXT_', 'LCH_NEXT_', 'STC_NEXT_', 'PEL_NEXT_', 'CKK_NEXT_',
+    'CON_NEXT_', 'COL_NEXT_', 'SAL_NEXT_', 'OLD_NEXT_', 'SAW_NEXT_',
+    'MAR_NEXT_', 'LRB_NEXT_', 'CBG_NEXT_', 'OLD_GLAZING_NEXT_',
+)
 for original in source_scene.objects:
+    geometry_source = source_geometry_name(original)
+    # Defer the 3mm openwork brick chamfers until the detailed exterior loads.
+    keep_overview_bevel = (
+        geometry_source.startswith(overview_bevel_prefixes)
+        and geometry_source not in SAW_BRICK_BATCHES
+    )
     for modifier in original.modifiers:
-        if modifier.type == 'BEVEL' and not source_geometry_name(original).startswith(('5LF_NEXT_', 'PEA_NEXT_', '49L_NEXT_', 'COW_NEXT_', 'PAN_NEXT_', 'STC_NEXT_ENVELOPE_', 'KSW_NEXT_', 'CLM_NEXT_', '61A_NEXT_', 'KGS_NEXT_', 'PAR_NEXT_', 'LAK_NEXT_', 'SHF_NEXT_', '50L_NEXT_', '51L_NEXT_', 'POR_NEXT_', 'LCH_NEXT_', 'STC_NEXT_', 'PEL_NEXT_', 'CKK_NEXT_', 'CON_NEXT_', 'COL_NEXT_', 'SAL_NEXT_', 'OLD_NEXT_', 'SAW_NEXT_', 'MAR_NEXT_', 'LRB_NEXT_', 'CBG_NEXT_', 'OLD_GLAZING_NEXT_')):
+        if modifier.type == 'BEVEL' and not keep_overview_bevel:
             modifier_states.append((modifier, modifier.show_viewport, modifier.show_render))
             modifier.show_viewport = False
             modifier.show_render = False
