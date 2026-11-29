@@ -24,11 +24,14 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition286 is the current native model and browser export. It retains31 catalogue
-records,30 detailed exteriors,25 public-interior views and35 independent room
-studies. OLD's Houghton entrance now includes the shallow relief of its outer
-arch stones. SAW follows the longitudinal D-D roof section and includes coordinated
-public stairs and terraces. The overview defers three-millimetre brick chamfers
+Edition 290 is the current native model and browser export. It retains 31 catalogue
+records, 30 detailed exteriors, 25 public-interior views and 35 independent room
+studies. OLD's Houghton entrance has a continuous fanlight frame and a grey
+rear screen behind its open-mesh sculpture, registered to 2026 photographs.
+CBG's lower courtyard shades, the Old Curiosity Shop thresholds and the
+Sardinia Street crossing are included. SAW follows the longitudinal D-D roof
+section and includes coordinated public stairs and terraces. The overview
+defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
 All208 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
