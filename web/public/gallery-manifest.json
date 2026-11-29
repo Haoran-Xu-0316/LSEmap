@@ -1,19 +1,19 @@
 {
-  "version": "283",
-  "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+  "version": "284",
+  "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
   "renderer": "campus-viewer",
-  "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-  "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+  "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+  "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
   "images": [
     {
       "name": "61a-exterior",
       "code": "61A",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 238620,
-      "sha256": "412877b38c5740eea37ef82c6027c15cbcaf50686d83fd60d18bf185226df298",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 238586,
+      "sha256": "5714decf5d62ddfd2a447ef162e19c2e30a74e3bfad3284e277751832da084e8",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -36,12 +36,12 @@
     {
       "name": "cbg-exterior",
       "code": "CBG",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 355098,
-      "sha256": "2d5fd35988c3ee9ec27e0ed70a9498761638bf284a95e485785acb86d1ce4f8b",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 355628,
+      "sha256": "f7176c660c8416d9ee5863dea1edac6e452473ffaf9f81cd157d909930811d71",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -64,12 +64,12 @@
     {
       "name": "ckk-exterior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 246196,
-      "sha256": "dd67e333dfcaa14873dc15460a88c56d209be7096405880515cf801c4171a83d",
+      "sha256": "f5b6558d20793bed5a887fdd1bf77d2f7f3e1975757602d19b42b27db8c15692",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -92,12 +92,12 @@
     {
       "name": "ckk-entrance",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 218388,
-      "sha256": "b3e5dc2082fabebdc2ba4d0483ca343d3602d57f512a4dd3a1038a642a693ba1",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 218430,
+      "sha256": "a0e8c0d63ab0630f408be4272b8981e866424bfa6be1f76c9685c85ab5f72901",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -120,12 +120,12 @@
     {
       "name": "ckk-interior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 232674,
-      "sha256": "efe042ea4882222ac25f0113eab0a008d730ef2693e89df806148403539b260e",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 232740,
+      "sha256": "291e9725ad96f54be85b8e81d9358b32b61f1aa730ef3d19cb01975be87b5a91",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -148,12 +148,12 @@
     {
       "name": "ckk-sounding-board-interior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 195012,
-      "sha256": "fe1e7faf159c163fb327992180def6a03d78370a16b25fb729b94ee6c1c7cce6",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 195084,
+      "sha256": "0d7eda44e6b9f103712f2a3641b574de5b36e27922e02abf6831bd1bd8460910",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -176,12 +176,12 @@
     {
       "name": "clm-exterior",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 224474,
-      "sha256": "2b37ccc6b4afd5be36a575950f0f1a62e4ddda008644aa1621e2a5e4b14be74c",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 224450,
+      "sha256": "c8c4bfb889e94081369bc27b417ac2d837a614b9c5a0b89688d580ccc4fcef6d",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -204,12 +204,12 @@
     {
       "name": "clm-interior",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 94580,
-      "sha256": "e2a425b6d17f990837e0dd725ebc176dd4a5d1d62c470ee0f8d972373d69794c",
+      "sha256": "90339519048b8f47a6b7e2ad4975c29b52bfbbcdb2764b458f5db02580b9c914",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -232,12 +232,12 @@
     {
       "name": "col-exterior",
       "code": "COL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 161652,
-      "sha256": "12c39bb1ac8c05b6841029cecda4cf4aec1ae4bfbec72feabbf8259bc36227e6",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 161636,
+      "sha256": "60f5b481ec002a92864db76276e29d9a48db9e19d9fed7684a4e34f23a562ef3",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -260,12 +260,12 @@
     {
       "name": "col-houghton",
       "code": "COL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 180324,
-      "sha256": "717dc5ce24c0d0906906540cc529e441b4b6683512c8b5370c96408af0b807c9",
+      "sha256": "545b67c98c9a3b95d8243147c7556aa7c1ab7c3dfa73fa58fc93dab85846303c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -288,10 +288,10 @@
     {
       "name": "col-garrick-entrance",
       "code": "COL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 191698,
       "sha256": "8813545c175dfaa06d890cda4bc84a7f6c77bf5357e774305e8aa24ab2de710c",
       "sceneSamples": 4,
@@ -316,12 +316,12 @@
     {
       "name": "col-entrance",
       "code": "COL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 241092,
-      "sha256": "48d8fff993ecc5dc7e6bbeca2e44179f43ae0da7d54e52c42165412640110879",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 241102,
+      "sha256": "3def49289d5e084adfdbe0cc60966fd418931b1c9c6b0012e08139f0f7a94854",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -344,12 +344,12 @@
     {
       "name": "col-interior",
       "code": "COL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 116320,
-      "sha256": "8d8714e9177fefcb9fddfc8c0532f7ebcc09e70daa75beabae4fc2619bfa7d25",
+      "sha256": "267d82f5000e272c58f9ee36d552e45a5a1c5c5ce09882c77b2b7bd9ee52f6c6",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -372,10 +372,10 @@
     {
       "name": "con-entrance",
       "code": "CON",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 37972,
       "sha256": "fa387d0d9c77431d71600b10e5f2dc6a5b8a68d2592e37827cb46eff8b28d0bc",
       "sceneSamples": 4,
@@ -400,12 +400,12 @@
     {
       "name": "con-exterior",
       "code": "CON",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 179018,
-      "sha256": "ef1ddd123f91dde4be87595916e55eaf884eb2931a90a2b73d3ee832be17da90",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 179056,
+      "sha256": "a5291e5176496cb96ad95f13de45c396bb25f49b66a03990e9fd78e5b0cbb6f6",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -428,12 +428,12 @@
     {
       "name": "con-houghton",
       "code": "CON",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 236992,
-      "sha256": "9fb9338846468ac4093f3b271608088aaf7fd8c45e8c7ff099c3adaac72fdece",
+      "sha256": "c3571de1b23cfcd0b6621d869576dba2ce47af5f0acbdae20fd71723f5faeb61",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -456,12 +456,12 @@
     {
       "name": "con-interior",
       "code": "CON",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 149416,
-      "sha256": "72e0059ac07331a13b1e6d742a687da7b987f406c4f12eb6c956dbfe8208d7c4",
+      "sha256": "9bd11d678cef99b5fb96f875674050c7d6a21e3e7f0972df38d88841076f233f",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -484,12 +484,12 @@
     {
       "name": "cow-exterior",
       "code": "COW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 238240,
-      "sha256": "345f24ebb4c40cd1981821aaeec579ae391929c599f0d738d9febcec523c9628",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 238140,
+      "sha256": "ce496dcae03bd925bb5ac38e8adbbc47b78cc96631d64ffb5db3324ffe878779",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -512,12 +512,12 @@
     {
       "name": "cow-entrance",
       "code": "COW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 285654,
-      "sha256": "d16bca35b68c1e4d922bc048b761d36923f5789f8dc84afb116aded7e50c0dfe",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 285660,
+      "sha256": "52579992fb174ce4ad92dd1095a6d2a4802352d0c729ac90782f4186dbcf8aba",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -540,12 +540,12 @@
     {
       "name": "cow-interior",
       "code": "COW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 93222,
-      "sha256": "4caae2aa51af1056dc13c6c0b5935f4eee71f70a72d08936cd61b979eba30022",
+      "sha256": "875a427ec2a0f2d3079a88120d394830de83628faa8c642c162625b570017334",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -568,12 +568,12 @@
     {
       "name": "pan-faw-exterior",
       "code": "PAN",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 196604,
-      "sha256": "27fd2a5e9a978320496a6c3136127d07333dd0542e1e94bc346548d571a45310",
+      "sha256": "1becc7e16891dca406f63d9711008928eab5c33e708850afede645341c1e5530",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -596,12 +596,12 @@
     {
       "name": "pan-faw-entrance",
       "code": "PAN",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 186318,
-      "sha256": "b7fa36854acd71798b189ec98041d21fbcb72795979cc70c5c8872e7707cc429",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 186320,
+      "sha256": "9885088a5f2fc1b8e1afe5cae87964686dffac4c1ef2c632592cfa20ee50d657",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -624,12 +624,12 @@
     {
       "name": "faw-exterior",
       "code": "FAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 196878,
-      "sha256": "fa52936f83e74a5fecabdb46e51e1502d4456fd910ab56dec3146ff92988ab4c",
+      "sha256": "6cd7c03f09b9a2fd11bc62b5bed55792c7d91e5f743b70c22d49ed89fccb4126",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -652,12 +652,12 @@
     {
       "name": "faw-interior",
       "code": "FAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 64026,
-      "sha256": "b089facaf9a6faa7ffbb9b44247840d156c6102eb6bda6584cabf1d88fe2ffae",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 64032,
+      "sha256": "6862b02787d53b059bcf88bf24b2c0ddb403f9efc9e109b74fda59810525d27b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -680,12 +680,12 @@
     {
       "name": "kgs-exterior",
       "code": "KGS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 213818,
-      "sha256": "cb37fa38ba04c1b7930ecff7b7952e0be273a940389d882371d4696ed7d92c9b",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 213864,
+      "sha256": "67ff6468e72db12f531b1390ac57c5ca44a657ed9dc8051f3948cae9e3307f8c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -708,12 +708,12 @@
     {
       "name": "kgs-entrance",
       "code": "KGS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 386398,
-      "sha256": "5f6ac1bf2c4a1d6bfa5585ec29b610330f4dff6768c27d08dc59bed26e9cb17d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 386444,
+      "sha256": "85531af2c2c6441237f25124100bfe9cbf59fa9e6b801e4e21f1c764b625e2ef",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -736,12 +736,12 @@
     {
       "name": "kgs-interior",
       "code": "KGS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 71946,
-      "sha256": "0afa05c41f40713305ec43e4153d820632d167ce4a5891dc6c2f2decad602f2c",
+      "sha256": "3caba21c1b79be3ce55d981adb2f17fadb80a81e076a6be6419f091096e61be5",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -764,10 +764,10 @@
     {
       "name": "ksw-exterior",
       "code": "KSW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 149658,
       "sha256": "e64740a2111d2ad2c7fbf1a48bba58a77bebe4fbd21993c7cf798a114ba2be40",
       "sceneSamples": 4,
@@ -792,10 +792,10 @@
     {
       "name": "ksw-entrance",
       "code": "KSW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 141180,
       "sha256": "35a0f980b0a47fc733e7c3951dd54e0582c6ab06fe6cbe16c83705645aa6266d",
       "sceneSamples": 4,
@@ -820,12 +820,12 @@
     {
       "name": "ksw-interior",
       "code": "KSW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 67922,
-      "sha256": "fdfe970b19d5a29a5e3fbbce25df199dee090b094fa9269427956d898ea2b48d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 67916,
+      "sha256": "97b90f4d535e52160f91fcbd405838b9cf4b6566f485e7ee7f975a0554d2f9a5",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -848,12 +848,12 @@
     {
       "name": "lak-exterior",
       "code": "LAK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 283550,
-      "sha256": "1c89ff5bb61deaacc7d47f0e73b8911665a84410a35689287b983e616be58264",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 283674,
+      "sha256": "4621c52903076fb3648e2dd738cb30db3fe4288674a6d62cf71271cecb908f46",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -876,10 +876,10 @@
     {
       "name": "lak-windows",
       "code": "LAK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 220694,
       "sha256": "c7dbd04eb79aec422c40585517ca1199806cc875b9fa461a5d7605a21f3cf616",
       "sceneSamples": 4,
@@ -904,12 +904,12 @@
     {
       "name": "lak-interior",
       "code": "LAK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 52392,
-      "sha256": "0e85981bed03b99b092e4cbd503992562b4ed18336261a0d9eb470fc6ef8ee3f",
+      "sha256": "71988eee607bb1aa29404db227f6acaac404f381bee5fce3a4183a858a470cdd",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -932,12 +932,12 @@
     {
       "name": "lch-exterior",
       "code": "LCH",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 262284,
-      "sha256": "bd4ad7e2982f98f3a94ab72e3a93fdc1439b15593f967f2e3b37c1dfd8e6268a",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 262286,
+      "sha256": "a44d88cf731b22d89f74ce1c058fb4bbdcc350dfd5c56213b714c6249b570ee1",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -960,12 +960,12 @@
     {
       "name": "lch-entrance",
       "code": "LCH",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 227360,
-      "sha256": "72c510c3a51a2e57797148fed1c5857cb94d3929264ed8404a61c151921e1c52",
+      "sha256": "1ab938ed3d6388b53e145eb5ebf9683301cf7275de2061deb54fb69e117877bb",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -988,12 +988,12 @@
     {
       "name": "5lf-exterior",
       "code": "5LF",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 182416,
-      "sha256": "4ff19368a0bf2acd770ed151566b0d28d87001e0d4171d4855c948b794cbd444",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 182400,
+      "sha256": "2b6e88c07dc5a0d50dbad25ae4798f4540d1f6371d7e5a07eaab2f32700d8247",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1016,10 +1016,10 @@
     {
       "name": "5lf-interior",
       "code": "5LF",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 41014,
       "sha256": "5a23a54ca828cb296a52ba2dd0c8ae50c4c21896d55305bbdb7233b9c64249da",
       "sceneSamples": 4,
@@ -1044,12 +1044,12 @@
     {
       "name": "49l-exterior",
       "code": "49L",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 211180,
-      "sha256": "5a4be2a7df24f0fa1d7e9556aa6d4e7fddf413977fe6219f3e93ed2de6ceb837",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 211164,
+      "sha256": "65013538460e2e5e035f5c4b7bf900aae63955837bd529d370e9cd8d84890409",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1072,12 +1072,12 @@
     {
       "name": "49l-interior",
       "code": "49L",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 128778,
-      "sha256": "c01e3ab33ce15cf76d34c208077896bfd234d3dadb0f20cef3fb49403d14136e",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 128774,
+      "sha256": "83f9cf4fc79633de1bc63485248a0d160c0ce0f22fdd3fde957bd2a9566e4b19",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1100,10 +1100,10 @@
     {
       "name": "50l-exterior",
       "code": "50L",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 274204,
       "sha256": "44ac65468bd832831218c724d5309fef27b52b1ce682481d08568fe9c89cac98",
       "sceneSamples": 4,
@@ -1128,10 +1128,10 @@
     {
       "name": "50l-entrance",
       "code": "50L",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 167256,
       "sha256": "7899100d392eb32dc47002bd72ce8d581f366781d148a5d19e592b2bd10bc3ad",
       "sceneSamples": 4,
@@ -1156,12 +1156,12 @@
     {
       "name": "51l-exterior",
       "code": "51L",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 186544,
-      "sha256": "89ef9de5203e0ac552cc0203c062290d17d460981e03fd89566e8b8c3eff9f68",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 186618,
+      "sha256": "cd04d9c90ff1b70dce8ed051a0a0036656d40dffef66ac363e57f5145d01835b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1184,12 +1184,12 @@
     {
       "name": "51l-entrance",
       "code": "51L",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 258154,
-      "sha256": "199b091e4929b84d43b44f99736d9a6ebd89085a188cb4d882ea6f22176223d6",
+      "sha256": "a94800c37ba8ba1964ed920975e82fe6b601ef38bbc067604300c76a12498970",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1212,12 +1212,12 @@
     {
       "name": "lrb-exterior",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 232724,
-      "sha256": "58254eecf09a9aa7089963d04bfa15fd8a30d571ec4399c2c08d0dfe49631043",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 234304,
+      "sha256": "84dcbb7227a511c04a1bcce1ef8d0dc3f316e58f0ba89a358dcb92c06f2c02a7",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1240,10 +1240,10 @@
     {
       "name": "lrb-plaza-cafe",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 231610,
       "sha256": "a6a36499e56c186e044de000c8c3e11168f4e68047ec9c4bf19755f96c34d58a",
       "sceneSamples": 4,
@@ -1268,12 +1268,12 @@
     {
       "name": "lrb-portugal-street",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 323380,
-      "sha256": "a0b755563de5ca317ec08c2f5f6758e2376a9a91fbd91304e548c90ecf465204",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 323502,
+      "sha256": "006968a5b93796e7ea2cb048558476d70979307bea6eaaca5d0ef225e988db25",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1296,12 +1296,12 @@
     {
       "name": "lrb-carey-street",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 467386,
-      "sha256": "a14f946922645a3c0c452333e7d9bc94dd63dd3efa73d9c5b85aa35ef101543d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 467588,
+      "sha256": "2b8ceaac3b14899ba43cca37bf9e0194ea16902198e3f3ca34a0ed19a9ceb00c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1324,12 +1324,12 @@
     {
       "name": "lrb-corner-entrance",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 531054,
-      "sha256": "35cbf271c0a06a808c3aa04911305949a377adfa1a908ffb533f1c8b90413fed",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 531060,
+      "sha256": "0780b4c763f6c64697b1eec224d6c83bee6c5bb129f952fb89561cd02785c9e4",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1352,12 +1352,12 @@
     {
       "name": "lrb-roof",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 253294,
-      "sha256": "0c2fa60b5fad7274cf3fb34ef55ad4da325dcf926caa8d18284c25c764f0bbae",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 253420,
+      "sha256": "ca5793a13fb4f1ce6bdfe5549618dc69a5e4d24a8e40c96e6856cfe34a9f7d50",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1380,12 +1380,12 @@
     {
       "name": "lrb-interior",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 375878,
-      "sha256": "bfec191cf10ddec34a030050dacef18346326535185523d82579036246b33e89",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 375920,
+      "sha256": "4b2ea6c759491c23bf30814b30245922e563732b6ba1e72def7c8610b87ea90e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1408,12 +1408,12 @@
     {
       "name": "mar-exterior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 193854,
-      "sha256": "5a6e242d8ef98059e5fb1b0b261fc0f301570ac0483cb0f0497d7ff4945a7975",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 193828,
+      "sha256": "389e57d9f42d4fe53714de85f023324182283ed5986011c2b6176a8c5991b47c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1436,12 +1436,12 @@
     {
       "name": "mar-entrance",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 193274,
-      "sha256": "8ea73c27a92455235b0f82454e53ac1c328748556149f87a45a738cd003c05dc",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 193322,
+      "sha256": "c48318f662f90e3889464ca0ac1fb33c706427b57e7756557aed8bfd0828e518",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1464,12 +1464,12 @@
     {
       "name": "mar-hall",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 158990,
-      "sha256": "032508e5c33f177b297998d8e8fe2eb3f6a0500892091df12391190cc46edd85",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 159000,
+      "sha256": "132a5bedcc0c8576c8e00c79b39dc748a5ed1d42fa0d8f2aa21078a0eeae433d",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1492,12 +1492,12 @@
     {
       "name": "mar-stair",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 160840,
-      "sha256": "1d6cae737b894438e2f5a00c05e19cdab654cc2ddea5184a277306eb91716b10",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 160844,
+      "sha256": "98ecc425ca07a75fbcfb1adbc7763b0eb07a17eb420e6d19fe0fdd0de644d158",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1520,12 +1520,12 @@
     {
       "name": "old-exterior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 331584,
-      "sha256": "ce0a0cce1bd29bc887ed318845ee514dfa346360c9eb0a359bb2a2aa4c479b22",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 331614,
+      "sha256": "1891078bba7b0f93ad28a3f49fbcca140b2aac41b8a57151d49bbdead44fcbda",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1548,12 +1548,12 @@
     {
       "name": "old-houghton-entrance",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 407228,
-      "sha256": "ee79c03f0b348f54ceaf390c8076303206636bc45dff1dfcb3b6d25a7e9d63dd",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 407340,
+      "sha256": "f05279aa0c194bc04f152f125f698d706027541fa3ecee24184556cf350e51c2",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1576,12 +1576,12 @@
     {
       "name": "old-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 99878,
-      "sha256": "7a2dd3d774ce12a4747e63a96b418a4797c660262e12c7643b26654349e7a7dd",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 99860,
+      "sha256": "4e712b56a4a479d9c1c4f9df4e0269affb2dabf67ae5d76e8110755d97cd14f1",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1604,12 +1604,12 @@
     {
       "name": "ocs-exterior",
       "code": "OCS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 304070,
-      "sha256": "2a1317499d240f6ee8491064616cc7d57e09d0e9c6d72b08313ca7854ed48f8a",
+      "sha256": "dca3e043d33dc80878425e1b6d9820a5939bca5ad8d9c1a9150a2ecff89b9063",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1632,12 +1632,12 @@
     {
       "name": "ocs-roof",
       "code": "OCS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 242230,
-      "sha256": "c88d13d68128afe3b4777bf61c11c28e22b8eeb45b0d9194e5989676a2365043",
+      "sha256": "62e21cacc2359d64a0d2b69a4d915a9f0d52cec6ba8e3d05ca2f505d41903460",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1660,12 +1660,12 @@
     {
       "name": "ocs-interior",
       "code": "OCS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 88630,
-      "sha256": "f3f588bdce2135016bae6532537c662af16dce22df6db683b9860117fb832fc7",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 88632,
+      "sha256": "3514deff9039cae7836ccdc3b81cb708521fff78750d32ac81e7b5a86bd49b5e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1688,10 +1688,10 @@
     {
       "name": "pan-interior",
       "code": "PAN",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 72514,
       "sha256": "31d988bd3cc89585473fe1dc1c2970ac65a16d4aeff9182a5085d1086509b56d",
       "sceneSamples": 4,
@@ -1716,12 +1716,12 @@
     {
       "name": "par-exterior",
       "code": "PAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 252488,
-      "sha256": "6711600424949e8d220f36ff8cfa6ba84d842f773cb0426a98d1dbf0fb7866d0",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 252494,
+      "sha256": "7f509bad5edd3e9cbaec7164eac08349e10dc6e983869a7c0ccf2d13db2ca66a",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1744,12 +1744,12 @@
     {
       "name": "par-entrance",
       "code": "PAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 230658,
-      "sha256": "772b4f628fd14379d36119d4c3eb179d3a3cdaa09c73ebd076e1d1e89e4e818a",
+      "sha256": "7692d88a84f6ac902c6f3df81225cf45d3048ba88d765e247dcb7b1f39468d90",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1772,12 +1772,12 @@
     {
       "name": "par-interior",
       "code": "PAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 71128,
-      "sha256": "07e4a27727f489e8aa9c4c974b820d99558fae692eaa47e5c3ba5c5acc6b7da5",
+      "sha256": "b43578c63c11bd6add83c9f73db66cea82cac4e58b5038997f3df4df1fbf3e82",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1800,12 +1800,12 @@
     {
       "name": "pea-exterior",
       "code": "PEA",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 231474,
-      "sha256": "3730e6d7f777e5a43aeb19d7c03c940420c295d874f6e6b17e39ca4395a3be22",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 231480,
+      "sha256": "26f5ff768ea59cde4c225ce1633f5cbe6b180437accdb17d38b5f619c0a37821",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1828,12 +1828,12 @@
     {
       "name": "pea-interior",
       "code": "PEA",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 190290,
-      "sha256": "678ea55f4074f3f55ff68192e53f4bfae08d9aeeebb0df8d425a58034cd16f40",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 190268,
+      "sha256": "4f75ab51da5446f265d462d3eef38b757b28b87fcdbf0bd05335e22af5ba3626",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1856,10 +1856,10 @@
     {
       "name": "pel-exterior",
       "code": "PEL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 181192,
       "sha256": "e8129f6bd5aad4f105133abd05949023896c94de549f42e9666864362d5ab8a4",
       "sceneSamples": 4,
@@ -1884,12 +1884,12 @@
     {
       "name": "pel-interior",
       "code": "PEL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 62394,
-      "sha256": "2447eabd5f5d93c01d73003f3d7f443a669309cf54ebe3fe75993ee0ba158b75",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 62396,
+      "sha256": "8c6fb60240c5a7507ff1bd9f05eea621038393b2b582ef6cd2f761486e1c7c4b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1912,12 +1912,12 @@
     {
       "name": "por-exterior",
       "code": "POR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 257118,
-      "sha256": "dc5fe67cc62c959f4d4ec356050b10dc2aa17f52750a8377e385eebabd309fcb",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 257122,
+      "sha256": "8aab8888c0af7e2d82831df741c7a6b313c778bffe3e4647439cd60ba147b977",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -1940,10 +1940,10 @@
     {
       "name": "por-entrance",
       "code": "POR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 289442,
       "sha256": "7caef2c065fc7b01baa6ea4b716a286c60c5c16e9d2bf98c927891edccdefed9",
       "sceneSamples": 4,
@@ -1968,10 +1968,10 @@
     {
       "name": "sar-exterior",
       "code": "SAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 239920,
       "sha256": "21230abe35bfd421bba6279a13c3d63456ffbaafa863f438b22a8ea80602883b",
       "sceneSamples": 4,
@@ -1996,10 +1996,10 @@
     {
       "name": "sar-windows",
       "code": "SAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 195570,
       "sha256": "962eb5f284ad48f59f5656b57faafbb24c68c831ed9c47d512e8539160387bd4",
       "sceneSamples": 4,
@@ -2024,12 +2024,12 @@
     {
       "name": "sar-interior",
       "code": "SAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 69398,
-      "sha256": "aa071ab4d1393b950b0ea461305ecabb0c3ef3820b9e9d43c193d89e9de31c28",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 69404,
+      "sha256": "c700d62e964663e0b1b75190ffa36fcf2e2e76bb21da47ab790f3716c4d388d2",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2052,23 +2052,23 @@
     {
       "name": "saw-exterior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 354296,
-      "sha256": "96da6912f3d01027aabdd04b609cd833849b713d94ea00dc2e34946d8a3443b7",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 321914,
+      "sha256": "61fe78b5750a1121ee5c5c204cda160b869dbe8d44d3f8dfd9c7aa50f2df0aa0",
       "sceneSamples": 4,
       "view": {
         "position": [
-          31.617616631288605,
-          68.48026748303405,
-          -30.29344952766577
+          32.0663017985028,
+          68.70715048366907,
+          -30.394227313099243
         ],
         "target": [
-          -60.98503134153899,
-          14.428868137300014,
-          -11.993714357409921
+          -60.854581568757276,
+          14.4699997715652,
+          -12.031603839242996
         ],
         "fov": 38
       },
@@ -2080,12 +2080,12 @@
     {
       "name": "saw-brick",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 823004,
-      "sha256": "52117ea1f98b12bfd52f7cd7b028868c6bb5b03df9f7b2415716e8b9c4c74859",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 740632,
+      "sha256": "f381dd663d1b56d4c742bb7e7ce3139a8756a13e7208b5d4b1c8056aea3c93bd",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2108,12 +2108,12 @@
     {
       "name": "shf-exterior",
       "code": "SHF",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 251740,
-      "sha256": "cb4da6fd7b497b1b2d5460850530d5721810b2307732193020c0d17f60d2a585",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 251726,
+      "sha256": "6f8ccaa08c9a8cb02b49bcd6430a254fcb7bb4d6c67710311f48a97d125c509c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2136,12 +2136,12 @@
     {
       "name": "sal-exterior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 285372,
-      "sha256": "8a64e09e6439251e7c784a80613ec09370f7641307580daba8a74f259a8743bd",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 285370,
+      "sha256": "9c3be216a755e93856b9f02508ea1696aedbbcef1b18025ce3f2f661cc0049fc",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2164,12 +2164,12 @@
     {
       "name": "sal-tower-roofs",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 130314,
-      "sha256": "74292748446986f699e9ae2cb7b6e8fef7995ba15b9374744e9c4da546f4fde2",
+      "sha256": "49d1dedf245d03532004e12493781c5b3c62a00eef1982e9138990e28f5e0554",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2192,12 +2192,12 @@
     {
       "name": "sal-interior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 84536,
-      "sha256": "5fc8f42b3cb4f95d1e9cb18bc4fdec81fb3a27efac286227419f33d58837dfc9",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 84572,
+      "sha256": "4776b94ea548a8e12f58cd782a855a163a0f54b7ecdf34c6daad85fb1b2d6c6f",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2220,12 +2220,12 @@
     {
       "name": "stc-exterior",
       "code": "STC",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 210442,
-      "sha256": "895779ff1354a88c1bc600c694aad29e3dddfc309907753ad196cc1b3bdb3fdd",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 210492,
+      "sha256": "ed02aad3995eb701fc9d15dbd736473981b7770096f45114c34ec2fb499c5c87",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2248,10 +2248,10 @@
     {
       "name": "stc-entrance",
       "code": "STC",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 370872,
       "sha256": "29146f834ec588d88c925a17baffb20cec6b33036a67a99a247fda60a968b433",
       "sceneSamples": 4,
@@ -2276,12 +2276,12 @@
     {
       "name": "stc-interior",
       "code": "STC",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 56062,
-      "sha256": "8fae94d8d183acacf666219a2c79ec592edd347e822c086c14c27c90db12d740",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 56064,
+      "sha256": "5380677372c042bcfa049fd7e5de50a99dcbbeaeb89302d85eeed6ff2f872f6b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2304,12 +2304,12 @@
     {
       "name": "mar-104-interior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 127990,
-      "sha256": "33a332f78ba8aad5a61d918103191577104df8d44c98eff579e6ec35d8bf25f8",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 127986,
+      "sha256": "5983ead9708272f838567b85fcf479055d2c8b8b2cc35314272bf2d28aad009d",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2332,12 +2332,12 @@
     {
       "name": "cbg-102-interior",
       "code": "CBG",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 104186,
-      "sha256": "0df5720dde4dc4765bb3c0c2438594e736b91550f32c7e13e2c727c33e6f3c2e",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 104178,
+      "sha256": "0431c1fd5ad26a5e9a32056627325c83a4ed7c85f7c74f266e496f313ea0fb23",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2360,12 +2360,12 @@
     {
       "name": "cbg-103-interior",
       "code": "CBG",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 91750,
-      "sha256": "1379350e39206159a9b88f1091340639be676959a6af81e465f5d95174262a39",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 91764,
+      "sha256": "659ea7e7e22c92336e5566077ea02b65214f1b3fce609af4234f1f00125800d5",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2388,12 +2388,12 @@
     {
       "name": "ckk-104-interior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 89052,
-      "sha256": "7a3cdacbf98533a49a8eedf62add47a7d96d8c93711ae16f8aadd54aa1211b91",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 89032,
+      "sha256": "ea7951423e9d3d956c2fc94bf8626b9baf7ec835ea4ecd152add092ca9ddf91b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2416,12 +2416,12 @@
     {
       "name": "saw-denning-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 78468,
-      "sha256": "5f9cef1bb17942d82870d2deac86bdd5b558f42ceb24f68688df58cd40635a66",
+      "sha256": "ade00fe05bf253f341bc96a0d525ffa998cf48a26712727382a24922ea2b3910",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2444,12 +2444,12 @@
     {
       "name": "61a-interior",
       "code": "61A",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 247986,
-      "sha256": "3e970c6c6af78b8361c9a45fbac99c8bdff03eebb79e961f351749a88403f7ed",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 247964,
+      "sha256": "ff323a5e915240c7d9bffe85198c97a7f9bd340478318fb1f984ab010b3e9eb7",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2472,12 +2472,12 @@
     {
       "name": "campus",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 243506,
-      "sha256": "46c42d7eeffdc3fd489a633a1899981a72cbdbd7ec4ea0e02e99c67093dd437b",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 244192,
+      "sha256": "1a4371b431edbfba2a36958a0bed726814dcd17dacc802b138e9685eee3b3c81",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2500,12 +2500,12 @@
     {
       "name": "saw-globe",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 361754,
-      "sha256": "7d2fc28898cb46af7e0097c5afea3d6260f14b5683818b3c078a099107f41669",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 412254,
+      "sha256": "1900e57956d105397ae7b4fd83fff82ce25ab796569d36d840db8fe79eafab2b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2528,12 +2528,12 @@
     {
       "name": "sheffield-street",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 336014,
-      "sha256": "f8fd993502959a2eb8c005445adcb79fa7aa260bf15c7275f92a3974894c5c54",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 346468,
+      "sha256": "7cf6e61bc61da70a908cb433118477b52d5c48f2aa73178ccf473f8e6d6f892e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2556,12 +2556,12 @@
     {
       "name": "portsmouth-street",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 366008,
-      "sha256": "e9c8c02f155270ca8128a0641cfacdce02e74a57a8b2ab13f4d0ac9423b4f7bb",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 365958,
+      "sha256": "1cf99700816ce44f113d78ee0c2e89a77445efb710a715fdb6f24fb1d42e0543",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2584,12 +2584,12 @@
     {
       "name": "watkins-plaza",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 394492,
-      "sha256": "3f5fe21e7e73f646cec43190a99858e9ddb079482031e75842737e11068ac152",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 394502,
+      "sha256": "7b10ee77df425523c42a77685f3950a08a65047952899650d5cf096627418da1",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2612,12 +2612,12 @@
     {
       "name": "portsmouth-bench",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 570770,
-      "sha256": "95aa881af827a036a166a8823d2048b9cf51c16dd98a1ff03b512a1188191f76",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 493552,
+      "sha256": "e1e31e318981e920c680af4de140a172d3b97352a39ed376225c706f7cba5b57",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2640,10 +2640,10 @@
     {
       "name": "portsmouth-drainage",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 300112,
       "sha256": "172e2165cd2d0ffb0e220b4ff460ba7d6fa1b2bf6508594dfcea7ccd5f111087",
       "sceneSamples": 4,
@@ -2668,12 +2668,12 @@
     {
       "name": "mar-lse-sign",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 194496,
-      "sha256": "bbc80766ff051cc711c43fdbdeb2723a0330bd80a760aaab6fd2232f1d0b6159",
+      "sha256": "e6a1c7174c7d2a02ec7a8c80f74540d6f08efdf42e2713ea351fa5b0729e6455",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2696,10 +2696,10 @@
     {
       "name": "saw-three-tuns-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 44058,
       "sha256": "8ab70ca05b3a2f19300b4c8fe6cc0ac3c17269e611963b59f77b3521326e5703",
       "sceneSamples": 4,
@@ -2724,12 +2724,12 @@
     {
       "name": "old-clare-market",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 257520,
-      "sha256": "50d0043da2f113622393f86437f54d33cf217cc16c2c380dcc3ecc9f7f4cf43d",
+      "sha256": "e0e92c534e1446e9b413e825c0ab50fa39c8690eb063cf71264e839473d72787",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2752,12 +2752,12 @@
     {
       "name": "shf-roof",
       "code": "SHF",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 116864,
-      "sha256": "fdbf9417f0387bebd5fbb23b6422c17506593743f00ef46179ab2ff88f426649",
+      "sha256": "50f8569b68be190af69426b1d8f68c088668e6a6faa60c2dafdc217986334b84",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2780,12 +2780,12 @@
     {
       "name": "por-roof",
       "code": "POR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 180164,
-      "sha256": "299f95f23f5aa1424d5bbea95ca010cb1b2a4d947912c7fe543ffc9ce3c32b09",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 180166,
+      "sha256": "527a3f7929df3acb7dfca0c4263791c694dffe06f2de6d73a519645a19918495",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2808,12 +2808,12 @@
     {
       "name": "pel-entrance",
       "code": "PEL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 221468,
-      "sha256": "afcbf1c77c069ba930d489d0bcfe87b5a3a02ae9d574e0e5cf45f4113e0e5a6a",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 221470,
+      "sha256": "71d93b4d2c3d8e5539c3dc27f9bcfa7ed7c8daee397d538ed2f186314f3b1489",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2836,12 +2836,12 @@
     {
       "name": "pea-frontage",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 250872,
-      "sha256": "b3a9399ecb0cb7ac68522ac7a72662bb77b5cf2b7a140ed3daf28099d0e60b42",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 251124,
+      "sha256": "48cfa77972c45d79cbcf72bab53a856461d2d005f01adc8eabcd2d8f2609d4cc",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2864,12 +2864,12 @@
     {
       "name": "pea-side",
       "code": "PEA",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 266300,
-      "sha256": "da863039c91fcafa980b2268e42dc4f134290b836593812a317680e706f2b17e",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 266206,
+      "sha256": "198f52e68d204b35fb3eea4dce2d92b9c653cc997ebea34f30811fd60c0031cf",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2892,12 +2892,12 @@
     {
       "name": "61a-pavilion",
       "code": "61A",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 336992,
-      "sha256": "5c1d85dd8dd70df88e6c3f8960440d5dcffecf916f6982ec9f157bdf5160ee06",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 336898,
+      "sha256": "33018212c99a4c0c6cf5efd24081f97f7c062dae4117a2c413f0705374f26543",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2920,12 +2920,12 @@
     {
       "name": "61a-belts",
       "code": "61A",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 211426,
-      "sha256": "1b2e827d86d4fbe6ec21a5678e0d1bb3588d3035e90e01f3f35bd47d94889ebd",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 211390,
+      "sha256": "72b917da4622810b17570f993554212d8432d5635ccef271db84463b6f1a63fe",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2948,12 +2948,12 @@
     {
       "name": "61a-portal",
       "code": "61A",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 325624,
-      "sha256": "b138117f5c37ba31016a24ac4db54976eb49b73b1f564a85b3a0733cbf30714b",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 325728,
+      "sha256": "9c36caf27b4f3bdfbe258f27c26b006acf6fd65452682ee0d1f68939c5ae91e5",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -2976,12 +2976,12 @@
     {
       "name": "par-roof",
       "code": "PAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 271648,
-      "sha256": "44ce1a56261613900f532e0212cf6c7bca9087bb3241bd306f4de63a0f8f5c00",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 271626,
+      "sha256": "51d42c103b057a92948a66a9076b8d527dd453b6516bcd4d450994d509e89682",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3004,12 +3004,12 @@
     {
       "name": "sal-oriels",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 411742,
-      "sha256": "5a3c9cdde8862e98caaead5a891bf0bbf8f0b952f7b89b80348c997faa0786c9",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 411740,
+      "sha256": "4f48c21007d478c465ae3a7fb783aa003039be4589407985929362e1d19c2932",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3032,12 +3032,12 @@
     {
       "name": "clm-capitals",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 108920,
-      "sha256": "40c37cbc9754992fa9e97e3b0f3c64cf4bfdee9e2a86c902fb33251e5ee2a274",
+      "sha256": "ca1cbb086d53f15f2cb1ec548e0d256815c5bf02f227102113fdb4f579ed255e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3060,12 +3060,12 @@
     {
       "name": "clm-inscription",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 137266,
-      "sha256": "f5aef12db54c955f5b4ed2f9ed377e5192490b3088916ed022bb1681172c7730",
+      "sha256": "f58abe8e1a07ccdddfca5245e99109259608fb302b862c4295425b50daf186a4",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3088,12 +3088,12 @@
     {
       "name": "old-relief",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 304842,
-      "sha256": "bd9e1f84929ea56ce9dbe56fc1e6ea5d41aa5dcacb5a2184f9037c7ee4651a73",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 304670,
+      "sha256": "fa3544d6ef97688153f365a4acd22550afae0f6088eca881c0e554b43e3fc1e7",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3116,12 +3116,12 @@
     {
       "name": "old-heraldry",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 170484,
-      "sha256": "b2f8127bf35f0d8f2ee71562653a64cef1c16bc3d6f0679aedff3ae38fbc4aac",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 170442,
+      "sha256": "b64206975854dd2cc9690303a9c7ababb82cc108915bc3daef1555ffd5075e7e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3144,12 +3144,12 @@
     {
       "name": "mar-academic-wings",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 315226,
-      "sha256": "935f0dbf9d9320b9fdaabd039c186e398e68330c37177780974202cd7a285e40",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 315324,
+      "sha256": "02bcb93a77d9bc9164d65f70d5aa2e53e2c94d7a7deb72000e968379fd96733c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3172,12 +3172,12 @@
     {
       "name": "old-entablature",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 369606,
-      "sha256": "e2008a4dcb6e85d87699c467c95c90f80a8fe303ea5be00b5ef52d6f1ea82c9f",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 369742,
+      "sha256": "ad37197706ca19d12d797ee8cdfe697aa4fceee1f8861b8892029334c22558d3",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3200,12 +3200,12 @@
     {
       "name": "ckk-roof-pavilion",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 204034,
-      "sha256": "9054cdfe0bd5c57e6d87ce2ab898bc60a3d7698b0b0f42a8284351e229ae6f43",
+      "sha256": "a00b320db90fe1dbcdacdd293ba9d6a57616d8be57be52af162c84d3378736f7",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3228,12 +3228,12 @@
     {
       "name": "mar-podium-windows",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 102166,
-      "sha256": "68ff840cf5ad2526bf41698a3e599beb90910fcd8947dbb28d68fab5d7b982aa",
+      "sha256": "8507c08b9f084bdec7db5f41fad2f0115432b925a49a989414abd0d4eb893a4e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3256,12 +3256,12 @@
     {
       "name": "old-roof",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 420700,
-      "sha256": "cd22d64964d441dcaf0ff3d33554f6814edd2d75d539001aa16bb98d6208646f",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 420686,
+      "sha256": "1612ce9e286b38fedc895739724b48f4fbbebc7a13cfd6b040e6fbf34ac3ae1a",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3284,12 +3284,12 @@
     {
       "name": "con-methodology-interior",
       "code": "CON",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 86442,
-      "sha256": "b015ae9aeb8d80aa1d980dab9ddaf483c22b0ce7496a0235677587311346d09c",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 86424,
+      "sha256": "a1f97a2783a29f928e773dd7b1f178263155ab944e1e715936de97ddd39fe1a1",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3312,12 +3312,12 @@
     {
       "name": "con-tea-point-interior",
       "code": "CON",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 59530,
-      "sha256": "790823bb888d7f77c5ebcb792c0ac7d306f9efa8519751d556a775663074d17a",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 59526,
+      "sha256": "511943465c2175da64519db853fc38e0dec0b9e3c52c2f4a5fd2997eb7a0519f",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3340,12 +3340,12 @@
     {
       "name": "old-side-approach",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 367946,
-      "sha256": "33e9f3d4d9138a4f64644c9d2a3f7a5372cb8bc787324be5ef35da87bbd1c914",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 368030,
+      "sha256": "ce8c78da5ace1bc32cfb8f56f268f692eb8ab7d56a69e8914fe0396b0fc22b5a",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3368,10 +3368,10 @@
     {
       "name": "stc-artwork",
       "code": "STC",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 299178,
       "sha256": "31deaa2536d106bb930c6babae32c5c550b998a232747f36fc1a5ff15bcdf324",
       "sceneSamples": 4,
@@ -3396,12 +3396,12 @@
     {
       "name": "mar-rear-wall",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 317678,
-      "sha256": "72c73f449ef136fb36b51068c74fd32f7c186ba2af199bb146c614e346937350",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 317496,
+      "sha256": "e49afe9844ab813d4af46d779734a4a731774b6bf264b30c3e8ee56a4e020b55",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3424,12 +3424,12 @@
     {
       "name": "old-ssc-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 133498,
-      "sha256": "ae2d67c7548ba41a75ae178563da84aa9fe3cc98468c79b2f0bf18631ca685e5",
+      "sha256": "01c0b68795f75df652c9501dec2b4cdf3b70434fc27a847cb0bdcae02421eb57",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3452,12 +3452,12 @@
     {
       "name": "cbg-square-registration",
       "code": "CBG",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 536442,
-      "sha256": "c7e932c9c3c811d7fa310d52030b543186c7e8b0f57a69ec591f108bb7404cfa",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 550484,
+      "sha256": "b83b7ec826dea971f974bf917472c71dc1b1890a269b492e4dd72aa43469ace4",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3480,12 +3480,12 @@
     {
       "name": "portsmouth-tree-pools",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 421644,
-      "sha256": "37a7d8d7884485b680cb4f6d3f596156c331cf220d47f28918f7071edf4cb43b",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 435108,
+      "sha256": "20cae5e8d714e04cf8b179dd6f28a3c0ad693fe9c7df42eb72e474df349b7bf3",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3508,12 +3508,12 @@
     {
       "name": "cbg-104-interior",
       "code": "CBG",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 78984,
-      "sha256": "626553d04b015991ee2630a39017f0aeeec52e0ebd1b6ea65156c6f4a0359986",
+      "sha256": "d50c67e4dabde31836165e1b75e9709bda85eb9dc25abfea2d2e47b227065a5b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3536,12 +3536,12 @@
     {
       "name": "ckk-107-interior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 88194,
-      "sha256": "bc44d5946b895a916cf35863d749d22de4aaa5938454419538d827efd7ec27c8",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 88158,
+      "sha256": "0cbe8c6170c6d109686500d4811e6178ad14c9b78d3c71c46376daf7fd6dec6e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3564,12 +3564,12 @@
     {
       "name": "cbg-205-interior",
       "code": "CBG",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 100440,
-      "sha256": "733bc1ed594cb25b1175df2945a6570b62699a077a25429c220fcda79d8ec854",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 100458,
+      "sha256": "e68ac3eaa0127377afc83fe4d637de947c4aa143f34d66f03e57b1c0ccc4db7b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3592,12 +3592,12 @@
     {
       "name": "old-foyer-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 43328,
-      "sha256": "0626a517b2e2ae1e953783c00a28a5794029508272271a78ed3dc7989e572059",
+      "sha256": "d7ed39370745fffa7fd67af641b0ad2b725ec25054ddb121cbd124c00a93ff92",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3620,12 +3620,12 @@
     {
       "name": "faw-401-interior",
       "code": "FAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 74994,
-      "sha256": "f9f52b1091aebcf1c50e8434fc5cb3fbfcffe76764bbbab9908eb3d475e6afc3",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 74990,
+      "sha256": "dab5433cf2c6a71f905c950d4067a0f674cac3113eada9ec866f116e0c0a3536",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3648,12 +3648,12 @@
     {
       "name": "clm-502-interior",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 109304,
-      "sha256": "18d0c0c46b6e4a698072c1a14390841ca19dfa1a4605f78f4ed0d1e173e71e46",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 109320,
+      "sha256": "55c6ce46ca3bbee720df89b5d884642efb4c4ddf02be87a478790ad65e854562",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3676,12 +3676,12 @@
     {
       "name": "old-321-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 59568,
-      "sha256": "9905c4568fe09153c6777342a5f6cdce9a1fa6425e2313aae5e177864ffa2958",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 59566,
+      "sha256": "2b690f31ed5e20b5a57c9da2c409ea6199ef3fb28f8d67ecc5c772dac27c859c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3704,12 +3704,12 @@
     {
       "name": "mar-107-interior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 91008,
-      "sha256": "f893951c46dcb5160a41de04e74ecc13d02c628187f97912309d3a6d8f9800a2",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 91010,
+      "sha256": "4d3627484e45f1dd81bca297e6c5ce204014815f08601b3daf969954090df99a",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3732,12 +3732,12 @@
     {
       "name": "lse-square-paving",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 517938,
-      "sha256": "192a352066b6b8bcf3d414af2b150e732e72e6339e0b698759f210e71027b95f",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 517324,
+      "sha256": "6d0cff845795fab9790a048a0936f23e88901df2533659345ba21db441200521",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3760,12 +3760,12 @@
     {
       "name": "pea-stalls-interior",
       "code": "PEA",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 82904,
-      "sha256": "0d3bdec9cbe6b54615492ed42492b5cbdf99a9cbb2a656558b9bdb0be25ee352",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 82902,
+      "sha256": "f44c63a05226fe8de1c4eba68c9d94c5047f6c10dd79156cde103f796de1050b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3788,12 +3788,12 @@
     {
       "name": "pea-circle-interior",
       "code": "PEA",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 182186,
-      "sha256": "b09a064871a7c069777e1184c6b8bed2bf28e0e198852cb64b1e95a1367381d6",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 182136,
+      "sha256": "0cec4f4d8dc477df201a78d6184244238623dc00b42ac9b9fb1aa61e7495b072",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3816,12 +3816,12 @@
     {
       "name": "lrb-services-interior",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 179980,
-      "sha256": "228f523f8851a3df4263f74ab01c00d0612f90df24cb1e465664fb420eac5e10",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 179912,
+      "sha256": "a1fae6146adc656cd81f15b62883bb778add48cb47ebe1f9d9e144c3a7d1e88f",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3844,12 +3844,12 @@
     {
       "name": "con-705-interior",
       "code": "CON",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 95438,
-      "sha256": "32ac6fda1f201a89a2e0ca62043cbf2e9d82a3beabc8be5fcf4060d71ea052a8",
+      "sha256": "3bf14d98389ad60a32790b38a460ac877f3c80931bf3b76561c7a0db12b50453",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3872,23 +3872,23 @@
     {
       "name": "saw-public-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 25924,
-      "sha256": "c357942102a73b30dfd67bd5ce9b58099ee942dc0561ca36f5827f113fcacd7d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 28590,
+      "sha256": "16a68aa776ca4c673f4142e889502ac85ded30a0cd057b6a38a2734481911cd4",
       "sceneSamples": 4,
       "view": {
         "position": [
-          -132.73470394184528,
-          63.14261995899801,
-          83.57120182926228
+          -132.96616737121133,
+          63.39813880183278,
+          83.82033507133934
         ],
         "target": [
-          -66.9886417388916,
+          -66.89489936828613,
           11.484999656677246,
-          -10.351744174957275
+          -10.567190647125244
         ],
         "fov": 38
       },
@@ -3900,12 +3900,12 @@
     {
       "name": "clm-hongkong-interior",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 193372,
-      "sha256": "d8075641080e77131c1a7b17a08cdf49fe195390cf35a1f7502f74bf79bef977",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 193434,
+      "sha256": "a4836b1758388bb150fad2cd00f551e9c158872781241922382afacdb9c6d2c8",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3928,12 +3928,12 @@
     {
       "name": "sal-public-entrance",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 128638,
-      "sha256": "4549a031a9ccdf5ca5a89cc568ab7552f50d90e059545f713ef3456c162806e6",
+      "sha256": "8bbb00fb98274631958f828ff402940baf329828c6423081fec5d6564211fd31",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3956,12 +3956,12 @@
     {
       "name": "sal-entrance-exterior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 200746,
-      "sha256": "c722998eb1bea660dcf8194873f2e4a67ee48ec5e02589a14a7653c5f3771af6",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 200714,
+      "sha256": "6da60987f13fc18c36e39a31bcc72a3149f069541f7ddd36cf0d0ee00bb1ccc0",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -3984,12 +3984,12 @@
     {
       "name": "lrb-ramp-gallery-interior",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 286422,
-      "sha256": "cab0d0a6320fb6531eaceb6cdedcd90f81e21e1c264dab19a1d2237979f39bb5",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 286560,
+      "sha256": "461ce981bfd3f53c01c3bb9c9374104c38df9f97f9626da4df79833af251e45a",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4012,12 +4012,12 @@
     {
       "name": "61a-reception-interior",
       "code": "61A",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 66000,
-      "sha256": "a9d3bdd98783d3f940ddc4a304fa39e50eb2427ef42693ddf3612ea67f1559e1",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 66002,
+      "sha256": "8611b744be7a0f6a462d2128d6056228c8a7be217906dfc3c9330e959465e2cf",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4040,12 +4040,12 @@
     {
       "name": "61a-floor4-interior",
       "code": "61A",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 69726,
-      "sha256": "d0b442c1c9a692a091009661903a7c17f96a77f97bf93ff1e4d834926f2a35bd",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 69704,
+      "sha256": "ff2db3cd43ebbcd2150fe6d3024f336517a271eabfb2e0906522cebc4a40112e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4068,12 +4068,12 @@
     {
       "name": "61a-floor6-interior",
       "code": "61A",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 72556,
-      "sha256": "72e254ed668165aa39561574c91e38e2c00e153c5f1a5e2175a15dbba74e6e01",
+      "sha256": "da167e6f0055e889826d0dc4114affad137396426b4540cbb6d392c2f966d141",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4096,12 +4096,12 @@
     {
       "name": "sal-g01-interior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 77762,
-      "sha256": "68d3a397cd773bb7ccfdb11f79942f24efb039884d9c684d79610c07638ad6fd",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 77750,
+      "sha256": "67e4eea12dd2394716c7ce9cea5006e3186a0ecb5577c9c3e6288da74f47d98b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4124,12 +4124,12 @@
     {
       "name": "sal-lg-stairs-interior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 74480,
-      "sha256": "ec63deb8e5577afc7b1fae9a4af87f02ddc06d757de380e40b6ce6efa5fa4cbb",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 74492,
+      "sha256": "abf31632b9b39f93b7d05c820c999f978c31ca41547e9345a86aba3c970514f7",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4152,12 +4152,12 @@
     {
       "name": "sal-g-corridor-interior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 49958,
-      "sha256": "8aadd2e5967588951d489978ae987a26be4b0a6b20530d5ecf38eb8f74279d39",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 49960,
+      "sha256": "3c21e5c18ee6f2c1608d2c3534fab75d5544481264101f2934fd4daf78fe8979",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4180,10 +4180,10 @@
     {
       "name": "sal-connected-entry-interior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 70442,
       "sha256": "ef0fe2fdd739f111a09ef538c6c9e484ac67d84e23a442a35a1d9fb132656379",
       "sceneSamples": 4,
@@ -4208,12 +4208,12 @@
     {
       "name": "cbg-academic-route-interior",
       "code": "CBG",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 179400,
-      "sha256": "441e070d506d20a755400259746174c4acbc8ed67b56a92af928422c76c978b0",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 179384,
+      "sha256": "efbe83a91bdc624ea27378368f0cf97bb63224046ef259334fe8592621473b1b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4236,12 +4236,12 @@
     {
       "name": "cbg-level1-structure-interior",
       "code": "CBG",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 132830,
-      "sha256": "4e8e8516f3dd5ca155481b512b6aac54cef60e4b0c47f0370d7f5ecfbf9db33b",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 132824,
+      "sha256": "a623b5fa14a26c1361467cf052e499b90cd5e81e147b54aeed8f9202e587253c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4264,12 +4264,12 @@
     {
       "name": "mar-first-transfer-interior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 93612,
-      "sha256": "446cb2de5a9244e3ce95ab72df27def1db81aabd53d7fe8f87eea5b6e9b9123a",
+      "sha256": "51e1fcbb3437931c27fe4fe8e027680aedb413ff3568b3b263c88f0dc3e33e96",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4292,12 +4292,12 @@
     {
       "name": "mar-second-void-interior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 88272,
-      "sha256": "4394eed073337a8fd9b5f6c99aa0da3b764dc152850acdd5f10efb1b8f00bbb0",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 88300,
+      "sha256": "94f66abde7ecada3edecf3f07a97d0140f237bfc800def7f7187e7e77767b7b8",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4320,12 +4320,12 @@
     {
       "name": "saw-upper-spiral-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 65190,
-      "sha256": "cfa60fb66dfb74d79d8c3e399bf09aef51d08089002e06804b63353ef58fb623",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 75210,
+      "sha256": "6838019e2754da6a0d8d5682f54681e215252748733dd799b9b5a233ab7f4498",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4348,12 +4348,12 @@
     {
       "name": "saw-sixth-arrival-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 67754,
-      "sha256": "505f489ae6032af9081151426574bab596ad8d25a6e1d13e76f1389ca3f04910",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 66696,
+      "sha256": "0424adb79c9852258b3b4154d41fa0510c7eeeb6aa59bc722f2a1b77b2b53ef9",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4376,12 +4376,12 @@
     {
       "name": "campus-rcs-streetfront",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 286602,
-      "sha256": "27cddaa93a3350f046607acb0d87aaf058a1f453826246361dc209c2df7c7869",
+      "sha256": "ef8b2aeac771e78fc23dd19e5864eaaa53ed7019d41edbd574e8dbcec92e478b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4404,12 +4404,12 @@
     {
       "name": "campus-rcs-portico",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 449552,
-      "sha256": "c05a5f2458c48b7060c126342b0159ba22c2e95665b2b584f478f5a1d7030ed3",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 449582,
+      "sha256": "9de41e1f9fb3c06f3ec0b86d8112ecabbc5f00698c05045eda0b9d2942cff5e1",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4432,12 +4432,12 @@
     {
       "name": "pea-paired-entrance",
       "code": "PEA",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 262040,
-      "sha256": "4c93baa907f3200a42fd49f90bc9199adb22ebc57115ef237bb35adb0bf09b2f",
+      "sha256": "a73f90cda47a5ed5eb86a0540d02e41d27da5ffb4bfcb747b5d021533377404e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4460,12 +4460,12 @@
     {
       "name": "ksw-212-default-interior",
       "code": "KSW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 135272,
-      "sha256": "b478513cc0113c958a1856d19225ff6359ed791acdb83691019f1f504869faeb",
+      "sha256": "622cfada98c88d7df1bc246d3cbbac67d752216f14d925e046abc276488dad71",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4488,12 +4488,12 @@
     {
       "name": "ksw-212-teaching-wall-interior",
       "code": "KSW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 91056,
-      "sha256": "93e1aa9e08fde42746be1d7daa5609e682111b82e5567dcc0e38a338cf198888",
+      "sha256": "3dd03abaf6d30596c1d6737604d0a6d172a20898b7e835fdbdbfa31e1785bf26",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4516,12 +4516,12 @@
     {
       "name": "pan-201-default-interior",
       "code": "PAN",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 222844,
-      "sha256": "4d633733aa3cf3549852befc074a678aaff5528ba4d9674f51428d6a33493483",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 222842,
+      "sha256": "cd4b176620051ed5f6e3a8c02792fad63924e8d216d1d2bac76a81a4ef25b3be",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4544,12 +4544,12 @@
     {
       "name": "pan-201-teaching-wall-interior",
       "code": "PAN",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 177780,
-      "sha256": "97ddb940365c601e1ee99c32423cd5dfef4ebe821803dc49122776aa90f5a312",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 177750,
+      "sha256": "df25ae07e629de7e54f56afced14b4ba4a93a62508dd3e9047e4c975e9ea2df4",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4572,12 +4572,12 @@
     {
       "name": "ckk-115-default-interior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 164426,
-      "sha256": "db7854f9375a8b5a3c6e8bd765f028b80a9e1293873f3cca29608a4e14e32f5d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 164400,
+      "sha256": "284e6234d7ced613017c24f75a55875505762aac1e78a23bae050e779ab47a9f",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4600,12 +4600,12 @@
     {
       "name": "ckk-115-rear-windows-interior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 185194,
-      "sha256": "babfddf9a67720b00809c28ecf1c8d0802d11523e6ecd459591fe27ef7fe58b5",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 185188,
+      "sha256": "30c297f507e401a674c8e0d4f90ea8c3c031bd7b423892321b5312d3d95f90f9",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4628,12 +4628,12 @@
     {
       "name": "old-606-default-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 104656,
-      "sha256": "9d2470edddb3c77b8717c5955d743c072601e3b86fe4f379aac26f3c055a0423",
+      "sha256": "68bce35ee97416a28664d6844338eb1d46997d546528e5218ea40864e652b29d",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4656,12 +4656,12 @@
     {
       "name": "old-606-teaching-wall-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 107934,
-      "sha256": "9e9b798c231d0e84255773035b718d3b0db3173baec8eabf589f5b6526ca09b9",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 107928,
+      "sha256": "5761cd8022e509ee718071ba3d60c348045ebd2f4a8e2ffef1c5fa8f030bf0fc",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4684,10 +4684,10 @@
     {
       "name": "campus-stc-junction-top",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 190484,
       "sha256": "03d0e9618336a5f76465f277a07e918fe436dd2821f366f249533c30e2e7e952",
       "sceneSamples": 4,
@@ -4712,12 +4712,12 @@
     {
       "name": "clm-g03-teaching-interior",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 101450,
-      "sha256": "4c730d262660402467064a9a61b0c078ef5a56ae766f7a84680df36c6d96e691",
+      "sha256": "799d440fe36e1d8cc5567b38002fd12752eb6c1416859969faca45133db8e686",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4740,12 +4740,12 @@
     {
       "name": "clm-g03-seating-interior",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 122904,
-      "sha256": "5cfe535b2ed4e8ce4395a5d5d2f9deb4c482f60d1c8d6fa884501b17ac170144",
+      "sha256": "e176d831cf16884a954488d34a02ab09faefd75cb0e64d17a2e66c32f2d03a89",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4768,12 +4768,12 @@
     {
       "name": "mar-108-default-interior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 435570,
-      "sha256": "bc9c0cf89c862ba4e56a240b57e533c910cc8491ea959b789a0eadd999a92b06",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 435702,
+      "sha256": "5ccc302d77fcf7a0331db27d5b78f3d6f2dc4f4ad2a18c36e04cc83976cd8ffb",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4796,12 +4796,12 @@
     {
       "name": "mar-108-front-interior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 189456,
-      "sha256": "4878a9ffa0ba298e4cdcfc4a51ab65d90737aeebde7ce1e57b79049b1f5608e2",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 189492,
+      "sha256": "4d100c94cbf649b734f253d99e039e726295dc9c3598f34f3032cbb8a6d5b7c0",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4824,12 +4824,12 @@
     {
       "name": "faw-102-teaching-interior",
       "code": "FAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 182112,
-      "sha256": "0e4d9460fdc67a9ce5d95c84368f2772d680309387e1a1abdb301c51d275ee01",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 182076,
+      "sha256": "33c1f876285f34d87889aa48c626db370e670601a7a55a67e399bba34a6d7825",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4852,12 +4852,12 @@
     {
       "name": "faw-102-seating-interior",
       "code": "FAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 224712,
-      "sha256": "3c3ff595057af4ba7240279df196e8a1cbce5384b5f6b04649c17ec5d616dc27",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 224726,
+      "sha256": "0e3872e6bc0a19bfe7b424bff4a64678c6b566666eb06039fb32be126011fcc4",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4880,12 +4880,12 @@
     {
       "name": "sal-b01-default-interior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 84470,
-      "sha256": "bca966474eccbfa28484010dc7c078563eba9d80a8bafd6c9da9bd5ceb369320",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 84448,
+      "sha256": "b56778bca5f25bfe7ea45c2e1a430e43cfa0e171e9eceaa23726666a916ebd41",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4908,12 +4908,12 @@
     {
       "name": "sal-b01-seating-interior",
       "code": "SAL",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 105712,
-      "sha256": "435926947d239fe026167f7e30098f67526eaa2b045a2b290f9a18db2b811bb8",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 105690,
+      "sha256": "4cb50bd41f78f8b9f485f517f1eb41724982344d25ce7f21caf548d31ca2e29a",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4936,10 +4936,10 @@
     {
       "name": "campus-square-stone-joints",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 285170,
       "sha256": "3e668b1443d4d0c269049690e68680a03f1b190fe8172b842696afc6cd376276",
       "sceneSamples": 4,
@@ -4964,12 +4964,12 @@
     {
       "name": "clm-102-teaching-interior",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 146046,
-      "sha256": "cf22973634bc1808345717c802d82fb688c55a4b898e453f308dbf43e79462a3",
+      "sha256": "fc8b2b2e5aabdce68a54c3fee97ef031d48422f2d1c352909fdc2556896e1d4d",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -4992,12 +4992,12 @@
     {
       "name": "clm-102-seating-interior",
       "code": "CLM",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 175300,
-      "sha256": "e97caa909d64f0a4b38f40877780d348c787704b6088815a7c03a263604073d2",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 175296,
+      "sha256": "ac8055bf985f982acc09cb9a74c6d70b9e459f79031853825297b40dc0d79b6b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5020,12 +5020,12 @@
     {
       "name": "ksw-102-teaching-interior",
       "code": "KSW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 135028,
-      "sha256": "75c75f7be2c6932db7854accefaec68256fa2e82f71635d45b4c2a9db1f5ad43",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 135018,
+      "sha256": "f5d8f7dc7d9e25bd542c12f4cc8d352b2581dde0b8355f3ba6b500b29c12455e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5048,12 +5048,12 @@
     {
       "name": "ksw-102-seating-interior",
       "code": "KSW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 146898,
-      "sha256": "725c5d952b191e1b763d5229bc08680833cff33b5dc7bf1c08a2ed4a0b892532",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 146896,
+      "sha256": "b7ef1874efb0cd7da199296ff312ad093aaff07aa5e428798126f084fee567bb",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5076,12 +5076,12 @@
     {
       "name": "old-126-teaching-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 121562,
-      "sha256": "ea44e01f3b7ac6b15b8bd72ac47b388eae57092c7d7c42eeb0aac4be7ad560d7",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 121566,
+      "sha256": "876b4090780ff50e2d6b8a2eeec17c19faf35aea21cf156fa6629cc7fba4e149",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5104,12 +5104,12 @@
     {
       "name": "old-126-seating-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 167028,
-      "sha256": "2a4116eb1c14d2af0abcbd99f9da3afd6ffca58900e4c126dfe45e3e87904957",
+      "sha256": "9792916562238ad496c47fe8188878a734b32392dc919a5235a846da12d2ed4b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5132,12 +5132,12 @@
     {
       "name": "con-704-panels-interior",
       "code": "CON",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 146208,
-      "sha256": "4619c2088f296d1efecb005edec5d46e6e3c9828ccdd9eb4ac5189db1c97e481",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 146206,
+      "sha256": "18d51268636fbcec6a65f3764985446b6eb638100f728ed0b39a9842a6ea1e1e",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5160,12 +5160,12 @@
     {
       "name": "old-127-teaching-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 135242,
-      "sha256": "10d2f85e50869eba9756a54e69cf36337bd047b66f6c0075c9c7a9be9e7c46ee",
+      "sha256": "12aa9d83651f8faa983492ae57b734a24077a4019557447a93d6d9f5a337756c",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5188,12 +5188,12 @@
     {
       "name": "old-127-seating-interior",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 152252,
-      "sha256": "98fbbcf3f5adcc764f12d5c48b6e0a915ac432d9cd6f7255e93a0fbb64e7577c",
+      "sha256": "f50ca0979dad55a59339e45e2649bf00f9bf6bac9ca227d65f03964ba4f56282",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5216,12 +5216,12 @@
     {
       "name": "faw-103-teaching-interior",
       "code": "FAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 123804,
-      "sha256": "335e89d7fef2f5b8d32df6d41d593c761bd43d429398c5c0c837dfc808699525",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 123808,
+      "sha256": "9f3a4eedb4fe052a4588fbba2cf93d3ab796bdc9b2e2144b4f2c89d14093af00",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5244,12 +5244,12 @@
     {
       "name": "faw-103-seating-interior",
       "code": "FAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 128504,
-      "sha256": "086a1430dad4af0328876d478fe27acf33e306cededab391b6e2f90f613a1e9e",
+      "sha256": "34465e8f0c438a4b2d0fcba175f7d73fb843e97b8bdfc50a9a836d6da139176b",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5272,12 +5272,12 @@
     {
       "name": "LIF-tree-contour",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 309050,
-      "sha256": "61b10bc178d9d8a3d9c9cf0f20d3874732d22c5f8783a30c59725341dccb1742",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 309044,
+      "sha256": "b34ec5fa3ce37294523ca2bb5d130a52f76e66fd58eb75800cfef926d68e2a6a",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5300,10 +5300,10 @@
     {
       "name": "lrb-watkins-entrance",
       "code": "LRB",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 206672,
       "sha256": "65fcb3172c60423ab09f90ad999a04399588d88d290766f398ba988bf8bedb48",
       "sceneSamples": 4,
@@ -5328,12 +5328,12 @@
     {
       "name": "LIF-park-public",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 281720,
-      "sha256": "6c524dfd2e7f537ffb10d6d3f730d52a3eaf2237a3548b4222e3c84cbaad87b4",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 281834,
+      "sha256": "126532e2568bbe3fe39bf37b23a89d7d07491a1128b5308734c33270914ef1fc",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5356,10 +5356,10 @@
     {
       "name": "LIF-bandstand",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 199830,
       "sha256": "f225785487e4c657f5af6293b209ca1c87c94319b839c115a8d3e05a48f6a43e",
       "sceneSamples": 4,
@@ -5384,12 +5384,12 @@
     {
       "name": "saw-first-second-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 106006,
-      "sha256": "cc82ba137ee2fff29e630e00fd67f3bf71767f299f75b1f612f29e0769ec7862",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 117988,
+      "sha256": "528340975a48fde257fb9c0ec20cd49adfd974b6fc8261bd65bdf57c88ad694f",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5412,12 +5412,12 @@
     {
       "name": "saw-second-third-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 96578,
-      "sha256": "38c501a21dfe78d3ee9e5c6eaf7ca78c908bbd85de6a809c29bf1a8ae02abcdb",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 108676,
+      "sha256": "0c178a8fbace87d69323d5b91e53a9323c298f5feff0eb6db0ac862f428d74bc",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5440,12 +5440,12 @@
     {
       "name": "ckk-110-teaching-interior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 109834,
-      "sha256": "7964eb07f979f9ed4ccbcff1579a000892508be7af0d83cfbf7e87dfa215f31a",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 109814,
+      "sha256": "60a3a9e398b607c3f3753b2f40a185e1026f404b9f6c3829bbc1118b4a14e78a",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5468,12 +5468,12 @@
     {
       "name": "ckk-110-seating-interior",
       "code": "CKK",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 99596,
-      "sha256": "bece2e0eea1e47df6ca7bb112a573a4e1fc149d99dad1efad0915639d728a79c",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 99600,
+      "sha256": "28998fec5323c023708d642d15311eb9a9f89160bfe60e28c26300b07bfaade1",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5496,12 +5496,12 @@
     {
       "name": "kgs-cupola",
       "code": "KGS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 195512,
-      "sha256": "192eba9b6cdf97c495d7887d04a84e738a8f65ee7b4d98ef1823bfe03fe8b300",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 195504,
+      "sha256": "1d88835131be3628bfee79817b033e49e91395720195e68a070e0e2bb23e25a8",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5524,12 +5524,12 @@
     {
       "name": "saw-third-fourth-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 70072,
-      "sha256": "d577def7b03f3fbf2ce723ebb2ca83ed0448287fb38da927bd68bca9ffa2be95",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 66396,
+      "sha256": "eedc5a5908c2f2fb0fc18ee758863bfaaa63d9d1bb0b33a919002bccf99f0422",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5552,12 +5552,12 @@
     {
       "name": "saw-fourth-fifth-interior",
       "code": "SAW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 106756,
-      "sha256": "0114ff31b70ea139a752dfc10d56cf4d8ffd7ddce84fc414d07c1e6adc48ad93",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 98024,
+      "sha256": "dd98b105fb80036365d6537a03fe37ebefab1b789b40eff32a58a0f418c17047",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5580,12 +5580,12 @@
     {
       "name": "LIF-court-entry",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 227898,
-      "sha256": "8efd7d216bcce7071f0c96cde73fde8b5f050394a73613fcfa7d8ed96669dd9e",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 227882,
+      "sha256": "120592d966491c6c07f3367612bc8d80138064855bb183bbc8ed0e23dca085e7",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5608,10 +5608,10 @@
     {
       "name": "LIF-courts",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 321436,
       "sha256": "5baf6d4b010ed64b1c12c716dbef2413ed12f643437fbd33fc4f1a3ef24ed350",
       "sceneSamples": 4,
@@ -5636,12 +5636,12 @@
     {
       "name": "old-portal-grille",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 447756,
-      "sha256": "2a52345c9cb0b405dca97dd742e680a456db66df10d5f19e2b16074add09b2d4",
+      "sha256": "f928a827c506878716e122d397a7403a2aad6878bafeb631f1a3feb1ed2f35ee",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5664,10 +5664,10 @@
     {
       "name": "mar-third-lift-openings-interior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 45598,
       "sha256": "dd2079dbc2a86016c2e991abb6de8531773f3acb3b2e216c9a83987eb70b3065",
       "sceneSamples": 4,
@@ -5692,12 +5692,12 @@
     {
       "name": "old-approach",
       "code": "OLD",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
-      "bytes": 348858,
-      "sha256": "710acfc18d5e3104931558eab6e822555e750c48f3af48ebe86371ced670ff77",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
+      "bytes": 348850,
+      "sha256": "e1f1f5c4a9961c8691fac678bdee3c49fc47200c6778586da933c30b93100f46",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5720,10 +5720,10 @@
     {
       "name": "shf-blind-wall",
       "code": "SHF",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 213788,
       "sha256": "2a9db109db3c4e04a1359aa2c8e514bde4744baa7e0ef5d3a3fe84f4162ecd56",
       "sceneSamples": 4,
@@ -5748,10 +5748,10 @@
     {
       "name": "cow-short-street",
       "code": "COW",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 292034,
       "sha256": "87710428773ed343e065e33051642f792aaf94f8eb60e53d23ece951dfd40678",
       "sceneSamples": 4,
@@ -5776,12 +5776,12 @@
     {
       "name": "lincoln-western-hedge",
       "code": "CAMPUS",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 297826,
-      "sha256": "ad198a574a75256276c19d5ffc8c53ff0439545397333dca03f1d3abd75dd296",
+      "sha256": "b84c05e52ab16e856e52706a282ec46df35adcca9f5c328a6492ef23415fd101",
       "sceneSamples": 4,
       "view": {
         "position": [
@@ -5804,12 +5804,12 @@
     {
       "name": "mar-second-lift-openings-interior",
       "code": "MAR",
-      "sourceModelSha256": "e94de986506fbb9a577314ae8d871e45c1d412a66b39d7a11c3c52e8c232d99a",
+      "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
       "renderer": "campus-viewer",
-      "rendererSha256": "2f5138c4bd178d594121fd61e29418e138668c747f2fcb4bdc9b976a310a95ca",
-      "modelAssetsSha256": "1aea45c2a76c2aefe9e4a3c18d1d2f736badad7a71966bb23db1739f01f5073d",
+      "rendererSha256": "a7d188370647c948d44441427bb9f7df70542f5c34d4de1b6203391bd9736a48",
+      "modelAssetsSha256": "fbd9ba844aed2ec8c75b0d2bd139760618b2bd93d16a9b82b661563ca3dda5b1",
       "bytes": 44986,
-      "sha256": "c267deffb83131f6ae478055a3c4e88d01bac55b43c3a858bc70c49d4c168509",
+      "sha256": "5dedab0731aca295a8e1f3c3f6abe484a8f38bf14875d092131486cd29c7900e",
       "sceneSamples": 4,
       "view": {
         "position": [
