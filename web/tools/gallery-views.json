@@ -2694,6 +2694,15 @@
     }
   },
   {
+    "code": "CAMPUS",
+    "name": "lincoln-northwest-gate",
+    "view": {
+      "position": [-120.040512, 6.5, -220.687704],
+      "target": [-104.548086, 2, -211.468988],
+      "fov": 46
+    }
+  },
+  {
     "code": "MAR",
     "name": "mar-second-lift-openings-interior",
     "label": "二层电梯井开口",
