@@ -24,16 +24,19 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 291 is the current native model and browser export. It retains 31 catalogue
+Edition 292 is the current native model and browser export. It retains 31 catalogue
 records, 30 detailed exteriors, 25 public-interior views and 35 independent room
-studies. CKK's east entrance and glazed main lifts, Marshall's Portsmouth Street
+studies. The Clare Market entrance uses surveyed single-leaf door widths and
+clear sidelights looking into reception. SAW's entrance has three Jatoba screens and clearer lower
+panes. A forked steel fixture sits on Sheffield Street's photographed planter
+seat. CKK's east entrance and glazed main lifts, Marshall's Portsmouth Street
 vents and seating, and the Library's Watkins Plaza canopy are present in the
 browser models. OLD's photographed Houghton fanlight and the Sardinia Street
 crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All208 website gallery views use the production CampusViewer and exported GLBs.
+All 209 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
