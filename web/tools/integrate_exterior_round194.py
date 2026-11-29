@@ -251,7 +251,11 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
             if source_name:
                 assert source_name in before, source_name
                 original = bpy.data.objects[source_name]
-                obj['webGeometrySource'] = geometry_policy_name(original)
+                aliases = report.get('webGeometrySources', {})
+                if obj.name in aliases:
+                    assert obj.get('webGeometrySource') == aliases[obj.name], obj.name
+                else:
+                    obj['webGeometrySource'] = geometry_policy_name(original)
                 collections = list(original.users_collection)
             else:
                 collections = [destination_collection]
