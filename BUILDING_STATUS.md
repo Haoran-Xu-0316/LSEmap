@@ -1,14 +1,16 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/LSE_campus_detailed_v284.blend。
+当前合并原生模型为result/blender/LSE_campus_detailed_v286.blend。
 
-原生SHA256为7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8。
+原生SHA256为6b5f14c2fa19db53e1a911e5919fcb4b3dfb7312b81859b84f11d4e39739a412。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
 31栋楼有目录记录，30栋有独立外观，25个内部视图、35个可选空间研究。可加载不等于整栋实测完成；完整内部、每间房和未见立面仍未完成。未注明日期的照片不称最新实测。
 
 ## 本轮范围
+
+286版修正OLD的Houghton主入口外拱。20片放射石沿原轮廓增加约35毫米凸出和浅倒角，复用5种原石材。独立重开通过20处剖面、6处原缝和2处盾徽遮挡检查，35毫米为照片估计。网页总览将SAW砖屏的3毫米倒角留到近看模型中载入。MAR实际网格复核确认三层四井、五处门洞及层间井壁连通，21.9米楼板需要独立四层竣工图才能继续配准。
 
 284版按D-D剖面修正SAW折形屋顶，协调屋顶玻璃、露台、110块光伏板及公共楼板和主梯。横向折线位置、光伏排布和部分梯段尺寸为估计。CBG教学翼400块闭合玻璃采用单侧表面渲染，保留原红橙遮阳和玻璃色。LRB东南侧低屋面补约42.03米栏杆及24根立柱，走向依据2025年图纸估计。Portsmouth Street移除重叠的约0.75平方米Yorkstone铺面交界，保留原高程、铺装材质和沿街设施。新增108件、归档104件，保护8780个原对象、2357个材质图和35个独立空间。
 
@@ -244,8 +246,8 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |50L|147|50A entry and opaque external round lamp are located between upper window axes using the2022 planning photograph; frame and lower panel adopt deep blue shown in latest published2025/26 LSE handbook. No50 tripartite upper window widened with true wall clearance, while its inherited4.30–6.32m vertical datum remains estimated because photo top is cropped and reference door height is not surveyed. Other upper windows and original wooden No50 portal retained. Glass browser opacity0.82; no invented complete interior. Shared49L interference is archived and replaced in49L own exterior collection.|
 |51L|204|6组不透明玻璃代理改为克制的中性玻璃；101个玻璃组件形状、UV和原窗组保留。未见近背衬，透明度有限；无完整内部重建。|
 |LRB|284低屋面栏杆/221坡道接桥/210上层屋顶|东南低屋面协调约42.03米栏杆与24根立柱。六层坡道、平接桥和既有138.03米上层栏杆均保留。第二机房和屋顶后续设备变化仍待核验。|
-|MAR|269二层井口/251三层井壁/223二层结构|二层三个井口贯穿结构板、饰层与底面；保留二层双挑空与树状支承、三层三井口和两组混凝土井壁，四处源宽门口。入口、九柱及主梯保持。上层泛用楼板仍待协调，标高和门高为估计，完整楼层及井道未完成。|
-|OLD|239人物浮雕/236入口支撑/233屋顶|Clare Market五块浮雕保留G、E、F、D、H姿态与位置，连接头颈和躯干，平顺四肢与波纹；延用原石材贴图。蓝框、背板、门组、Final Sale开孔网及原有内部样本保留。雕刻深度、屋顶和未见立面仍含估计，当前整楼及全部房间未完成。|
+|MAR|286核心筒复核/283地面层/275二、三层|核验四个井孔、五处门洞与层间井壁。21.9米楼板仍覆盖四井投影，四层竣工平面和楼层标高待取证。|
+|OLD|286Houghton外拱/283入口窗/239Clare浮雕|20片放射石增加约35毫米浅凸，蓝框、盾徽、内拱和门窗保留。Clare Market五块人物浮雕及原有内部样本保留。外拱尺寸与部分屋顶、未见立面仍含估计。|
 |OCS|257上层横栏/208色彩/145形体|三处上层窗恢复3列4行，原厚会合横栏归中，每窗删1根多余细栏。原玻璃、UV、屋顶、店面和旧鞋店内部保留；使用历史修缮图，不宣称当前完整内装。|
 |PAN|256外门楣与前庭/166玻璃|910水平菱孔与连续网面、3组灰石种植池和低座凳；24叶簇刚性移动，错侧自行车代理归档。三门外侧通行体核对，原门、玻璃及FAW立面保留，历史图不能证明当前测绘条件。|
 |PAR|180|Photographed street panes receive outward closed-box winding and independent dielectric finish. Coordinates, corner UV, inherited opaque finish and unpictured side/rear panes retained; no unsupported full interior exposed.|
