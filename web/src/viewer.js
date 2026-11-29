@@ -20,6 +20,8 @@ import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDet
 
 const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
 const COMPANION_CODES = {PAN: "FAW", FAW: "PAN"};
+const NEARBY_EXTERIOR_LIMIT = 4;
+const EXTERIOR_DETAIL_SCALE_METRES = 0.06;
 
 // Static outdoor radiance for glazing: a pale sky, a neutral horizon and stone
 // ground. Generate once; no downloaded panorama or per-frame reflection capture.
@@ -80,6 +82,10 @@ export class CampusViewer {
     this.activeInterior = null;
     this.exteriors = new Map();
     this.exteriorLoads = new Map();
+    this.exteriorBounds = buildings.filter(building => building.bounds && building.detailedExterior)
+      .map(building => ({ building, bounds: boxFromData(building.bounds) }));
+    this.exteriorViewChanged = true;
+    this.loadingNearbyExteriors = false;
     this.labels = [];
     this.activeCode = null;
     this.mode = "campus";
@@ -173,6 +179,7 @@ export class CampusViewer {
     this.controls.addEventListener("change", () => {
       // Inertia and keyboard/tween motion also reserve the navigation frame.
       this.lastNavigationAt = performance.now();
+      this.exteriorViewChanged = true;
       this.needsRender = true;
     });
     this.interacting = false;
@@ -404,7 +411,6 @@ export class CampusViewer {
     this.needsRender = true;
     this.canvas.dataset.ready = "true";
     this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this)]);
-    void this.loadCampusExteriors();
   }
 
   // Exterior geometry belongs to the campus, not to a temporary selection.
@@ -489,15 +495,31 @@ export class CampusViewer {
   }
 
   async loadCampusExteriors() {
-    if (this.budget.mobile) return;
-    const buildings = this.buildings.filter((building) => building.detailedExterior);
-    buildings.sort((a, b) => Number(b.code === "MAR") - Number(a.code === "MAR"));
-    for (const building of buildings) {
-      if (!await this.waitForBackgroundFrame()) return;
-      try { await this.loadExterior(building, true); }
-      catch (error) {
-        if (!this.disposed) console.warn(`Exterior unavailable: ${building.code}`, error);
+    if (this.budget.mobile || this.activeCode || this.mode !== "campus" || this.loadingNearbyExteriors) return;
+    this.exteriorViewChanged = false;
+    this.loadingNearbyExteriors = true;
+    try {
+      this.camera.updateMatrixWorld();
+      const projection = new THREE.Matrix4().multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
+      const frustum = new THREE.Frustum().setFromProjectionMatrix(projection);
+      // Near views can resolve fine trim. Distant buildings already use the
+      // detailed facade and materials carried by the campus asset.
+      const focalLength = this.viewportHeight / (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)));
+      const detailDistance = focalLength * EXTERIOR_DETAIL_SCALE_METRES;
+      const nearby = this.exteriorBounds.map(({building, bounds}) => ({
+        building, bounds, distance: bounds.distanceToPoint(this.camera.position),
+      })).filter(({bounds, distance}) => distance <= detailDistance && frustum.intersectsBox(bounds))
+        .sort((a, b) => a.distance - b.distance).slice(0, NEARBY_EXTERIOR_LIMIT);
+      for (const {building} of nearby) {
+        if (this.exteriors.has(building.code)) continue;
+        if (!await this.waitForBackgroundFrame() || this.exteriorViewChanged || this.activeCode) return;
+        try { await this.loadExterior(building, true); }
+        catch (error) {
+          if (!this.disposed) console.warn(`Exterior unavailable: ${building.code}`, error);
+        }
       }
+    } finally {
+      this.loadingNearbyExteriors = false;
     }
   }
 
@@ -532,6 +554,7 @@ export class CampusViewer {
     this.renderPipeline.resize(width, height);
     this.camera.aspect = width / height;
     this.updateCameraProjection();
+    this.exteriorViewChanged = true;
     this.needsRender = true;
   }
 
@@ -614,6 +637,7 @@ export class CampusViewer {
     this.toggleContext(true);
     this.mode = "campus";
     this.fit(this.campusBounds, animate);
+    this.exteriorViewChanged = true;
     this.fitSunShadow(this.campusBounds);
   }
 
@@ -1329,6 +1353,11 @@ export class CampusViewer {
     }
     const moving = this.interacting || this.inertiaMoving || Boolean(this.transition) ||
       performance.now() - this.lastNavigationAt < 200;
+    if (this.ready && !moving && this.exteriorViewChanged && !this.loadingNearbyExteriors &&
+        !this.budget.mobile && !this.activeCode && this.mode === "campus") {
+      this.exteriorViewChanged = false;
+      void this.loadCampusExteriors();
+    }
     // Wheel start/end events may both precede this RAF. Keep that new frame on
     // the one-scene-draw path, then refine once after the quiet interval.
     const finalStill = this.renderPipeline.needsSettle && !moving;
