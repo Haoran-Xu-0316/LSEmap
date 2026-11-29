@@ -170,6 +170,7 @@ export const buildingDetails = {
       ["LIF-tree-contour", "Lincoln’s Inn Fields树冠"],
       ["LIF-park-public", "Lincoln’s Inn Fields公共建筑"],
       ["lincoln-western-hedge", "林肯公园西侧园路与绿篱"],
+      ["lincoln-northwest-gate", "林肯公园西北入口"],
       ["LIF-bandstand", "公园八角亭"],
       ["LIF-courts", "公园球场与透空围网"],
       ["LIF-court-entry", "球场开放入口"]
