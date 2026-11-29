@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "284",
-  "sourceModelSha256": "7645e79fb70b42062e5b0b96cb5afa59ca2e1f2461f704d79856c6f793064ed8",
+  "version": "286",
+  "sourceModelSha256": "6b5f14c2fa19db53e1a911e5919fcb4b3dfb7312b81859b84f11d4e39739a412",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -6180,10 +6180,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-92ace06a7b4b.glb",
-        "bytes": 11682900,
-        "triangles": 967844,
-        "sha256": "92ace06a7b4bd6f53adf0533e43cf89cc40b03731f704631b2d1a22687ff3cea",
+        "url": "/models/details/old-exterior-6d2919ce1125.glb",
+        "bytes": 11695624,
+        "triangles": 968716,
+        "sha256": "6d2919ce1125cb1c78fc79ce3b1059ce311b43567b1aadf979d38ab4c850a8b9",
         "bounds": {
           "min": [
             -39.1646614074707,
