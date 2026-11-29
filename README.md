@@ -8,11 +8,11 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition283 contains31 building records,30 detailed exteriors,25 interior views
+Edition284 contains31 building records,30 detailed exteriors,25 interior views
 and35 selectable room studies. The combined editable model is
-kept locally at `result/blender/LSE_campus_detailed_v283.blend`. GitHub contains
+kept locally at `result/blender/LSE_campus_detailed_v284.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage283` acceptance records are retained with the native: integration
+The local `stage284` acceptance records are retained with the native. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -24,12 +24,13 @@ checked against model and renderer signatures.
 The campus, building and room views share direct drag-to-pan, with right-drag or
 Shift-drag to orbit. There are no navigation mode buttons. One finger pans; two
 fingers drag to orbit and pinch to zoom.
-Foreground models request high network priority; background exterior refinements
-request low priority while retaining the same integrity checks and idle decoding.
+Foreground models request high network priority. On desktop, background exterior
+refinements request low priority for up to four visible buildings after the
+camera settles close enough to resolve their fine geometry.
 Room entry and detail presentation reuse the same prepared scene when their asset
 URL matches. Switching rooms aborts obsolete entry/detail transfers; late decoder
 results are released without blocking or overwriting the current selection.
-Background exterior refinements pause inside a room and resume in the campus.
+Background exterior refinements pause inside a room.
 Labels pass drag gestures to the map while stationary taps and keyboard activation
 still select the building. Wheel zoom and the start of a touch pinch use the actual
 surface distance, so a nearby facade can be approached without crossing it or
@@ -40,8 +41,8 @@ facade views; interior cameras keep their full range. Below the true horizon,
 neutral atmospheric distance blends with the district edge.
 
 Touch devices use a derived mobile overview and load the original full exterior
-when a building is selected. The current overview is15.4MB on disk with69.5MB of
-decoded geometry, compared with313.6MB for the desktop campus. Public ground and
+when a building is selected. The current overview is16.0MB on disk with70.1MB of
+decoded geometry, compared with319.0MB for the desktop campus. Public ground and
 landscape primitives retain their visible surfaces; the encoder removes
 zero-area faces. At most two full exterior models and two public interiors are
 retained on mobile. A single decoder and1024px shadows keep the resource budget
@@ -53,8 +54,8 @@ their existing coverage and still-image sampling while using the same lighter
 edge filter. Subpixel brick joints and procedural grain remain pixel-filtered. Devices
 without floating-point render support retain the native antialiased fallback.
 Cancellation also supports WebKit versions without the newer AbortSignal helpers.
-The user confirmed iOS Edge3D opening and reduced shimmer in the earlier
-antialiasing release. The newer clarity tuning still requires device feedback.
+On iOS Edge, the user confirmed that the earlier mobile overview opened and
+that the later clarity tuning improved legibility while reducing shimmer.
 
 Native exports first write a private model staging directory. After independent
 native acceptance, run `npm run publish:models` to prepare the matching mobile
@@ -63,12 +64,19 @@ rollback protection. Regenerate the gallery and build after promotion.
 `npm run prepare:mobile` remains available when the active full campus is already
 current. The build rejects a stale source hash or an exceeded mobile budget.
 
+Edition284 follows the D-D section for the SAW folded roof and coordinates the
+roof glazing, terraces, 110 modelled PV modules and public stair structure.
+The transverse fold and module positions remain estimates. CBG's400 closed
+teaching-wing panes use the near surface for browser transparency. LRB adds the
+southeast low-roof rail. Portsmouth Street's Yorkstone surfaces meet with a
+cleaner join at their retained heights.
+
 Edition283 corrects the five-row grids in the two photographed outer Houghton
 entrance windows at OLD. It also coordinates Marshall's four Ground lift cores,
 five doorway positions and adjacent ceiling apertures, retaining all original
 objects and35 independent room studies. Ground heights remain display estimates;
-no full-height lift shaft is claimed. SAW's candidate single-slope roof conflicts
-with the published D-D section and remains excluded pending reconstruction.
+no full-height lift shaft is claimed. Edition283 excluded the single-slope
+SAW candidate after comparison with the published D-D section.
 
 Edition279 adds Lindsey House's photographed five-axis stucco frontage at the
 western park edge, replacing two plain context faces with14window and2door
