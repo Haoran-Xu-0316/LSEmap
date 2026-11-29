@@ -8,11 +8,11 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition286 contains31 building records,30 detailed exteriors,25 interior views
-and35 selectable room studies. The combined editable model is
-kept locally at `result/blender/LSE_campus_detailed_v286.blend`. GitHub contains
+Edition 290 contains 31 building records, 30 detailed exteriors, 25 interior views
+and 35 selectable room studies. The combined editable model is
+kept locally at `result/blender/LSE_campus_detailed_v290.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage286` acceptance records are retained with the native. Integration
+The local `stage290` acceptance records are retained with the native. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -65,6 +65,14 @@ asset, verify the complete set and replace the active model directory with
 rollback protection. Regenerate the gallery and build after promotion.
 `npm run prepare:mobile` remains available when the active full campus is already
 current. The build rejects a stale source hash or an exceeded mobile budget.
+
+Edition 290 fits the Houghton Street fanlight to the September 21, 2026
+entrance photographs and the March 5 close-up. A continuous metal bead, dark
+seal, satin sill and matte grey rear screen frame the original Final Sale
+installation. The profile dimensions and screen setback are photographic
+estimates. Edition 288 also restores the continuous lower courtyard shades
+at CBG, seats the two Old Curiosity Shop thresholds and restores the five
+Sardinia Street crossing stripes.
 
 Edition286 restores shallow relief to the twenty outer radial stones at OLD's
 Houghton entrance. The35mm relief is photo-estimated. The campus overview defers
