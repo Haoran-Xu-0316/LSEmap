@@ -24,12 +24,12 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition283 is the current native model and browser export. It retains31 catalogue
+Edition284 is the current native model and browser export. It retains31 catalogue
 records,30 detailed exteriors,25 public-interior views and35 independent room
-studies. OLD's two outer Houghton entrance windows now use the photographed
-five-row grids. MAR's four Ground lift cores, five doorway positions and nearby
-ceiling apertures are coordinated within the available source plans. The campus
-remains a partial architectural study. SAW's unresolved roof candidate is excluded.
+studies. SAW follows the longitudinal D-D roof section and includes coordinated
+public stairs and terraces. CBG's teaching-wing glass uses its checked outer
+surface. The LRB lower roof has the southeast rail and Portsmouth Street has a
+refined paving join. The campus remains a partial architectural study.
 All208 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
