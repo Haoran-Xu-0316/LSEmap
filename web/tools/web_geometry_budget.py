@@ -18,19 +18,26 @@ SAW_BRICK_BATCHES = frozenset(f'SAW_NEXT_SCREEN_flush_{index}' for index in rang
 def budget_web_bevels(objects):
     """Apply a checked one-segment chamfer only to the reviewed edge batches."""
     states = []
+    seen_sources = set()
+    expected_sources = OLD_EDGE_BATCHES | SAW_BRICK_BATCHES
     for obj in objects:
         if obj.hide_render:
             continue
-        width = .018 if obj.name in OLD_EDGE_BATCHES else .003 if obj.name in SAW_BRICK_BATCHES else None
+        # Replacement editions inherit the source policy instead of changing
+        # tessellation merely because the editable object has a new name.
+        source = obj.name if obj.name in expected_sources else obj.get('webGeometrySource', obj.name)
+        width = .018 if source in OLD_EDGE_BATCHES else .003 if source in SAW_BRICK_BATCHES else None
         if width is None:
             continue
+        assert source not in seen_sources, 'Duplicate reviewed bevel source: ' + source
+        seen_sources.add(source)
         bevels = [m for m in obj.modifiers if m.type == 'BEVEL']
         assert len(bevels) == 1, 'Reviewed bevel identity changed: ' + obj.name
         bevel = bevels[0]
         assert bevel.segments == 2 and abs(bevel.width - width) < 1e-7, obj.name
         states.append((bevel, bevel.segments))
         bevel.segments = 1
-    assert {m.id_data.name for m, _ in states} == OLD_EDGE_BATCHES | SAW_BRICK_BATCHES
+    assert seen_sources == expected_sources, 'Reviewed bevel sources changed: ' + str(seen_sources ^ expected_sources)
     return states
 
 
