@@ -34,6 +34,25 @@ test('a transient catalogue service error recovers without a manual reload', asy
   await expect(page.locator('#fallback')).toBeHidden();
 });
 
+test('desktop startup recovers from a temporary gateway page at the campus index', async ({page}) => {
+  let indexRequests = 0;
+  await page.route(url => url.pathname === '/models/campus-parts.json', route => {
+    indexRequests++;
+    if (indexRequests === 1) {
+      return route.fulfill({
+        status: 503,
+        contentType: 'text/html',
+        body: '<html>Temporary outage</html>',
+      });
+    }
+    return route.continue();
+  });
+  await page.goto('/');
+  await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true', {timeout: 10000});
+  expect(indexRequests).toBe(2);
+  await expect(page.locator('#fallback')).toBeHidden();
+});
+
 test('an unavailable catalogue leaves a bounded recoverable state', async ({page}) => {
   const release = await hold(page, '**/models/catalogue.json');
   try {
