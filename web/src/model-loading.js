@@ -65,6 +65,36 @@ export function loadModelInStages(download, decode, {
   });
 }
 
+async function decodedModelStream(response, signal) {
+  const body = response.body ?? new Blob([await response.arrayBuffer()]).stream();
+  const [probe, payload] = body.tee();
+  const reader = probe.getReader();
+  const signature = new Uint8Array(4);
+  let offset = 0;
+  try {
+    while (offset < signature.length) {
+      const {done, value} = await reader.read();
+      throwIfAborted(signal);
+      if (done) break;
+      const prefix = value.subarray(0, signature.length - offset);
+      signature.set(prefix, offset);
+      offset += prefix.length;
+    }
+    // Fetch may already have removed an HTTP content encoding. Check the body
+    // because a transport may also arrive as gzip inside a gzip HTTP envelope.
+    if (offset === signature.length && new DataView(signature.buffer).getUint32(0, true) === 0x46546c67)
+      return payload;
+    return payload.pipeThrough(new DecompressionStream('gzip'));
+  } catch (error) {
+    void payload.cancel(error).catch(() => {});
+    throw error;
+  } finally {
+    // A tee branch's cancellation can wait for the payload to finish reading.
+    void reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
 /** Validate complete GLB bytes before decoding and retain one verified mobile overview. */
 export async function downloadVerifiedModel(url, {
   signal, onProgress, expectedSha256, expectedBytes, fallbackUrl,
@@ -116,11 +146,7 @@ export async function downloadVerifiedModel(url, {
         loaded += value.byteLength;
         onProgress?.({loaded,total,lengthComputable:total>0});
       };
-      let body = response.body;
-      if (requestUrl.endsWith('.glb.gz')) {
-        body ??= new Blob([await response.arrayBuffer()]).stream();
-        body = body.pipeThrough(new DecompressionStream('gzip'));
-      }
+      const body = requestUrl.endsWith('.glb.gz') ? await decodedModelStream(response, signal) : response.body;
       const reader = body?.getReader();
       if (reader) {
         try {
