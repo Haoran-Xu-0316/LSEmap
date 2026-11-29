@@ -20,6 +20,9 @@ import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDet
 
 const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
 const COMPANION_CODES = {PAN: "FAW", FAW: "PAN"};
+const PUBLIC_INTERIOR_CONTEXT = {
+  MAR: new Set(["SITE", "LANDSCAPE", "LCH", "POR", "KGS", "COW"]),
+};
 const NEARBY_EXTERIOR_LIMIT = 4;
 const EXTERIOR_DETAIL_SCALE_METRES = 0.06;
 
@@ -857,7 +860,6 @@ export class CampusViewer {
     this.detailCache.hideAll();
     this.activeDetail = null;
     this.canvas.dataset.interiorSpace = spaceId ?? "default";
-    this.campus.visible = false;
     for (const [name, group] of this.interiors) group.visible = name === key;
     this.clearInteriorSection();
     this.mode = "interior";
@@ -871,6 +873,11 @@ export class CampusViewer {
     if (interior.interiorView) {
       const view = interior.interiorView;
       this.camera.fov = view.fov;
+      if (view.minimumHorizontalFov > 0 && this.camera.aspect > 0) {
+        const horizontal = THREE.MathUtils.degToRad(view.minimumHorizontalFov);
+        const vertical = 2 * Math.atan(Math.tan(horizontal / 2) / this.camera.aspect);
+        this.camera.fov = Math.max(view.fov, THREE.MathUtils.radToDeg(vertical));
+      }
       this.updateCameraProjection();
       // Both models occupy different spaces. Enter at the usable interior pose
       // directly instead of flying through the hidden campus or fitting its shell.
@@ -971,9 +978,19 @@ export class CampusViewer {
 
   toggleContext(visible) {
     this.contextVisible = visible;
-    this.detailGround.visible = this.mode !== "interior" && Boolean(this.activeCode) && !visible;
+    const interior = this.mode === "interior";
+    // Keep the street visible through the Great Hall glazing using the campus
+    // already in memory. Independent classroom models keep their own context.
+    const street = interior && this.activeInterior?.spaceId === null
+      ? PUBLIC_INTERIOR_CONTEXT[this.activeCode] : undefined;
+    this.campus.visible = !interior || Boolean(street);
+    this.detailGround.visible = !interior && Boolean(this.activeCode) && !visible;
     const companion = COMPANION_CODES[this.activeCode] ?? null;
     for (const [name, group] of this.groups) {
+      if (interior) {
+        group.visible = street?.has(name) ?? false;
+        continue;
+      }
       if (name === "SITE") {
         group.visible = visible || !this.activeCode;
         continue;
@@ -988,7 +1005,7 @@ export class CampusViewer {
     }
     const visibleExteriors = [];
     for (const [code, group] of this.exteriors) {
-      group.visible = this.mode !== "interior" &&
+      group.visible = !interior &&
         (!this.activeCode || visible || code === this.activeCode || code === companion);
       if (group.visible) {
         const base = this.groups.get(code);
