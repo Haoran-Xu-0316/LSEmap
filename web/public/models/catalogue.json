@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "293",
-  "sourceModelSha256": "e4d072ce35ad01cc31acee1cd47d040378f79d3ebb7b5549db50e04215822302",
+  "version": "294",
+  "sourceModelSha256": "62328d3476c4a3cb2a41bdc396ab834590afe50b1a4f06ead5170cb4f165a7d6",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -4247,6 +4247,23 @@
         "scope": "Schematic construction boundary only, not the current workstage"
       },
       "latestReview": {
+        "version": 294,
+        "status": "documented-retained-masonry",
+        "scope": "依据2024年报批保留图建模Lincoln’s Inn Fields和Portugal Street两面保留的砖石立面与63处窗洞。2026年11月现场记录显示工程仍在施工。",
+        "sourceUrls": [
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/5kyl3zrltr13uag6.pdf",
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9ry97b52v0px7mpi.pdf",
+          "https://www.passivhaustrust.org.uk/news/detail/?nId=1637"
+        ],
+        "limitations": [
+          "保留部分按图纸和地图拟合。",
+          "围挡仍为示意，最新施工结构及室内尚待完整资料。"
+        ],
+        "audit": "result/blender/35l-site294/audit.json",
+        "addedObjects": 2,
+        "archivedObjects": 0
+      },
+      "toppingOutReview276": {
         "version": 276,
         "status": "construction-reference-review-only",
         "scope": "LSE于2026年10月15日发布新闻，确认Firoz Lalji Global Hub在10月13日封顶。保留现有示意地块与围挡，尚未据局部施工照片重建完整当期外观或内部。",
@@ -4318,7 +4335,7 @@
         ],
         "max": [
           108.66145324707031,
-          2.7700002193450928,
+          18.76222038269043,
           -57.32981872558594
         ]
       },
@@ -4335,12 +4352,12 @@
         ],
         [
           57.68413247759747,
-          2.7700002193450928,
+          18.76222038269043,
           -109.16502450194703
         ],
         [
           108.65841759527338,
-          2.7700002193450928,
+          18.76222038269043,
           -109.67551270082794
         ],
         [
@@ -4355,15 +4372,33 @@
         ],
         [
           58.20451643244769,
-          2.7700002193450928,
+          18.76222038269043,
           -57.20260863543056
         ],
         [
           109.1788015501236,
-          2.7700002193450928,
+          18.76222038269043,
           -57.71309683431147
         ]
-      ]
+      ],
+      "detailedExterior": {
+        "url": "/models/details/35l-exterior-966c2021a127.glb",
+        "bytes": 87080,
+        "triangles": 6482,
+        "sha256": "966c2021a1272c90ce348ce787a9726199b827a5ac1eeec9c322c975e078fdaa",
+        "bounds": {
+          "min": [
+            57.855247497558594,
+            0.0,
+            -109.5101318359375
+          ],
+          "max": [
+            108.66145324707031,
+            18.76222038269043,
+            -57.32981872558594
+          ]
+        }
+      }
     },
     {
       "code": "49L",
@@ -9206,6 +9241,20 @@
         "scope": "Construction interpretation anchored to existing photographed openings; dimensions estimated. No new opening locations or interior changes."
       },
       "latestReview": {
+        "version": 294,
+        "status": "surveyed-main-approach-and-glazed-door",
+        "scope": "Clare Market主入口恢复1.38米坡道和0.90米通行门洞，补齐玻璃门扇、金属框、拉手与后方可见门厅。",
+        "sourceUrls": [
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/st-clement-s"
+        ],
+        "limitations": [
+          "通行净宽来自踏勘，框料、后壁距离及饰面依照片估算。"
+        ],
+        "audit": "result/blender/stc-exterior294/audit.json",
+        "addedObjects": 14,
+        "archivedObjects": 6
+      },
+      "facadeFinishReview197": {
         "version": 197,
         "status": "photo-guided-whole-facade-finishes",
         "scope": "Neutral white walls and painted frames, red-brown stair, grey entrance base/sign and less frosted glass. Geometry, artwork, room, glass tint and transparency retained. Historical photographs guide presentation; unseen elevations are not verified.",
@@ -9316,10 +9365,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/stc-exterior-fea36b07c193.glb",
-        "bytes": 4278368,
-        "triangles": 352727,
-        "sha256": "fea36b07c193d8dfc0dd7238194ecc1a32352671bcb176d1299e88a77b9c98b5",
+        "url": "/models/details/stc-exterior-958af01d4262.glb",
+        "bytes": 4279256,
+        "triangles": 352555,
+        "sha256": "958af01d42626114af71fa4bbc4030e0aa69f62d251734b8416e3d481f2f6e76",
         "bounds": {
           "min": [
             -17.60181427001953,
