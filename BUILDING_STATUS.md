@@ -1,14 +1,16 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/LSE_campus_detailed_v297.blend。
+当前合并原生模型为result/blender/v298-verified/LSE_campus_detailed_v298.blend。
 
-原生SHA256为be197bcf18d11593d92eb2ebeb9f99a429303e6463158e179434061d7b1ef230。
+原生SHA256为0ad6ced553c1b062c01c3ea65e29b8c4c0fe0db5b75bc3e164f1ede5ae5a0ab0。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
 31栋楼有目录记录，30栋有独立建筑外观，35L有独立施工地块外观，另有25个内部视图及36个可选空间研究。完整内部、其余房间及未见立面待核实资料。
 
 ## 本轮范围
+
+298版按2016年踏勘、2017年LSE照片和2022年街景重建Sardinia House入口。木框玻璃双门净宽1.20米，门前1.40米短坡嵌有18枚方形采光块。隔着玻璃可见五级室内台阶。双面挂招牌改为弧形下缘和垂直于立面的铁支架，模型中牌面与檐口净距34毫米。坡度、台阶尺寸、招牌定位及材质为照片估算。
 
 297版修正OLD的Student Services Centre蓝色门楣。两行文字按照片比例调至1.53米和1.21米，区分缎银与深枪灰，补折弯银色包边。MAR北入口复原两道斜向收低的玻璃上缘，旋转门旁补净宽1.33米的单扇玻璃门及可见地垫。外观和Great Hall共用新入口。Sheffield Street北侧树池旁恢复约8.86平方米红砖铺面，159处铺面探点与39处原支点核对通过。字宽、门槛、斜边和砖缝尺寸为照片估算。
 
@@ -272,7 +274,7 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |PEA|225入口与格架/207内部/146外观|Two retained podium walls receive real openings matching original entrance and ticket glazing.11 glass elements retain geometry, UV and neutral colour; explicit webOpacity0.82. Original upper3x3 windows, brick side and low wing retained. Unseen roof frame, rear and complete rooms remain unverified.|
 |PEL|257雨棚底面/238入口与饰面|仅雨棚物理底面复用原暖黄色，其他5面及几何、UV不变。238旋转门左置与银灰入口包板、22窄窗及原室内样本保留；44米高度、屋顶和当前整楼内部仍未核实。|
 |POR|207入口/148玻璃|Twenty-three retained street and corner glass panels keep their original geometry, UVs and neutral color with explicit browser opacity0.82. Near-window backing checked before enabling transparency; no invented interior added. Undated handbook imagery supports the shopfront. Exact optical properties, roof registration and unseen sides remain estimated.|
-|SAR|186|4组首层临街窗使用中性透光玻璃及浅色竖向百叶，保留原玻璃几何、UV、窗框、入口门和上层窗。依据未注明日期的官方照片及2018年街景，百叶布置与光学参数估算，完整内部仍未建立。|
+|SAR|298入口、坡道及挂招牌/186临街窗|1.20米木框玻璃双门前有1.40米短坡及18枚采光块，门内可见五级台阶。四组首层拱窗继续使用中性透光玻璃及浅色竖向百叶。坡度、局部尺寸和光学参数为估算，茶水间为历史样本。|
 |SAW|284折形屋顶、楼板与主梯|D-D剖面约束纵向屋面折线，协调相邻玻璃、露台、光伏板与公共主梯。144处可用踏面和平台通过几何检查。横向折线和部分梯段尺寸为估计，完整井壁、门、地下空间及当前房间仍待核验。|
 |SHF|255盲墙/179屋窗|入口右下两扇假窗移除，恢复实照白色盲墙及矩形框饰；保留其他窗、原玻璃与屋面。尺寸、墙框截面和未见立面仍为估计，内部未完成。|
 |SAL|293玻璃入口/229历史窗与SAL.B.01/222公共环廊|玻璃门楣使用现名，1.60米双扇和1.10米自动门透见既有接待与闸机。入口与公共内部共用组件，原建筑的完整房间和未见上层仍待查。|
