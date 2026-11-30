@@ -1,6 +1,7 @@
 import "./style.css";
 import {deviceBudget} from "./device-budget.js";
 import {fetchStartupJson, loadStartupMetadata} from "./startup-metadata.js";
+import {startCampusDownload} from "./model-loading.js";
 import { startReleaseSync } from "./release-sync.js";
 import { detailFor } from "./content.js";
 
@@ -14,7 +15,6 @@ const mobile = matchMedia("(max-width: 700px)");
 let buildings = [];
 let modelRevision = "";
 let modelEdition = "";
-let modelAssetRevision = "";
 let galleryDigests = new Map();
 let viewer;
 let current = null;
@@ -157,7 +157,7 @@ function renderDetail(building) {
         closeup.setAttribute("aria-pressed", "true");
         exterior.setAttribute("aria-pressed", "false");
         $("#interior-view")?.setAttribute("aria-pressed", "false");
-        $("#scene-subtitle").textContent = "拖动平移，右键或Shift拖动旋转";
+        $("#scene-subtitle").textContent = "拖动旋转，右键或Shift拖动平移";
         $("#view-mode").textContent = building.detailView.label;
         $("#context-toggle").disabled = true;
         $("#context-toggle").setAttribute("aria-pressed", "false");
@@ -191,7 +191,7 @@ function renderDetail(building) {
           $("#scene-kicker").textContent = `${building.code} / ${study ? "ROOM STUDY" : "PUBLIC INTERIOR"}`;
           $("#scene-subtitle").textContent = study
             ? study.label
-            : "拖动平移，右键或Shift拖动旋转";
+            : "拖动旋转，右键或Shift拖动平移";
           $("#view-mode").textContent = interiorLabel;
           $("#context-toggle").disabled = true;
           stage.classList.add("interior-view");
@@ -331,7 +331,7 @@ function setSceneCopy(building) {
     ? building.bounds
       ? "单栋视图，底部可切换周边环境"
       : "尚未建立独立轮廓，保留校园总览"
-    : "拖动平移，滚动缩放，右键旋转";
+    : "拖动旋转，滚动缩放，右键平移";
   $("#view-mode").textContent = building
     ? building.bounds
       ? "建筑外观"
@@ -407,30 +407,47 @@ async function start() {
   startupController?.abort();
   startupController = new AbortController();
   const startupSignal = startupController.signal;
-  const startupModel = deviceBudget().mobile ? fetchStartupJson("/models/mobile-campus.json", {signal:startupSignal}) : undefined;
+  const {mobile} = deviceBudget();
+  const startupModel = mobile ? fetchStartupJson("/models/mobile-campus.json", {signal:startupSignal}) : undefined;
   startupModel?.catch(() => {});
   $("#loading").hidden = false;
   $("#loading-copy").textContent = "正在准备校园模型…";
   $("#fallback").hidden = true;
   viewer?.dispose();
   viewer = null;
-  let candidate;
+  let candidate, startupDownload;
+  const onProgress = event => {
+    if (attempt !== loadAttempt) return;
+    const text = event.total
+      ? event.loaded >= event.total
+        ? "正在整理建筑几何…"
+        : `正在加载校园模型 ${Math.round(event.loaded / event.total * 100)}%`
+      : "正在加载校园模型…";
+    const copy = $("#loading-copy");
+    if (copy.textContent !== text) copy.textContent = text;
+  };
+  const beginDownload = () => startCampusDownload({
+    mobile, sourceModelSha256:modelRevision, startupModel, signal:startupSignal, onProgress,
+  });
   try {
     const viewerModule = import("./viewer.js");
     // Observe an early module failure while the metadata requests are pending.
     viewerModule.catch(() => {});
     if (!buildings.length) {
-      const {catalogue: data, gallery: galleryManifest} = await loadStartupMetadata({signal: startupSignal});
+      const {catalogue, gallery} = loadStartupMetadata({signal:startupSignal});
+      const data = await catalogue;
       if (attempt !== loadAttempt) return;
       modelRevision = data.sourceModelSha256;
       modelEdition = data.version;
-      if (galleryManifest && (galleryManifest.sourceModelSha256 !== modelRevision || galleryManifest.version !== modelEdition))
-        throw new Error("Model and gallery releases do not match");
-      galleryDigests = new Map((galleryManifest?.images ?? []).map(image => [image.name, image.sha256]));
-      modelAssetRevision = galleryManifest?.modelAssetsSha256 || "";
-      if (modelAssetRevision) document.documentElement.dataset.modelAssetRevision = modelAssetRevision;
-      else delete document.documentElement.dataset.modelAssetRevision;
+      startupDownload = beginDownload();
       document.documentElement.dataset.modelRevision = modelRevision;
+      void gallery.then(manifest => {
+        if (attempt !== loadAttempt || manifest?.sourceModelSha256 !== modelRevision ||
+            manifest?.version !== modelEdition) return;
+        galleryDigests = new Map((manifest.images ?? []).map(image => [image.name, image.sha256]));
+        if (manifest.modelAssetsSha256)
+          document.documentElement.dataset.modelAssetRevision = manifest.modelAssetsSha256;
+      });
       buildings = [...data.buildings].sort(
         (a, b) =>
           Number(b.status === "detailed") - Number(a.status === "detailed") ||
@@ -443,6 +460,7 @@ async function start() {
       const code = decodeURIComponent(location.hash.slice(1));
       if (code) selectBuilding(code, false);
     }
+    startupDownload ??= beginDownload();
     const { CampusViewer } = await viewerModule;
     if (attempt !== loadAttempt) return;
     candidate = new CampusViewer(
@@ -455,19 +473,11 @@ async function start() {
           showFailure("浏览器暂停了3D显示。可以重新加载，或继续查看建筑细节图。");
       },
       updateDetailQuality,
-      modelAssetRevision || modelRevision,
+      modelRevision,
       (bearing) => { northArrow.style.transform = `rotate(${bearing}deg)`; },
     );
     viewer = candidate;
-    await candidate.load((event) => {
-      if (attempt !== loadAttempt) return;
-      const copy = event.total
-        ? event.loaded >= event.total
-          ? "正在整理建筑几何…"
-          : `正在加载校园模型 ${Math.round((event.loaded / event.total) * 100)}%`
-        : "正在加载校园模型…";
-      if ($("#loading-copy").textContent !== copy) $("#loading-copy").textContent = copy;
-    }, {sourceModelSha256:modelRevision, startupModel});
+    await candidate.load(onProgress, {sourceModelSha256:modelRevision, startupDownload});
     if (attempt !== loadAttempt) return;
     $("#loading").hidden = true;
     for (const id of [
@@ -487,7 +497,8 @@ async function start() {
     if (current) selectBuilding(current.code, false);
   } catch (error) {
     // An abandoned attempt must never overwrite a successful retry.
-    if (attempt !== loadAttempt || candidate?.disposed) return;
+    if (attempt !== loadAttempt || startupSignal.aborted || candidate?.disposed) return;
+    startupDownload?.cancel();
     candidate?.dispose();
     viewer = null;
     console.error("Campus viewer could not load:", error);
