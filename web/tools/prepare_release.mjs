@@ -76,7 +76,8 @@ paths.push('gallery-manifest.json', 'index.html', 'favicon.svg', 'logo-lse.svg',
   '_headers', 'credits.txt', 'font-licenses/Roboto-OFL.txt',
   'environment/daylight-1k.hdr', 'environment/daylight-sky-2k.webp', 'environment/sources.json',
   'environment/asphalt-finish-512.webp', 'environment/stone-finish-512.webp',
-  'environment/asphalt-relief-512.webp', 'environment/stone-relief-512.webp');
+  'environment/asphalt-relief-512.webp', 'environment/stone-relief-512.webp',
+  'environment/london-district.json');
 // Vite copies the authoring HDR alongside the runtime environment. Keep only
 // the environment files the viewer and its release manifest actually use.
 const runtimePaths = new Set(paths);
