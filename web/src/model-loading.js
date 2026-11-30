@@ -71,12 +71,16 @@ export function startCampusDownload({mobile, sourceModelSha256, startupModel, si
   const controller = new AbortController();
   const cancellation = combineAbortSignals([signal, controller.signal]);
   const cancel = () => controller.abort();
+  let publishSegments;
+  const segments = mobile ? null : new Promise(resolve => { publishSegments = resolve; });
   const promise = loadModelInStages(async progress => {
     const signal = cancellation.signal;
     if (!mobile) {
       const url = sourceModelSha256
         ? `/models/campus.glb?v=${encodeURIComponent(sourceModelSha256)}` : '/models/campus.glb';
-      const bytes = await downloadCampusModel(url, {signal, onProgress:progress, expectedSourceModel:sourceModelSha256});
+      const bytes = await downloadCampusModel(url, {
+        signal, onProgress:progress, expectedSourceModel:sourceModelSha256, onSegments:publishSegments,
+      });
       return {url, bytes};
     }
     const descriptor = await (startupModel ?? fetchStartupJson('/models/mobile-campus.json', {signal}));
@@ -96,8 +100,9 @@ export function startCampusDownload({mobile, sourceModelSha256, startupModel, si
     return {url, bytes};
   }, result => result, {signal:cancellation.signal, onProgress, cancelDownload:cancel}).finally(cancellation.dispose);
   // A renderer import or catalogue transition may finish after the transfer.
-  promise.catch(() => {});
-  return {promise, cancel};
+  const finish = () => publishSegments?.(null);
+  promise.then(finish, finish);
+  return {promise, cancel, segments};
 }
 
 async function decodedModelStream(response, signal) {
@@ -211,7 +216,7 @@ export async function downloadVerifiedModel(url, {
 
 /** Download lossless compressed campus segments concurrently into the final GLB. */
 export async function downloadCampusModel(url, options = {}) {
-  const {signal, onProgress, fetchModel = fetch, priority = "high",
+  const {signal, onProgress, onSegments, fetchModel = fetch, priority = "high",
     supportsCompression = typeof DecompressionStream === 'function',
     byteCache = campusByteCache, expectedSourceModel} = options;
   const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
@@ -237,7 +242,7 @@ export async function downloadCampusModel(url, options = {}) {
       !validHash(manifest.sha256) || !Array.isArray(manifest.parts) || !manifest.parts.length ||
       manifest.parts.length > 4 || manifest.parts.some(part =>
         !/^\/models\/campus-\d+-[a-f0-9]{12}\.bin$/.test(part.path) ||
-        !Number.isSafeInteger(part.bytes) || part.bytes <= 0 ||
+        !Number.isSafeInteger(part.bytes) || part.bytes <= 0 || part.bytes >= 25 * 1024 * 1024 ||
         !validHash(part.sha256) || !validCompression(part)) ||
       manifest.parts.reduce((sum,part) => sum+part.bytes,0) !== manifest.bytes)
     throw new Error('Invalid campus segment index');
@@ -307,10 +312,10 @@ export async function downloadCampusModel(url, options = {}) {
   }
 
   try {
-    await Promise.all(manifest.parts.map((part,index) => {
+    const segments = manifest.parts.map((part,index) => {
       const begin = offset;
       offset += part.bytes;
-      return (async () => {
+      const done = (async () => {
         if (!supportsCompression || !part.compressed)
           return readSegment(part,index,begin,false);
         try { await readSegment(part,index,begin,true); }
@@ -322,7 +327,23 @@ export async function downloadCampusModel(url, options = {}) {
           await readSegment(part,index,begin,false);
         }
       })();
-    }));
+      return {begin, end:offset, done};
+    });
+    const allSegments = Promise.all(segments.map(segment => segment.done));
+    onSegments?.({
+      url, byteLength:bytes.length,
+      async read(begin, length) {
+        const end = begin + length;
+        if (!Number.isSafeInteger(begin) || !Number.isSafeInteger(length) ||
+            begin < 0 || length < 0 || end > bytes.length)
+          throw new RangeError('Campus buffer view exceeds GLB bounds');
+        const relevant = segments.filter(segment => segment.begin < end && segment.end > begin);
+        await Promise.all(relevant.map(segment => segment.done));
+        throwIfAborted(controller.signal);
+        return bytes.buffer.slice(begin, end);
+      },
+    });
+    await allSegments;
     throwIfAborted(signal);
     const header = new DataView(bytes.buffer);
     if (header.getUint32(0,true) !== 0x46546c67 || header.getUint32(4,true) !== 2 ||
