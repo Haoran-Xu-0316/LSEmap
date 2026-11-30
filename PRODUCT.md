@@ -24,9 +24,14 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 295 is the current native model and browser export. It retains 31 catalogue
+Edition 297 is the current verified native model and browser export. It covers 31 catalogue
 records, 30 detailed exteriors, one construction-site exterior, 25 interior views
-and 36 independent room studies. The Old Building Clare Market piers, 51L corner
+and 36 independent room studies. The Old Building Clare Market entrance has
+photo-guided Student Services lettering and door flashing. Marshall's north
+entrance has two sloping glazed heads with a view into the Great Hall.
+Sheffield Street has a red brick paving patch beside the north tree planter.
+A simplified district model continues the surrounding London blocks beyond the campus.
+The Old Building Clare Market piers, 51L corner
 pediment and the MAR.2.04 lecture room use the corresponding building photographs.
 The active 35L site includes two retained masonry
 facades. St Clement’s has a surveyed approach and glazed entrance, and the northwest
@@ -45,14 +50,14 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 214 website gallery views use the production CampusViewer and exported GLBs.
+All 216 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
 Detailed geometry loads on demand; the overview retains the exterior construction
 but omits sub-centimetre finishing and uses simpler shading.
 
-The previous edition-24 build validates 182 deployable files. All 92 local checks passed for that edition
+The edition 24 build validated 182 deployable files. All 92 local checks passed for that edition
 after updating legacy gallery counts, interior availability and a viewer fixture.
 The two online parity checks are opt-in and recorded separately from local tests.
 Existing edition-23 model asset hashes are unchanged and
@@ -118,10 +123,10 @@ layouts require a distinct presentation and an explicit user decision.
 
 61A is confirmed LSE property; the model boundary and adjoining geometry remain uncalibrated. 35L is a construction-site representation,
 not a completed future design. LCH, POR, 50L, 51L and SHF have no published
-interior model in edition 24. Existing room samples represent historical or partial
-observations, not current floor-by-floor coverage. Unseen elevations, dimensions
-and some roof geometry remain estimated. PEA's 108 modelled front seats are not
-its total venue capacity. The 49L/50L envelope follows the 2022 architectural block
+interior model in edition 297. Existing room samples represent historical or partial
+observations. Unseen elevations, dimensions and some roof geometry remain estimated.
+PEA includes an 846-seat auditorium study. Backstage and foyer coverage remain open.
+The 49L/50L envelope follows the 2022 architectural block
 plan and does not establish current tenancy boundaries.
 
 Use BUILDING_STATUS.md and source manifests to track the actual scope. A successful
