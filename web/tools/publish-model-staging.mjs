@@ -43,7 +43,10 @@ export async function validateNativeStaging({root=process.cwd(),version,stageRoo
  assert.equal(await fileHash(native),marker.sourceModelSha256,'Native source changed');
  const proof=await read(join(root,`result/blender/stage${version}/independent-verification.json`));
  assert(['passed','passed-bounded-integration'].includes(proof.status)&&proof.freshBlenderProcess,'Missing independent native acceptance');
- assert(proof.completeCampusSavedAndReopened&&proof.roomMembershipsProtected===35,'Incomplete campus preservation proof');
+ const previousRooms=proof.roomMembershipsProtected, addedRooms=proof.roomMembershipsAdded??0;
+ assert(proof.completeCampusSavedAndReopened&&Number.isInteger(previousRooms)&&previousRooms>=0
+  &&Number.isInteger(addedRooms)&&addedRooms>=0&&previousRooms+addedRooms===authoring.spaces.length,
+  'Incomplete campus room preservation proof');
  assert.equal(proof.sourceModelSha256,marker.sourceModelSha256);
  const models=join(stageRoot,'models');assert((await stat(models)).isDirectory());
  assert(Object.keys(marker.files).length>0,'Empty export');
