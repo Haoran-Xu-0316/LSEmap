@@ -97,13 +97,15 @@ export const buildingDetails = {
     ]
 },
   "SAR": {
-    "description": "Sardinia House沿街立面设五组宽窗，中央石质入口、首层拱形窗框与交替山花窗楣组成红砖立面。",
-    "note": "沿街立面依据2017年、2022年照片与官方手册校正。楼高、窗尺寸、屋顶和未见背面仍为估计；茶水间为历史样本。",
+    "description": "红砖立面有五组宽窗。中央木框玻璃双门前设带18枚采光块的短坡，门内可见五级台阶。",
+    "note": "入口依据2016年踏勘及2022年街景。坡度与局部尺寸为估算，茶水间为历史样本。",
     "images": [
         [
             "sar-exterior",
             "Sardinia House红砖立面"
-        ]
+        ],
+        ["sar-windows", "木框玻璃门与挂招牌"],
+        ["sar-approach", "入口短坡与方形采光块"]
     ]
 },
   "SHF": {
