@@ -40,8 +40,10 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def capture_source():
-    metadata = json.loads((ROOT / "web/tools/building-metadata.json").read_text())
+def capture_source(room_collections=None):
+    if room_collections is None:
+        metadata = json.loads((ROOT / "web/tools/building-metadata.json").read_text())
+        room_collections = [room["collection"] for room in metadata["spaces"]]
     campus = bpy.data.scenes["00_CAMPUS_COMPLETE"]
     return {
         "baselineSha256": BASE_SHA,
@@ -58,18 +60,18 @@ def capture_source():
         },
         "materials": {m.name: material_fingerprint(m) for m in bpy.data.materials},
         "rooms": {
-            r["collection"]: sorted(
-                o.name for o in bpy.data.collections[r["collection"]].all_objects
+            name: sorted(
+                o.name for o in bpy.data.collections[name].all_objects
             )
-            for r in metadata["spaces"]
+            for name in room_collections
         },
         "campusRooms": {
-            r["collection"]: sorted(
+            name: sorted(
                 o.name
-                for o in bpy.data.collections[r["collection"]].all_objects
+                for o in bpy.data.collections[name].all_objects
                 if o.name in campus.objects
             )
-            for r in metadata["spaces"]
+            for name in room_collections
         },
     }
 
