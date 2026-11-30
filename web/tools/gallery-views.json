@@ -2739,5 +2739,61 @@
       "fov": 43,
       "referenceAspect": 1.25
     }
+  },
+  {
+    "code": "51L",
+    "name": "51l-corner-pediment",
+    "label": "51L街角叠层石门头与深色基脚",
+    "view": {
+      "position": [
+        -64.452825,
+        2.42,
+        -62.070525
+      ],
+      "target": [
+        -64.981055,
+        2.21,
+        -58.352209
+      ],
+      "fov": 63
+    }
+  },
+  {
+    "code": "MAR",
+    "name": "mar-204-default-interior",
+    "label": "MAR.2.04窗带与阶梯桌排",
+    "spaceId": "mar-204",
+    "view": {
+      "position": [
+        -5.3619,
+        1.63,
+        0.8525
+      ],
+      "target": [
+        4.9224,
+        1.8,
+        -0.275
+      ],
+      "fov": 68
+    }
+  },
+  {
+    "code": "MAR",
+    "name": "mar-204-teaching-interior",
+    "label": "MAR.2.04教学端与声学天花",
+    "spaceId": "mar-204",
+    "view": {
+      "position": [
+        6.5339,
+        2.12,
+        -0.055
+      ],
+      "target": [
+        -4.7466,
+        1.72,
+        -0.055
+      ],
+      "fov": 71
+    }
   }
 ]
