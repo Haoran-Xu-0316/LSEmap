@@ -70,9 +70,9 @@ export const buildingDetails = {
     ]
 },
   "PAR": {
-    description: "Parish Hall的低入口门厅与四组窗列形成高低错落的街面。分砖尖拱、题字横梁和十字饰件标识入口，淡奶白色窗框保留粗中央分隔，红瓦坡屋顶设四座深色屋顶窗、两个通风帽和圆形烟囱筒。",
-    note: "窗列和屋顶构件参考学校2015年改造资料及2025/26版物业手册。照片拍摄日期、尺寸及当前屋顶设备位置未核实；尚未完成整栋内部。",
-    images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall尖拱砖券与题字入口"], ["par-roof", "Parish Hall尖拱窗列与屋顶通风帽"]],
+    description: "尖拱砖券与石质题字横梁下，左侧是深绿木门，右侧单扇玻璃门内可见地垫与台阶。红瓦坡屋顶上排列四座屋顶窗和两个通风帽。",
+    note: "入口参照公开踏勘记录，玻璃门净宽0.76米。坡度、门槛和可见台阶依据照片估算。",
+    images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall玻璃入口与深绿木门"], ["par-roof", "Parish Hall尖拱窗列与屋顶通风帽"]],
   },
   "PEA": {
     "description": "Peacock Theatre入口以三组双扇玻璃门、蓝黑色门面、黄铜星饰和暖色雨棚灯展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
@@ -204,7 +204,7 @@ export const buildingDetails = {
     description:
       "葡萄牙街侧设历史三联窗和阁楼窗，Carey Street侧为五组大拱窗、三层凸窗与圆角入口。北向采光圆顶下方是螺旋坡道和玻璃电梯。",
     note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
-    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["watkins-plaza", "John Watkins Plaza木桌、树池与铺装"],
+    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
       ["lrb-watkins-entrance", "Watkins广场入口与台阶"]
     ],
   },
@@ -233,9 +233,9 @@ export const buildingDetails = {
   },
   CLM: {
     description:
-      "面向Aldwych的凸弧石材立面，中部跨层高窗配窄阳台，下方为柱列门廊，上方为带老虎窗的阁楼屋顶。",
-    note: "门廊雕饰、后侧与屋顶仍有简化。内部新增CLM.1.01小组教室，三角桌、木墙裙和窗户依据历史资料研究，尺寸估算。",
-    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"]],
+      "面向Aldwych的凸弧石材立面带跨层高窗和窄阳台。柱廊下的双扇木门经短坡连接玻璃内门，上方是带老虎窗的阁楼屋顶。",
+    note: "外木门净宽1.53米，玻璃内门净宽1.45米。入口坡面与门框细节依据踏勘照片估算。",
+    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"]],
   },
   KSW: {
     description:
