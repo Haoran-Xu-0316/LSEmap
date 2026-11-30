@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "297",
-  "sourceModelSha256": "be197bcf18d11593d92eb2ebeb9f99a429303e6463158e179434061d7b1ef230",
+  "version": "298",
+  "sourceModelSha256": "0ad6ced553c1b062c01c3ea65e29b8c4c0fe0db5b75bc3e164f1ede5ae5a0ab0",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -7956,19 +7956,26 @@
         "addedObjects": 3,
         "archivedObjects": 1
       },
+      "entranceReview": {
+        "version": 298,
+        "scope": "1.20米净宽木框玻璃双门、1.40米短坡、18枚方形采光块、五级门内台阶及带锻铁支架的双面挂招牌。门槛、坡度、玻璃光学参数及未实测尺寸为估算。",
+        "survey": "https://www.accessable.co.uk/london-school-of-economics/access-guides/sardinia-house",
+        "frontagePhoto": "https://commons.wikimedia.org/wiki/File:Sardinia_House,_London,_March_2022.jpg",
+        "audit": "result/blender/sar-entrance298-verified/audit.json"
+      },
       "detailView": {
-        "label": "入口与拱窗",
+        "label": "木框玻璃门与挂招牌",
         "position": [
-          -87.78780499350428,
-          4.0,
-          -60.665560849053996
+          -90.80307,
+          3.48,
+          -57.94147
         ],
         "target": [
-          -83.49206550967097,
-          2.65,
-          -50.75664497171177
+          -83.54192,
+          2.18,
+          -50.74593
         ],
-        "fov": 45
+        "fov": 35
       },
       "closeupImage": "sar-windows",
       "interiorView": {
@@ -8017,7 +8024,7 @@
       "bounds": {
         "min": [
           -92.75189208984375,
-          -4.7683716530855236e-08,
+          -0.05999999865889549,
           -55.23292541503906
         ],
         "max": [
@@ -8028,33 +8035,33 @@
       },
       "exteriorFramingCorners": [
         [
-          -92.98254650897337,
-          -4.7683716530855236e-08,
-          -47.95149744677532
+          -93.189861110708,
+          -0.05999999865889549,
+          -48.43095975374976
         ],
         [
-          -74.63829798141379,
-          -4.7683716530855236e-08,
-          -55.88336304348958
+          -74.8456125831484,
+          -0.05999999865889549,
+          -56.36282535046402
         ],
         [
-          -92.98254650897337,
+          -93.189861110708,
           23.149999618530273,
-          -47.95149744677532
+          -48.43095975374976
         ],
         [
-          -74.63829798141379,
+          -74.8456125831484,
           23.149999618530273,
-          -55.88336304348958
+          -56.36282535046402
         ],
         [
           -84.44089614818233,
-          -4.7683716530855236e-08,
+          -0.05999999865889549,
           -28.196982554493484
         ],
         [
           -66.09664762062275,
-          -4.7683716530855236e-08,
+          -0.05999999865889549,
           -36.12884815120775
         ],
         [
@@ -8081,14 +8088,14 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/sar-exterior-95c0dbde199c.glb",
-        "bytes": 1417608,
-        "triangles": 112167,
-        "sha256": "95c0dbde199ca13e08bc7d6ad6c18cd2d2c1c6ca50f8a3653819d0de5f07a466",
+        "url": "/models/details/sar-exterior-1baeef0f40a2.glb",
+        "bytes": 1383932,
+        "triangles": 107843,
+        "sha256": "1baeef0f40a28ce3f99651acb782d4925f57ff0023e7cca8aa2ed82c8aeb0430",
         "bounds": {
           "min": [
             -92.74727630615234,
-            -4.7683716530855236e-08,
+            -0.05999999865889549,
             -55.22830581665039
           ],
           "max": [
