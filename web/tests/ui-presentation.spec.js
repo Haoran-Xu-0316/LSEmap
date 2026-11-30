@@ -6,7 +6,14 @@ for(const width of [1440,724,390])test(`clean glass interface at ${width}px`,asy
  if(width<=700)await page.locator('#index-toggle').click();
  await expect(page.locator('.building-row')).toHaveCount(31);
  await expect(page.locator('#detail-filter,.model-state,.interior-hint')).toHaveCount(0);
- await page.getByRole('searchbox',{name:'搜索楼名或代码'}).fill('CBG');
+ const search=page.getByRole('searchbox',{name:'搜索楼名、代码或地址'});
+ for(const term of ['Marshall Building','MAR','44 Lincoln’s Inn Fields']){
+  await search.fill(term);
+  const match=page.locator('.building-row').filter({hasText:'Marshall Building'});
+  await expect(match).toHaveCount(1);
+  await expect(page.locator('.building-row')).not.toHaveCount(31);
+ }
+ await search.fill('CBG');
  await expect(page.locator('.building-row')).toHaveCount(1);
  await page.locator('.building-row').click();
  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-CBG',{timeout:60000});
