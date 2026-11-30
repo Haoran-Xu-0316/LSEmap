@@ -9,9 +9,9 @@ export const statusNames = {
 };
 export const buildingDetails = {
   "35L": {
-    description: "2026年7月的施工记录显示，35L主体结构、立面修复、Agora钢构和CLT结构施工正在推进。",
-    note: "当前仅展示示意围挡。已核验照片覆盖局部施工空间，无法可靠定位完整施工体量；不将未来竣工方案作为现状。依据LSE2026年7月建设通讯，非当前实时进度。",
-    images: [],
+    description: "Firoz Lalji Global Hub仍在施工。模型展示Lincoln’s Inn Fields与Portugal Street两侧保留的砖石立面及63处窗洞。",
+    note: "立面依据2024年留存图纸配准，围挡为示意。施工进度参考2026年11月现场记录。",
+    images: [["35l-retained-exterior", "Lincoln’s Inn Fields一侧保留立面"]],
   },
   "49L": {
     description: "Coopers餐厅占据Lincoln’s Inn Fields与Portsmouth Street的转角。蓝色底层、白色推拉窗、百叶窗板和带雨篷的斜角入口构成街面特征。",
@@ -118,8 +118,8 @@ export const buildingDetails = {
     ]
 },
   STC: {
-    description: "St Clement’s的Clare Market长立面以凹入窗列展开，退后的顶层与转角红色平台形成高低层次。入口保留红色门侧、灰色招牌、玻璃门与花槽，转角艺术面板以蓝色Thames曲线串联银色轮廓。",
-    note: "面板主要轮廓依据历史实拍，细小马赛克和浮雕厚度为近似。未见立面与完整内部仍待补齐。",
+    description: "Clare Market主入口沿1.38米坡道接入玻璃门，通行门洞净宽0.90米。沿街凹入窗列、退后顶层与红色平台延伸至转角的Thames艺术面板。",
+    note: "门框厚度、可见门厅进深及艺术面板局部细节依据照片估算。",
     images: [
       ["stc-exterior", "St Clement’s窗列与转角平台"],
       ["stc-entrance", "红色门侧、招牌与凹入入口"],
