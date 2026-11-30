@@ -22,6 +22,31 @@ test('a stalled gallery manifest does not block the interactive campus', async (
   } finally {await page.goto('about:blank'); release();}
 });
 
+test('outer London loads after the campus is usable and follows the context switch', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/environment/london-district.json', async route => {
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('canvas')).not.toHaveAttribute('data-district-ready', 'true');
+    await expect(page.locator('#context-toggle')).toBeEnabled();
+    release();
+    await expect(page.locator('canvas')).toHaveAttribute('data-district-ready', 'true');
+    await page.locator('#context-toggle').click();
+    await expect(page.locator('#context-toggle')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#fallback')).toBeHidden();
+    expect(errors).toEqual([]);
+  } finally {
+    release();
+  }
+});
+
 test('campus bytes start while the renderer module is still loading', async ({page}) => {
   let releaseRenderer;
   const holdRenderer = new Promise(resolve => { releaseRenderer = resolve; });
@@ -39,6 +64,37 @@ test('campus bytes start while the renderer module is still loading', async ({pa
     await expect(page.locator('#fallback')).toBeHidden();
   } finally {
     releaseRenderer();
+  }
+});
+
+test('verified campus segments reach Draco while the last segment is still downloading', async ({page, request}) => {
+  const response = await request.get('/models/campus-parts.json');
+  expect(response.ok()).toBe(true);
+  const {parts} = await response.json();
+  const last = parts.at(-1).compressed.path;
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route(url => url.pathname === last, async route => {
+    await gate;
+    await route.continue();
+  });
+  await page.addInitScript(() => {
+    const post = Worker.prototype.postMessage;
+    window.campusDecodeStarted = false;
+    Worker.prototype.postMessage = function (message, ...args) {
+      if (message?.type === 'decode') window.campusDecodeStarted = true;
+      return post.call(this, message, ...args);
+    };
+  });
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await page.waitForFunction(() => window.campusDecodeStarted);
+    await expect(page.locator('canvas')).not.toHaveAttribute('data-ready', 'true');
+    release();
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('#fallback')).toBeHidden();
+  } finally {
+    release();
   }
 });
 
