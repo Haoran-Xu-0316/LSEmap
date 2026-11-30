@@ -22,6 +22,26 @@ test('a stalled gallery manifest does not block the interactive campus', async (
   } finally {await page.goto('about:blank'); release();}
 });
 
+test('campus bytes start while the renderer module is still loading', async ({page}) => {
+  let releaseRenderer;
+  const holdRenderer = new Promise(resolve => { releaseRenderer = resolve; });
+  await page.route(/\/assets\/viewer-[^/]+\.js$/, async route => {
+    await holdRenderer;
+    await route.continue();
+  });
+  const transfer = page.waitForRequest(request => /\/models\/campus-\d+-.*\.bin(?:\.gz)?$/.test(request.url()));
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await transfer;
+    await expect(page.locator('canvas')).toHaveCount(0);
+    releaseRenderer();
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('#fallback')).toBeHidden();
+  } finally {
+    releaseRenderer();
+  }
+});
+
 test('a transient catalogue service error recovers without a manual reload', async ({page}) => {
   let requests = 0;
   await page.route('**/models/catalogue.json', route => {
