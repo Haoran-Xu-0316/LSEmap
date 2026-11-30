@@ -24,9 +24,11 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 294 is the current native model and browser export. It retains 31 catalogue
+Edition 295 is the current native model and browser export. It retains 31 catalogue
 records, 30 detailed exteriors, one construction-site exterior, 25 interior views
-and 35 independent room studies. The active 35L site includes two retained masonry
+and 36 independent room studies. The Old Building Clare Market piers, 51L corner
+pediment and the MAR.2.04 lecture room use the corresponding building photographs.
+The active 35L site includes two retained masonry
 facades. St Clement’s has a surveyed approach and glazed entrance, and the northwest
 park forecourt reconnects the stone apron to the existing footway.
 The Houghton Street entrance has jointed stone and tactile paving,
@@ -43,7 +45,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 211 website gallery views use the production CampusViewer and exported GLBs.
+All 214 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
