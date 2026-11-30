@@ -63,7 +63,7 @@ for (let offset = 0; offset < campus.length; offset += 16 * 1024 * 1024) {
   models.add(path.replace('models/',''));
   models.add(compressedPath.replace('models/',''));
 }
-const campusTransport = {bytes:campus.length, sha256:campusHash,
+const campusTransport = {bytes:campus.length, sha256:campusHash, sourceModelSha256:catalogue.sourceModelSha256,
   transferBytes:parts.reduce((sum,part)=>sum+part.compressed.bytes,0), parts};
 await writeFile(join(root, 'models/campus-parts.json'), JSON.stringify(campusTransport)+'\n');
 models.delete('campus.glb');models.add('campus-parts.json');
