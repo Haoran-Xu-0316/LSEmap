@@ -1,5 +1,13 @@
 import { defineConfig } from "vite";
 
+const startupModules = new Set([
+  "abort-utils.js",
+  "device-budget.js",
+  "model-byte-cache.js",
+  "model-loading.js",
+  "startup-metadata.js",
+]);
+
 export default defineConfig({
   root: "web",
   build: {
@@ -8,7 +16,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(id) {
-          if (["startup-metadata.js", "abort-utils.js", "device-budget.js"].some(name=>id.endsWith("/web/src/"+name))) return "startup";
+          if (id.includes("/web/src/") && startupModules.has(id.split("/").at(-1))) return "startup";
           if (id.includes("/node_modules/three/")) return "three";
         },
       },
