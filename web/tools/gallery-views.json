@@ -48,6 +48,24 @@
     "label": "Clement House曲面立面与临街护栏"
   },
   {
+    "name": "clm-aldwych-entrance",
+    "code": "CLM",
+    "label": "Aldwych入口木门、坡道与玻璃门",
+    "view": {
+      "position": [
+        97.91021,
+        2.08,
+        155.72358
+      ],
+      "target": [
+        101.63613,
+        2.53,
+        148.77274
+      ],
+      "fov": 43.6
+    }
+  },
+  {
     "code": "CLM",
     "name": "clm-interior",
     "label": "CLM.1.01小组教室，四组三角桌与木墙裙"
@@ -527,7 +545,7 @@
   {
     "code": "PAR",
     "name": "par-entrance",
-    "label": "Parish Hall尖拱砖券与题字入口"
+    "label": "Parish Hall玻璃入口与深绿木门"
   },
   {
     "code": "PAR",
