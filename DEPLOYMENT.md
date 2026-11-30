@@ -32,6 +32,10 @@ After renderer changes, regenerate all current gallery views before building.
 Campus transport uses browser-native gzip stream decoding, with raw segments as
 a compatibility fallback. A single version-checked file-backed browser cache
 avoids repeated campus downloads without accumulating model editions.
+Desktop Draco workers can decode binary views after the relevant raw segments
+pass their digests. Scene attachment follows whole-model verification.
+The ODbL district file `environment/london-district.json` is verified with
+the release and loads at low priority after the campus is ready.
 
 Touch devices load the verified `models/mobile-campus.json` descriptor and its
 content-addressed overview. Native export writes to a private staging directory. After fresh native
