@@ -37,12 +37,10 @@ export async function fetchStartupJson(url, {
 }
 
 /** Gallery hashes are optional at startup; the catalogue is required for 3D. */
-export async function loadStartupMetadata({signal} = {}) {
+export function loadStartupMetadata({signal} = {}) {
   const gallery = fetchStartupJson('/gallery-manifest.json', {
     signal, timeout: 2000, attempts: 1,
   }).catch(() => null);
-  const catalogue = await fetchStartupJson('/models/catalogue.json', {signal});
-  const manifest = await gallery;
-  throwIfAborted(signal);
-  return {catalogue, gallery: manifest};
+  const catalogue = fetchStartupJson('/models/catalogue.json', {signal});
+  return {catalogue, gallery};
 }
