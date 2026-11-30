@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "295",
-  "sourceModelSha256": "44e2f63071e215ba1db938c66a3cedb436d278fddd70c8f3ca8872d304d84c06",
+  "version": "296",
+  "sourceModelSha256": "a9857d5dbda33abe8a1b6c5b7dc80333c4bd2d599807b79700f733db06abf1ec",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -1530,25 +1530,12 @@
         "scope": "Front roof silhouette guided by dated 2018 and November 2023 photographs. Attic proportions, heights and chimney positions estimated; rear roof plan, recent plant installation and complete interior remain unverified. Dated April 2018 and November 2023 built photographs guide the cross-storey window band. Heights, proportions and balcony construction estimated; figure relief, ornamental surrounds, rear elevations and full interiors remain incomplete. Seven tall windows now have four glass columns from paired two-column leaves, guided by2018and2023photographs. Existing horizontal rails,opaque spandrels,glass geometry and optical properties,stone,roof and rooms remain unchanged. Stiles use rigid local frames at GIS facet joins; bar widths,retained window dimensions,upper small sashes and unseen elevations remain estimates or unresolved. The seven upper small sashes now have four glass columns guided by2018and2023photographs. Meeting stiles are thicker than the fine subdivisions; the stile at the GIS curve join is registered back to the actual retained glass. All original glass, horizontal rails, stone, roofs and independent rooms remain protected. Fine sections, geographic registration and unseen elevations remain estimates or unresolved."
       },
       "latestReview": {
-        "version": 241,
-        "scope": "Conform the existing school-name inscription to its convex stone frieze, preserving wording, original font contours, size, height and material. Stone, glass, rooms and other buildings remain unchanged.",
-        "evidence": [
-          {
-            "url": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf",
-            "page": 18,
-            "local": "data/documents/property_handbook.pdf",
-            "sha256": "03c7aff179a689de8a389881b6414a0ab1fef7f5f897385ba6bb73413b7bb746",
-            "supports": "School-name inscription follows curved entablature above paired columns",
-            "pdfCreated": "2025-10-08",
-            "photographCaptureDate": "unknown"
-          }
-        ],
-        "limitations": [
-          "Existing font contour, inscription extent and stroke depth remain authored estimates.",
-          "No current2026 survey or exact engraving reconstruction.",
-          "Unseen elevations and complete building interiors remain incomplete."
-        ],
-        "audit": "result/blender/clm-inscription241/audit.json"
+        "version": 296,
+        "scope": "Rebuild the Aldwych entrance with the recorded 1.53 m timber opening and 1.45 m automatic glazed inner opening. Continue the street landing and ramp into the visible vestibule. Preserve the stone doorhead and other doors.",
+        "source": "https://www.accessable.co.uk/london-school-of-economics/access-guides/clement-house",
+        "photographDate": "2022-07-05",
+        "limitations": "Evidence covers the photographed vestibule only. Ramp depths, colour and finish are photographic estimates.",
+        "audit": "result/blender/clm-aldwych-entrance296/audit.json"
       },
       "interiorView": {
         "position": [
@@ -1564,6 +1551,27 @@
         "fov": 50
       },
       "reviewHistory": [
+        {
+          "version": 241,
+          "scope": "Conform the existing school-name inscription to its convex stone frieze, preserving wording, original font contours, size, height and material. Stone, glass, rooms and other buildings remain unchanged.",
+          "evidence": [
+            {
+              "url": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf",
+              "page": 18,
+              "local": "data/documents/property_handbook.pdf",
+              "sha256": "03c7aff179a689de8a389881b6414a0ab1fef7f5f897385ba6bb73413b7bb746",
+              "supports": "School-name inscription follows curved entablature above paired columns",
+              "pdfCreated": "2025-10-08",
+              "photographCaptureDate": "unknown"
+            }
+          ],
+          "limitations": [
+            "Existing font contour, inscription extent and stroke depth remain authored estimates.",
+            "No current2026 survey or exact engraving reconstruction.",
+            "Unseen elevations and complete building interiors remain incomplete."
+          ],
+          "audit": "result/blender/clm-inscription241/audit.json"
+        },
         {
           "version": 114,
           "status": "reviewed-no-change",
@@ -1660,7 +1668,7 @@
       "bounds": {
         "min": [
           99.0441665649414,
-          -0.04699990153312683,
+          -0.09200000017881393,
           121.30353546142578
         ],
         "max": [
@@ -1671,44 +1679,44 @@
       },
       "exteriorFramingCorners": [
         [
-          110.04426449891284,
-          -0.04699990153312683,
-          118.29800268473942
+          98.787719344789,
+          -0.09200000017881393,
+          149.681640047532
         ],
         [
-          139.41389204752136,
-          -0.04699990153312683,
-          128.8399541364858
+          109.70348139241025,
+          -0.09200000017881393,
+          118.28440359249038
         ],
         [
-          110.04426449891284,
+          98.787719344789,
           28.760000228881836,
-          118.29800268473942
+          149.681640047532
         ],
         [
-          139.41389204752136,
+          109.70348139241025,
           28.760000228881836,
-          128.8399541364858
+          118.28440359249038
         ],
         [
-          98.82883050804273,
-          -0.04699990153312683,
-          149.5439366672272
+          128.29707169355356,
+          -0.09200000017881393,
+          159.94104835181935
         ],
         [
-          128.19845805665125,
-          -0.04699990153312683,
-          160.08588811897357
+          139.21283374117482,
+          -0.09200000017881393,
+          128.54381189677775
         ],
         [
-          98.82883050804273,
+          128.29707169355356,
           28.760000228881836,
-          149.5439366672272
+          159.94104835181935
         ],
         [
-          128.19845805665125,
+          139.21283374117482,
           28.760000228881836,
-          160.08588811897357
+          128.54381189677775
         ]
       ],
       "interiorBounds": {
@@ -1724,14 +1732,14 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/clm-exterior-eb1031cb6a6b.glb",
-        "bytes": 854624,
-        "triangles": 67066,
-        "sha256": "eb1031cb6a6b2cb199d7a9b2b189387b7f49cf2ad50274f26bd50326cf3c48b8",
+        "url": "/models/details/clm-exterior-c964c4b4b72d.glb",
+        "bytes": 870468,
+        "triangles": 67560,
+        "sha256": "c964c4b4b72d7cdc0ee2eeb2eeab2551a4b296ee01c90db52e1ecd75b1464f43",
         "bounds": {
           "min": [
             99.0441665649414,
-            -0.04699990153312683,
+            -0.09200000017881393,
             121.30353546142578
           ],
           "max": [
@@ -7215,11 +7223,12 @@
         "scope": "Photo-supported exterior correction; exact colours and unlabelled dimensions estimated. Original geometry, unverified roof forms and historical interior samples retained; not a 2026 measured survey."
       },
       "latestReview": {
-        "version": 180,
-        "scope": "Photographed street panes receive outward closed-box winding and independent dielectric finish. Coordinates, corner UV, inherited opaque finish and unpictured side/rear panes retained; no unsupported full interior exposed.",
-        "photographDate": "unknown",
-        "opticalValues": "estimated, not measured",
-        "source": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Cap-Dev/2015-Parish-Hall.pdf"
+        "version": 296,
+        "scope": "Restore the olive timber leaf, 0.76 m single-glazed entrance, continuous stone band and sloped threshold. Keep the existing piers, upper windows and roof.",
+        "source": "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/parish-hall",
+        "photographDate": "2018-05-29 (survey gallery)",
+        "limitations": "The 12 mm threshold, inner steps and surrounding dimensions are estimated from the survey and photographs. Current operation and the full interior are unverified.",
+        "audit": "result/blender/parish-entrance296/audit.json"
       },
       "interiorView": {
         "position": [
@@ -7235,6 +7244,13 @@
         "fov": 50
       },
       "reviewHistory": [
+        {
+          "version": 180,
+          "scope": "Photographed street panes receive outward closed-box winding and independent dielectric finish. Coordinates, corner UV, inherited opaque finish and unpictured side/rear panes retained; no unsupported full interior exposed.",
+          "photographDate": "unknown",
+          "opticalValues": "estimated, not measured",
+          "source": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Cap-Dev/2015-Parish-Hall.pdf"
+        },
         {
           "version": 120,
           "status": "exterior-material-and-joint-correction",
@@ -7338,10 +7354,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/par-exterior-371c4a130038.glb",
-        "bytes": 1335652,
-        "triangles": 100680,
-        "sha256": "371c4a130038048c53622d7efe6ed193227064b0ea25b464efea3ac48fd1f073",
+        "url": "/models/details/par-exterior-247bf5072dd4.glb",
+        "bytes": 1341112,
+        "triangles": 100158,
+        "sha256": "247bf5072dd4d20b686a582881470d73f110b1101858d7a4e2c730bd5c0c624a",
         "bounds": {
           "min": [
             -49.058448791503906,
