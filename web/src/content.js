@@ -151,13 +151,13 @@ export const buildingDetails = {
     ],
   },
   MAR: {
-    description: "Marshall Building北立面的遮阳构件形成有进深的折面，中央入口由斜向混凝土、后退玻璃和露台栏杆围合。上部遮阳片前缘收窄，北侧退台补充浅色铺装、金属栏杆与局部种植。可近看入口，再进入Grand Hall查看树状柱与弧形楼梯。",
+    description: "Marshall Building的北入口由两面斜顶玻璃围合，旋转门旁设净宽1.33米的单扇玻璃门。走进Great Hall可看到树状柱与弧形楼梯。",
     note: "立面构件、退台高度、铺装与种植位置依据实拍比例估计；色彩为中性光照下的视觉近似，内部涵盖公共大厅、局部楼层结构和教室样本。",
     images: [["mar-exterior", "Marshall Building北立面"], ["mar-first-transfer-interior", "一层至二层结构支承"], ["mar-second-void-interior", "二层菱形挑空"], ["mar-second-lift-openings-interior", "二层电梯井开口"], ["mar-third-lift-openings-interior", "三层井口与混凝土核心"],
       ["mar-rear-wall", "西侧石墙、板缝与相邻窗列"],
       ["mar-academic-wings", "办公翼窗格"],
       ["mar-lse-sign", "LSE立体标志"],
-      ["mar-entrance", "斜向入口、露台玻璃与前场灯柱"],
+      ["mar-entrance", "Lincoln’s Inn Fields斜窗顶与两种入口门"],
       ["mar-podium-windows", "底座高窗"],
       ["mar-hall", "Grand Hall公共大厅"],
       ["mar-stair", "弧形楼梯与平台连接"],
@@ -188,6 +188,7 @@ export const buildingDetails = {
       ["saw-public-interior", "公共楼层与主楼梯"],
       ["saw-globe", "The World Turned Upside Down"],
       ["sheffield-street", "Sheffield Street"],
+      ["sheffield-clay-setts", "Sheffield Street树池旁红砖铺面"],
       ["saw-first-second-interior", "1至2层楼梯"],
       ["saw-second-third-interior", "2至3层楼梯"],
       ["saw-third-fourth-interior", "3至4层楼梯"],
@@ -220,8 +221,8 @@ export const buildingDetails = {
   OLD: {
     description:
       "Houghton Street的传统石材立面，入口深凹石拱内为Recycle Group的Final Sale网格装置，配以蓝色窗框与连续石材窗列。",
-    note: "Clare Market一侧可查看灰白块石、蓝窗框和入口旁的LSE铭牌。SSC接待区和夹层依据历史照片。",
-    images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "入口四级台阶与长斜切角"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-doors", "Student Services Centre玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
+    note: "Clare Market侧的Student Services Centre用银色与枪灰两行立体字标识入口，蓝框下设两道玻璃门。",
+    images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "入口四级台阶与长斜切角"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
     ],
   },
