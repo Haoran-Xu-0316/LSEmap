@@ -25,7 +25,11 @@ AUTHORING_PATH = ROOT / 'web/tools/building-metadata.json'
 AUTHORING_BYTES = AUTHORING_PATH.read_bytes()
 AUTHORING = json.loads(AUTHORING_BYTES)
 VERSION = int(AUTHORING['sourceVersion'])
-MODEL = ROOT / f'result/blender/LSE_campus_detailed_v{VERSION}.blend'
+native_source = AUTHORING.get('nativeSource', {})
+native_folder = native_source['folder'] if native_source.get('version') == VERSION else ''
+assert not native_folder or re.fullmatch(r'[a-zA-Z0-9_-]+', native_folder), 'Invalid native source folder'
+NATIVE = ROOT / 'result/blender' / native_folder
+MODEL = NATIVE / f'LSE_campus_detailed_v{VERSION}.blend'
 OUTPUT = ROOT / f'result/web/release{VERSION}/model-staging/models'
 SOURCE_SHA = hashlib.sha256(MODEL.read_bytes()).hexdigest()
 EXPORT_SCRIPT_SHA = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -38,7 +42,7 @@ for scene in bpy.data.scenes:
 # consistent. Compare it with the independently retained accepted native record
 # before changing temporary modifier states or overwriting any browser assets.
 expected_geometry = accepted_fingerprints(
-    ROOT / f'result/blender/stage{VERSION}', SOURCE_SHA)
+    NATIVE / f'stage{VERSION}', SOURCE_SHA)
 actual_geometry = {obj.name: object_fingerprint(obj) for obj in bpy.data.objects}
 geometry_mismatches = sorted(name for name in set(expected_geometry) | set(actual_geometry)
                              if expected_geometry.get(name) != actual_geometry.get(name))
