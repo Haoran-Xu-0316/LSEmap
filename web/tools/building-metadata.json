@@ -3660,19 +3660,18 @@
         "addedObjects": 3,
         "archivedObjects": 1
       },
+      "entranceReview": {
+        "version": 298,
+        "scope": "1.20米净宽木框玻璃双门、1.40米短坡、18枚方形采光块、五级门内台阶及带锻铁支架的双面挂招牌。门槛、坡度、玻璃光学参数及未实测尺寸为估算。",
+        "survey": "https://www.accessable.co.uk/london-school-of-economics/access-guides/sardinia-house",
+        "frontagePhoto": "https://commons.wikimedia.org/wiki/File:Sardinia_House,_London,_March_2022.jpg",
+        "audit": "result/blender/sar-entrance298-verified/audit.json"
+      },
       "detailView": {
-        "label": "入口与拱窗",
-        "position": [
-          -87.78780499350428,
-          4.0,
-          -60.665560849053996
-        ],
-        "target": [
-          -83.49206550967097,
-          2.65,
-          -50.75664497171177
-        ],
-        "fov": 45
+        "label": "木框玻璃门与挂招牌",
+        "position": [-90.80307, 3.48, -57.94147],
+        "target": [-83.54192, 2.18, -50.74593],
+        "fov": 35
       },
       "closeupImage": "sar-windows",
       "interiorView": {
@@ -5783,7 +5782,8 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 297,
+  "sourceVersion": 298,
+  "nativeSource": {"version": 298, "folder": "v298-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
