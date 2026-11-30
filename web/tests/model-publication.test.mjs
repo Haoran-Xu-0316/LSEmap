@@ -30,7 +30,8 @@ async function exportFixture(){
  const native=Buffer.from('Synthetic native identity for filesystem guard tests; not a Blender acceptance test.');const source=hash(native);
  await writeFile(join(root,'result/blender/LSE_campus_detailed_v270.blend'),native);
  await writeFile(join(root,'result/blender/stage270/independent-verification.json'),JSON.stringify({status:'passed',freshBlenderProcess:true,completeCampusSavedAndReopened:true,roomMembershipsProtected:35,sourceModelSha256:source}));
- const authoring=Buffer.from(JSON.stringify({sourceVersion:270,buildings:[{code:'A'}]}));await writeFile(join(root,'web/tools/building-metadata.json'),authoring);
+ const spaces=Array.from({length:35},(_,index)=>({id:'room-'+index,collection:'ROOM_'+index}));
+ const authoring=Buffer.from(JSON.stringify({sourceVersion:270,buildings:[{code:'A'}],spaces}));await writeFile(join(root,'web/tools/building-metadata.json'),authoring);
  const model=minimalGlb();const descriptor={url:'/models/details/a.glb',bytes:model.length,sha256:hash(model)};
  const catalogue=Buffer.from(JSON.stringify({version:'270',sourceModelSha256:source,buildings:[{code:'A',interior:true,detailedExterior:descriptor}]}));
  const exporter=Buffer.from('Synthetic exporter identity for filesystem guard tests.');await writeFile(join(root,'web/tools/export_scene.py'),exporter);
