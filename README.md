@@ -8,23 +8,24 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 296 contains 31 building records, 30 detailed exteriors, a construction-site
+Edition 297 contains 31 building records, 30 detailed exteriors, a construction-site
 exterior, 25 interior views and 36 selectable room studies. The combined editable
-model is kept locally at `result/blender/LSE_campus_detailed_v296.blend`. GitHub contains
+model is kept locally at `result/blender/LSE_campus_detailed_v297.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage296` acceptance records accompany the native. Integration
+The local `stage297` acceptance records accompany the native. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
-This edition rebuilds the Clement House and Parish Hall entrances from access
-surveys. The Watkins Plaza paving uses two sizes of diagonally laid granite.
+This edition restores the sloped glass heads and single side door at Marshall
+Building, the two-tone Student Services Centre lettering at Old Building, and
+the clay sett inset beside the north Sheffield Street planter.
 The browser draws the surrounding London streets and buildings from simplified
 [OpenStreetMap data](https://www.openstreetmap.org/copyright). Building height
 uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 215 gallery images use the
+finishes and public structural elements. All 216 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
@@ -52,8 +53,8 @@ facade views; interior cameras keep their full range. Below the true horizon,
 neutral atmospheric distance blends with the district edge.
 
 Touch devices use a derived mobile overview and load the full exterior
-when a building is selected. The current overview is 15.35 MB on disk with 67.85 MB of
-decoded geometry, compared with 292.91 MB for the desktop campus. Public ground and
+when a building is selected. The current overview is 15.35 MB on disk with 67.82 MB of
+decoded geometry, compared with 292.51 MB for the desktop campus. Public ground and
 landscape primitives retain their visible surfaces; the encoder removes
 zero-area faces. At most two full exterior models and two public interiors are
 retained on mobile. A single decoder and1024px shadows keep the resource budget
