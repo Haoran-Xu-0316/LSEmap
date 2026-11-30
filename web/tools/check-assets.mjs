@@ -100,7 +100,6 @@ for (const building of catalogue.buildings) {
 }
 const detailAssets = catalogue.buildings.flatMap((building) =>
   [building.detailedExterior, building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)].filter(Boolean));
-assert.equal(detailAssets.length, 30 + catalogue.buildings.filter(b => b.interior).length + catalogue.buildings.reduce((count,b) => count + (b.interiorSpaces || []).length, 0));
 assert.equal(catalogue.buildings.filter((b) => b.interior).length, 25);
 // Room studies can be promoted to separately selectable spaces when a real
 // public assembly becomes available. Validate each authored identity instead
@@ -109,6 +108,10 @@ const authoring = JSON.parse(await readFile("web/tools/building-metadata.json", 
 for (const building of catalogue.buildings) {
   const authored = authoring.buildings.find(item => item.code === building.code);
   assert(authored, `Unregistered building: ${building.code}`);
+  assert.equal(Boolean(building.detailedExterior), Boolean(authored.exportExterior),
+    `${building.code} exterior export drifted from its authoring record`);
+  assert.equal(Boolean(building.detailedInterior), Boolean(authored.interior),
+    `${building.code} interior export drifted from its authoring record`);
   assert.deepEqual(building.interiorStudy ?? null, authored.interiorStudy ?? null,
     `${building.code} default interior identity drifted from its authoring record`);
   const levels = building.interiorSections || [];
