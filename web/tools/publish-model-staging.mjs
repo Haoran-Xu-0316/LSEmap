@@ -39,9 +39,12 @@ export async function validateNativeStaging({root=process.cwd(),version,stageRoo
  assert(marker.status==='complete-native-export'&&marker.version===String(version),'Native export is incomplete');
  assert.equal(marker.authoringSha256,hash(authoringBytes),'Authoring changed after native export');
  assert.equal(marker.exportScriptSha256,await fileHash(join(root,'web/tools/export_scene.py')),'Exporter changed after native export');
- const native=join(root,`result/blender/LSE_campus_detailed_v${version}.blend`);
+ const nativeFolder=authoring.nativeSource?.version===version ? authoring.nativeSource.folder : '';
+ assert(typeof nativeFolder==='string'&&(!nativeFolder||/^[a-zA-Z0-9_-]+$/.test(nativeFolder)),'Invalid native source folder');
+ const nativeRoot=join(root,'result/blender',nativeFolder);
+ const native=join(nativeRoot,`LSE_campus_detailed_v${version}.blend`);
  assert.equal(await fileHash(native),marker.sourceModelSha256,'Native source changed');
- const proof=await read(join(root,`result/blender/stage${version}/independent-verification.json`));
+ const proof=await read(join(nativeRoot,`stage${version}/independent-verification.json`));
  assert(['passed','passed-bounded-integration'].includes(proof.status)&&proof.freshBlenderProcess,'Missing independent native acceptance');
  const previousRooms=proof.roomMembershipsProtected, addedRooms=proof.roomMembershipsAdded??0;
  assert(proof.completeCampusSavedAndReopened&&Number.isInteger(previousRooms)&&previousRooms>=0
