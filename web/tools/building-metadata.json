@@ -1760,6 +1760,23 @@
         "scope": "Schematic construction boundary only, not the current workstage"
       },
       "latestReview": {
+        "version": 294,
+        "status": "documented-retained-masonry",
+        "scope": "依据2024年报批保留图建模Lincoln’s Inn Fields和Portugal Street两面保留的砖石立面与63处窗洞。2026年11月现场记录显示工程仍在施工。",
+        "sourceUrls": [
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/5kyl3zrltr13uag6.pdf",
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9ry97b52v0px7mpi.pdf",
+          "https://www.passivhaustrust.org.uk/news/detail/?nId=1637"
+        ],
+        "limitations": [
+          "保留部分按图纸和地图拟合。",
+          "围挡仍为示意，最新施工结构及室内尚待完整资料。"
+        ],
+        "audit": "result/blender/35l-site294/audit.json",
+        "addedObjects": 2,
+        "archivedObjects": 0
+      },
+      "toppingOutReview276": {
         "version": 276,
         "status": "construction-reference-review-only",
         "scope": "LSE于2026年10月15日发布新闻，确认Firoz Lalji Global Hub在10月13日封顶。保留现有示意地块与围挡，尚未据局部施工照片重建完整当期外观或内部。",
@@ -1779,7 +1796,7 @@
         "changedObjects": 0,
         "audit": "result/blender/35l-review276/audit.json"
       },
-      "exportExterior": false,
+      "exportExterior": true,
       "reviewHistory": [
         {
           "version": 43,
@@ -4390,6 +4407,20 @@
         "scope": "Construction interpretation anchored to existing photographed openings; dimensions estimated. No new opening locations or interior changes."
       },
       "latestReview": {
+        "version": 294,
+        "status": "surveyed-main-approach-and-glazed-door",
+        "scope": "Clare Market主入口恢复1.38米坡道和0.90米通行门洞，补齐玻璃门扇、金属框、拉手与后方可见门厅。",
+        "sourceUrls": [
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/st-clement-s"
+        ],
+        "limitations": [
+          "通行净宽来自踏勘，框料、后壁距离及饰面依照片估算。"
+        ],
+        "audit": "result/blender/stc-exterior294/audit.json",
+        "addedObjects": 14,
+        "archivedObjects": 6
+      },
+      "facadeFinishReview197": {
         "version": 197,
         "status": "photo-guided-whole-facade-finishes",
         "scope": "Neutral white walls and painted frames, red-brown stair, grey entrance base/sign and less frosted glass. Geometry, artwork, room, glass tint and transparency retained. Historical photographs guide presentation; unseen elevations are not verified.",
@@ -5667,7 +5698,17 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 293,
+  "sourceVersion": 294,
+  "lincolnForecourtReview294": {
+    "audit": "result/blender/lincoln-forecourt294/audit.json",
+    "scope": "The northwest forecourt follows the continuous grey aggregate in street photographs and joins the stone apron to the mapped existing footway.",
+    "limitations": "The grade of the existing footway is retained. The apron edges and finish are estimated from mapped paths and photographs.",
+    "sourceUrls": [
+      "https://commons.wikimedia.org/wiki/File:North_West_entrance_to_Lincoln%27s_Inn_fields,_December_2022.jpg",
+      "https://likelovelondon.com/things-to-do-in-holborn/",
+      "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf"
+    ]
+  },
   "lincolnNorthwestGateReview293": {
     "audit": "result/blender/lincoln-perimeter293/audit.json",
     "scope": "The triangular stone apron, twin-globe iron lamps and Gothic drinking fountain follow the northwest entrance photograph and listed feature descriptions.",
