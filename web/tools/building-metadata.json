@@ -2356,6 +2356,17 @@
         "scope": "Nick Kane completed-building photos guide academic-wing windows and pale concrete. Previous GIS footprint, floor heights and window centres retained; aperture proportions and grid profiles estimated. Hidden elevations, rear massing, current roof works and complete interiors remain under review. Nick Kane built photographs 02 and 03 guide north podium joinery. Original aperture and pane vertices retained; only twenty generic frame rails replaced with fifteen measured replacement rails. Obsolete rear-wing sill and trim overlaps and the overhanging mezzanine slab edge cut out of the three retained north podium apertures; retained floor height and stair aperture preserved. Glass finish estimated; photo capture date unknown, whole roof and full interior structure remain unresolved. ConcreteCentre Techrete project interview (2022) specifies 38 north upper fins, 11.5m height, 0.3m street width, 0.5m depth and 2.4m return. Span, absolute level and return thickness estimated. Central north opening, lower screen and full interiors remain unresolved. North fissure and roof setback follow completed-building photographs and architect-described three-wing topology. Local depths, new opening proportions, optical finish and roof datum are estimates; full massing and complete interior remain under review. Native original walls, slabs and materials retained as archived sources."
       },
       "latestReview": {
+        "version": 297,
+        "scope": "Fit the two sloping glazed heads at the north entrance and restore the separate 1.33 m single glass door and visible mat beside the revolving door. Use the same entrance in the Great Hall.",
+        "audit": "result/blender/mar-north-entry297/audit.json",
+        "sourceUrls": [
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/marshall-building",
+          "https://www.flickr.com/photos/lseinpictures/53100239119/"
+        ],
+        "captureDates": ["2022-03-08", "2022-07-05"],
+        "limitations": "The door height, threshold profile, sloping panel positions and optical finish follow photographic estimates."
+      },
+      "portsmouthFacadeReview291": {
         "version": 291,
         "scope": "Use the dated Portsmouth Street photographs to separate the 22 existing high glazing bays into operable vents. Add the two photographed seating plinths on the Great Hall floor.",
         "audit": "result/blender/mar-portsmouth291/audit.json",
@@ -2775,6 +2786,13 @@
         "scope": "Supplied frontal photograph confirms ordinary four-column windows and heavier upper central transoms. Eight ordinary windows corrected on retained estimated openings; lower five-row divisions retained where the photograph is obscured. All original meshes preserved, other blue frame parts unchanged. Roof massing, unseen elevations and full interiors still require review. Five main frontage relief panels interpreted from the supplied frontal photograph and Jeremy Haslam architectural sculpture study photos C-H, publication 2010-01, image capture dates unknown. Photo C establishes frontage order G,E,F,D,H. Contours and shallow depth are authored estimates, not scans; sixth side panel remains unillustrated and unresolved. Original architecture and finishes preserved; no source photo textures exported. User entrance photograph received 1 October 2026 guides reduced stone projections and door finish; capture date unknown. Stone depth and glazing optical values estimated, not surveyed or calibrated. Closed stone backing fills the formerly concealed support gaps; entry plaques and lettering moved with their support. Original objects and all other buildings preserved; no photo textures or speculative interior layout exported. Final Sale mesh anatomy remains coarse and unresolved. User entrance photograph received 2 October 2026 guides a photographic strand-density estimate. Two owned mesh copies widen existing figure ribbons and product strands without adding faces; poses, materials, open mesh and all original objects retained. This is not an artwork scan or measured weave specification. Figure silhouettes guided by artist front photograph and supplied entrance photograph; strand cross sections approximated by double-sided ribbons. Anatomy, cloth, lattice spacing and unseen artwork depth remain estimates. Project logo SVG contours used for three closed extruded letters on retained supports, with original emblem padding. Plaque dimensions and locations remain photo estimates; facade geometry and interiors unchanged. October 2026 user-supplied entrance photograph guides finish only; capture date unknown. Existing vertices, joints and openings retained. Analytic curve normals remove faceted shading without extra triangles; exact stone weathering, artwork, roof and full interiors remain unresolved. July 2024 HawkinsBrown proposed south elevation 080251 P2 guides frontage order and labelled AOD levels. GIS horizontal registration, window edges, roof depths and mouldings estimated; proposal is not an as-built or 2026 condition survey. Original entry and lattice meshes relocated in owned copies. Other elevations and full interior levels remain under review. July 2024 roof plan 080160 P3 and AA/BB/DD sections guide roof topology, labelled level datums, skylight type and plant enclosure layout. Roof outlines, registration, unlabelled springs, plant dimensions and optics estimated. This is a planning-based interpretation, not an as-built plant survey. Historic side elevations and full interiors remain under review. Four external and four foyer steps meet at a lowered threshold with coordinated glass, frame, true opening and handrails. Native street0.05m, threshold0.69m and GF1.245m anchor the model; dimensions are estimates. Continuous side approach and platform lift remain unresolved. Eight near Houghton boxes follow the undated supplied street photograph, using retained native window axes and sills. Box dimensions, sparse planting silhouettes and seasonal condition are estimates. Added in three shared meshes with existing finishes; entrance, glazing, attic, courtyard and all original architecture remain unchanged. Four closed metal notice cabinets retain recessed inserts, thin clear covers and actual wall fixings. One photographed white camera housing follows the retained quoin plane. Only legible Welcome to LSE text is transcribed; other insert fields are non-semantic colour estimates. Source photograph date, exact stations and fine sections are unverified estimates. Original walls, windows and rooms remain unchanged."
       },
       "latestReview": {
+        "version": 297,
+        "scope": "Match the two lines of Student Services Centre entrance lettering to the photographed width and finishes, mount them against the original blue panel and restore the satin-metal head flashing.",
+        "sourceUrls": ["https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london"],
+        "audit": "result/blender/old-ssc-front297/audit.json",
+        "limitations": "Photo dates are unknown. Lettering size, finish and trim depth follow photographic proportions."
+      },
+      "clareMarketFinishReview295": {
         "version": 295,
         "status": "photo-registered-clare-market-finishes",
         "scope": "闭合Clare Market六道石柱的114条透空灰缝，补灰白块石层次、九组中性透明窗及入口右侧LSE铭牌。",
@@ -5765,7 +5783,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 296,
+  "sourceVersion": 297,
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
