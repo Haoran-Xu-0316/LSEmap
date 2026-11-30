@@ -436,9 +436,22 @@
     "label": "Marshall Building北立面"
   },
   {
-    "code": "MAR",
     "name": "mar-entrance",
-    "label": "斜向入口、露台玻璃与前场灯柱"
+    "code": "MAR",
+    "label": "Lincoln’s Inn Fields斜窗顶与两种入口门",
+    "view": {
+      "position": [
+        -26.072657,
+        3.4,
+        -71.110379
+      ],
+      "target": [
+        -17.592716,
+        3.31,
+        -63.309386
+      ],
+      "fov": 33.24
+    }
   },
   {
     "code": "MAR",
@@ -771,6 +784,16 @@
         20
       ],
       "fov": 50
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "sheffield-clay-setts",
+    "label": "Sheffield Street树池旁红砖铺面",
+    "view": {
+      "position": [-49.05, 10.75, -18.27],
+      "target": [-46.40, 0.25, -10.92],
+      "fov": 46
     }
   },
   {
