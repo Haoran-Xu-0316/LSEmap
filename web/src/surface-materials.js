@@ -2,7 +2,7 @@ import * as THREE from "three";
 import {deviceBudget} from "./device-budget.js";
 import { GROUND_FINISHES } from "./ground-textures.js";
 import { applyFoliageDetail } from "./foliage-materials.js";
-import { OUTDOOR_ATMOSPHERE } from "./outdoor-environment.js";
+import { OUTDOOR_ATMOSPHERE, DISTANT_GROUND_GLSL } from "./outdoor-environment.js";
 import { prepareWireGrid } from "./wire-grid-materials.js";
 
 // Recreate source-node surface parameters without distributing reference photographs.
@@ -215,7 +215,7 @@ export function applySurfaceDetail(material, groundTextures = null) {
     // Measured channel mean keeps wear variation centred on the authored dry finish.
     uniforms.groundRoughnessMean = {value:groundAsset.roughnessMean ?? .5};
   }
-  material.customProgramCacheKey = () => `lse-surface-finish15-${groundAsset ? "captured" : "procedural"}-${edgeCourse ? "edge-course" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : brick ? "brick" : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.customProgramCacheKey = () => `lse-surface-finish16-${groundAsset ? "captured" : "procedural"}-${edgeCourse ? "edge-course" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : brick ? "brick" : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = `varying vec3 vSurfacePosition;\nvarying vec2 vSurfaceUv;\n` + shader.vertexShader;
@@ -310,21 +310,21 @@ export function applySurfaceDetail(material, groundTextures = null) {
     `;
     if (pavingGrid || kind === 'stone' || asphalt) {
       shader.uniforms.surfaceHorizon = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.horizon) };
-      shader.uniforms.surfaceLowerSky = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.lowerSky) };
-      shader.fragmentShader = 'uniform vec3 surfaceHorizon, surfaceLowerSky;\n' + shader.fragmentShader;
-      shader.fragmentShader = shader.fragmentShader.replace('#include <dithering_fragment>', `
-        // Feather only the outermost 55m of the existing district excerpt.
+      shader.uniforms.surfaceGround = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.ground) };
+      shader.fragmentShader = `uniform vec3 surfaceHorizon, surfaceGround;\n${DISTANT_GROUND_GLSL}\n` + shader.fragmentShader;
+      shader.fragmentShader = shader.fragmentShader.replace('#include <colorspace_fragment>', `
+        // Blend the outer district after tone mapping and before output
+        // encoding, in the same space as the unlit background.
         // Keep the mapped campus, park, thresholds and raised furniture intact.
-        // Native SITE216 base top is -.05m; flat peripheral roads are +.024m.
         if (vSurfacePosition.y < .03) {
           float mapMargin = min(min(vSurfacePosition.x + 375.0, 350.0 - vSurfacePosition.x),
                                 min(vSurfacePosition.z + 415.0, 375.0 - vSurfacePosition.z));
-          float edgeHaze = 1.0 - smoothstep(0.0, 55.0, mapMargin);
+          float edgeHaze = 1.0 - smoothstep(12.0, 135.0, mapMargin);
           vec3 viewRay = normalize(vSurfacePosition - cameraPosition);
-          vec3 surround = mix(surfaceHorizon, surfaceLowerSky, smoothstep(0.0, .24, -viewRay.y));
+          vec3 surround = distantGround(viewRay.y, surfaceHorizon, surfaceGround);
           gl_FragColor.rgb = mix(gl_FragColor.rgb, surround, edgeHaze);
         }
-        #include <dithering_fragment>
+        #include <colorspace_fragment>
       `);
     }
     shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
