@@ -60,6 +60,7 @@ assert.equal(createHash('sha256').update(mobileCompressed).digest('hex'),mobile.
 assert(gunzipSync(mobileCompressed).equals(mobileOriginal),'Mobile transport changed model bytes');
 assert(mobileCompressed.length<mobileOriginal.length);
 const release = JSON.parse(await readFile(join(output, 'release.json'), 'utf8'));
+assert.equal(transport.sourceModelSha256, release.sourceModelSha256);
 assert(!release.assets['/models/campus.glb']);
 const declaredFiles = new Set([
   '/release.json', '/.assetsignore', '/models/campus.glb', ...Object.keys(release.assets),
