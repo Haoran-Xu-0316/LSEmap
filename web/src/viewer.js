@@ -11,10 +11,12 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { createRenderPipeline, stablePixelRatio } from "./rendering-quality.js";
 import { applyInteriorLighting, disposeInteriorLighting } from "./interior-lighting.js";
 
-import { loadOutdoorEnvironment, DAYLIGHT_DIRECTION } from "./outdoor-environment.js";
+import { loadOutdoorEnvironment, installOutdoorBackdrop, DAYLIGHT_DIRECTION } from "./outdoor-environment.js";
+import {loadDistrictContext} from "./district-context.js";
 import { createGroundTextureState, loadGroundTextures, disposeGroundTextures } from "./ground-textures.js";
 import { ModelCache } from "./model-cache.js";
 import { loadModelInStages, downloadVerifiedModel, downloadCampusModel, startCampusDownload } from "./model-loading.js";
+import {parseSegmentedCampus} from "./segmented-campus.js";
 import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDetail, refineMaterialFinish, prepareMeshShadows, prepareGlazingSides, isGlazingMaterial } from "./surface-materials.js";
 
 const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
@@ -194,6 +196,7 @@ export class CampusViewer {
     this.controls.maxPolarAngle = Math.PI;
     this.controls.screenSpacePanning = true;
     this.controls.target.set(10, 0, -10);
+    this.skySurround = installOutdoorBackdrop(this);
     this.controls.addEventListener("change", () => {
       // Inertia and keyboard/tween motion also reserve the navigation frame.
       this.lastNavigationAt = performance.now();
@@ -353,11 +356,25 @@ export class CampusViewer {
     const transfer = startupDownload ?? startCampusDownload({
       mobile:this.budget.mobile, sourceModelSha256, startupModel, onProgress, signal,
     });
-    const gltf = await loadModelInStages(
-      () => transfer.promise,
-      ({url, bytes}) => this.loader.parseAsync(bytes, THREE.LoaderUtils.extractUrlBase(url)),
-      {signal, idleTimeout:Infinity, cancelDownload:transfer.cancel, discardModel:model => disposeModel(model.scene)},
-    );
+    const parsed = transfer.segments?.then(segments => segments
+      ? parseSegmentedCampus(segments, new GLTFLoader().setDRACOLoader(this.draco))
+      : null).catch(() => null);
+    let decodeOwnsModel = false, gltf;
+    try {
+      gltf = await loadModelInStages(
+        () => transfer.promise,
+        async ({url, bytes}) => {
+          decodeOwnsModel = true;
+          return await parsed ?? this.loader.parseAsync(bytes, THREE.LoaderUtils.extractUrlBase(url));
+        },
+        {signal, idleTimeout:Infinity, cancelDownload:transfer.cancel, discardModel:model => disposeModel(model.scene)},
+      );
+    } catch (error) {
+      // The parser can finish while the full model's hash is still being
+      // checked. Never attach that result after an aborted or failed transfer.
+      if (!decodeOwnsModel) void parsed?.then(model => { if (model) disposeModel(model.scene); });
+      throw error;
+    }
     this.canvas.dataset.resourceProfile=this.budget.mobile?'mobile':'desktop';
     this.campus = gltf.scene;
     this.scene.add(this.campus);
@@ -422,7 +439,8 @@ export class CampusViewer {
     this.home(false);
     this.needsRender = true;
     this.canvas.dataset.ready = "true";
-    this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this)]);
+    this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this),
+      loadDistrictContext(this)]);
   }
 
   // Exterior geometry belongs to the campus, not to a temporary selection.
@@ -988,6 +1006,7 @@ export class CampusViewer {
   toggleContext(visible) {
     this.contextVisible = visible;
     const interior = this.mode === "interior";
+    if (this.districtContext) this.districtContext.visible = visible && !interior;
     // Keep the street visible through the Great Hall glazing using the campus
     // already in memory. Independent classroom models keep their own context.
     const street = interior && this.activeInterior?.spaceId === null
