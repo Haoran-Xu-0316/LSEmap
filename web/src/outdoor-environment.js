@@ -4,7 +4,14 @@ import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 
 export const SKY_BACKDROP_URL = '/environment/daylight-sky-2k.webp';
 export const SKY_URL = '/environment/daylight-1k.hdr';
-export const OUTDOOR_ATMOSPHERE = Object.freeze({ horizon: 0xdce5e9, lowerSky: 0xc9c7bd });
+export const OUTDOOR_ATMOSPHERE = Object.freeze({
+  horizon: 0xf1f7f7, ground: 0xede9df, zenith: 0x9bc7e7,
+});
+export const DISTANT_GROUND_GLSL = `
+  vec3 distantGround(float elevation, vec3 horizon, vec3 ground) {
+    return mix(horizon, ground, smoothstep(0.0, .52, -elevation));
+  }
+`;
 // Orient the photographed daylight toward the campus key light. This is a
 // presentation sky; its capture location is not campus survey evidence.
 // The source sun is at48 degrees elevation. Match its azimuth to the
@@ -22,7 +29,7 @@ export function outdoorSkyVisible(mode, verticalDirection, wasVisible = false, i
 }
 
 // A sharp LDR background and the filtered HDR reflections have separate roles.
-// Failure here keeps the existing HDR sky; it never discards usable lighting.
+// The built-in sky gradient remains available if the optional image fails.
 async function loadSkyBackdrop(viewer) {
   let bitmap;
   try {
@@ -42,12 +49,19 @@ async function loadSkyBackdrop(viewer) {
   } catch { bitmap?.close(); return null; }
 }
 
-// Ground-coloured atmospheric distance replaces the panorama's mirrored underside.
-// Preserve the real upper sky and its single sun; reflections still use the HDR.
-export function createSkySurround(texture) {
+/** Match the outer ground fade in linear display colour. Use the panorama near street level. */
+export function createSkySurround(texture = null) {
   const material = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthTest: false, depthWrite: false, toneMapped: false,
-    uniforms: { sky: { value: texture }, horizon: { value: new THREE.Color(OUTDOOR_ATMOSPHERE.horizon) }, lowerSky: { value: new THREE.Color(OUTDOOR_ATMOSPHERE.lowerSky) }, rotation: { value: new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationFromEuler(SKY_ROTATION)).transpose() } },
+    uniforms: {
+      sky: { value: texture },
+      photoStrength: { value: texture ? 1 : 0 },
+      aerialView: { value: 0 },
+      horizon: { value: new THREE.Color(OUTDOOR_ATMOSPHERE.horizon) },
+      ground: { value: new THREE.Color(OUTDOOR_ATMOSPHERE.ground) },
+      zenith: { value: new THREE.Color(OUTDOOR_ATMOSPHERE.zenith) },
+      rotation: { value: new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationFromEuler(SKY_ROTATION)).transpose() },
+    },
     vertexShader: `
       varying vec3 direction;
       void main() {
@@ -57,17 +71,25 @@ export function createSkySurround(texture) {
       }
     `,
     fragmentShader: `
-      uniform sampler2D sky; uniform mat3 rotation; uniform vec3 horizon, lowerSky; varying vec3 direction;
+      uniform sampler2D sky;
+      uniform mat3 rotation;
+      uniform float photoStrength, aerialView;
+      uniform vec3 horizon, ground, zenith;
+      varying vec3 direction;
+      ${DISTANT_GROUND_GLSL}
       void main() {
-        vec3 ray = normalize(rotation * direction);
-        vec2 uv = vec2(atan(ray.z, ray.x) / 6.28318530718 + .5,
-                       asin(clamp(ray.y, -1.0, 1.0)) / 3.14159265359 + .5);
-        vec3 photograph = texture2D(sky, uv).rgb;
-        vec3 atmosphere = mix(horizon, lowerSky, smoothstep(0.0, .24, -ray.y));
-        // The finite district ends below the true horizon in aerial views.
-        // Continue a neutral distant ground there, not a blue void.
-        float realSky = smoothstep(.0, .12, ray.y);
-        gl_FragColor = vec4(mix(atmosphere, photograph, realSky), 1.0);
+        vec3 ray = normalize(direction);
+        vec3 colour = mix(distantGround(ray.y, horizon, ground),
+                          zenith, smoothstep(.02, .66, ray.y));
+        float weight = photoStrength * smoothstep(.075 + aerialView * .16,
+                                                    .24 + aerialView * .29, ray.y);
+        if (weight > 0.001) {
+          vec3 panoramaRay = rotation * ray;
+          vec2 uv = vec2(atan(panoramaRay.z, panoramaRay.x) / 6.28318530718 + .5,
+                         asin(clamp(panoramaRay.y, -1.0, 1.0)) / 3.14159265359 + .5);
+          colour = mix(colour, texture2D(sky, uv).rgb, weight);
+        }
+        gl_FragColor = vec4(colour, 1.0);
         #include <colorspace_fragment>
       }
     `,
@@ -77,6 +99,26 @@ export function createSkySurround(texture) {
   mesh.frustumCulled = false; mesh.renderOrder = -10000;
   mesh.matrixAutoUpdate = false;
   return mesh;
+}
+
+/** Provide the outdoor background on the first scene frame, even if optional images fail. */
+export function installOutdoorBackdrop(viewer) {
+  const sky = createSkySurround();
+  const campusCentre = new THREE.Vector3();
+  viewer.scene.add(sky);
+  viewer.scene.background = MAP_BACKGROUND;
+  viewer.scene.onBeforeRender = () => {
+    const isolated = Boolean(viewer.activeCode) && viewer.mode === 'campus' && !viewer.contextVisible;
+    sky.visible = outdoorSkyVisible(viewer.mode, 0, false, isolated);
+    if (!sky.visible) return;
+    const centre = viewer.campusBounds?.getCenter(campusCentre) ?? viewer.controls.target;
+    const distance = viewer.camera.position.distanceTo(centre);
+    const aerialView = THREE.MathUtils.smoothstep(distance, 165, 405);
+    sky.material.uniforms.aerialView.value = aerialView;
+    sky.material.uniforms.photoStrength.value = viewer.skyBackdrop
+      ? THREE.MathUtils.lerp(.84, .20, aerialView) : 0;
+  };
+  return sky;
 }
 
 /** Upgrade the lightweight startup lighting after the model becomes usable. */
@@ -116,27 +158,7 @@ export async function loadOutdoorEnvironment(viewer) {
     viewer.scene.environment = target.texture;
     viewer.scene.environmentRotation.copy(SKY_ROTATION);
     viewer.scene.environmentIntensity = 0.25;
-    const skySurround = backdrop ? createSkySurround(backdrop) : null;
-    if (skySurround) viewer.scene.add(skySurround);
-    const haze = new THREE.Fog(0xc4d4e0, 1400, 3000);
-    // Reuse one static panorama and one PMREM. Orbiting changes only which
-    // existing background is selected; it never recaptures the environment.
-    viewer.scene.onBeforeRender = () => {
-      if (viewer.disposed) return;
-      const isolatedElevation = Boolean(viewer.activeCode) && viewer.mode === 'campus' && !viewer.contextVisible;
-      const skyVisible = outdoorSkyVisible(viewer.mode, 0, false, isolatedElevation);
-      if (skySurround) skySurround.visible = skyVisible;
-      // Haze starts behind the fitted campus, never across a selected facade.
-      const orbitDistance = viewer.camera.position.distanceTo(viewer.controls.target);
-      haze.near = orbitDistance + 450;
-      haze.far = orbitDistance + 2000;
-      viewer.scene.fog = skyVisible ? haze : null;
-      const background = skyVisible ? (backdrop ?? texture) : MAP_BACKGROUND;
-      if (viewer.scene.background !== background) viewer.scene.background = background;
-    };
-    viewer.scene.backgroundRotation.copy(SKY_ROTATION);
-    viewer.scene.backgroundIntensity = 1.0;
-    viewer.scene.backgroundBlurriness = 0;
+    viewer.skySurround.material.uniforms.sky.value = backdrop;
     viewer.scene.traverse(object => {
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
         if (material?.envMap === previous?.texture) {
