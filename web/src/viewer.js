@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import {fetchStartupJson} from "./startup-metadata.js";
 import {deviceBudget} from "./device-budget.js";
 import {combineAbortSignals} from "./abort-utils.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -15,7 +14,7 @@ import { applyInteriorLighting, disposeInteriorLighting } from "./interior-light
 import { loadOutdoorEnvironment, DAYLIGHT_DIRECTION } from "./outdoor-environment.js";
 import { createGroundTextureState, loadGroundTextures, disposeGroundTextures } from "./ground-textures.js";
 import { ModelCache } from "./model-cache.js";
-import { loadModelInStages, downloadVerifiedModel, downloadCampusModel } from "./model-loading.js";
+import { loadModelInStages, downloadVerifiedModel, downloadCampusModel, startCampusDownload } from "./model-loading.js";
 import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDetail, refineMaterialFinish, prepareMeshShadows, prepareGlazingSides, isGlazingMaterial } from "./surface-materials.js";
 
 const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
@@ -25,6 +24,7 @@ const PUBLIC_INTERIOR_CONTEXT = {
 };
 const NEARBY_EXTERIOR_LIMIT = 4;
 const EXTERIOR_DETAIL_SCALE_METRES = 0.06;
+const STREET_CAMERA_CLEARANCE_METRES = 0.25;
 
 // Static outdoor radiance for glazing: a pale sky, a neutral horizon and stone
 // ground. Generate once; no downloaded panorama or per-frame reflection capture.
@@ -113,7 +113,7 @@ export class CampusViewer {
     this.canvas.tabIndex = 0;
     this.canvas.setAttribute(
       "aria-label",
-      "校园3D模型。拖动平移，右键或Shift拖动旋转，滚轮指向缩放。方向键平移，加减键缩放，Home返回总览。",
+      "校园3D模型。拖动旋转，右键或Shift拖动平移，滚轮指向缩放。手机单指旋转，双指拖动平移、捏合缩放。方向键平移，加减键缩放，Home返回总览。",
     );
     this.container.append(this.canvas);
     this.scene = new THREE.Scene();
@@ -160,6 +160,21 @@ export class CampusViewer {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     useTimeBasedDamping(this.controls);
+    const updateControls = this.controls.update;
+    this.controls.update = (deltaTime) => {
+      const outside = this.mode !== "interior";
+      if (outside) this.camera.position.y = Math.max(STREET_CAMERA_CLEARANCE_METRES, this.camera.position.y);
+      const changed = updateControls(deltaTime);
+      const lift = STREET_CAMERA_CLEARANCE_METRES - this.camera.position.y;
+      if (outside && lift > 1e-8) {
+        // Translate the whole pose so the ground stops descent without
+        // steering the view or discarding sideways and angular momentum.
+        this.camera.position.y = STREET_CAMERA_CLEARANCE_METRES;
+        this.controls.target.y += lift;
+        this.camera.updateMatrixWorld();
+      }
+      return changed;
+    };
     this.controls.minDistance = 0.25;
     this.controls.maxDistance = 2400;
     this.controls.zoomToCursor = true;
@@ -333,22 +348,16 @@ export class CampusViewer {
     ).finally(cancellation.dispose);
   }
 
-  async load(onProgress, {sourceModelSha256, startupModel} = {}) {
-    let startup={url:"/models/campus.glb"};
-    if (this.budget.mobile) {
-      startup=await (startupModel ?? fetchStartupJson('/models/mobile-campus.json',{signal:this.loadController.signal}));
-      if(!/^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb$/.test(startup.url)||
-         !/^[a-f0-9]{64}$/.test(startup.sha256)||startup.decodedBytes>96*1024*1024)
-        throw Error('Invalid mobile campus');
-      const source=sourceModelSha256 ?? (await fetchStartupJson('/models/catalogue.json',{signal:this.loadController.signal})).sourceModelSha256;
-      if(startup.sourceModelSha256!==source)throw Error('Mobile campus revision differs');
-      if(startup.transport && (startup.transport.encoding!=='gzip'||startup.transport.url!==startup.url+'.gz'))
-        throw Error('Invalid mobile transport');
-    }
-    const compressed = startup.transport && typeof DecompressionStream === 'function';
-    const gltf = await this.loadAsset(compressed ? startup.transport.url : startup.url, onProgress, undefined, {
-      sha256:startup.sha256, expectedBytes:startup.bytes, fallbackUrl:compressed ? startup.url : undefined,
+  async load(onProgress, {sourceModelSha256, startupModel, startupDownload} = {}) {
+    const signal = this.loadController.signal;
+    const transfer = startupDownload ?? startCampusDownload({
+      mobile:this.budget.mobile, sourceModelSha256, startupModel, onProgress, signal,
     });
+    const gltf = await loadModelInStages(
+      () => transfer.promise,
+      ({url, bytes}) => this.loader.parseAsync(bytes, THREE.LoaderUtils.extractUrlBase(url)),
+      {signal, idleTimeout:Infinity, cancelDownload:transfer.cancel, discardModel:model => disposeModel(model.scene)},
+    );
     this.canvas.dataset.resourceProfile=this.budget.mobile?'mobile':'desktop';
     this.campus = gltf.scene;
     this.scene.add(this.campus);
@@ -1102,12 +1111,12 @@ export class CampusViewer {
   }
 
   configureNavigation() {
-    // One gesture vocabulary in the campus, building and room views. No mode
-    // switch can leave the next view unexpectedly orbiting instead of panning.
-    this.controls.mouseButtons.LEFT = THREE.MOUSE.PAN;
-    this.controls.mouseButtons.RIGHT = THREE.MOUSE.ROTATE;
-    this.controls.touches.ONE = THREE.TOUCH.PAN;
-    this.controls.touches.TWO = THREE.TOUCH.DOLLY_ROTATE;
+    // The primary drag turns the model in every view. Shift or a second
+    // finger makes translation available without a mode switch.
+    this.controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+    this.controls.mouseButtons.RIGHT = THREE.MOUSE.PAN;
+    this.controls.touches.ONE = THREE.TOUCH.ROTATE;
+    this.controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
     this.canvas.style.cursor = 'grab';
   }
 
@@ -1115,10 +1124,13 @@ export class CampusViewer {
     const root = this.activeDetail?.group ??
       (this.activeInterior ? this.interiors.get(this.activeInterior.key) :
         this.exteriors.get(this.activeCode) ?? this.groups.get(this.activeCode));
-    const roots = this.activeCode ? [root] : [...this.groups.values(), ...this.exteriors.values()];
-    if (this.mode !== "interior" && this.activeCode) {
-      if (this.contextVisible) roots.push(this.groups.get("SITE"), this.groups.get("LANDSCAPE"));
-      else if (this.localContext?.root.visible) roots.push(this.localContext.activeGroup);
+    const campusVisible = this.mode !== "interior" && (!this.activeCode || this.contextVisible);
+    // The selected building stays open while visible neighbors can serve as
+    // zoom and focus anchors in the surrounding streets.
+    const roots = campusVisible ? [...this.groups.values(), ...this.exteriors.values()] : [];
+    if (root && !roots.includes(root)) roots.push(root);
+    if (!campusVisible && this.mode !== "interior" && this.localContext?.root.visible) {
+      roots.push(this.localContext.activeGroup);
     }
     const rect = this.canvas.getBoundingClientRect();
     this.pointer.set((event.clientX - rect.left) / rect.width * 2 - 1,
@@ -1270,6 +1282,9 @@ export class CampusViewer {
       if (event.key === "ArrowRight") delta.addScaledVector(horizontal, scale);
       if (event.key === "ArrowUp") delta.addScaledVector(vertical, scale);
       if (event.key === "ArrowDown") delta.addScaledVector(vertical, -scale);
+      if (this.mode !== "interior") {
+        delta.y = Math.max(delta.y, STREET_CAMERA_CLEARANCE_METRES - this.camera.position.y);
+      }
       this.camera.position.add(delta);
       this.controls.target.add(delta);
       this.needsRender = true;
@@ -1343,13 +1358,6 @@ export class CampusViewer {
     this.controlTarget.copy(this.controls.target);
     this.controlRotation.copy(this.camera.quaternion);
     this.controls.update();
-    // Exterior orbits may look up at facades, but must not pass under the
-    // district's ground and expose its black underside against the sky.
-    if (this.mode !== 'interior' && this.camera.position.y < 0.25) {
-      this.camera.position.y = 0.25;
-      stopControlInertia(this.controls);
-      this.needsRender = true;
-    }
     const distance = Math.max(0.15, this.camera.position.distanceTo(this.controls.target));
     const angularMovement = this.controlRotation.angleTo(this.camera.quaternion);
     const linearMovement = this.controlPosition.distanceTo(this.camera.position) +
