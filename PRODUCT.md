@@ -24,9 +24,11 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 297 is the current verified native model and browser export. It covers 31 catalogue
+Edition 298 is the current verified native model and browser export. It covers 31 catalogue
 records, 30 detailed exteriors, one construction-site exterior, 25 interior views
-and 36 independent room studies. The Old Building Clare Market entrance has
+and 36 independent room studies. Sardinia House has new timber double doors,
+the sloped approach with 18 pavement lights, five visible treads and its projecting sign.
+The Old Building Clare Market entrance has
 photo-guided Student Services lettering and door flashing. Marshall's north
 entrance has two sloping glazed heads with a view into the Great Hall.
 Sheffield Street has a red brick paving patch beside the north tree planter.
@@ -50,7 +52,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 216 website gallery views use the production CampusViewer and exported GLBs.
+All 217 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
@@ -123,7 +125,7 @@ layouts require a distinct presentation and an explicit user decision.
 
 61A is confirmed LSE property; the model boundary and adjoining geometry remain uncalibrated. 35L is a construction-site representation,
 not a completed future design. LCH, POR, 50L, 51L and SHF have no published
-interior model in edition 297. Existing room samples represent historical or partial
+interior model in edition 298. Existing room samples represent historical or partial
 observations. Unseen elevations, dimensions and some roof geometry remain estimated.
 PEA includes an 846-seat auditorium study. Backstage and foyer coverage remain open.
 The 49L/50L envelope follows the 2022 architectural block
