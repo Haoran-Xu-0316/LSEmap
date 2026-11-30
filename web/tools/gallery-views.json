@@ -649,6 +649,24 @@
     "label": "公共走廊与楼梯"
   },
   {
+    "code": "35L",
+    "name": "35l-retained-exterior",
+    "label": "Lincoln’s Inn Fields一侧保留立面",
+    "view": {
+      "position": [
+        57.21,
+        17.4,
+        -131.7558
+      ],
+      "target": [
+        75.0605,
+        9.1,
+        -103.1313
+      ],
+      "fov": 52
+    }
+  },
+  {
     "code": "STC",
     "name": "stc-exterior",
     "label": "St Clement’s窗列与转角平台"
