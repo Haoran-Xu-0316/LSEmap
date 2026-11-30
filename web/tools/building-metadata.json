@@ -691,25 +691,12 @@
         "scope": "Front roof silhouette guided by dated 2018 and November 2023 photographs. Attic proportions, heights and chimney positions estimated; rear roof plan, recent plant installation and complete interior remain unverified. Dated April 2018 and November 2023 built photographs guide the cross-storey window band. Heights, proportions and balcony construction estimated; figure relief, ornamental surrounds, rear elevations and full interiors remain incomplete. Seven tall windows now have four glass columns from paired two-column leaves, guided by2018and2023photographs. Existing horizontal rails,opaque spandrels,glass geometry and optical properties,stone,roof and rooms remain unchanged. Stiles use rigid local frames at GIS facet joins; bar widths,retained window dimensions,upper small sashes and unseen elevations remain estimates or unresolved. The seven upper small sashes now have four glass columns guided by2018and2023photographs. Meeting stiles are thicker than the fine subdivisions; the stile at the GIS curve join is registered back to the actual retained glass. All original glass, horizontal rails, stone, roofs and independent rooms remain protected. Fine sections, geographic registration and unseen elevations remain estimates or unresolved."
       },
       "latestReview": {
-        "version": 241,
-        "scope": "Conform the existing school-name inscription to its convex stone frieze, preserving wording, original font contours, size, height and material. Stone, glass, rooms and other buildings remain unchanged.",
-        "evidence": [
-          {
-            "url": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf",
-            "page": 18,
-            "local": "data/documents/property_handbook.pdf",
-            "sha256": "03c7aff179a689de8a389881b6414a0ab1fef7f5f897385ba6bb73413b7bb746",
-            "supports": "School-name inscription follows curved entablature above paired columns",
-            "pdfCreated": "2025-10-08",
-            "photographCaptureDate": "unknown"
-          }
-        ],
-        "limitations": [
-          "Existing font contour, inscription extent and stroke depth remain authored estimates.",
-          "No current2026 survey or exact engraving reconstruction.",
-          "Unseen elevations and complete building interiors remain incomplete."
-        ],
-        "audit": "result/blender/clm-inscription241/audit.json"
+        "version": 296,
+        "scope": "Rebuild the Aldwych entrance with the recorded 1.53 m timber opening and 1.45 m automatic glazed inner opening. Continue the street landing and ramp into the visible vestibule. Preserve the stone doorhead and other doors.",
+        "source": "https://www.accessable.co.uk/london-school-of-economics/access-guides/clement-house",
+        "photographDate": "2022-07-05",
+        "limitations": "Evidence covers the photographed vestibule only. Ramp depths, colour and finish are photographic estimates.",
+        "audit": "result/blender/clm-aldwych-entrance296/audit.json"
       },
       "interiorView": {
         "position": [
@@ -726,6 +713,27 @@
       },
       "exportExterior": true,
       "reviewHistory": [
+        {
+          "version": 241,
+          "scope": "Conform the existing school-name inscription to its convex stone frieze, preserving wording, original font contours, size, height and material. Stone, glass, rooms and other buildings remain unchanged.",
+          "evidence": [
+            {
+              "url": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf",
+              "page": 18,
+              "local": "data/documents/property_handbook.pdf",
+              "sha256": "03c7aff179a689de8a389881b6414a0ab1fef7f5f897385ba6bb73413b7bb746",
+              "supports": "School-name inscription follows curved entablature above paired columns",
+              "pdfCreated": "2025-10-08",
+              "photographCaptureDate": "unknown"
+            }
+          ],
+          "limitations": [
+            "Existing font contour, inscription extent and stroke depth remain authored estimates.",
+            "No current2026 survey or exact engraving reconstruction.",
+            "Unseen elevations and complete building interiors remain incomplete."
+          ],
+          "audit": "result/blender/clm-inscription241/audit.json"
+        },
         {
           "version": 114,
           "status": "reviewed-no-change",
@@ -3298,11 +3306,12 @@
         "scope": "Photo-supported exterior correction; exact colours and unlabelled dimensions estimated. Original geometry, unverified roof forms and historical interior samples retained; not a 2026 measured survey."
       },
       "latestReview": {
-        "version": 180,
-        "scope": "Photographed street panes receive outward closed-box winding and independent dielectric finish. Coordinates, corner UV, inherited opaque finish and unpictured side/rear panes retained; no unsupported full interior exposed.",
-        "photographDate": "unknown",
-        "opticalValues": "estimated, not measured",
-        "source": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Cap-Dev/2015-Parish-Hall.pdf"
+        "version": 296,
+        "scope": "Restore the olive timber leaf, 0.76 m single-glazed entrance, continuous stone band and sloped threshold. Keep the existing piers, upper windows and roof.",
+        "source": "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/parish-hall",
+        "photographDate": "2018-05-29 (survey gallery)",
+        "limitations": "The 12 mm threshold, inner steps and surrounding dimensions are estimated from the survey and photographs. Current operation and the full interior are unverified.",
+        "audit": "result/blender/parish-entrance296/audit.json"
       },
       "interiorView": {
         "position": [
@@ -3319,6 +3328,13 @@
       },
       "exportExterior": true,
       "reviewHistory": [
+        {
+          "version": 180,
+          "scope": "Photographed street panes receive outward closed-box winding and independent dielectric finish. Coordinates, corner UV, inherited opaque finish and unpictured side/rear panes retained; no unsupported full interior exposed.",
+          "photographDate": "unknown",
+          "opticalValues": "estimated, not measured",
+          "source": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Cap-Dev/2015-Parish-Hall.pdf"
+        },
         {
           "version": 120,
           "status": "exterior-material-and-joint-correction",
@@ -5749,7 +5765,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 295,
+  "sourceVersion": 296,
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
