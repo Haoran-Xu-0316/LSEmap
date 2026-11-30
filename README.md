@@ -8,16 +8,23 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 295 contains 31 building records, 30 detailed exteriors, a construction-site
+Edition 296 contains 31 building records, 30 detailed exteriors, a construction-site
 exterior, 25 interior views and 36 selectable room studies. The combined editable
-model is kept locally at `result/blender/LSE_campus_detailed_v295.blend`. GitHub contains
+model is kept locally at `result/blender/LSE_campus_detailed_v296.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage295` acceptance records are retained with the native. Integration
+The local `stage296` acceptance records accompany the native. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
+This edition rebuilds the Clement House and Parish Hall entrances from access
+surveys. The Watkins Plaza paving uses two sizes of diagonally laid granite.
+The browser draws the surrounding London streets and buildings from simplified
+[OpenStreetMap data](https://www.openstreetmap.org/copyright). Building height
+uses mapped heights or storey counts where supplied and estimates elsewhere.
+The district loads after the campus and fades into the daylight horizon.
+
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 214 gallery images use the
+finishes and public structural elements. All 215 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
@@ -32,8 +39,9 @@ Room entry and detail presentation reuse the same prepared scene when their asse
 URL matches. Switching rooms aborts obsolete entry/detail transfers; late decoder
 results are released without blocking or overwriting the current selection.
 Background exterior refinements pause inside a room.
-The desktop segment index retries temporary gateway failures before loading the
-verified model bytes.
+The desktop segment index retries temporary gateway failures. Draco decoding
+starts as individual verified buffer ranges arrive. The complete campus digest
+must pass before the first scene is displayed.
 Labels pass drag gestures to the map while stationary taps and keyboard activation
 still select the building. Wheel zoom and the start of a touch pinch use the actual
 surface distance, so a nearby facade can be approached without crossing it or
@@ -43,9 +51,9 @@ the visible centre surface. Exterior navigation stays above street level while r
 facade views; interior cameras keep their full range. Below the true horizon,
 neutral atmospheric distance blends with the district edge.
 
-Touch devices use a derived mobile overview and load the original full exterior
-when a building is selected. The current overview is15.2MB on disk with67.4MB of
-decoded geometry, compared with292.0MB for the desktop campus. Public ground and
+Touch devices use a derived mobile overview and load the full exterior
+when a building is selected. The current overview is 15.35 MB on disk with 67.85 MB of
+decoded geometry, compared with 292.91 MB for the desktop campus. Public ground and
 landscape primitives retain their visible surfaces; the encoder removes
 zero-area faces. At most two full exterior models and two public interiors are
 retained on mobile. A single decoder and1024px shadows keep the resource budget
