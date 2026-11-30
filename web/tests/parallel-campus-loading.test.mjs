@@ -20,6 +20,33 @@ test('all segments start before any finishes; reordered responses reconstruct ex
  for(const part of [...f.parts].reverse())done.get(part.path)(new Response(part.data));
  assert.deepEqual(new Uint8Array(await promise),f.bytes);assert.equal(progress.at(-1),60);assert.deepEqual(progress,[20,40,60]);
 });
+
+test('a verified range can be decoded early, and a range across a corrupt segment is rejected', async () => {
+  const {bytes, parts, manifest} = fixture();
+  const replies = new Map();
+  let publish;
+  const available = new Promise(resolve => { publish = resolve; });
+  const model = downloadCampusModel('/models/campus.glb', {
+    byteCache: null,
+    onSegments: publish,
+    fetchModel(url, {signal}) {
+      if (url.includes('parts.json')) return Response.json(manifest);
+      return new Promise((resolve, reject) => {
+        replies.set(url, resolve);
+        signal.addEventListener('abort', () => reject(signal.reason), {once:true});
+      });
+    },
+  });
+  const failure = assert.rejects(model, /segment integrity/);
+  const segments = await available;
+  await assert.rejects(segments.read(55, 6), RangeError);
+  const first = segments.read(8, 8);
+  const crossing = assert.rejects(segments.read(18, 4), /segment integrity/);
+  replies.get(parts[0].path)(new Response(parts[0].data));
+  assert.deepEqual(new Uint8Array(await first), bytes.slice(8, 16));
+  replies.get(parts[1].path)(new Response(new Uint8Array(parts[1].bytes)));
+  await Promise.all([failure, crossing]);
+});
 test('corrupt segment is rejected and sibling fetches are cancelled',async()=>{
  const f=fixture();let signal;
  await assert.rejects(downloadCampusModel('/models/campus.glb',{fetchModel:async(url,options)=>{
