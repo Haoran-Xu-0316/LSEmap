@@ -28,16 +28,15 @@ async function openFixture(page){
 }
 async function save(name,result){await mkdir('result/web/navigation250',{recursive:true});await writeFile(`result/web/navigation250/${name}.json`,JSON.stringify(result,null,2)+'\n');}
 
-test('overview pans directly and still supports a full azimuth orbit',async({page})=>{
+test('right drag pans and ordinary drag supports a full azimuth orbit',async({page})=>{
   await openFixture(page);
-  const before=await page.evaluate(()=>({position:viewer.camera.position.toArray(),target:viewer.controls.target.toArray(),rotation:viewer.camera.quaternion.toArray(),mode:viewer.panMode}));
-  await page.mouse.move(250,330);await page.mouse.down();await page.mouse.move(320,360,{steps:8});await page.mouse.up();
+  const before=await page.evaluate(()=>({position:viewer.camera.position.toArray(),target:viewer.controls.target.toArray(),rotation:viewer.camera.quaternion.toArray()}));
+  await page.mouse.move(250,330);await page.mouse.down({button:'right'});await page.mouse.move(320,360,{steps:8});await page.mouse.up({button:'right'});
   const pan=await page.evaluate(()=>({position:viewer.camera.position.toArray(),target:viewer.controls.target.toArray(),rotation:viewer.camera.quaternion.toArray()}));
-  expect(before.mode).toBe(true);
   const delta=pan.position.map((v,i)=>v-before.position[i]);expect(Math.hypot(...delta)).toBeGreaterThan(1);
   for(let i=0;i<3;i++)expect(delta[i]).toBeCloseTo(pan.target[i]-before.target[i],7);
   for(let i=0;i<4;i++)expect(pan.rotation[i]).toBeCloseTo(before.rotation[i],7);
-  await page.mouse.move(270,330);await page.mouse.down({button:'right'});await page.mouse.move(580,330,{steps:20});await page.mouse.up({button:'right'});
+  await page.mouse.move(270,330);await page.mouse.down();await page.mouse.move(580,330,{steps:20});await page.mouse.up();
   const orbit=await page.evaluate(()=>({azimuth:viewer.controls.getAzimuthalAngle(),minimum:viewer.controls.minAzimuthAngle,maximum:viewer.controls.maxAzimuthAngle}));
   expect(Math.abs(orbit.azimuth)).toBeGreaterThan(1);expect(orbit.minimum).toBe(-Infinity);expect(orbit.maximum).toBe(Infinity);
   await save('pan-and-orbit',{before,pan,orbit});
@@ -73,10 +72,10 @@ test('cursor zoom approaches the actual facade without passing it or drifting on
 
 test('a label can start a drag while a stationary label tap activates exactly once',async({page})=>{
   await openFixture(page);
-  const before=await page.evaluate(()=>viewer.controls.target.toArray());
+  const before=await page.evaluate(()=>viewer.controls.getAzimuthalAngle());
   await page.mouse.move(440,240);await page.mouse.down();await page.mouse.move(550,300,{steps:10});await page.mouse.up();
-  const drag=await page.evaluate(()=>({target:viewer.controls.target.toArray(),clicks:labelClicks}));
-  expect(Math.hypot(...drag.target.map((v,i)=>v-before[i]))).toBeGreaterThan(1);expect(drag.clicks).toBe(0);
+  const drag=await page.evaluate(()=>({azimuth:viewer.controls.getAzimuthalAngle(),clicks:labelClicks}));
+  expect(Math.abs(drag.azimuth-before)).toBeGreaterThan(.1);expect(drag.clicks).toBe(0);
   await page.locator('#labels button').click();
   expect(await page.evaluate(()=>labelClicks)).toBe(1);
   await page.locator('#labels button').focus();await page.keyboard.press('Enter');
@@ -136,20 +135,19 @@ test('surface anchoring skips hidden meshes and clipped front intersections',asy
   expect(result).toEqual({visibleWasFront:true,clippedWasBack:true});await save('surface-visibility',result);
 });
 
-test('production controls stay in sync across overview, building selection and mobile layout',async({page})=>{
+test('production uses one gesture vocabulary across overview and selection',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/`);
-  await expect(page.locator('#loading')).toBeHidden();
-  await expect(page.locator('#pan-toggle')).toHaveAttribute('aria-pressed','true');
-  await page.locator('#rotate-toggle').click();
-  await expect(page.locator('#pan-toggle')).toHaveAttribute('aria-pressed','false');
-  await expect(page.locator('#rotate-toggle')).toHaveAttribute('aria-pressed','true');
+  const canvas=page.locator('canvas');
+  await expect(canvas).toHaveAttribute('data-ready','true',{timeout:30000});
+  await expect(canvas).toHaveAttribute('aria-label',/拖动旋转/);
+  await expect(page.locator('#pan-toggle,#rotate-toggle')).toHaveCount(0);
   await page.locator('#building-list').getByRole('button',{name:'MAR Marshall Building',exact:true}).click();
   await expect(page).toHaveURL(/#MAR$/);
-  await expect(page.locator('#rotate-toggle')).toHaveAttribute('aria-pressed','true');
+  await expect(canvas).toHaveAttribute('data-detail-ready','exterior-MAR',{timeout:30000});
+  await expect(canvas).toHaveAttribute('aria-label',/拖动旋转/);
   await page.locator('#overview').click();
-  await expect(page.locator('#pan-toggle')).toHaveAttribute('aria-pressed','true');
-  await expect(page.locator('#rotate-toggle')).toHaveAttribute('aria-pressed','false');
+  await expect(page).not.toHaveURL(/#MAR$/);
   await page.setViewportSize({width:390,height:844});
   const bounds=await page.locator('.map-toolbar').boundingBox();
   expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.x+bounds.width).toBeLessThanOrEqual(390);
