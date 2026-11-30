@@ -616,7 +616,17 @@
   {
     "code": "SAR",
     "name": "sar-windows",
-    "label": "中央入口与拱窗"
+    "label": "木框玻璃门与挂招牌"
+  },
+  {
+    "code": "SAR",
+    "name": "sar-approach",
+    "label": "入口短坡与方形采光块",
+    "view": {
+      "position": [-85.89832, 1.57, -53.44103],
+      "target": [-83.46422, 0.59, -50.69242],
+      "fov": 37
+    }
   },
   {
     "code": "SAR",
