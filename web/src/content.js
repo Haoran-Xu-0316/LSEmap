@@ -59,13 +59,14 @@ export const buildingDetails = {
     ]
 },
   "51L": {
-    "description": "51 Lincoln’s Inn Fields的红砖窗列与浅色底层、转角石带相接，体现街角建筑的竖向比例。",
-    "note": "沿街立面首轮研究，依据归档照片与地图轮廓搭建。楼高、窗距、屋顶进深与未见背面仍为估计；未建立内部。",
+    "description": "51 Lincoln’s Inn Fields的街角木门上方有叠层拱石、卷饰和中央楔石，两侧深色石基脚托住红砖窗列。",
+    "note": "入口依据LSE物业照片，石材局部尺寸与饰面估算。",
     "images": [
         [
             "51l-exterior",
             "51 Lincoln’s Inn Fields街角"
-        ]
+        ],
+        ["51l-corner-pediment", "街角叠层石门头与深色基脚"]
     ]
 },
   "PAR": {
@@ -167,6 +168,7 @@ export const buildingDetails = {
       ["campus-rcs-streetfront", "周边RCS浅石立面"],
       ["campus-rcs-portico", "周边RCS入口柱廊"],
       ["mar-108-front-interior", "MAR.1.08完整阶梯座席与木条天花"],
+      ["mar-204-teaching-interior", "MAR.2.04教学端与声学天花"],
       ["LIF-tree-contour", "Lincoln’s Inn Fields树冠"],
       ["LIF-park-public", "Lincoln’s Inn Fields公共建筑"],
       ["lincoln-western-hedge", "林肯公园西侧园路与绿篱"],
@@ -218,7 +220,7 @@ export const buildingDetails = {
   OLD: {
     description:
       "Houghton Street的传统石材立面，入口深凹石拱内为Recycle Group的Final Sale网格装置，配以蓝色窗框与连续石材窗列。",
-    note: "入口装置、雕刻和尺寸依据照片估计。OLD.4.10展示历史阶梯教室，SSC展示照片可见接待区与夹层。",
+    note: "Clare Market一侧可查看灰白块石、蓝窗框和入口旁的LSE铭牌。SSC接待区和夹层依据历史照片。",
     images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "入口四级台阶与长斜切角"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-doors", "Student Services Centre玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
     ],
