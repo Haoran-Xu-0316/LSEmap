@@ -8,22 +8,23 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 294 contains 31 building records, 30 detailed exteriors, a construction-site
-exterior, 25 interior views and 35 selectable room studies. The combined editable
-model is kept locally at `result/blender/LSE_campus_detailed_v294.blend`. GitHub contains
+Edition 295 contains 31 building records, 30 detailed exteriors, a construction-site
+exterior, 25 interior views and 36 selectable room studies. The combined editable
+model is kept locally at `result/blender/LSE_campus_detailed_v295.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage294` acceptance records are retained with the native. Integration
+The local `stage295` acceptance records are retained with the native. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 211 gallery images use the
+finishes and public structural elements. All 214 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
-The campus, building and room views share direct drag-to-pan, with right-drag or
-Shift-drag to orbit. There are no navigation mode buttons. One finger pans; two
-fingers drag to orbit and pinch to zoom.
+Left drag and one-finger drag orbit the campus, buildings and rooms. Right drag,
+Shift-drag and two-finger drag pan. Wheel and pinch zoom toward the visible surface.
+The first campus model begins downloading alongside the WebGL module. Gallery
+metadata arrives independently of the interactive model.
 Foreground models request high network priority. On desktop, background exterior
 refinements request low priority for up to four visible buildings after the
 camera settles close enough to resolve their fine geometry.
@@ -65,6 +66,12 @@ asset, verify the complete set and replace the active model directory with
 rollback protection. Regenerate the gallery and build after promotion.
 `npm run prepare:mobile` remains available when the active full campus is already
 current. The build rejects a stale source hash or an exceeded mobile budget.
+
+Edition 295 restores the Clare Market ashlar joints, neutral glazing and wall
+plaque at Old Building. The 51 Lincoln’s Inn Fields corner door has a layered
+stone cap and a dark plinth. MAR.2.04 follows the official 90-seat plan and room
+photograph, with stepped horseshoe desks, raised glazing and an oak slat ceiling.
+Stepped heights, small profiles and finishes are estimates.
 
 Edition 294 models the two retained masonry facades at the Firoz Lalji Global
 Hub construction site, including 63 window openings. St Clement’s restores the
