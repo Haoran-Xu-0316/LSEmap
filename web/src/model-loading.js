@@ -1,4 +1,4 @@
-import {throwIfAborted} from "./abort-utils.js";
+import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
 import {campusByteCache, persistCampusBytes} from "./model-byte-cache.js";
 import {fetchStartupJson} from "./startup-metadata.js";
 
@@ -33,7 +33,8 @@ export function loadModelInStages(download, decode, {
     };
     const arm = (milliseconds, message) => {
       clearTimeout(timer);
-      timer = setTimeout(() => fail(new Error(message)), milliseconds);
+      if (Number.isFinite(milliseconds))
+        timer = setTimeout(() => fail(new Error(message)), milliseconds);
     };
     if (signal?.aborted) { abort(); return; }
     signal?.addEventListener("abort", abort, { once: true });
@@ -63,6 +64,40 @@ export function loadModelInStages(download, decode, {
       resolve(model);
     }).catch(fail);
   });
+}
+
+/** Start one verified overview transfer before the WebGL module is ready. */
+export function startCampusDownload({mobile, sourceModelSha256, startupModel, signal, onProgress}) {
+  const controller = new AbortController();
+  const cancellation = combineAbortSignals([signal, controller.signal]);
+  const cancel = () => controller.abort();
+  const promise = loadModelInStages(async progress => {
+    const signal = cancellation.signal;
+    if (!mobile) {
+      const url = sourceModelSha256
+        ? `/models/campus.glb?v=${encodeURIComponent(sourceModelSha256)}` : '/models/campus.glb';
+      const bytes = await downloadCampusModel(url, {signal, onProgress:progress, expectedSourceModel:sourceModelSha256});
+      return {url, bytes};
+    }
+    const descriptor = await (startupModel ?? fetchStartupJson('/models/mobile-campus.json', {signal}));
+    if (!/^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb$/.test(descriptor.url) ||
+        !/^[a-f0-9]{64}$/.test(descriptor.sha256) || descriptor.decodedBytes > 96*1024*1024)
+      throw Error('Invalid mobile campus');
+    const source = sourceModelSha256 ?? (await fetchStartupJson('/models/catalogue.json', {signal})).sourceModelSha256;
+    if (descriptor.sourceModelSha256 !== source) throw Error('Mobile campus revision differs');
+    if (descriptor.transport && (descriptor.transport.encoding !== 'gzip' || descriptor.transport.url !== descriptor.url+'.gz'))
+      throw Error('Invalid mobile transport');
+    const compressed = descriptor.transport && typeof DecompressionStream === 'function';
+    const url = compressed ? descriptor.transport.url : descriptor.url;
+    const bytes = await downloadVerifiedModel(url, {
+      signal, onProgress:progress, priority:'high', expectedSha256:descriptor.sha256,
+      expectedBytes:descriptor.bytes, fallbackUrl:compressed ? descriptor.url : undefined,
+    });
+    return {url, bytes};
+  }, result => result, {signal:cancellation.signal, onProgress, cancelDownload:cancel}).finally(cancellation.dispose);
+  // A renderer import or catalogue transition may finish after the transfer.
+  promise.catch(() => {});
+  return {promise, cancel};
 }
 
 async function decodedModelStream(response, signal) {
@@ -178,7 +213,7 @@ export async function downloadVerifiedModel(url, {
 export async function downloadCampusModel(url, options = {}) {
   const {signal, onProgress, fetchModel = fetch, priority = "high",
     supportsCompression = typeof DecompressionStream === 'function',
-    byteCache = campusByteCache} = options;
+    byteCache = campusByteCache, expectedSourceModel} = options;
   const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
   throwIfAborted(signal);
   const manifest = await fetchStartupJson('/models/campus-parts.json' + query, {
@@ -189,6 +224,8 @@ export async function downloadCampusModel(url, options = {}) {
   // Development serves the original GLB without the release-only segment index.
   if (manifest === undefined)
     return downloadVerifiedModel(url, options);
+  if (expectedSourceModel && manifest.sourceModelSha256 !== expectedSourceModel)
+    throw Error('Campus segment revision differs');
   const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
   const validCompression = part => !part.compressed || (
     part.compressed.encoding === 'gzip' &&
