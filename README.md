@@ -8,15 +8,20 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 297 contains 31 building records, 30 detailed exteriors, a construction-site
+Edition 298 contains 31 building records, 30 detailed exteriors, a construction-site
 exterior, 25 interior views and 36 selectable room studies. The combined editable
-model is kept locally at `result/blender/LSE_campus_detailed_v297.blend`. GitHub contains
+model is kept locally at `result/blender/v298-verified/LSE_campus_detailed_v298.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The local `stage297` acceptance records accompany the native. Integration
+The `stage298` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
-This edition restores the sloped glass heads and single side door at Marshall
+Edition 298 restores the Sardinia House timber double doors, the sloped approach
+with 18 pavement lights, the five visible interior treads and the projecting sign.
+The door and approach widths follow the access survey. The sloped surface,
+tread dimensions and finishes are photograph-guided estimates.
+
+Edition 297 restores the sloped glass heads and single side door at Marshall
 Building, the two-tone Student Services Centre lettering at Old Building, and
 the clay sett inset beside the north Sheffield Street planter.
 The browser draws the surrounding London streets and buildings from simplified
@@ -25,7 +30,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 216 gallery images use the
+finishes and public structural elements. All 217 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
