@@ -609,6 +609,24 @@
     "label": "转角入口、铅条橱窗与街名牌"
   },
   {
+    "code": "POR",
+    "name": "por-interior",
+    "label": "书店窗边陈列区",
+    "view": {
+      "position": [
+        1.28,
+        1.58,
+        0.55
+      ],
+      "target": [
+        1.42,
+        1.3,
+        -3.72
+      ],
+      "fov": 66
+    }
+  },
+  {
     "code": "SAR",
     "name": "sar-exterior",
     "label": "Sardinia House红砖立面"
