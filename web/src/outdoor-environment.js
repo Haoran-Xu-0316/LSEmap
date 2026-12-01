@@ -1,4 +1,5 @@
 import {throwIfAborted} from "./abort-utils.js";
+import {setOutdoorEnvironmentIntensity} from "./interior-lighting.js";
 import * as THREE from 'three';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 
@@ -157,7 +158,7 @@ export async function loadOutdoorEnvironment(viewer) {
     viewer.skyBackdrop = backdrop;
     viewer.scene.environment = target.texture;
     viewer.scene.environmentRotation.copy(SKY_ROTATION);
-    viewer.scene.environmentIntensity = 0.25;
+    setOutdoorEnvironmentIntensity(viewer, 0.25);
     viewer.skySurround.material.uniforms.sky.value = backdrop;
     viewer.scene.traverse(object => {
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
