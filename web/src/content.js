@@ -86,7 +86,7 @@ export const buildingDetails = {
 },
   "POR": {
     "description": "1 Portsmouth Street的The Gilded Acorn转角书店：斜切入口、外挑招牌、铅条橱窗、街名牌与上层木窗分别建模，配以暖色砖墙、灰白窗框和照片可见的屋顶烟囱。",
-    "note": "店名依据LSE现行商店页面更新；实拍日期未知，楼高、窗距及隐藏屋顶仍为估计，未建立内部。",
+    "note": "楼高、窗距和屋顶位置按照片估算。",
     "images": [
         [
             "por-exterior",
