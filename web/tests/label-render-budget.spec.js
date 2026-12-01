@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { createServer } from 'vite';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+
+const {buildings} = JSON.parse(await readFile('web/tools/building-metadata.json', 'utf8'));
 
 test('labels avoid layout reads and repeated writes while still samples settle', async ({ page }) => {
   const server = await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 0 } });
@@ -52,12 +54,12 @@ test('labels avoid layout reads and repeated writes while still samples settle',
       viewer.toggleLabels(true); step();
       const phoneAspect = viewer.camera.aspect;
       observer.disconnect(); viewer.dispose();
-      return { labelCount: catalogue.buildings.length, firstWrites, settleWrites, settleReads,
+      return { labelCount: viewer.labels.length, firstWrites, settleWrites, settleReads,
         movementWrites, positionsChanged, allHidden, phoneAspect };
     });
     await mkdir('result/web/label-render-budget', { recursive: true });
     await writeFile('result/web/label-render-budget/measurement.json', JSON.stringify(result, null, 2) + '\n');
-    expect(result.labelCount).toBe(31);
+    expect(result.labelCount).toBe(buildings.length);
     expect(result.settleReads).toBe(0);
     expect(result.settleWrites).toBe(0);
     expect(result.movementWrites).toBeGreaterThan(0);
