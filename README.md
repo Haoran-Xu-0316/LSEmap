@@ -8,13 +8,21 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 298 contains 31 building records, 30 detailed exteriors, a construction-site
+Edition 300 contains 31 building records, 30 detailed exteriors, a construction-site
 exterior, 25 interior views and 36 selectable room studies. The combined editable
-model is kept locally at `result/blender/v298-verified/LSE_campus_detailed_v298.blend`. GitHub contains
+model is kept locally at `result/blender/v300-verified/LSE_campus_detailed_v300.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage298` acceptance records beside the native file accompany the model. Integration
+The `stage300` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 300 reworks the upper sash bays of Lincoln Chambers and the Sheffield
+Street shopfront of 1 Portsmouth Street. It corrects the Clement House roof
+surfaces and softens outdoor contrast. Building shadows fall on the local street
+geometry. The window and shopfront dimensions are photo-guided estimates.
+
+Edition 299 restores the Cowdray House corner entry, the recessed sash windows
+of 5 Lincoln’s Inn Fields and the Yorkstone inlet at Old Curiosity Shop.
 
 Edition 298 restores the Sardinia House timber double doors, the sloped approach
 with 18 pavement lights, the five visible interior treads and the projecting sign.
