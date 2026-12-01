@@ -182,6 +182,26 @@ test('desktop startup recovers from a temporary gateway page at the campus index
   await expect(page.locator('#fallback')).toBeHidden();
 });
 
+test.describe('touch startup', () => {
+  test.use({viewport:{width:390, height:844}, hasTouch:true, isMobile:true});
+
+  test('mobile startup refreshes a descriptor carrying the previous model revision', async ({page, request}) => {
+    const descriptor = await (await request.get('/models/mobile-campus.json')).json();
+    const revisions = [];
+    await page.route(url => url.pathname === '/models/mobile-campus.json', async route => {
+      revisions.push(new URL(route.request().url()).searchParams.get('v'));
+      if (revisions.length === 1) {
+        await route.fulfill({json:{...descriptor, sourceModelSha256:'b'.repeat(64)}});
+      } else await route.continue();
+    });
+    await page.goto('/');
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('canvas')).toHaveAttribute('data-resource-profile', 'mobile');
+    expect(revisions).toEqual(Array(2).fill(descriptor.sourceModelSha256));
+    await expect(page.locator('#fallback')).toBeHidden();
+  });
+});
+
 test('an unavailable catalogue leaves a bounded recoverable state', async ({page}) => {
   const release = await hold(page, '**/models/catalogue.json');
   try {
