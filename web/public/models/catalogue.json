@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "304",
-  "sourceModelSha256": "c79eeabecb35e562fa61dff2c531a9b2497efb8bf06fbd224fd96ec17b5a4551",
+  "version": "305",
+  "sourceModelSha256": "f6525ef1447a8be19e0b8459d14b7dda5880f796009ceb62d3f554982913a32e",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -3278,6 +3278,11 @@
       },
       "closeupImage": "giv-entrance",
       "interiorCollection": "GIV_BEAVERS_RETREAT304_study",
+      "interiorDaylight": [
+        1,
+        0.36,
+        0.11
+      ],
       "interiorStudy": {
         "kind": "room-sample",
         "label": "一层Beaver’s Retreat活动室",
@@ -3374,10 +3379,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/giv-exterior-f124dcf56743.glb",
-        "bytes": 265956,
+        "url": "/models/details/giv-exterior-0b2493299ff9.glb",
+        "bytes": 266032,
         "triangles": 19926,
-        "sha256": "f124dcf56743fb71c13cf2a05ee5aac39a20a35a6a44cbff0bcb75545afe039a",
+        "sha256": "0b2493299ff96de131bafb40b2ec72fdd44c4acfb54563656fa9d4e90b63247a",
         "bounds": {
           "min": [
             -19.712722778320312,
@@ -3408,7 +3413,64 @@
             0.14000000059604645
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "giv-ground-bar",
+          "label": "首层George IV酒吧",
+          "scope": "按LSE2024/25餐饮年报的翻修后实拍重建首层街角顾客区，含木框拱窗、扇形门楣、芥末色卡座、木桶桌、圆柱及弧形吧台。尺寸、方位和遮挡处布局据照片估算，范围限于可辨的酒吧一角。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "首层George IV酒吧",
+            "scope": "按LSE2024/25餐饮年报的翻修后实拍重建首层街角顾客区，含木框拱窗、扇形门楣、芥末色卡座、木桶桌、圆柱及弧形吧台。尺寸、方位和遮挡处布局据照片估算，范围限于可辨的酒吧一角。"
+          },
+          "interiorView": {
+            "position": [
+              2.17,
+              1.52,
+              -0.64
+            ],
+            "target": [
+              4.01,
+              1.62,
+              -6.33
+            ],
+            "fov": 39.0
+          },
+          "gallery": "giv-ground-bar-interior",
+          "interiorAsset": "/models/details/giv-ground-bar-interior-d5bc1d7ee64a.glb",
+          "detailedInterior": {
+            "url": "/models/details/giv-ground-bar-interior-d5bc1d7ee64a.glb",
+            "bytes": 243012,
+            "triangles": 15135,
+            "sha256": "d5bc1d7ee64affb6813b01f3efdcc392e91e6668362db5b15296aa2a0e33afc7",
+            "bounds": {
+              "min": [
+                -0.1340000033378601,
+                -0.10599999874830246,
+                -7.208371639251709
+              ],
+              "max": [
+                8.434000015258789,
+                3.7149999141693115,
+                0.1340000033378601
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -0.1340000033378601,
+              -0.10599999874830246,
+              -7.208371639251709
+            ],
+            "max": [
+              8.434000015258789,
+              3.7149999141693115,
+              0.1340000033378601
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "KGS",
@@ -4919,7 +4981,7 @@
       },
       "bounds": {
         "min": [
-          -51.667205810546875,
+          -51.70192337036133,
           -4.7683716530855236e-08,
           -54.27339553833008
         ],
@@ -4931,24 +4993,24 @@
       },
       "exteriorFramingCorners": [
         [
-          -48.96221337299545,
+          -49.204558076510054,
           -4.7683716530855236e-08,
-          -43.92169032112696
+          -43.83266648965
         ],
         [
-          -51.951616712033854,
+          -52.19396141554846,
           -4.7683716530855236e-08,
-          -52.05957939942812
+          -51.97055556795116
         ],
         [
-          -48.96221337299545,
+          -49.204558076510054,
           12.484999656677246,
-          -43.92169032112696
+          -43.83266648965
         ],
         [
-          -51.951616712033854,
+          -52.19396141554846,
           12.484999656677246,
-          -52.05957939942812
+          -51.97055556795116
         ],
         [
           -40.591550815064764,
@@ -4972,13 +5034,13 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/50l-exterior-6912c3766a05.glb",
-        "bytes": 238596,
-        "triangles": 15078,
-        "sha256": "6912c3766a055ef94b2050e27cbc4b108211b67616d094eb89af1c8077fe29f2",
+        "url": "/models/details/50l-exterior-c664995b3315.glb",
+        "bytes": 243736,
+        "triangles": 15308,
+        "sha256": "c664995b3315d8ad48462261b20218be3893b810d63469ee7124610f3546b364",
         "bounds": {
           "min": [
-            -51.667205810546875,
+            -51.70192337036133,
             -4.7683716530855236e-08,
             -54.27339553833008
           ],
@@ -9696,6 +9758,11 @@
             "fov": 61
           },
           "gallery": "sal-lg05b-common-room-interior",
+          "interiorDaylight": [
+            -1,
+            0.33,
+            0.07
+          ],
           "interiorAsset": "/models/details/sal-lg05b-interior-4ec20242d306.glb",
           "detailedInterior": {
             "url": "/models/details/sal-lg05b-interior-4ec20242d306.glb",
