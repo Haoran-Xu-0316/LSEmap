@@ -60,7 +60,7 @@ def build():
     write(path, record)
 
 
-def verify_exterior_integration(base, baseline_sha, destination, output, components, audits):
+def verify_model_integration(base, baseline_sha, destination, output, components, audits):
     record = read(output / "building-refinement.json")
     digest = sha(destination)
     assert digest == record["sourceModelSha256"]
@@ -69,10 +69,12 @@ def verify_exterior_integration(base, baseline_sha, destination, output, compone
     assert added == set(record["addedObjects"]) and archived == set(record["archivedObjects"])
     rooms = [item["collection"] for item in read(ROOT / "web/tools/building-metadata.json")["spaces"]]
     assert len(rooms) == len(set(rooms)) == 36
+    new_rooms = record["independentRooms"]
 
     bpy.ops.wm.open_mainfile(filepath=str(base))
     update_scene()
     before = cowdray.snapshot(rooms)
+    assert all(room["collection"] not in bpy.data.collections for room in new_rooms)
     visibility = {obj.name: (obj.hide_viewport, obj.hide_get()) for obj in bpy.data.objects}
     images = set(bpy.data.images.keys())
     bpy.ops.wm.open_mainfile(filepath=str(destination))
@@ -92,28 +94,39 @@ def verify_exterior_integration(base, baseline_sha, destination, output, compone
         audit = audits[code]
         for name in audit["addedObjects"]:
             obj = bpy.data.objects[name]
-            assert not obj.hide_render and name in bpy.data.collections[module.COLLECTION].objects
+            assert not obj.hide_render and name in bpy.data.collections[audit["destinationCollection"]].objects
             assert object_fingerprint(obj) == audit["addedFingerprints"][name] == record["addedFingerprints"][name]
         fits[code] = module.verify_fit()
         assert fits[code] == audit["fit"], code
         new_materials.update(audit.get("newMaterialGraphs", {}))
     assert after["materials"] == before["materials"] | new_materials
     assert before["rooms"] == after["rooms"] and before["campusRooms"] == after["campusRooms"]
+    independent_rooms = {}
+    for room in new_rooms:
+        collection, scene = room["collection"], room["scene"]
+        members = set(bpy.data.collections[collection].all_objects.keys())
+        assert members == set(room["objects"]) == set(bpy.data.scenes[scene].objects.keys())
+        assert members <= added and members.isdisjoint(bpy.data.scenes["00_CAMPUS_COMPLETE"].objects.keys())
+        independent_rooms[collection] = len(members)
     assert set(bpy.data.images.keys()) == images and sha(base) == baseline_sha and sha(destination) == digest
     write(output / "independent-verification.json", {
         "status": "passed-bounded-integration", "completeCampusSavedAndReopened": True,
         "freshBlenderProcess": True, "baselineSha256": baseline_sha, "sourceModelSha256": digest,
         "originalObjectsProtected": len(before["objects"]), "originalMaterialGraphsProtected": len(before["materials"]),
-        "roomMembershipsProtected": len(rooms), "addedObjects": len(added),
+        "roomMembershipsProtected": len(rooms), "roomMembershipsAdded": len(new_rooms),
+        "newIndependentRooms": independent_rooms, "addedObjects": len(added),
         "archivedObjects": len(archived), "addedMaterials": len(new_materials), "addedImages": 0,
         "componentFits": fits,
     })
     print(f"CAMPUS{record['version']}_INDEPENDENT_REOPEN", len(added), len(archived), len(rooms), flush=True)
 
 
+verify_exterior_integration = verify_model_integration
+
+
 def verify():
     _, audits = accepted_components()
-    verify_exterior_integration(BASE, BASE_SHA, DESTINATION, OUTPUT, COMPONENTS, audits)
+    verify_model_integration(BASE, BASE_SHA, DESTINATION, OUTPUT, COMPONENTS, audits)
 
 
 if __name__ == "__main__":
