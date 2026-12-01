@@ -8,13 +8,20 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 303 contains 31 building records, 30 detailed exteriors, a construction-site
-exterior, 27 interior views and 38 selectable room studies. The combined editable
-model is kept locally at `result/blender/v303-verified/LSE_campus_detailed_v303.blend`. GitHub contains
+Edition 304 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 38 selectable room studies. The combined editable
+model is kept locally at `result/blender/v304-verified/LSE_campus_detailed_v304.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage303` acceptance records beside the native file accompany the model. Integration
+The `stage304` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 304 restores the George IV corner pub as a separate campus building with
+arched street glazing, historic signs and a mansard roof. The upstairs Beaver’s
+Retreat uses LSE photographs to reconstruct the timber bar and fireplace, teal
+ceiling and window seating. The southwest park crossing adds road markings at the
+mapped Lincoln’s Inn Fields approach. Interior dimensions and striping are estimates.
+Mobile startup refreshes a descriptor when its revision differs from the page.
 
 Edition 303 adds the surveyed Lincoln Chambers entrance and first stair
 flight and photographed common-room studies at Lakatos and Sir Arthur Lewis.
@@ -53,7 +60,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 222 gallery images use the
+finishes and public structural elements. All 226 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
