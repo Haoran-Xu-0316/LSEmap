@@ -78,9 +78,11 @@ def verify_model_integration(base, baseline_sha, destination, output, components
     archived = {name for audit in audits.values() for name in audit["archivedObjects"]}
     assert added == set(record["addedObjects"]) and archived == set(record["archivedObjects"])
     authoring = read(ROOT / "web/tools/building-metadata.json")
-    rooms = [item["collection"] for item in authoring["spaces"]]
-    assert len(rooms) == len(set(rooms))
     new_rooms = record["independentRooms"]
+    new_collections = {room["collection"] for room in new_rooms}
+    authored_rooms = [item["collection"] for item in authoring["spaces"]]
+    assert len(authored_rooms) == len(set(authored_rooms))
+    rooms = [collection for collection in authored_rooms if collection not in new_collections]
 
     bpy.ops.wm.open_mainfile(filepath=str(base))
     update_scene()
