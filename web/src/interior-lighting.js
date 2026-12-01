@@ -19,6 +19,7 @@ function lightState(light) {
     position: light.position.clone(),
     targetPosition: light.target?.position.clone(),
     groundColor: light.groundColor?.clone(),
+    shadowBias: light.shadow && { bias: light.shadow.bias, normalBias: light.shadow.normalBias },
     shadowCamera: light.shadow && Object.fromEntries(
       ['left', 'right', 'top', 'bottom', 'near', 'far', 'zoom'].map(key => [key, light.shadow.camera[key]])),
   };
@@ -34,10 +35,19 @@ function restoreLight(light, state) {
     light.target.updateMatrixWorld();
   }
   if (state.shadowCamera) {
+    Object.assign(light.shadow, state.shadowBias);
     Object.assign(light.shadow.camera, state.shadowCamera);
     light.shadow.camera.updateProjectionMatrix();
   }
   light.updateMatrixWorld();
+}
+
+/** World-space direction from the room towards its photographed window wall. */
+export function interiorDaylight(record) {
+  const direction = record?.interiorDaylight;
+  if (!Array.isArray(direction) || direction.length !== 3 || !direction.every(Number.isFinite) ||
+      direction[1] <= 0 || Math.hypot(direction[0], direction[2]) < 0.01) return null;
+  return new THREE.Vector3(...direction).normalize();
 }
 
 function interiorBounds(viewer, supplied) {
@@ -58,7 +68,7 @@ function interiorBounds(viewer, supplied) {
 /** Call instead of the old setInteriorLighting body. Bounds may be a Box3 or
  * catalogue bounds; omitted bounds resolve the active public interior or room.
  * Repeated room switches retain the original exterior snapshot. */
-export function applyInteriorLighting(viewer, interior, bounds) {
+export function applyInteriorLighting(viewer, interior, bounds, daylight = null) {
   if (!interior) {
     const saved = savedLighting.get(viewer);
     if (!saved) return;
@@ -79,10 +89,13 @@ export function applyInteriorLighting(viewer, interior, bounds) {
   }
   viewer.hemisphere.color.setHex(0xf4f6ff);
   viewer.hemisphere.groundColor.setHex(0xd1c9bc);
-  viewer.hemisphere.intensity = 1.05;
-  viewer.sun.intensity = 1.65;
+  viewer.hemisphere.intensity = daylight ? 0.83 : 1.05;
+  viewer.sun.intensity = daylight ? 2.2 : 1.65;
+  const originalBias = savedLighting.get(viewer).sun.shadowBias;
+  if (viewer.sun.shadow) Object.assign(viewer.sun.shadow,
+    daylight ? {bias:-0.00016, normalBias:0.012} : originalBias);
   viewer.fill.color.setHex(0xfff8ef);
-  viewer.fill.intensity = 1.7;
+  viewer.fill.intensity = daylight ? 0.92 : 1.7;
   viewer.scene.environmentIntensity = 0.48;
   const box = interiorBounds(viewer, bounds);
   if (box && !box.isEmpty()) {
