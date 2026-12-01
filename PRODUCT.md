@@ -24,9 +24,10 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 302 is the current verified native model and browser export. It covers 31 catalogue
-records, 30 detailed exteriors, one construction-site exterior, 26 interior views
-and 36 independent room studies. Edition 302 restores the stone and bronze
+Edition 303 is the current verified native model and browser export. It covers 31 catalogue
+records, 30 detailed exteriors, one construction-site exterior, 27 interior views
+and 38 independent room studies. Edition 303 adds a Lincoln Chambers entry
+sample and two photographed common rooms. Edition 302 restores the stone and bronze
 entrance at 61 Aldwych, the Peacock Theatre marquee and projecting sign, and
 the louvres and stone joints of the Old Building ramp wall.
 Edition 301 restored two gables and
@@ -62,7 +63,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 219 website gallery views use the production CampusViewer and exported GLBs.
+All 222 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
@@ -134,7 +135,7 @@ layouts require a distinct presentation and an explicit user decision.
 ## Known Gaps
 
 61A is confirmed LSE property; the model boundary and adjoining geometry remain uncalibrated. 35L is a construction-site representation,
-not a completed future design. LCH, 50L, 51L and SHF are still awaiting interior evidence. Existing room samples represent historical or partial
+not a completed future design. 50L, 51L and SHF are still awaiting interior evidence. Existing room samples represent historical or partial
 observations. Unseen elevations, dimensions and some roof geometry remain estimated.
 PEA includes an 846-seat auditorium study. Backstage and foyer coverage remain open.
 The 49L/50L envelope follows the 2022 architectural block
