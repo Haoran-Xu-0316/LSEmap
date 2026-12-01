@@ -22,7 +22,7 @@ import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDet
 const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
 const COMPANION_CODES = {PAN: "FAW", FAW: "PAN"};
 const PUBLIC_INTERIOR_CONTEXT = {
-  MAR: new Set(["SITE", "LANDSCAPE", "LCH", "POR", "KGS", "COW"]),
+  MAR: new Set(["SITE", "LANDSCAPE", "LCH", "POR", "KGS", "COW", "GIV"]),
 };
 const NEARBY_EXTERIOR_LIMIT = 4;
 const EXTERIOR_DETAIL_SCALE_METRES = 0.06;
@@ -342,10 +342,10 @@ export class CampusViewer {
     ).finally(cancellation.dispose);
   }
 
-  async load(onProgress, {sourceModelSha256, startupModel, startupDownload} = {}) {
+  async load(onProgress, {sourceModelSha256 = this.modelRevision || undefined, startupDownload} = {}) {
     const signal = this.loadController.signal;
     const transfer = startupDownload ?? startCampusDownload({
-      mobile:this.budget.mobile, sourceModelSha256, startupModel, onProgress, signal,
+      mobile:this.budget.mobile, sourceModelSha256, onProgress, signal,
     });
     const parsed = transfer.segments?.then(segments => segments
       ? parseSegmentedCampus(segments, new GLTFLoader().setDRACOLoader(this.draco))
