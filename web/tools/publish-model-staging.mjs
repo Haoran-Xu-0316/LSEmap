@@ -31,6 +31,38 @@ export function validateBinaryGltf(bytes,label='model') {
  return json;
 }
 
+function validateRoomPreservation(proof,authoring,catalogue) {
+ const protectedRooms=proof.roomMembershipsProtected, addedRooms=proof.roomMembershipsAdded??0;
+ assert(proof.completeCampusSavedAndReopened&&Number.isInteger(protectedRooms)&&protectedRooms>=0
+  &&Number.isInteger(addedRooms)&&addedRooms>=0,'Incomplete campus room preservation proof');
+
+ let addedPrimaryRooms=0;
+ const independentRooms=proof.newIndependentRooms;
+ if(independentRooms!==undefined){
+  assert(independentRooms&&typeof independentRooms==='object'&&!Array.isArray(independentRooms),'Invalid independent room proof');
+  const entries=Object.entries(independentRooms);
+  assert.equal(entries.length,addedRooms,'Independent room proof count differs');
+  for(const [collection,memberCount] of entries){
+   assert(Number.isInteger(memberCount)&&memberCount>0,'Empty independent room: '+collection);
+   const spaces=authoring.spaces.filter(space=>space.collection===collection);
+   const primaryRooms=authoring.buildings.filter(building=>building.interior&&building.interiorStudy&&building.interiorCollection===collection);
+   assert.equal(spaces.length+primaryRooms.length,1,'Independent room needs one catalogue entry: '+collection);
+   if(primaryRooms.length){
+    const [building]=primaryRooms;
+    const exported=catalogue.buildings.find(item=>item.code===building.code);
+    assert(exported?.interior&&exported.detailedInterior,'Primary room export missing: '+collection);
+    assert.deepEqual(exported.interiorStudy,building.interiorStudy,'Primary room identity differs: '+collection);
+    addedPrimaryRooms++;
+   }else{
+    const [space]=spaces;
+    const exported=catalogue.buildings.find(item=>item.code===space.code);
+    assert(exported?.interiorSpaces?.some(item=>item.id===space.id&&item.detailedInterior),'Additional room export missing: '+collection);
+   }
+  }
+ }
+ assert.equal(protectedRooms+addedRooms-addedPrimaryRooms,authoring.spaces.length,'Incomplete campus room preservation proof');
+}
+
 export async function validateNativeStaging({root=process.cwd(),version,stageRoot}){
  const authoringPath=join(root,'web/tools/building-metadata.json');
  const authoringBytes=await readFile(authoringPath),authoring=JSON.parse(authoringBytes);
@@ -46,10 +78,6 @@ export async function validateNativeStaging({root=process.cwd(),version,stageRoo
  assert.equal(await fileHash(native),marker.sourceModelSha256,'Native source changed');
  const proof=await read(join(nativeRoot,`stage${version}/independent-verification.json`));
  assert(['passed','passed-bounded-integration'].includes(proof.status)&&proof.freshBlenderProcess,'Missing independent native acceptance');
- const previousRooms=proof.roomMembershipsProtected, addedRooms=proof.roomMembershipsAdded??0;
- assert(proof.completeCampusSavedAndReopened&&Number.isInteger(previousRooms)&&previousRooms>=0
-  &&Number.isInteger(addedRooms)&&addedRooms>=0&&previousRooms+addedRooms===authoring.spaces.length,
-  'Incomplete campus room preservation proof');
  assert.equal(proof.sourceModelSha256,marker.sourceModelSha256);
  const models=join(stageRoot,'models');assert((await stat(models)).isDirectory());
  assert(Object.keys(marker.files).length>0,'Empty export');
@@ -61,6 +89,7 @@ export async function validateNativeStaging({root=process.cwd(),version,stageRoo
  const catalogue=await read(join(models,'catalogue.json'));
  assert.equal(catalogue.version,String(version));assert.equal(catalogue.sourceModelSha256,marker.sourceModelSha256);
  assert.deepEqual(catalogue.buildings.map(b=>b.code),authoring.buildings.map(b=>b.code),'Campus coverage changed');
+ validateRoomPreservation(proof,authoring,catalogue);
  const declared=new Set(['catalogue.json','campus.glb']);
  for(const b of catalogue.buildings){
   if(b.interior)declared.add(b.code.toLowerCase()+'-interior.glb');
