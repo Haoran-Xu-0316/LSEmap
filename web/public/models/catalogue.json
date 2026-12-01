@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "303",
-  "sourceModelSha256": "2db09b9c6c052825b256975b3dfddf28727a587ae3ce867ed5cd72e156f279ca",
+  "version": "304",
+  "sourceModelSha256": "c79eeabecb35e562fa61dff2c531a9b2497efb8bf06fbd224fd96ec17b5a4551",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -3250,6 +3250,165 @@
           }
         }
       ]
+    },
+    {
+      "code": "GIV",
+      "name": "George IV",
+      "address": "28 Portugal Street, London WC2A 2HE",
+      "status": "facade",
+      "interior": true,
+      "exteriorDirection": [
+        0.9841291382155255,
+        0.041793604206356146,
+        -0.17246197831003082
+      ],
+      "detailView": {
+        "label": "入口细节",
+        "position": [
+          2.0887794494628906,
+          3.8499999046325684,
+          -2.5072059631347656
+        ],
+        "target": [
+          -9.726334571838379,
+          4.380000114440918,
+          -9.475818634033203
+        ],
+        "fov": 49
+      },
+      "closeupImage": "giv-entrance",
+      "interiorCollection": "GIV_BEAVERS_RETREAT304_study",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "一层Beaver’s Retreat活动室",
+        "scope": "按LSE餐饮部2026年1月发布照片和2024/25年报，复原翻修后的楼上活动室可见范围，含蓝绿色饰顶、木吧台、壁炉、窗边卡座及曲木椅。房间约7.28×6.32×3.42米，布局、饰面和家具尺度为照片估计，楼层定位及相邻空间待核实。"
+      },
+      "interiorView": {
+        "position": [
+          5.72,
+          1.5,
+          -0.57
+        ],
+        "target": [
+          3.92,
+          1.62,
+          -5.16
+        ],
+        "fov": 54
+      },
+      "facadeScope": "按2025年街角实拍和2026年Marshall侧视图重建Portsmouth Street、Portugal Street与斜切转角。砖石尺寸、檐饰、屋顶坡面与未见背面为估计。",
+      "footprintSource": {
+        "osmId": "way/308811057",
+        "sourcePoint": {
+          "longitude": -0.1169078,
+          "latitude": 51.5146816
+        },
+        "sourcePage": "https://ratings.food.gov.uk/business/411810",
+        "estateHandbook": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf#page=50",
+        "scope": "物业手册与食品标准局地址点将街角轮廓归属GIV。归档OSM将该轮廓标作Lincoln Chambers，LCH相邻主楼另有独立轮廓。"
+      },
+      "bounds": {
+        "min": [
+          -19.712722778320312,
+          -0.054999999701976776,
+          -18.80046272277832
+        ],
+        "max": [
+          -6.9405741691589355,
+          17.09000015258789,
+          -5.349575519561768
+        ]
+      },
+      "exteriorFramingCorners": [
+        [
+          -19.957138829511045,
+          -0.054999999701976776,
+          -8.670329401878103
+        ],
+        [
+          -15.181535008532478,
+          -0.054999999701976776,
+          -19.176350152446723
+        ],
+        [
+          -19.957138829511045,
+          17.09000015258789,
+          -8.670329401878103
+        ],
+        [
+          -15.181535008532478,
+          17.09000015258789,
+          -19.176350152446723
+        ],
+        [
+          -10.549000696656782,
+          -0.054999999701976776,
+          -4.393777748092223
+        ],
+        [
+          -5.773396875678212,
+          -0.054999999701976776,
+          -14.899798498660843
+        ],
+        [
+          -10.549000696656782,
+          17.09000015258789,
+          -4.393777748092223
+        ],
+        [
+          -5.773396875678212,
+          17.09000015258789,
+          -14.899798498660843
+        ]
+      ],
+      "interiorBounds": {
+        "min": [
+          -0.14000000059604645,
+          -0.12999999523162842,
+          -6.4710001945495605
+        ],
+        "max": [
+          7.431000232696533,
+          3.5299999713897705,
+          0.14000000059604645
+        ]
+      },
+      "detailedExterior": {
+        "url": "/models/details/giv-exterior-f124dcf56743.glb",
+        "bytes": 265956,
+        "triangles": 19926,
+        "sha256": "f124dcf56743fb71c13cf2a05ee5aac39a20a35a6a44cbff0bcb75545afe039a",
+        "bounds": {
+          "min": [
+            -19.712722778320312,
+            -0.054999999701976776,
+            -18.80046272277832
+          ],
+          "max": [
+            -6.9405741691589355,
+            17.09000015258789,
+            -5.349575519561768
+          ]
+        }
+      },
+      "detailedInterior": {
+        "url": "/models/details/giv-interior-f6f1f291e696.glb",
+        "bytes": 279292,
+        "triangles": 17392,
+        "sha256": "f6f1f291e69633e4bb48d98592d72f715654763500e6db6b8bfa5e05e80870ad",
+        "bounds": {
+          "min": [
+            -0.14000000059604645,
+            -0.12999999523162842,
+            -6.4710001945495605
+          ],
+          "max": [
+            7.431000232696533,
+            3.5299999713897705,
+            0.14000000059604645
+          ]
+        }
+      }
     },
     {
       "code": "KGS",
