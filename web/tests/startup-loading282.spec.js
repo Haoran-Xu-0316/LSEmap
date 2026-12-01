@@ -67,6 +67,59 @@ test('campus bytes start while the renderer module is still loading', async ({pa
   }
 });
 
+test('the packaged campus starts downloading before the catalogue is available', async ({page}) => {
+  let releaseCatalogue;
+  const gate = new Promise(resolve => { releaseCatalogue = resolve; });
+  await page.route('**/models/catalogue.json', async route => {
+    await gate;
+    await route.continue();
+  });
+  const transfer = page.waitForRequest(request => /\/models\/campus-\d+-.*\.bin(?:\.gz)?$/.test(request.url()));
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await transfer;
+    await expect(page.locator('canvas')).toHaveCount(0);
+    releaseCatalogue();
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('#fallback')).toBeHidden();
+  } finally {
+    releaseCatalogue();
+  }
+});
+
+test('a previous HTML revision yields to the catalogue before displaying the campus', async ({page, request}) => {
+  const catalogue = await (await request.get('/models/catalogue.json')).json();
+  const stale = 'f'.repeat(64);
+  await page.route('**/', async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(`content="${catalogue.sourceModelSha256}"`, `content="${stale}"`);
+    await route.fulfill({response, body});
+  });
+  let releaseCatalogue;
+  const gate = new Promise(resolve => { releaseCatalogue = resolve; });
+  await page.route('**/models/catalogue.json', async route => {
+    await gate;
+    await route.continue();
+  });
+  const manifestRequests = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.pathname === '/models/campus-parts.json') manifestRequests.push(url.searchParams.get('v'));
+  });
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await expect.poll(() => manifestRequests).toContain(stale);
+    await expect(page.locator('canvas')).toHaveCount(0);
+    releaseCatalogue();
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('html')).toHaveAttribute('data-model-revision', catalogue.sourceModelSha256);
+    expect(manifestRequests).toContain(catalogue.sourceModelSha256);
+    await expect(page.locator('#fallback')).toBeHidden();
+  } finally {
+    releaseCatalogue();
+  }
+});
+
 test('verified campus segments reach Draco while the last segment is still downloading', async ({page, request}) => {
   const response = await request.get('/models/campus-parts.json');
   expect(response.ok()).toBe(true);
