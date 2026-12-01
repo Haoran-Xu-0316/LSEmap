@@ -1352,6 +1352,64 @@
       }
     },
     {
+      "code": "GIV",
+      "name": "George IV",
+      "address": "28 Portugal Street, London WC2A 2HE",
+      "status": "facade",
+      "interior": true,
+      "exportExterior": true,
+      "exteriorDirection": [
+        0.9841291382155255,
+        0.041793604206356146,
+        -0.17246197831003082
+      ],
+      "detailView": {
+        "label": "入口细节",
+        "position": [
+          2.0887794494628906,
+          3.8499999046325684,
+          -2.5072059631347656
+        ],
+        "target": [
+          -9.726334571838379,
+          4.380000114440918,
+          -9.475818634033203
+        ],
+        "fov": 49
+      },
+      "closeupImage": "giv-entrance",
+      "interiorCollection": "GIV_BEAVERS_RETREAT304_study",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "一层Beaver’s Retreat活动室",
+        "scope": "按LSE餐饮部2026年1月发布照片和2024/25年报，复原翻修后的楼上活动室可见范围，含蓝绿色饰顶、木吧台、壁炉、窗边卡座及曲木椅。房间约7.28×6.32×3.42米，布局、饰面和家具尺度为照片估计，楼层定位及相邻空间待核实。"
+      },
+      "interiorView": {
+        "position": [
+          5.72,
+          1.5,
+          -0.57
+        ],
+        "target": [
+          3.92,
+          1.62,
+          -5.16
+        ],
+        "fov": 54
+      },
+      "facadeScope": "按2025年街角实拍和2026年Marshall侧视图重建Portsmouth Street、Portugal Street与斜切转角。砖石尺寸、檐饰、屋顶坡面与未见背面为估计。",
+      "footprintSource": {
+        "osmId": "way/308811057",
+        "sourcePoint": {
+          "longitude": -0.1169078,
+          "latitude": 51.5146816
+        },
+        "sourcePage": "https://ratings.food.gov.uk/business/411810",
+        "estateHandbook": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf#page=50",
+        "scope": "物业手册与食品标准局地址点将街角轮廓归属GIV。归档OSM将该轮廓标作Lincoln Chambers，LCH相邻主楼另有独立轮廓。"
+      }
+    },
+    {
       "code": "KGS",
       "name": "King’s Chambers",
       "address": "29-31 Portugal Street",
@@ -5903,7 +5961,28 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 303,
+  "sourceVersion": 304,
+  "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
+  "campusReview304": {
+    "version": 304,
+    "sourceModelSha256": "c79eeabecb35e562fa61dff2c531a9b2497efb8bf06fbd224fd96ec17b5a4551",
+    "nativeProof": "result/blender/v304-verified/stage304/independent-verification.json",
+    "components": {
+      "exterior": {
+        "audit": "result/blender/george-iv-frontage304/audit.json",
+        "componentSha256": "f631cb36d7bbf4688b7006cf8dcf655c37b9c0892460608caabe2eee69d6d755"
+      },
+      "room": {
+        "audit": "result/blender/george-iv-beavers-retreat304/audit.json",
+        "componentSha256": "e0db0a88ff375e874d5103b7009376bd2e5c15b5c222e98bf5e483b7f654de90"
+      },
+      "crossing": {
+        "audit": "result/blender/lincoln-south-crossing304/audit.json",
+        "componentSha256": "eefcc850b5b6391be2379751e58b5c3125d05a46ff354182a216dd8483cc9936"
+      }
+    },
+    "scope": "George IV两侧沿街立面、Beaver’s Retreat独立活动室及Lincoln’s Inn Fields西南门外斑马线。尺寸按公开照片或地图估算。"
+  },
   "campusReview303": {
     "version": 303,
     "sourceModelSha256": "2db09b9c6c052825b256975b3dfddf28727a587ae3ce867ed5cd72e156f279ca",
@@ -5995,7 +6074,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 303, "folder": "v303-verified"},
+  "nativeSource": {"version": 304, "folder": "v304-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
