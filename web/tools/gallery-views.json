@@ -2938,5 +2938,77 @@
       ],
       "fov": 61
     }
+  },
+  {
+    "code": "GIV",
+    "name": "giv-exterior",
+    "label": "George IV街角与屋顶",
+    "view": {
+      "position": [
+        17.335641860961914,
+        9.199999809265137,
+        -17.888582229614258
+      ],
+      "target": [
+        -10.921188354492188,
+        8.0,
+        -12.936763763427734
+      ],
+      "fov": 40
+    }
+  },
+  {
+    "code": "GIV",
+    "name": "giv-entrance",
+    "label": "Portugal Street拱窗与转角徽牌",
+    "view": {
+      "position": [
+        2.0887794494628906,
+        3.8499999046325684,
+        -2.5072059631347656
+      ],
+      "target": [
+        -9.726334571838379,
+        4.380000114440918,
+        -9.475818634033203
+      ],
+      "fov": 49
+    }
+  },
+  {
+    "code": "GIV",
+    "name": "giv-interior",
+    "label": "一层Beaver’s Retreat活动室",
+    "view": {
+      "position": [
+        5.72,
+        1.5,
+        -0.57
+      ],
+      "target": [
+        3.92,
+        1.62,
+        -5.16
+      ],
+      "fov": 54
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "lincoln-southwest-crossing",
+    "label": "Lincoln’s Inn Fields西南门斑马线",
+    "view": {
+      "position": [
+        -62,
+        24,
+        -89.5
+      ],
+      "target": [
+        -57.6,
+        0.1,
+        -85.25
+      ],
+      "fov": 47
+    }
   }
 ]
