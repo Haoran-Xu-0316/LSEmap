@@ -3010,5 +3010,42 @@
       ],
       "fov": 47
     }
+  },
+  {
+    "code": "GIV",
+    "name": "giv-ground-bar-interior",
+    "label": "首层George IV酒吧",
+    "view": {
+      "position": [
+        2.17,
+        1.52,
+        -0.64
+      ],
+      "target": [
+        4.01,
+        1.62,
+        -6.33
+      ],
+      "fov": 39.0
+    },
+    "spaceId": "giv-ground-bar"
+  },
+  {
+    "code": "50L",
+    "name": "50l-threshold",
+    "label": "50号木门门槛与金属网格",
+    "view": {
+      "position": [
+        -55.850157,
+        1.17,
+        -49.937178
+      ],
+      "target": [
+        -50.890277,
+        0.51,
+        -50.18657
+      ],
+      "fov": 30
+    }
   }
 ]
