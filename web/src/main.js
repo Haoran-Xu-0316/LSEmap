@@ -1,6 +1,6 @@
 import "./style.css";
 import {deviceBudget} from "./device-budget.js";
-import {fetchStartupJson, loadStartupMetadata} from "./startup-metadata.js";
+import {loadStartupMetadata} from "./startup-metadata.js";
 import {startCampusDownload} from "./model-loading.js";
 import { startReleaseSync } from "./release-sync.js";
 import { detailFor } from "./content.js";
@@ -410,8 +410,6 @@ async function start() {
   startupController = new AbortController();
   const startupSignal = startupController.signal;
   const {mobile} = deviceBudget();
-  const startupModel = mobile ? fetchStartupJson("/models/mobile-campus.json", {signal:startupSignal}) : undefined;
-  startupModel?.catch(() => {});
   $("#loading").hidden = false;
   $("#loading-copy").textContent = "正在准备校园模型…";
   $("#fallback").hidden = true;
@@ -428,8 +426,8 @@ async function start() {
     const copy = $("#loading-copy");
     if (copy.textContent !== text) copy.textContent = text;
   };
-  const beginDownload = (revision, descriptor = startupModel) => startCampusDownload({
-    mobile, sourceModelSha256:revision, startupModel:descriptor, signal:startupSignal, onProgress,
+  const beginDownload = revision => startCampusDownload({
+    mobile, sourceModelSha256:revision, signal:startupSignal, onProgress,
   });
   try {
     const viewerModule = import("./viewer.js");
@@ -445,10 +443,7 @@ async function start() {
       if (startupDownload && earlyRevision !== modelRevision) {
         // The HTML and catalogue can briefly come from different releases.
         startupDownload.cancel();
-        const descriptor = mobile ? fetchStartupJson(
-          `/models/mobile-campus.json?v=${encodeURIComponent(modelRevision)}`, {signal:startupSignal},
-        ) : undefined;
-        startupDownload = beginDownload(modelRevision, descriptor);
+        startupDownload = beginDownload(modelRevision);
       }
       startupDownload ??= beginDownload(modelRevision);
       document.documentElement.dataset.modelRevision = modelRevision;
