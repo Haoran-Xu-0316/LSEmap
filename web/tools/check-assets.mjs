@@ -125,13 +125,14 @@ for (const building of catalogue.buildings) {
     `${building.code} interior export drifted from its authoring record`);
   assert.deepEqual(building.interiorStudy ?? null, authored.interiorStudy ?? null,
     `${building.code} default interior identity drifted from its authoring record`);
+  assert.deepEqual(building.interiorDaylight, authored.interiorDaylight, `${building.code} daylight direction drifted`);
   const expectedSpaces = authoring.spaces.filter(space => space.code === building.code);
   const exportedSpaces = building.interiorSpaces || [];
   assert.deepEqual(exportedSpaces.map(space => space.id), expectedSpaces.map(space => space.id),
     `${building.code} named room identities differ from authoring`);
   for (const [index, space] of exportedSpaces.entries()) {
     const source = expectedSpaces[index];
-    for (const field of ['label', 'scope', 'interiorStudy', 'interiorView', 'gallery'])
+    for (const field of ['label', 'scope', 'interiorStudy', 'interiorView', 'gallery', 'interiorDaylight'])
       assert.deepEqual(space[field], source[field], `${building.code}:${space.id} ${field} drifted from authoring`);
     assert(space.detailedInterior, `${building.code}:${space.id} room export missing`);
   }
