@@ -1,14 +1,16 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v302-verified/LSE_campus_detailed_v302.blend。
+当前合并原生模型为result/blender/v303-verified/LSE_campus_detailed_v303.blend。
 
-原生SHA256为04369d48d96cd6348a3f90b0285ee57d4a5f364c0c13ddd91db7d83c9dffef23。
+原生SHA256为2db09b9c6c052825b256975b3dfddf28727a587ae3ce867ed5cd72e156f279ca。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
-31栋楼有目录记录，30栋有独立建筑外观，35L有独立施工地块外观，另有26个内部视图及36个可选空间研究。完整内部、其余房间及未见立面待核实资料。
+31栋楼有目录记录，30栋有独立建筑外观，35L有独立施工地块外观，另有27个内部视图及38个可选空间研究。完整内部、其余房间及未见立面待核实资料。
 
 ## 本轮范围
+
+303版按同址踏勘重建Lincoln Chambers中央入口、门后小厅和主楼梯可见段。按校方完工照片新增Lakatos四层哲学休息室及Sir Arthur Lewis的LG.05B本科生休息室。两个休息室和楼梯局部的未测尺寸为照片估计。发布包允许模型与目录并行下载，渲染前校验两者版本。
 
 302版修复三个临街部位。61 Aldwych依据2025年现状图和实拍还原多级石门套、三格上亮窗、四扇深铜色玻璃及双侧门牌。Peacock Theatre按场馆实拍恢复14枚铜色星芒、立体剧院名、两端LSE字标和悬挑双面竖牌。Old Building坡道墙补齐第三组百叶、斜向压顶缝及五道竖缝，保留坡面、扶手和路面标高。外部构件尺寸与玻璃参数按照片估算。
 
@@ -266,8 +268,8 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |FAW|229独立FAW.1.02/197只读复核|核对FAW整栋模型、曲折窗带和PAN共用入口归属；未发现照片可证的整片修正，本轮无模型改动。|
 |KGS|256题字/237铅屋面/176上层|题字浅弧与照片比例修正，题字及门牌贴回原绿底，原生产字形、金色材质及屋顶保留；比例、弧度和间隙仍为估计，历史字体并未精确复刻。|
 |KSW|225独立KSW.2.12/219玻璃/195饰面|玻璃保亮度减蓝，原暗衬及不透明参数保持，不新增几何。整段砖、石、窗框、店面、木门及玻璃颜色修正，补12根上层侧窗中梃；屋顶及后立面仍缺完整证据。|
-|LAK|179|Read-only review retains photo-supported sash windows and dormer apertures; no evidence-supported new geometry correction. Undated official imagery is not a current measured survey.|
-|LCH|257扇光题字/203窗列|中央扇光原15字沿拱排布，数字3置于其下并贴近玻璃，原字体轮廓、其他门牌和玻璃保留。203两侧窄窗与落水管保留；弧度和尺寸为历史照片估计，完整内部未建。|
+|LAK|303四层哲学休息室/179外观|按两期校方实拍建立拱凹口、绿卡座、木格栅和借光窗后的茶水台。原历史入口楼梯可选。房间尺寸及楼层位置尚无实测。|
+|LCH|303入口与主楼梯/301屋面|中央入口净宽99厘米，恢复门后小厅和可见上、下行梯段。沿Portsmouth Street的砖山墙和老虎窗按原实拍模型显示。|
 |5LF|147|11 existing panes retain mesh, UV and original neutral color; finite transmission with explicit browser opacity0.78. Right chimney now carries photograph-supported twin pots across frontage.44 front and44 two-metre behind-glass checks plus two pot first hits passed after reopening. Pot offsets and optical parameters estimated; unseen roof and complete interiors unverified.|
 |35L|294保留立面|按2024年报批图配准两面保留的砖石立面与63处窗洞。2026年11月施工记录确认工程进行中，围挡仍为示意。|
 |49L|147|Retained street and corner glazing keeps original mesh, UV and color with explicit browser opacity0.84. Corner round window backing43mm behind glass is locally opened. Latest published2025/26 LSE handbook shows the fire-exit round feature as an opaque horizontal ventilation louvre, replacing its historical glass interpretation. A separate shared upper-wall component trims only proven interference with the widened No50 window; other upper areas retained. Dimensions and optics estimated; capture dates unknown.|
@@ -285,5 +287,5 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |SAR|298入口、坡道及挂招牌/186临街窗|1.20米木框玻璃双门前有1.40米短坡及18枚采光块，门内可见五级台阶。四组首层拱窗继续使用中性透光玻璃及浅色竖向百叶。坡度、局部尺寸和光学参数为估算，茶水间为历史样本。|
 |SAW|284折形屋顶、楼板与主梯|D-D剖面约束纵向屋面折线，协调相邻玻璃、露台、光伏板与公共主梯。144处可用踏面和平台通过几何检查。横向折线和部分梯段尺寸为估计，完整井壁、门、地下空间及当前房间仍待核验。|
 |SHF|255盲墙/179屋窗|入口右下两扇假窗移除，恢复实照白色盲墙及矩形框饰；保留其他窗、原玻璃与屋面。尺寸、墙框截面和未见立面仍为估计，内部未完成。|
-|SAL|293玻璃入口/229历史窗与SAL.B.01/222公共环廊|玻璃门楣使用现名，1.60米双扇和1.10米自动门透见既有接待与闸机。入口与公共内部共用组件，原建筑的完整房间和未见上层仍待查。|
+|SAL|303本科生休息室/293玻璃入口|按同房号完工照片建立LG.05B沿窗座席、弧形沙发及茶水柜。公共内部、G.01和B.01继续可选，局部尺寸按照片估算。|
 |STC|294主入口/197外观/143艺术板|Clare Market主入口按踏勘恢复通行净宽、坡道和玻璃门，门厅进深和金属细部为照片估计。原有Thames曲线、银色轮廓和艺术板框保留。|
