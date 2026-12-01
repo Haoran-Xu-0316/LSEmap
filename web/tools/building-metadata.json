@@ -5989,7 +5989,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 305,
+  "sourceVersion": 306,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6102,7 +6102,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 305, "folder": "v305-verified"},
+  "nativeSource": {"version": 306, "folder": "v306-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6521,6 +6521,35 @@
         "publicationDate": "2026-11-17",
         "source": "https://www.passivhaustrust.org.uk/news/detail/?nId=1637",
         "scope": "Interior construction photography shows the timber and concrete connection. The two retained street elevations are the registered exterior evidence."
+      }
+    }
+  },
+  "campusReview306": {
+    "version": 306,
+    "sourceModelSha256": "6633079ffe6747c4cccd0ab5b51d3faeeeb067586a7e3f80396cd5ab09b1a4f0",
+    "nativeProof": "result/blender/v306-verified/stage306/independent-verification.json",
+    "sourceReceipts": {
+      "OLD": "result/blender/old-houghton-signs306/audit.json",
+      "OCS": "result/blender/ocs-exterior306/audit.json",
+      "SAR": "result/blender/sardinia-exterior306/audit.json"
+    },
+    "photographs": {
+      "OLD": {
+        "source": "https://www.transitionpathwayinitiative.org/asset-library/state-of-transition/26-11-state-of-the-sovereign-transition-2026.pdf#page=41",
+        "publicationMonths": [
+          "2026-10",
+          "2026-11"
+        ],
+        "captureDate": null
+      },
+      "OCS": {
+        "source": "https://blogs.lse.ac.uk/lsehistory/2026/06/03/in-the-footsteps-of-little-nell-part-1/",
+        "identifiedCaptureYear": 2026,
+        "laterPublication": "https://www.flickr.com/photos/pedralexpereira/55570602664/"
+      },
+      "SAR": {
+        "captureDate": "2022-03-22",
+        "scope": "Red-brick main frontage. The 2025 published pale stone photograph shows the adjacent wing."
       }
     }
   }
