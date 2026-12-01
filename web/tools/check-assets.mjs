@@ -75,12 +75,16 @@ for (const asset of Object.values(release.assets)) assert(asset.bytes < 25 * 102
 const catalogue = JSON.parse(
   await readFile(join(output, "models/catalogue.json"), "utf8"),
 );
-assert.equal(catalogue.buildings.length, 31);
-assert.equal(new Set(catalogue.buildings.map((b) => b.code)).size, 31);
-assert.equal(
-  catalogue.buildings.filter((b) => b.status === "detailed").length,
-  14,
-);
+const authoring = JSON.parse(await readFile("web/tools/building-metadata.json", "utf8"));
+const authoredBuildings = new Map(authoring.buildings.map(building => [building.code, building]));
+assert.equal(authoredBuildings.size, authoring.buildings.length, 'Duplicate authored building identity');
+const requiredCodes = new Set(authoring.requiredBuildingCodes);
+assert(requiredCodes.size > 0 && requiredCodes.size === authoring.requiredBuildingCodes.length,
+  'Invalid required campus register');
+for (const code of requiredCodes) assert(authoredBuildings.has(code), `Missing campus record: ${code}`);
+assert.deepEqual(catalogue.buildings.map(building => building.code), [...authoredBuildings.keys()],
+  'Exported building identities differ from authoring');
+assert.equal(catalogue.version, String(authoring.sourceVersion));
 for (const building of catalogue.buildings) {
   if (["COL", "CON"].includes(building.code)) {
     const direction = building.exteriorDirection;
@@ -107,10 +111,12 @@ const detailAssets = catalogue.buildings.flatMap((building) =>
 // Room studies can be promoted to separately selectable spaces when a real
 // public assembly becomes available. Validate each authored identity instead
 // of fixing the number of default room samples to a historical release.
-const authoring = JSON.parse(await readFile("web/tools/building-metadata.json", "utf8"));
+assert.equal(new Set(authoring.spaces.map(space => space.id)).size, authoring.spaces.length,
+  'Duplicate authored space identity');
+for (const space of authoring.spaces) assert(authoredBuildings.has(space.code), `Unregistered room owner: ${space.code}`);
 for (const building of catalogue.buildings) {
-  const authored = authoring.buildings.find(item => item.code === building.code);
-  assert(authored, `Unregistered building: ${building.code}`);
+  const authored = authoredBuildings.get(building.code);
+  assert.equal(building.status, authored.status, `${building.code} status drifted from authoring`);
   assert.equal(Boolean(building.detailedExterior), Boolean(authored.exportExterior),
     `${building.code} exterior export drifted from its authoring record`);
   assert.equal(Boolean(building.interior), Boolean(authored.interior),
@@ -119,6 +125,16 @@ for (const building of catalogue.buildings) {
     `${building.code} interior export drifted from its authoring record`);
   assert.deepEqual(building.interiorStudy ?? null, authored.interiorStudy ?? null,
     `${building.code} default interior identity drifted from its authoring record`);
+  const expectedSpaces = authoring.spaces.filter(space => space.code === building.code);
+  const exportedSpaces = building.interiorSpaces || [];
+  assert.deepEqual(exportedSpaces.map(space => space.id), expectedSpaces.map(space => space.id),
+    `${building.code} named room identities differ from authoring`);
+  for (const [index, space] of exportedSpaces.entries()) {
+    const source = expectedSpaces[index];
+    for (const field of ['label', 'scope', 'interiorStudy', 'interiorView', 'gallery'])
+      assert.deepEqual(space[field], source[field], `${building.code}:${space.id} ${field} drifted from authoring`);
+    assert(space.detailedInterior, `${building.code}:${space.id} room export missing`);
+  }
   const levels = building.interiorSections || [];
   assert.deepEqual(levels, authored.interiorSections || [], `${building.code} public level views drifted from authoring`);
   assert.equal(new Set(levels.map(level => level.id)).size, levels.length,
@@ -135,8 +151,6 @@ for (const building of catalogue.buildings) {
       `${building.code}:${level.id} has a degenerate public viewpoint`);
   }
 }
-assert.equal(catalogue.buildings.reduce((sum, b) => sum + (b.interiorSpaces || []).length, 0), authoring.spaces.length);
-assert.equal(catalogue.buildings.filter((b) => b.status === "facade").length, 15);
 for (const asset of detailAssets) {
   const buffer = await readFile(join(output, asset.url));
   assert.equal(buffer.length, asset.bytes);
@@ -182,13 +196,12 @@ for (const filename of [
     }
   }
   if (filename === "campus.glb" || filename === mobile.url.replace("/models/", "")) {
-    const codes = new Set(
-      document.nodes.map((node) => node.extras?.buildingCode),
-    );
+    const codes = document.nodes.map(node => node.extras?.buildingCode).filter(Boolean);
+    assert.equal(new Set(codes).size, codes.length, `Duplicate building model: ${filename}`);
     for (const building of catalogue.buildings.filter((b) => b.bounds))
-      assert(codes.has(building.code), `Missing model: ${building.code}`);
+      assert(codes.includes(building.code), `Missing model: ${building.code}`);
   }
 }
 console.log(
-  `Checked ${files.length} deployable files, 31 building records and every model/gallery reference.`,
+  `Checked ${files.length} deployable files, ${catalogue.buildings.length} building records and every model/gallery reference.`,
 );
