@@ -8,13 +8,18 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 304 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 38 selectable room studies. The combined editable
-model is kept locally at `result/blender/v304-verified/LSE_campus_detailed_v304.blend`. GitHub contains
+Edition 305 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 39 selectable room studies. The combined editable
+model is kept locally at `result/blender/v305-verified/LSE_campus_detailed_v305.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage304` acceptance records beside the native file accompany the model. Integration
+The `stage305` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 305 revises the George IV window tint and draws closed panes once in the
+browser. It adds the wooden door threshold insert at 50 Lincoln’s Inn Fields and
+a photographed ground-floor bar study. Two independent interior views use
+window-aligned daylight and tighter contact shadows with the existing lights.
 
 Edition 304 restores the George IV corner pub as a separate campus building with
 arched street glazing, historic signs and a mansard roof. The upstairs Beaver’s
@@ -60,7 +65,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 226 gallery images use the
+finishes and public structural elements. All 228 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
