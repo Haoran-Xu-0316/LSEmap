@@ -33,6 +33,11 @@ export const buildingDetails = {
     note: "沿街立面依据归档照片继续细化，保留原有地图轮廓。楼高、窗距、装饰截面、屋顶进深与未见背面仍为估计；未建立内部。",
     images: [["cow-exterior", "Cowdray House屋顶窗与砖石转角"], ["cow-entrance", "Cowdray House拱券、柱饰与入口细节"], ["cow-short-street", "短街面红砖与转角石饰"]],
   },
+  GIV: {
+    description: "George IV坐落在Portugal Street与Portsmouth Street转角。底层砖拱窗、斜角徽牌与上层成对窗列延续到斜折屋面和六座老虎窗。",
+    note: "位置依据LSE物业手册与食品标准局地址点。外观按2025年街角实拍和2026年Marshall侧视图配准，楼高、窗距、局部饰面及未见背面为估计。",
+    images: [["giv-exterior", "George IV街角与屋顶"], ["giv-entrance", "Portugal Street拱窗与转角徽牌"]],
+  },
   "KGS": {
     description: "King’s Chambers的两组石材凸窗向街道展开，绿色陶瓷顶层、铅色弧顶与三角山花构成屋顶轮廓。中央入口保留拱券、卷饰和带金色字样的绿色铭牌。",
     note: "沿街外观与入口根据归档照片继续细化，保留原有地图轮廓。楼高、窗距、装饰截面、屋顶进深与未见背面仍为估计；未建立内部。",
@@ -175,6 +180,7 @@ export const buildingDetails = {
       ["LIF-park-public", "Lincoln’s Inn Fields公共建筑"],
       ["lincoln-western-hedge", "林肯公园西侧园路与绿篱"],
       ["lincoln-northwest-gate", "林肯公园西北入口"],
+      ["lincoln-southwest-crossing", "Lincoln’s Inn Fields西南门斑马线"],
       ["LIF-bandstand", "公园八角亭"],
       ["LIF-courts", "公园球场与透空围网"],
       ["LIF-court-entry", "球场开放入口"]
