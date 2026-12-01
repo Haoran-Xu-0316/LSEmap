@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "298",
-  "sourceModelSha256": "0ad6ced553c1b062c01c3ea65e29b8c4c0fe0db5b75bc3e164f1ede5ae5a0ab0",
+  "version": "300",
+  "sourceModelSha256": "98e3cfeb1010b4e3d5f6e5386255f7ff32a6342c130774e441594a9ea948801a",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -1732,10 +1732,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/clm-exterior-c964c4b4b72d.glb",
-        "bytes": 870468,
+        "url": "/models/details/clm-exterior-70fe19ab1cb8.glb",
+        "bytes": 870472,
         "triangles": 67560,
-        "sha256": "c964c4b4b72d7cdc0ee2eeb2eeab2551a4b296ee01c90db52e1ecd75b1464f43",
+        "sha256": "70fe19ab1cb847574445b4f6065633656f47a9b1d6706a631b0e29ab3010acb7",
         "bounds": {
           "min": [
             99.0441665649414,
@@ -2849,10 +2849,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cow-exterior-b2945b3722f8.glb",
-        "bytes": 3241564,
-        "triangles": 254904,
-        "sha256": "b2945b3722f8e7f5e4665ea2cd015d528f99a532b52225806bc1bf1b37786cf0",
+        "url": "/models/details/cow-exterior-b1cfc011cff3.glb",
+        "bytes": 3308436,
+        "triangles": 257276,
+        "sha256": "b1cfc011cff3a28748eb627652c2bd8c9667660bbe5a9d56660673f105673267",
         "bounds": {
           "min": [
             -6.818561553955078,
@@ -4050,10 +4050,10 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/lch-exterior-66dd0ee2be5d.glb",
-        "bytes": 1136548,
-        "triangles": 84528,
-        "sha256": "66dd0ee2be5d7fb1cbce779ecd9fea3b5c7a317f165f8b9455dbb2722c0656f8",
+        "url": "/models/details/lch-exterior-907a028c05e6.glb",
+        "bytes": 1085752,
+        "triangles": 80784,
+        "sha256": "907a028c05e6da16791456a17bdc047860eedbb84c92586f676e929fe8e0ac6e",
         "bounds": {
           "min": [
             -34.67495346069336,
@@ -4143,7 +4143,7 @@
       "bounds": {
         "min": [
           -112.59539794921875,
-          -2.38418573772492e-09,
+          0.0,
           -264.3106689453125
         ],
         "max": [
@@ -4155,12 +4155,12 @@
       "exteriorFramingCorners": [
         [
           -112.60019245986915,
-          -2.38418573772492e-09,
+          0.0,
           -262.1383057128622
         ],
         [
           -106.12978797067028,
-          -2.38418573772492e-09,
+          0.0,
           -264.57229061535446
         ],
         [
@@ -4175,12 +4175,12 @@
         ],
         [
           -104.75737436274343,
-          -2.38418573772492e-09,
+          0.0,
           -241.2892834483235
         ],
         [
           -98.28696987354456,
-          -2.38418573772492e-09,
+          0.0,
           -243.72326835081574
         ],
         [
@@ -4207,14 +4207,14 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/5lf-exterior-1d4953a53e22.glb",
-        "bytes": 316620,
-        "triangles": 21600,
-        "sha256": "1d4953a53e2205a2e5261258c9a12007d5fe754a1609b4a3504759a91a18e13e",
+        "url": "/models/details/5lf-exterior-9f6b8c567c0b.glb",
+        "bytes": 121412,
+        "triangles": 7956,
+        "sha256": "9f6b8c567c0b3236f6daa574c4e73dc484a09c864ed543873bb9da369731e26b",
         "bounds": {
           "min": [
             -112.59539794921875,
-            -2.38418573772492e-09,
+            0.0,
             -264.3106689453125
           ],
           "max": [
@@ -7896,10 +7896,10 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/por-exterior-4518b015d4c0.glb",
-        "bytes": 1091964,
-        "triangles": 82879,
-        "sha256": "4518b015d4c03e316d8d4966b5786ac2e493b63d8b2f35f16e892a06d2b06e05",
+        "url": "/models/details/por-exterior-f5573281e334.glb",
+        "bytes": 1088376,
+        "triangles": 81919,
+        "sha256": "f5573281e334e147ac68cdd5097178d9714932cefd4a0007389bda0f8c536fd1",
         "bounds": {
           "min": [
             -39.27674865722656,
