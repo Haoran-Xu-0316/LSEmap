@@ -85,9 +85,14 @@ for (const entry of await readdir(join(root, 'environment'), { withFileTypes: tr
   const path = `environment/${entry.name}`;
   if (entry.isFile() && !runtimePaths.has(path)) await rm(join(root, path));
 }
-const html = await readFile(join(root, 'index.html'), 'utf8');
+const htmlPath = join(root, 'index.html');
+const html = await readFile(htmlPath, 'utf8');
 const entryScript = html.match(/<script[^>]*src="(\/assets\/[^"]+\.js)"/)?.[1];
 if (!entryScript) throw new Error('Missing application entry script');
+if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</head>'))
+  throw new Error('Unable to bind the campus revision to the release HTML');
+const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
+await writeFile(htmlPath, html.replace('</head>', `  ${revisionTag}\n  </head>`));
 for (const file of await readdir(join(root, 'assets'))) paths.push(`assets/${file}`);
 const assets = {};
 for (const path of paths) {
