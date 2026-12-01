@@ -12,6 +12,8 @@ const list = $("#building-list");
 const detailPanel = $("#detail-panel");
 const northArrow = $("#north svg");
 const mobile = matchMedia("(max-width: 700px)");
+const packagedRevision = $('meta[name="lse-campus-revision"]')?.content;
+const earlyRevision = /^[a-f0-9]{64}$/.test(packagedRevision ?? "") ? packagedRevision : null;
 let buildings = [];
 let modelRevision = "";
 let modelEdition = "";
@@ -426,20 +428,29 @@ async function start() {
     const copy = $("#loading-copy");
     if (copy.textContent !== text) copy.textContent = text;
   };
-  const beginDownload = () => startCampusDownload({
-    mobile, sourceModelSha256:modelRevision, startupModel, signal:startupSignal, onProgress,
+  const beginDownload = (revision, descriptor = startupModel) => startCampusDownload({
+    mobile, sourceModelSha256:revision, startupModel:descriptor, signal:startupSignal, onProgress,
   });
   try {
     const viewerModule = import("./viewer.js");
     // Observe an early module failure while the metadata requests are pending.
     viewerModule.catch(() => {});
     if (!buildings.length) {
+      if (earlyRevision) startupDownload = beginDownload(earlyRevision);
       const {catalogue, gallery} = loadStartupMetadata({signal:startupSignal});
       const data = await catalogue;
       if (attempt !== loadAttempt) return;
       modelRevision = data.sourceModelSha256;
       modelEdition = data.version;
-      startupDownload = beginDownload();
+      if (startupDownload && earlyRevision !== modelRevision) {
+        // The HTML and catalogue can briefly come from different releases.
+        startupDownload.cancel();
+        const descriptor = mobile ? fetchStartupJson(
+          `/models/mobile-campus.json?v=${encodeURIComponent(modelRevision)}`, {signal:startupSignal},
+        ) : undefined;
+        startupDownload = beginDownload(modelRevision, descriptor);
+      }
+      startupDownload ??= beginDownload(modelRevision);
       document.documentElement.dataset.modelRevision = modelRevision;
       void gallery.then(manifest => {
         if (attempt !== loadAttempt || manifest?.sourceModelSha256 !== modelRevision ||
@@ -460,7 +471,7 @@ async function start() {
       const code = decodeURIComponent(location.hash.slice(1));
       if (code) selectBuilding(code, false);
     }
-    startupDownload ??= beginDownload();
+    startupDownload ??= beginDownload(modelRevision);
     const { CampusViewer } = await viewerModule;
     if (attempt !== loadAttempt) return;
     candidate = new CampusViewer(
