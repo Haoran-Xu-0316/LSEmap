@@ -4,6 +4,21 @@
     {
       "code": "61A",
       "name": "61 Aldwych",
+      "closeupImage": "61a-entrance",
+      "detailView": {
+        "label": "转角入口",
+        "position": [
+          -43.12835,
+          4.25,
+          146.80775
+        ],
+        "target": [
+          -40.77373,
+          3.2,
+          129.15504
+        ],
+        "fov": 34.45
+      },
       "address": "61 Aldwych",
       "status": "provisional",
       "interior": true,
@@ -3393,6 +3408,21 @@
     {
       "code": "PEA",
       "name": "Peacock Theatre",
+      "closeupImage": "pea-paired-entrance",
+      "detailView": {
+        "label": "剧院门头",
+        "position": [
+          -57.90470886230469,
+          4.400000095367432,
+          41.84454345703125
+        ],
+        "target": [
+          -63.687828063964844,
+          1.7000000476837158,
+          28.112627029418945
+        ],
+        "fov": 40
+      },
       "address": "Portugal Street",
       "status": "facade",
       "interior": true,
@@ -5801,7 +5831,29 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 301,
+  "sourceVersion": 302,
+  "campusReview302": {
+    "version": 302,
+    "sourceModelSha256": "04369d48d96cd6348a3f90b0285ee57d4a5f364c0c13ddd91db7d83c9dffef23",
+    "nativeProof": "result/blender/v302-verified/stage302/independent-verification.json",
+    "61A": {
+      "scope": "Restore the stepped stone surround, three toplights, four dark bronze glazed leaves and two low address plaques. Registered building boundary remains provisional.",
+      "sources": [
+        "https://idoxpa.westminster.gov.uk/online-applications/files/965F73D68C9A10DD01975C41CA49872D/pdf/25_06721_ADV-EXISTING_ALDWYCH_ELEVATION-8778916.pdf",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/61Aldwych-1.jpg"
+      ],
+      "audit": "result/blender/aldwych-frontage302/audit.json"
+    },
+    "OLD": {
+      "scope": "Restore the third recessed louvre and the visible stone joints of the Houghton Street ramp wall. Existing floor heights, paving and rails are retained.",
+      "audit": "result/blender/houghton-wall302/audit.json"
+    },
+    "PEA": {
+      "scope": "Set the fascia lettering, 14 bronze stars and a pair of LSE plates from theatre photography. The double-sided vertical sign projects from three brackets.",
+      "source": "https://www.sadlerswells.com/your-visit/accessibility/getting-to-our-theatres/peacock-theatre-visual-guide/",
+      "audit": "result/blender/peacock-facade302/audit.json"
+    }
+  },
   "campusReview301": {
     "version": 301,
     "sourceModelSha256": "4be26d750a7882ce0ff6a01a9bcec1a352cbe16d894ad256d6d8e3726b4a7493",
@@ -5851,7 +5903,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 301, "folder": "v301-verified"},
+  "nativeSource": {"version": 302, "folder": "v302-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
