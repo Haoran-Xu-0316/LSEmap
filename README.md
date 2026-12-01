@@ -8,13 +8,17 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 305 contains 32 building records, 31 building exteriors, a construction-site
+Edition 306 contains 32 building records, 31 building exteriors, a construction-site
 exterior, 28 interior views and 39 selectable room studies. The combined editable
-model is kept locally at `result/blender/v305-verified/LSE_campus_detailed_v305.blend`. GitHub contains
+model is kept locally at `result/blender/v306-verified/LSE_campus_detailed_v306.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage305` acceptance records beside the native file accompany the model. Integration
+The `stage306` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 306 fits the Old Building principal entrance names to the photographed plaque offsets,
+updates the Old Curiosity Shop glazing and displays, and restores the rubbed-brick arches
+on the Sardinia House red-brick frontage. The names are fitted to the existing piers.
 
 Edition 305 revises the George IV window tint and draws closed panes once in the
 browser. It adds the wooden door threshold insert at 50 Lincoln’s Inn Fields and
@@ -65,7 +69,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 228 gallery images use the
+finishes and public structural elements. All 229 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
