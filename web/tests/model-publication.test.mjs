@@ -24,21 +24,36 @@ test('an unresolved prior backup cannot be overwritten by a later run',async()=>
  const f=await fixture();try{await mkdir(f.backupModels);await writeFile(join(f.backupModels,'keep'),'prior');await assert.rejects(promoteVerifiedModels({...f,validate:async()=>true}),/backup/);assert.equal(await readFile(join(f.backupModels,'keep'),'utf8'),'prior');assert.equal(await readFile(join(f.liveModels,'catalogue.json'),'utf8'),'old');}finally{await rm(f.root,{recursive:true});}
 });
 
-async function exportFixture(){
+async function exportFixture({primaryRoom=false}={}){
  const root=await mkdtemp(join(tmpdir(),'lsemap-export-guard-')),version=270,stageRoot=join(root,'result/web/release270/model-staging'),models=join(stageRoot,'models');
  for(const d of[join(root,'web/tools'),join(root,'result/blender/stage270'),join(models,'details')])await mkdir(d,{recursive:true});
  const native=Buffer.from('Synthetic native identity for filesystem guard tests; not a Blender acceptance test.');const source=hash(native);
  await writeFile(join(root,'result/blender/LSE_campus_detailed_v270.blend'),native);
- await writeFile(join(root,'result/blender/stage270/independent-verification.json'),JSON.stringify({status:'passed',freshBlenderProcess:true,completeCampusSavedAndReopened:true,roomMembershipsProtected:35,sourceModelSha256:source}));
+ const proofPath=join(root,'result/blender/stage270/independent-verification.json');
+ const proof={status:'passed',freshBlenderProcess:true,completeCampusSavedAndReopened:true,roomMembershipsProtected:35,sourceModelSha256:source};
+ const study={kind:'room-sample',label:'Window display'};
+ const building=primaryRoom?{code:'A',interior:true,interiorCollection:'WINDOW_DISPLAY',interiorStudy:study}:{code:'A'};
+ if(primaryRoom)Object.assign(proof,{roomMembershipsAdded:1,newIndependentRooms:{WINDOW_DISPLAY:57}});
+ await writeFile(proofPath,JSON.stringify(proof));
  const spaces=Array.from({length:35},(_,index)=>({id:'room-'+index,collection:'ROOM_'+index}));
- const authoring=Buffer.from(JSON.stringify({sourceVersion:270,buildings:[{code:'A'}],spaces}));await writeFile(join(root,'web/tools/building-metadata.json'),authoring);
+ const authoring=Buffer.from(JSON.stringify({sourceVersion:270,buildings:[building],spaces}));await writeFile(join(root,'web/tools/building-metadata.json'),authoring);
  const model=minimalGlb();const descriptor={url:'/models/details/a.glb',bytes:model.length,sha256:hash(model)};
- const catalogue=Buffer.from(JSON.stringify({version:'270',sourceModelSha256:source,buildings:[{code:'A',interior:true,detailedExterior:descriptor}]}));
+ const rendered={code:'A',interior:true,detailedExterior:descriptor};
+ if(primaryRoom)Object.assign(rendered,{interiorStudy:study,detailedInterior:descriptor});
+ const catalogue=Buffer.from(JSON.stringify({version:'270',sourceModelSha256:source,buildings:[rendered]}));
  const exporter=Buffer.from('Synthetic exporter identity for filesystem guard tests.');await writeFile(join(root,'web/tools/export_scene.py'),exporter);
  const files={'catalogue.json':catalogue,'campus.glb':model,'a-interior.glb':model,'details/a.glb':model};const marker={status:'complete-native-export',version:'270',sourceModelSha256:source,authoringSha256:hash(authoring),exportScriptSha256:hash(exporter),files:{}};
  for(const[p,b]of Object.entries(files)){await writeFile(join(models,p),b);marker.files[p]={bytes:b.length,sha256:hash(b)};}
- await writeFile(join(stageRoot,'model-export.json'),JSON.stringify(marker));return {root,version,stageRoot,models,marker};
+ await writeFile(join(stageRoot,'model-export.json'),JSON.stringify(marker));return {root,version,stageRoot,models,marker,proof,proofPath};
 }
+test('an independent building interior preserves the named room count and must match its catalogue entry',async()=>{
+ const f=await exportFixture({primaryRoom:true});
+ try{
+  await validateNativeStaging(f);
+  await writeFile(f.proofPath,JSON.stringify({...f.proof,newIndependentRooms:{UNREGISTERED_ROOM:57}}));
+  await assert.rejects(validateNativeStaging(f),/Independent room needs one catalogue entry/);
+ }finally{await rm(f.root,{recursive:true});}
+});
 test('a changed export file cannot pass the staging integrity gate',async()=>{
  const f=await exportFixture();try{await validateNativeStaging(f);await writeFile(join(f.models,'details/a.glb'),'corrupt');await assert.rejects(validateNativeStaging(f));}finally{await rm(f.root,{recursive:true});}
 });
