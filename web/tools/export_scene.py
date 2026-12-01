@@ -98,8 +98,13 @@ depsgraph = bpy.context.evaluated_depsgraph_get()
 # A single snapshot replaces the old chain of historical stage manifests.
 records = AUTHORING['buildings']
 ROOM_SPACES = AUTHORING['spaces']
-assert len(records) == 31 and len({r['code'] for r in records}) == 31
+codes = {record['code'] for record in records}
+assert len(codes) == len(records), 'Duplicate building identity'
+required_codes = AUTHORING['requiredBuildingCodes']
+assert required_codes and len(required_codes) == len(set(required_codes)), 'Invalid required campus register'
+assert set(required_codes) <= codes, f'Missing campus records: {sorted(set(required_codes) - codes)}'
 assert len(ROOM_SPACES) == len({room['id'] for room in ROOM_SPACES}), 'Duplicate room identity'
+assert all(room['code'] in codes for room in ROOM_SPACES), 'Room has no authored building'
 material_cache = {}
 
 
