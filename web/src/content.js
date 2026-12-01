@@ -45,7 +45,7 @@ export const buildingDetails = {
   },
   LCH: {
     description: "Lincoln Chambers中央拱窗与上层三联窗连接两侧石材凸窗，红棕砖墙与浅色窗框相间。首层宽店窗围合退入式三拱门廊，保留绿色铭牌、木门与棋盘地面。",
-    note: "沿街立面依据LSE2025年照片及建筑名录重建；立面配准、尺度和装饰尺寸仍为估计。背面与屋顶简化，屋顶窗位置未确认，未建立内部。",
+    note: "Portsmouth Street屋面按实拍恢复两座砖山墙及三扇老虎窗。楼体尺度、局部石饰和背面为估计。",
     images: [["lch-exterior", "Lincoln Chambers沿街立面"], ["lch-entrance", "凹入门廊、三面拱口与棋盘地面"]],
   },
   "50L": {
