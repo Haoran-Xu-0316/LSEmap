@@ -35,7 +35,7 @@ export const buildingDetails = {
   },
   GIV: {
     description: "George IV坐落在Portugal Street与Portsmouth Street转角。底层砖拱窗、斜角徽牌与上层成对窗列延续到斜折屋面和六座老虎窗。",
-    note: "位置依据LSE物业手册与食品标准局地址点。外观按2025年街角实拍和2026年Marshall侧视图配准，楼高、窗距、局部饰面及未见背面为估计。",
+    note: "用2026年9月从Marshall Building拍摄的街景校核首层拱窗的暗色玻璃，再以2025年街角照片核对两侧。玻璃色和楼体尺寸为估计。",
     images: [["giv-exterior", "George IV街角与屋顶"], ["giv-entrance", "Portugal Street拱窗与转角徽牌"]],
   },
   "KGS": {
@@ -54,13 +54,14 @@ export const buildingDetails = {
     images: [["lch-exterior", "Lincoln Chambers沿街立面"], ["lch-entrance", "凹入门廊、三面拱口与棋盘地面"]],
   },
   "50L": {
-    "description": "Portsmouth Street的50/50A连续门面以红砖、浅色窗框和石材拱形入口展开。50号入口与相邻餐厅分别定位，保留各自的街面尺度。",
-    "note": "根据2022年规划总图修正楼体位置，外壳覆盖50/50A连续建筑，不代表50L独占全部铺面。楼高、窗距、屋顶与未见背面仍为估计；未建立内部。",
+    "description": "Portsmouth Street的50/50A连续门面以红砖、浅色窗框和石材拱形入口展开。50号双扇木门前有两级金属包边踏步和一块嵌入铺地的网格。",
+    "note": "楼体位置依据2022年规划总图，外壳覆盖50/50A。入口细节依据LSE 2025/26物业手册，照片未注明拍摄时间。尺寸、未见背面和屋顶为估计。",
     "images": [
         [
             "50l-exterior",
             "50 Lincoln’s Inn Fields沿街立面"
-        ]
+        ],
+        ["50l-threshold", "50号木门门槛与金属网格"]
     ]
 },
   "51L": {
