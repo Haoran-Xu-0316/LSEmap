@@ -24,9 +24,11 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 303 is the current verified native model and browser export. It covers 31 catalogue
-records, 30 detailed exteriors, one construction-site exterior, 27 interior views
-and 38 independent room studies. Edition 303 adds a Lincoln Chambers entry
+Edition 304 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 38 named room studies. George IV has an independent
+corner exterior and photographed Beaver’s Retreat study. The southwest park gate
+approach shows the mapped zebra crossing. Mobile startup refreshes stale descriptors.
+Edition 303 adds a Lincoln Chambers entry
 sample and two photographed common rooms. Edition 302 restores the stone and bronze
 entrance at 61 Aldwych, the Peacock Theatre marquee and projecting sign, and
 the louvres and stone joints of the Old Building ramp wall.
@@ -63,7 +65,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 222 website gallery views use the production CampusViewer and exported GLBs.
+All 226 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
