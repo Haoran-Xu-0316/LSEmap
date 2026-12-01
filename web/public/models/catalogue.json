@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "302",
-  "sourceModelSha256": "04369d48d96cd6348a3f90b0285ee57d4a5f364c0c13ddd91db7d83c9dffef23",
+  "version": "303",
+  "sourceModelSha256": "2db09b9c6c052825b256975b3dfddf28727a587ae3ce867ed5cd72e156f279ca",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -3779,6 +3779,7 @@
     {
       "code": "LAK",
       "name": "Lakatos Building",
+      "defaultInteriorSpace": "lak-philosophy-common-room",
       "address": "7 Portugal Street",
       "status": "facade",
       "interior": true,
@@ -3945,20 +3946,96 @@
             3.299999952316284
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "lak-philosophy-common-room",
+          "label": "四层哲学博士休息室",
+          "scope": "依据LSE Estates 2025年10月及2026年1月刊载的同室照片，重建四层休息室可见的拱凹口、固定卡座、家具、木格栅，以及白框借光窗相连的部分茶水间。主房间约4.42×4.86×2.68米，尺寸、家具间距和相对位置按照片估算。资料覆盖可见空间，楼层定位和其余区域待核实。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "四层哲学博士休息室",
+            "scope": "依据LSE Estates 2025年10月及2026年1月刊载的同室照片，重建四层休息室可见的拱凹口、固定卡座、家具、木格栅，以及白框借光窗相连的部分茶水间。主房间约4.42×4.86×2.68米，尺寸、家具间距和相对位置按照片估算。资料覆盖可见空间，楼层定位和其余区域待核实。"
+          },
+          "interiorView": {
+            "position": [
+              0.69,
+              1.52,
+              -0.3
+            ],
+            "target": [
+              2.25,
+              1.31,
+              -3.29
+            ],
+            "fov": 65
+          },
+          "gallery": "lak-philosophy-common-room-interior",
+          "interiorAsset": "/models/details/lak-philosophy-common-room-interior-d4dccfe2aac1.glb",
+          "detailedInterior": {
+            "url": "/models/details/lak-philosophy-common-room-interior-d4dccfe2aac1.glb",
+            "bytes": 100288,
+            "triangles": 5748,
+            "sha256": "d4dccfe2aac10b5ceb2c3c43e2ac08b21699e861aefaf46b36dd1ca2de401a10",
+            "bounds": {
+              "min": [
+                -1.9299999475479126,
+                -0.07999999821186066,
+                -5.159999847412109
+              ],
+              "max": [
+                4.519999980926514,
+                2.7699999809265137,
+                -0.0
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -1.9299999475479126,
+              -0.07999999821186066,
+              -5.159999847412109
+            ],
+            "max": [
+              4.519999980926514,
+              2.7699999809265137,
+              -0.0
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "LCH",
       "name": "Lincoln Chambers",
       "address": "2-4 Portsmouth Street",
       "status": "facade",
-      "interior": false,
+      "interior": true,
+      "interiorCollection": "LCH_ENTRY303_study",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "入口与主楼梯",
+        "scope": "依据AccessAble同址踏勘照片和测量记录，重建3 Portsmouth Street的中央入口、门后小厅、首段上行楼梯和相邻可见的下行段与平台。踏勘原页与照片日期未注明，未标尺寸按照片估算。"
+      },
+      "interiorView": {
+        "position": [
+          -23.234508514404297,
+          1.2599999904632568,
+          -20.794677734375
+        ],
+        "target": [
+          -23.885562896728516,
+          0.7200000286102295,
+          -18.575077056884766
+        ],
+        "fov": 72
+      },
       "exteriorDirection": [
         0.38022950291633606,
         0.41036465764045715,
         -0.8288705348968506
       ],
-      "facadeScope": "Photographed recessed entrance with splayed side arches, timber doors, green name panel and checker floor. Upper envelope retained from the prior approximate study. Dimensions, ornamental profiles and unseen elevations estimated; no verified interior.",
+      "facadeScope": "Photographed recessed entrance with splayed side arches, timber doors, green name panel and checker floor. Upper envelope retained from the prior approximate study. Dimensions, ornamental profiles and unseen elevations estimated.",
       "detailView": {
         "label": "入口细节",
         "position": [
@@ -4064,6 +4141,18 @@
           -14.919011495875274
         ]
       ],
+      "interiorBounds": {
+        "min": [
+          -25.89305877685547,
+          -1.3370000123977661,
+          -24.068191528320312
+        ],
+        "max": [
+          -20.34847640991211,
+          3.559999942779541,
+          -16.78389549255371
+        ]
+      },
       "detailedExterior": {
         "url": "/models/details/lch-exterior-e16cfa4ef2db.glb",
         "bytes": 1104932,
@@ -4079,6 +4168,24 @@
             -15.446763038635254,
             13.786999702453613,
             -8.325874328613281
+          ]
+        }
+      },
+      "detailedInterior": {
+        "url": "/models/details/lch-interior-ca4f1d360f3f.glb",
+        "bytes": 63808,
+        "triangles": 3340,
+        "sha256": "ca4f1d360f3f4de26448facdb74cad657cb68c4f9a9f6483032f05243f8f5bf9",
+        "bounds": {
+          "min": [
+            -25.89305877685547,
+            -1.3370000123977661,
+            -24.068191528320312
+          ],
+          "max": [
+            -20.34847640991211,
+            3.559999942779541,
+            -16.78389549255371
           ]
         }
       }
@@ -9404,6 +9511,61 @@
               4.972500324249268,
               3.0999999046325684,
               3.2704999446868896
+            ]
+          }
+        },
+        {
+          "id": "sal-lg05b",
+          "label": "经济系本科生休息室",
+          "scope": "根据LSE地产部2025年10月与2026年1月同房号资料，重建SAL.LG.05B的沿窗座席、弧形组合沙发和茶水柜。房间于2025年10月完工。模型覆盖实拍可辨区域，尺寸与茶水柜相对位置按照片及前期方案估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "经济系本科生休息室",
+            "scope": "根据LSE地产部2025年10月与2026年1月同房号资料，重建SAL.LG.05B的沿窗座席、弧形组合沙发和茶水柜。房间于2025年10月完工。模型覆盖实拍可辨区域，尺寸与茶水柜相对位置按照片及前期方案估算。"
+          },
+          "interiorView": {
+            "position": [
+              5.27,
+              1.57,
+              -0.62
+            ],
+            "target": [
+              2.25,
+              1.12,
+              -3.82
+            ],
+            "fov": 61
+          },
+          "gallery": "sal-lg05b-common-room-interior",
+          "interiorAsset": "/models/details/sal-lg05b-interior-4ec20242d306.glb",
+          "detailedInterior": {
+            "url": "/models/details/sal-lg05b-interior-4ec20242d306.glb",
+            "bytes": 175004,
+            "triangles": 11612,
+            "sha256": "4ec20242d30622625b669192d63c4083ab2784e95ec239ee1c8f5d8e91b18efc",
+            "bounds": {
+              "min": [
+                -0.5600000023841858,
+                -0.12999999523162842,
+                -10.350000381469727
+              ],
+              "max": [
+                5.960000038146973,
+                2.765000104904175,
+                -0.0
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -0.5600000023841858,
+              -0.12999999523162842,
+              -10.350000381469727
+            ],
+            "max": [
+              5.960000038146973,
+              2.765000104904175,
+              -0.0
             ]
           }
         }
