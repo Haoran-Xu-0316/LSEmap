@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "300",
-  "sourceModelSha256": "98e3cfeb1010b4e3d5f6e5386255f7ff32a6342c130774e441594a9ea948801a",
+  "version": "301",
+  "sourceModelSha256": "4be26d750a7882ce0ff6a01a9bcec1a352cbe16d894ad256d6d8e3726b4a7493",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -4003,7 +4003,7 @@
         ],
         "max": [
           -15.446763038635254,
-          13.5,
+          13.786999702453613,
           -8.325874328613281
         ]
       },
@@ -4020,12 +4020,12 @@
         ],
         [
           -14.48397470824268,
-          13.5,
+          13.786999702453613,
           -19.388352240686032
         ],
         [
           -20.17955254548716,
-          13.5,
+          13.786999702453613,
           -7.738644456195135
         ],
         [
@@ -4040,20 +4040,20 @@
         ],
         [
           -29.17066325644679,
-          13.5,
+          13.786999702453613,
           -26.568719280366174
         ],
         [
           -34.86624109369127,
-          13.5,
+          13.786999702453613,
           -14.919011495875274
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/lch-exterior-907a028c05e6.glb",
-        "bytes": 1085752,
-        "triangles": 80784,
-        "sha256": "907a028c05e6da16791456a17bdc047860eedbb84c92586f676e929fe8e0ac6e",
+        "url": "/models/details/lch-exterior-e16cfa4ef2db.glb",
+        "bytes": 1104932,
+        "triangles": 82100,
+        "sha256": "e16cfa4ef2dbc6ea63de79491e8e97891ecfc5ca34aab0edc86c39843b0c99cd",
         "bounds": {
           "min": [
             -34.67495346069336,
@@ -4062,7 +4062,7 @@
           ],
           "max": [
             -15.446763038635254,
-            13.5,
+            13.786999702453613,
             -8.325874328613281
           ]
         }
@@ -7790,7 +7790,26 @@
       "name": "1 Portsmouth Street",
       "address": "1 Portsmouth Street",
       "status": "facade",
-      "interior": false,
+      "interior": true,
+      "interiorCollection": "POR_BOOKSHOP301_study",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "书店窗边陈列区",
+        "scope": "依据2026年5月29日从Portsmouth Street拍摄的店面照片及同址室内图库，重建地面层沿窗陈列、端部三列书架及与之相接的侧墙格架。尺寸和局部柜格依据照片估算，图库拍摄日期未注明。"
+      },
+      "interiorView": {
+        "position": [
+          1.28,
+          1.58,
+          0.55
+        ],
+        "target": [
+          1.42,
+          1.3,
+          -3.72
+        ],
+        "fov": 66
+      },
       "exteriorDirection": [
         -0.34432581067085266,
         0.3713906705379486,
@@ -7895,6 +7914,18 @@
           -29.009007291369528
         ]
       ],
+      "interiorBounds": {
+        "min": [
+          -0.04500000178813934,
+          -0.16500000655651093,
+          -4.241000175476074
+        ],
+        "max": [
+          3.000999927520752,
+          3.2239999771118164,
+          -0.0
+        ]
+      },
       "detailedExterior": {
         "url": "/models/details/por-exterior-f5573281e334.glb",
         "bytes": 1088376,
@@ -7910,6 +7941,24 @@
             -28.915613174438477,
             17.579999923706055,
             -15.1935453414917
+          ]
+        }
+      },
+      "detailedInterior": {
+        "url": "/models/details/por-interior-8e63094a978b.glb",
+        "bytes": 165632,
+        "triangles": 11028,
+        "sha256": "8e63094a978ba52b75086f1a7f09029e87bd65a8d8d767a764427ee071772b71",
+        "bounds": {
+          "min": [
+            -0.04500000178813934,
+            -0.16500000655651093,
+            -4.241000175476074
+          ],
+          "max": [
+            3.000999927520752,
+            3.2239999771118164,
+            -0.0
           ]
         }
       }
