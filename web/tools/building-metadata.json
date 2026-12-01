@@ -5782,8 +5782,34 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 298,
-  "nativeSource": {"version": 298, "folder": "v298-verified"},
+  "sourceVersion": 300,
+  "campusReview300": {
+    "version": 300,
+    "sourceModelSha256": "98e3cfeb1010b4e3d5f6e5386255f7ff32a6342c130774e441594a9ea948801a",
+    "nativeProof": "result/blender/v300-verified/stage300/independent-verification.json",
+    "LCH": {
+      "scope": "Recess eight upper sash windows, add four-by-four lead glazing bars to each upper light, and restore the pale stone of the upper bays.",
+      "sources": [
+        "https://blogs.lse.ac.uk/vcb/2025/09/22/welcome-to-lse-or-welcome-back/",
+        "https://commons.wikimedia.org/wiki/File:Lincoln_Chambers,_Portsmouth_Street,_December_2022.jpg"
+      ],
+      "audit": "result/blender/lincoln-chambers300/audit.json"
+    },
+    "POR": {
+      "scope": "Restore the Sheffield Street return with a display pane, four upper lights, glass blocks and a dark side door.",
+      "audit": "result/blender/portsmouth-facade300/audit.json"
+    },
+    "CLM": {
+      "scope": "Correct 47 inward-facing roof polygons, keeping the roof outline, existing openings, original materials and UV coordinates.",
+      "audit": "result/blender/clm-roof300/audit.json"
+    },
+    "edition299": {
+      "scope": "Restore the Cowdray corner doors, leaded fanlight and sign, the recessed sash windows of 5 Lincoln’s Inn Fields, and the Yorkstone inlet at Old Curiosity Shop.",
+      "nativeProof": "result/blender/v299-verified/stage299/independent-verification.json"
+    },
+    "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
+  },
+  "nativeSource": {"version": 300, "folder": "v300-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
