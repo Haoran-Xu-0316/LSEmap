@@ -8,13 +8,18 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 300 contains 31 building records, 30 detailed exteriors, a construction-site
-exterior, 25 interior views and 36 selectable room studies. The combined editable
-model is kept locally at `result/blender/v300-verified/LSE_campus_detailed_v300.blend`. GitHub contains
+Edition 301 contains 31 building records, 30 detailed exteriors, a construction-site
+exterior, 26 interior views and 36 selectable room studies. The combined editable
+model is kept locally at `result/blender/v301-verified/LSE_campus_detailed_v301.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage300` acceptance records beside the native file accompany the model. Integration
+The `stage301` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 301 restores the Portsmouth Street roofline of Lincoln Chambers with
+two brick gables and three dormers. It adds the Gilded Acorn window-display
+interior and distinguishes the slate slopes and flat roof at Clement House.
+The roof and window-display dimensions are photograph-guided estimates.
 
 Edition 300 reworks the upper sash bays of Lincoln Chambers and the Sheffield
 Street shopfront of 1 Portsmouth Street. It corrects the Clement House roof
@@ -38,7 +43,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 217 gallery images use the
+finishes and public structural elements. All 218 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
