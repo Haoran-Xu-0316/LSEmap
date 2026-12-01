@@ -19,8 +19,8 @@ export const buildingDetails = {
     images: [["49l-exterior", "Coopers转角门面与蓝色底层"]],
   },
   "61A": {
-    description: "61 Aldwych保留石材街角立面，中部三层窗带采用连续石柱与深色金属窗间板，屋顶角亭保留切角轮廓、分格窗和八面斜屋顶；Kingsway街翼的天窗列与连续坡屋面相接。",
-    note: "沿街外观依据改造前归档照片深化。61A已确认为LSE物业，模型占地边界及与邻楼衔接仍待校准，楼高、窗距、屋顶进深和未见背面仍为估计；未将未来改造方案或内部效果图作为现状建模。",
+    description: "61 Aldwych街角入口有多级石门套、三格上亮窗和四扇深铜色玻璃。中部三层窗带采用连续石柱与深色金属窗间板，屋顶角亭保留切角轮廓、分格窗和八面斜屋顶；Kingsway街翼的天窗列与连续坡屋面相接。",
+    note: "街角入口依据2025年现状立面图和LSE归档实拍。玻璃与石门套尺寸按照片估算，建筑边界及邻楼衔接仍待校准。",
     images: [["61a-interior", "四、六层楼板与双中庭"], ["61a-floor4-interior", "4层双中庭与柱网"], ["61a-floor6-interior", "6层双中庭与柱网"], ["61a-portal", "街角三层石柱门户"], ["61a-belts", "三层连续石柱与金属窗间板"], ["61a-pavilion", "Kingsway天窗与坡屋面"], ["61a-exterior", "61 Aldwych转角入口与石材立面"]],
   },
   "5LF": {
@@ -75,7 +75,7 @@ export const buildingDetails = {
     images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall玻璃入口与深绿木门"], ["par-roof", "Parish Hall尖拱窗列与屋顶通风帽"]],
   },
   "PEA": {
-    "description": "Peacock Theatre入口以三组双扇玻璃门、蓝黑色门面、黄铜星饰和暖色雨棚灯展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
+    "description": "Peacock Theatre入口以三组双扇玻璃门、14枚铜色星芒、立体剧院名和悬挑双面招牌展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
     "note": "外观依据场馆页面实拍，准确拍摄日期未核实。内部按2022DWG与2023技术规格重建，846席为样本；后台、门厅及当前内装未复原。",
     "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"]]
 },
@@ -223,7 +223,7 @@ export const buildingDetails = {
   OLD: {
     description:
       "Houghton Street的传统石材立面，入口深凹石拱内为Recycle Group的Final Sale网格装置，配以蓝色窗框与连续石材窗列。",
-    note: "Clare Market侧的Student Services Centre用银色与枪灰两行立体字标识入口，蓝框下设两道玻璃门。",
+    note: "Houghton Street坡道侧墙设三组百叶格栅。Clare Market的Student Services Centre设蓝框玻璃门和两行金属立体字。",
     images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "入口四级台阶与长斜切角"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
     ],
