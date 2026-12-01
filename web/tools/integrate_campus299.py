@@ -1,0 +1,120 @@
+"""Assemble the reviewed Cowdray, 5 Lincoln's Inn Fields and Portsmouth work."""
+
+import sys
+from pathlib import Path
+
+import bpy
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "web/tools"))
+from integrate_campus284 import read, sha, write
+from integrate_exterior_round194 import integrate, object_fingerprint, update_scene
+import refine_cowdray_exterior299 as cowdray
+import refine_five_lincoln299 as five_lincoln
+import refine_portsmouth_drainage299 as portsmouth
+
+BASE, BASE_SHA = portsmouth.BASE, portsmouth.BASE_SHA
+NATIVE = ROOT / "result/blender/v299-verified"
+OUTPUT = NATIVE / "stage299"
+DESTINATION = NATIVE / "LSE_campus_detailed_v299.blend"
+COMPONENTS = (("COW", cowdray, "passed-cowdray-exterior-fresh-reopen"),
+              ("5LF", five_lincoln, "passed-5lf-fresh-reopen"),
+              ("SITE", portsmouth, None))
+
+
+def accepted_components():
+    assert sha(BASE) == BASE_SHA
+    reports, audits = [], {}
+    for code, module, proof_status in COMPONENTS:
+        path = module.OUT / "audit.json"
+        audit = read(path)
+        assert audit["baselineSha256"] == BASE_SHA and audit["building"] == code
+        assert audit["destinationCollection"] == module.COLLECTION and not audit["changedObjects"]
+        component = ROOT / audit["componentPath"]
+        assert sha(component) == audit["componentSha256"]
+        evidence = dict(audit["sourceHashes"])
+        if proof_status:
+            proof = read(module.OUT / "fresh-process-verification.json")
+            assert proof["status"] == proof_status and proof["freshBlenderProcess"]
+            assert proof["baselineSha256"] == BASE_SHA and proof["componentSha256"] == audit["componentSha256"]
+            assert proof["fit"] == audit["fit"] and len(proof["views"]) >= 2
+            evidence.update(proof["views"])
+        for relative, checksum in evidence.items():
+            assert sha(ROOT / relative) == checksum, relative
+        reports.append((code, str(path.relative_to(ROOT)), module.COLLECTION))
+        audits[code] = audit
+    return reports, audits
+
+
+def build():
+    reports, _ = accepted_components()
+    baseline_proof = BASE.parent / "stage298"
+    integrate(base=BASE, destination=DESTINATION, proof=OUTPUT, reports=reports,
+              baseline_proof=baseline_proof, version=299,
+              scope="Photographed Cowdray doors and fanlight, 5 Lincoln’s Inn Fields main elevation, and Old Curiosity Shop frontage drainage.")
+    path = OUTPUT / "building-refinement.json"
+    record, previous = read(path), read(baseline_proof / path.name)
+    for key in ("libraryNativeViewRouting", "librarySourceArchiveScene"):
+        record[key] = previous[key]
+    write(path, record)
+
+
+def verify_exterior_integration(base, baseline_sha, destination, output, components, audits):
+    record = read(output / "building-refinement.json")
+    digest = sha(destination)
+    assert digest == record["sourceModelSha256"]
+    added = {name for audit in audits.values() for name in audit["addedObjects"]}
+    archived = {name for audit in audits.values() for name in audit["archivedObjects"]}
+    assert added == set(record["addedObjects"]) and archived == set(record["archivedObjects"])
+    rooms = [item["collection"] for item in read(ROOT / "web/tools/building-metadata.json")["spaces"]]
+    assert len(rooms) == len(set(rooms)) == 36
+
+    bpy.ops.wm.open_mainfile(filepath=str(base))
+    update_scene()
+    before = cowdray.snapshot(rooms)
+    visibility = {obj.name: (obj.hide_viewport, obj.hide_get()) for obj in bpy.data.objects}
+    images = set(bpy.data.images.keys())
+    bpy.ops.wm.open_mainfile(filepath=str(destination))
+    update_scene()
+    after = cowdray.snapshot(rooms)
+
+    assert set(after["objects"]) == set(before["objects"]) | added
+    for name, state in before["objects"].items():
+        expected = state | {"hidden": True} if name in archived else state
+        assert after["objects"][name] == expected, name
+        if name not in archived:
+            obj = bpy.data.objects[name]
+            assert (obj.hide_viewport, obj.hide_get()) == visibility[name], name
+
+    fits, new_materials = {}, {}
+    for code, module, _ in components:
+        audit = audits[code]
+        for name in audit["addedObjects"]:
+            obj = bpy.data.objects[name]
+            assert not obj.hide_render and name in bpy.data.collections[module.COLLECTION].objects
+            assert object_fingerprint(obj) == audit["addedFingerprints"][name] == record["addedFingerprints"][name]
+        fits[code] = module.verify_fit()
+        assert fits[code] == audit["fit"], code
+        new_materials.update(audit.get("newMaterialGraphs", {}))
+    assert after["materials"] == before["materials"] | new_materials
+    assert before["rooms"] == after["rooms"] and before["campusRooms"] == after["campusRooms"]
+    assert set(bpy.data.images.keys()) == images and sha(base) == baseline_sha and sha(destination) == digest
+    write(output / "independent-verification.json", {
+        "status": "passed-bounded-integration", "completeCampusSavedAndReopened": True,
+        "freshBlenderProcess": True, "baselineSha256": baseline_sha, "sourceModelSha256": digest,
+        "originalObjectsProtected": len(before["objects"]), "originalMaterialGraphsProtected": len(before["materials"]),
+        "roomMembershipsProtected": len(rooms), "addedObjects": len(added),
+        "archivedObjects": len(archived), "addedMaterials": len(new_materials), "addedImages": 0,
+        "componentFits": fits,
+    })
+    print(f"CAMPUS{record['version']}_INDEPENDENT_REOPEN", len(added), len(archived), len(rooms), flush=True)
+
+
+def verify():
+    _, audits = accepted_components()
+    verify_exterior_integration(BASE, BASE_SHA, DESTINATION, OUTPUT, COMPONENTS, audits)
+
+
+if __name__ == "__main__":
+    build()
