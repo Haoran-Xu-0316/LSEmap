@@ -5,6 +5,13 @@ import * as THREE from "three";
 // Reuse the viewer's three lights and PMREM; allocate no GPU resources.
 const savedLighting = new WeakMap();
 
+// The optional outdoor HDR can finish loading while a room is open.
+export function setOutdoorEnvironmentIntensity(viewer, intensity) {
+  const saved = savedLighting.get(viewer);
+  if (saved) saved.environmentIntensity = intensity;
+  else viewer.scene.environmentIntensity = intensity;
+}
+
 function lightState(light) {
   return {
     color: light.color.clone(),
