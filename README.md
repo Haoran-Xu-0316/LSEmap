@@ -8,13 +8,18 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 302 contains 31 building records, 30 detailed exteriors, a construction-site
-exterior, 26 interior views and 36 selectable room studies. The combined editable
-model is kept locally at `result/blender/v302-verified/LSE_campus_detailed_v302.blend`. GitHub contains
+Edition 303 contains 31 building records, 30 detailed exteriors, a construction-site
+exterior, 27 interior views and 38 selectable room studies. The combined editable
+model is kept locally at `result/blender/v303-verified/LSE_campus_detailed_v303.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage302` acceptance records beside the native file accompany the model. Integration
+The `stage303` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 303 adds the surveyed Lincoln Chambers entrance and first stair
+flight and photographed common-room studies at Lakatos and Sir Arthur Lewis.
+The browser starts the packaged model transfer alongside the catalogue request
+and confirms their revisions before rendering.
 
 Edition 302 restores the stone and bronze entrance at 61 Aldwych, the
 lettering and projecting sign at Peacock Theatre and the third louvre and
@@ -48,7 +53,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 219 gallery images use the
+finishes and public structural elements. All 222 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
