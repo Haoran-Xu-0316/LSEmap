@@ -67,7 +67,7 @@ export function loadModelInStages(download, decode, {
 }
 
 /** Start one verified overview transfer before the WebGL module is ready. */
-export function startCampusDownload({mobile, sourceModelSha256, startupModel, signal, onProgress}) {
+export function startCampusDownload({mobile, sourceModelSha256, signal, onProgress}) {
   const controller = new AbortController();
   const cancellation = combineAbortSignals([signal, controller.signal]);
   const cancel = () => controller.abort();
@@ -83,12 +83,16 @@ export function startCampusDownload({mobile, sourceModelSha256, startupModel, si
       });
       return {url, bytes};
     }
-    const descriptor = await (startupModel ?? fetchStartupJson('/models/mobile-campus.json', {signal}));
+    const source = sourceModelSha256 ?? (await fetchStartupJson('/models/catalogue.json', {signal})).sourceModelSha256;
+    const descriptor = await fetchStartupJson(`/models/mobile-campus.json?v=${encodeURIComponent(source)}`, {
+      signal,
+      validate(metadata) {
+        if (metadata?.sourceModelSha256 !== source) throw Error('Mobile campus revision differs');
+      },
+    });
     if (!/^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb$/.test(descriptor.url) ||
         !/^[a-f0-9]{64}$/.test(descriptor.sha256) || descriptor.decodedBytes > 96*1024*1024)
       throw Error('Invalid mobile campus');
-    const source = sourceModelSha256 ?? (await fetchStartupJson('/models/catalogue.json', {signal})).sourceModelSha256;
-    if (descriptor.sourceModelSha256 !== source) throw Error('Mobile campus revision differs');
     if (descriptor.transport && (descriptor.transport.encoding !== 'gzip' || descriptor.transport.url !== descriptor.url+'.gz'))
       throw Error('Invalid mobile transport');
     const compressed = descriptor.transport && typeof DecompressionStream === 'function';
