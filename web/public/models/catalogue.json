@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "305",
-  "sourceModelSha256": "f6525ef1447a8be19e0b8459d14b7dda5880f796009ceb62d3f554982913a32e",
+  "version": "306",
+  "sourceModelSha256": "6633079ffe6747c4cccd0ab5b51d3faeeeb067586a7e3f80396cd5ab09b1a4f0",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -6761,10 +6761,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-c28ca36d9d03.glb",
-        "bytes": 11752532,
+        "url": "/models/details/old-exterior-9ff0f81d18de.glb",
+        "bytes": 11754796,
         "triangles": 973893,
-        "sha256": "c28ca36d9d03725e6ca0aa6e59de83d82c70f48910e25ec2e944b79d403dcde2",
+        "sha256": "9ff0f81d18dea010508d11a9c3b5c2e57d25f78eeb14314af39ea871e18f5035",
         "bounds": {
           "min": [
             -39.1646614074707,
@@ -7271,10 +7271,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/ocs-exterior-408985160cd2.glb",
-        "bytes": 1350752,
-        "triangles": 115816,
-        "sha256": "408985160cd249d39d809c8415ec8a6d27411733e6419053233e7345cca54d2a",
+        "url": "/models/details/ocs-exterior-04c1554cd236.glb",
+        "bytes": 1352972,
+        "triangles": 115912,
+        "sha256": "04c1554cd236a6c252ffa84f57649f63bb4562c943c50cf5e48daae9ad5cded4",
         "bounds": {
           "min": [
             -47.91916275024414,
@@ -8495,10 +8495,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/sar-exterior-1baeef0f40a2.glb",
-        "bytes": 1383932,
+        "url": "/models/details/sar-exterior-10fe5925160d.glb",
+        "bytes": 1384464,
         "triangles": 107843,
-        "sha256": "1baeef0f40a28ce3f99651acb782d4925f57ff0023e7cca8aa2ed82c8aeb0430",
+        "sha256": "10fe5925160dbb937b36c9a1a7a537bbe3d9679008b62aa85fb28bfc30203e91",
         "bounds": {
           "min": [
             -92.74727630615234,
