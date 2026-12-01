@@ -3047,5 +3047,23 @@
       ],
       "fov": 30
     }
+  },
+  {
+    "code": "OLD",
+    "name": "old-houghton-signs",
+    "label": "Old Building主入口两侧楼名字牌",
+    "view": {
+      "position": [
+        5.03121,
+        3.85,
+        96.02768
+      ],
+      "target": [
+        -7.25464,
+        3.55,
+        89.74295
+      ],
+      "fov": 40
+    }
   }
 ]
