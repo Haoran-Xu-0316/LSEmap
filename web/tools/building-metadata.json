@@ -1379,6 +1379,7 @@
       },
       "closeupImage": "giv-entrance",
       "interiorCollection": "GIV_BEAVERS_RETREAT304_study",
+      "interiorDaylight": [1, 0.36, 0.11],
       "interiorStudy": {
         "kind": "room-sample",
         "label": "一层Beaver’s Retreat活动室",
@@ -4654,6 +4655,32 @@
   ],
   "spaces": [
     {
+      "code": "GIV",
+      "id": "giv-ground-bar",
+      "label": "首层George IV酒吧",
+      "collection": "GIV_GROUND_BAR305_study",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "首层George IV酒吧",
+        "scope": "按LSE2024/25餐饮年报的翻修后实拍重建首层街角顾客区，含木框拱窗、扇形门楣、芥末色卡座、木桶桌、圆柱及弧形吧台。尺寸、方位和遮挡处布局据照片估算，范围限于可辨的酒吧一角。"
+      },
+      "interiorView": {
+        "position": [
+          2.17,
+          1.52,
+          -0.64
+        ],
+        "target": [
+          4.01,
+          1.62,
+          -6.33
+        ],
+        "fov": 39.0
+      },
+      "gallery": "giv-ground-bar-interior",
+      "scope": "按LSE2024/25餐饮年报的翻修后实拍重建首层街角顾客区，含木框拱窗、扇形门楣、芥末色卡座、木桶桌、圆柱及弧形吧台。尺寸、方位和遮挡处布局据照片估算，范围限于可辨的酒吧一角。"
+    },
+    {
       "code": "MAR",
       "id": "mar-204",
       "label": "MAR.2.04阶梯教室",
@@ -5639,6 +5666,7 @@
       "code": "SAL",
       "id": "sal-lg05b",
       "collection": "SAL_LG05B_ROOM303_study",
+      "interiorDaylight": [-1, 0.33, 0.07],
       "label": "经济系本科生休息室",
       "scope": "根据LSE地产部2025年10月与2026年1月同房号资料，重建SAL.LG.05B的沿窗座席、弧形组合沙发和茶水柜。房间于2025年10月完工。模型覆盖实拍可辨区域，尺寸与茶水柜相对位置按照片及前期方案估算。",
       "interiorStudy": {
@@ -5961,7 +5989,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 304,
+  "sourceVersion": 305,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6074,7 +6102,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 304, "folder": "v304-verified"},
+  "nativeSource": {"version": 305, "folder": "v305-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6471,6 +6499,29 @@
     "MAR": {
       "review": "result/blender/mar-core286/actual-geometry-review.json",
       "scope": "Reopened mesh confirms four third-floor lift openings and five doorway clearances. The 21.9m slab still covers the shaft footprints pending an independently registered Level04 record drawing."
+    }
+  },
+  "campusReview305": {
+    "version": 305,
+    "sourceModelSha256": "f6525ef1447a8be19e0b8459d14b7dda5880f796009ceb62d3f554982913a32e",
+    "nativeProof": "result/blender/v305-verified/stage305/independent-verification.json",
+    "photographs": {
+      "GIV": {
+        "captureMonth": "2026-09",
+        "source": "https://www.flickr.com/photos/199177136@N04/55587234571/",
+        "olderControl": "https://commons.wikimedia.org/wiki/File:George_IV,_28_Portugal_Street_2025-09-11.jpg"
+      },
+      "50L": {
+        "publicationEdition": "2025/26",
+        "captureDate": null,
+        "source": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf#page=28"
+      },
+      "35L": {
+        "captureDate": "2026-11-17",
+        "publicationDate": "2026-11-17",
+        "source": "https://www.passivhaustrust.org.uk/news/detail/?nId=1637",
+        "scope": "Interior construction photography shows the timber and concrete connection. The two retained street elevations are the registered exterior evidence."
+      }
     }
   }
 }
