@@ -2,7 +2,7 @@ import {combineAbortSignals, throwIfAborted} from './abort-utils.js';
 
 /** Bound headers and JSON-body loading without requiring newer iOS abort APIs. */
 export async function fetchStartupJson(url, {
-  signal, timeout = 8000, attempts = 2, fetchResource = fetch, allowMissing = false,
+  signal, timeout = 8000, attempts = 2, fetchResource = fetch, allowMissing = false, validate,
 } = {}) {
   for (let attempt = 0; attempt < attempts; attempt++) {
     throwIfAborted(signal);
@@ -25,6 +25,7 @@ export async function fetchStartupJson(url, {
       }
       const result = await response.json();
       throwIfAborted(cancellation.signal);
+      validate?.(result);
       return result;
     } catch (error) {
       throwIfAborted(signal);
