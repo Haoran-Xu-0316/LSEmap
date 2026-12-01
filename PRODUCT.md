@@ -24,7 +24,7 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 305 covers 32 catalogue records, 31 building exteriors, one construction-site
+Edition 306 covers 32 catalogue records, 31 building exteriors, one construction-site
 exterior, 28 interior views and 39 named room studies. It revises the George IV
 street glazing and the No. 50 threshold, and adds a separate ground-floor bar study.
 Edition 304 gives George IV an independent
@@ -67,7 +67,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 228 website gallery views use the production CampusViewer and exported GLBs.
+All 229 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
