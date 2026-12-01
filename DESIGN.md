@@ -78,10 +78,10 @@ not imply official affiliation, live campus conditions or complete rooms.
 
 ## Interactive model presentation
 
-Neutral tone mapping retains brick and stone colour separation. A restrained
-fill light and a shadow camera fitted to the selected building reveal facade
-relief. Isolated exteriors use a neutral shadow-receiving ground; the campus
-view retains the geographic site. This is illustrative lighting, not a solar study.
+Neutral tone mapping retains brick and stone colour separation. Broad daylight
+fill reveals shaded masonry and window surrounds. A shadow camera fitted to
+the selected building casts onto its local street geometry. The daylight setup
+is for presentation.
 Wheel zoom follows the pointer. Button presses accumulate over a short transition;
 close inspection permits a 0.15–0.25m orbit radius and campus zoom extends to 2400m.
 
