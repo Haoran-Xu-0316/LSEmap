@@ -89,7 +89,7 @@ def component_destination(report, default_collection):
     if not spec:
         return bpy.data.collections[name]
     assert spec['kind'] in {'independent-room', 'public-interior'}, 'Unsupported authored collection kind'
-    assert spec['name'] == name == report['targetCollection'], 'Authored collection identity mismatch'
+    assert spec['name'] == name == report.get('targetCollection', name), 'Authored collection identity mismatch'
     assert name not in bpy.data.collections and spec['scene'] not in bpy.data.scenes, 'Authored collection identity already exists'
     collection = bpy.data.collections.new(name)
     collection['roomSample'] = spec['kind'] == 'independent-room'
