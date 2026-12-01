@@ -121,15 +121,6 @@ export class CampusViewer {
     this.scene = new THREE.Scene();
     // This root stays at identity; lights and model parents still update normally.
     this.scene.matrixAutoUpdate = false;
-    this.detailGround = new THREE.Mesh(
-      new THREE.PlaneGeometry(6000, 6000),
-      new THREE.ShadowMaterial({ color: 0x34312b, opacity: 0.2 }),
-    );
-    this.detailGround.rotation.x = -Math.PI / 2;
-    this.detailGround.position.y = -0.03;
-    this.detailGround.receiveShadow = true;
-    this.detailGround.visible = false;
-    this.scene.add(this.detailGround);
     this.camera = new THREE.PerspectiveCamera(38, 1, 0.02, 6000);
     this.camera.position.set(-280, 330, 370);
     this.renderPipeline = createRenderPipeline(this.renderer, this.scene, this.camera,
@@ -216,9 +207,9 @@ export class CampusViewer {
       this.lastNavigationAt = performance.now();
       this.needsRender = true;
     });
-    this.hemisphere = new THREE.HemisphereLight(0xf4f6ff, 0x8d8274, 0.65);
+    this.hemisphere = new THREE.HemisphereLight(0xf4f6ff, 0xa9a498, 0.89);
     this.scene.add(this.hemisphere);
-    const sun = new THREE.DirectionalLight(0xfff4e4, 3.0);
+    const sun = new THREE.DirectionalLight(0xfff4e4, 2.55);
     sun.position.copy(DAYLIGHT_DIRECTION).multiplyScalar(290);
     sun.castShadow = true;
     sun.shadow.mapSize.set(this.budget.shadowSize, this.budget.shadowSize);
@@ -238,7 +229,7 @@ export class CampusViewer {
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
     this.scene.add(sun);
-    const fill = new THREE.DirectionalLight(0xe7edff, 0.25);
+    const fill = new THREE.DirectionalLight(0xe7edff, 0.62);
     fill.position.set(100, 70, -130);
     this.fill = fill;
     this.scene.add(fill);
@@ -1012,7 +1003,6 @@ export class CampusViewer {
     const street = interior && this.activeInterior?.spaceId === null
       ? PUBLIC_INTERIOR_CONTEXT[this.activeCode] : undefined;
     this.campus.visible = !interior || Boolean(street);
-    this.detailGround.visible = !interior && Boolean(this.activeCode) && !visible;
     const companion = COMPANION_CODES[this.activeCode] ?? null;
     for (const [name, group] of this.groups) {
       if (interior) {
