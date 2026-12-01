@@ -230,8 +230,8 @@ export const buildingDetails = {
   OLD: {
     description:
       "Houghton Street的传统石材立面，入口深凹石拱内为Recycle Group的Final Sale网格装置，配以蓝色窗框与连续石材窗列。",
-    note: "Houghton Street坡道侧墙设三组百叶格栅。Clare Market的Student Services Centre设蓝框玻璃门和两行金属立体字。",
-    images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "入口四级台阶与长斜切角"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
+    note: "Houghton Street主拱门两侧有红色校牌与深色立体楼名。Clare Market侧为Student Services Centre。",
+    images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "入口四级台阶与长斜切角"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
     ],
   },
@@ -256,7 +256,7 @@ export const buildingDetails = {
   OCS: {
     description:
       "低矮的Old Curiosity Shop藏在现代建筑之间。不对称瓦屋顶、深绿木店面与墙面题字保留其鲜明尺度。",
-    note: "依据2023年发布的修复完成照片，不代表当前经营或实景状态。",
+    note: "2026年实拍确认深色玻璃和青绿色展板。屋顶和木框依据修复后照片，展板小字未转录。",
     images: [
       ["ocs-exterior", "Old Curiosity Shop街景"],
       ["ocs-roof", "瓦屋顶与木框门窗"],
