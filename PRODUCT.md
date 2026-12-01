@@ -24,8 +24,10 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 304 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 38 named room studies. George IV has an independent
+Edition 305 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 39 named room studies. It revises the George IV
+street glazing and the No. 50 threshold, and adds a separate ground-floor bar study.
+Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
 approach shows the mapped zebra crossing. Mobile startup refreshes stale descriptors.
 Edition 303 adds a Lincoln Chambers entry
@@ -65,7 +67,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 226 website gallery views use the production CampusViewer and exported GLBs.
+All 228 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
