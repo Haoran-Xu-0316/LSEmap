@@ -1,10 +1,10 @@
 {
-  "version": "302",
+  "version": "303",
   "url": "/models/details/campus-mobile-dcdd75a72971.glb",
   "sha256": "dcdd75a7297110c85677eac0c34d4df2186004aeb8e09b88c3f46fa9bf481dd2",
   "bytes": 15391016,
   "decodedBytes": 67945350,
-  "sourceModelSha256": "04369d48d96cd6348a3f90b0285ee57d4a5f364c0c13ddd91db7d83c9dffef23",
+  "sourceModelSha256": "2db09b9c6c052825b256975b3dfddf28727a587ae3ce867ed5cd72e156f279ca",
   "sourceCampusSha256": "ca4a2228e0f2f81e0e7b77952b944a6bbd1d479e65bf515c9ec45598a5de48d2",
   "buildingCodes": [
     "35L",
