@@ -24,9 +24,12 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 301 is the current verified native model and browser export. It covers 31 catalogue
+Edition 302 is the current verified native model and browser export. It covers 31 catalogue
 records, 30 detailed exteriors, one construction-site exterior, 26 interior views
-and 36 independent room studies. Lincoln Chambers has two restored gables and
+and 36 independent room studies. Edition 302 restores the stone and bronze
+entrance at 61 Aldwych, the Peacock Theatre marquee and projecting sign, and
+the louvres and stone joints of the Old Building ramp wall.
+Edition 301 restored two gables and
 three dormers along Portsmouth Street. The Gilded Acorn has an independent
 window-display interior. Clement House has distinct slate and flat-roof finishes.
 Edition 300 restored recessed sash windows and pale stonework at Lincoln Chambers,
@@ -59,7 +62,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 218 website gallery views use the production CampusViewer and exported GLBs.
+All 219 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
