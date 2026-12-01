@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "301",
-  "sourceModelSha256": "4be26d750a7882ce0ff6a01a9bcec1a352cbe16d894ad256d6d8e3726b4a7493",
+  "version": "302",
+  "sourceModelSha256": "04369d48d96cd6348a3f90b0285ee57d4a5f364c0c13ddd91db7d83c9dffef23",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -39,6 +39,21 @@
     {
       "code": "61A",
       "name": "61 Aldwych",
+      "closeupImage": "61a-entrance",
+      "detailView": {
+        "label": "转角入口",
+        "position": [
+          -43.12835,
+          4.25,
+          146.80775
+        ],
+        "target": [
+          -40.77373,
+          3.2,
+          129.15504
+        ],
+        "fov": 34.45
+      },
       "address": "61 Aldwych",
       "status": "provisional",
       "interior": true,
@@ -375,10 +390,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/61a-exterior-2b4dad61d434.glb",
-        "bytes": 1126156,
-        "triangles": 100131,
-        "sha256": "2b4dad61d43452282c56d65310a751446f9e3e3b27bb5b05f4509815102d2f9d",
+        "url": "/models/details/61a-exterior-bc2c0f7952a5.glb",
+        "bytes": 1111616,
+        "triangles": 98603,
+        "sha256": "bc2c0f7952a55773b785b754817a64472d9314ad2abbb0a7646bdf65e28907ca",
         "bounds": {
           "min": [
             -77.12799072265625,
@@ -393,10 +408,10 @@
         }
       },
       "detailedInterior": {
-        "url": "/models/details/61a-interior-ddbf084fb853.glb",
-        "bytes": 956600,
-        "triangles": 85284,
-        "sha256": "ddbf084fb853d1a45b67d31dee0785ccb8c55e4a3def19118c4712c0db45bc9f",
+        "url": "/models/details/61a-interior-ba50fddf6962.glb",
+        "bytes": 940764,
+        "triangles": 83756,
+        "sha256": "ba50fddf696270494ceb08515131d4c4b7ee78e873959f4440714e11a5dcfee6",
         "bounds": {
           "min": [
             -77.03865051269531,
@@ -6418,10 +6433,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-0c91c1fc904e.glb",
-        "bytes": 11749332,
-        "triangles": 973607,
-        "sha256": "0c91c1fc904e6b52643057926d0db58aa066d23b003cc70581f8f17f4ef35c95",
+        "url": "/models/details/old-exterior-c28ca36d9d03.glb",
+        "bytes": 11752532,
+        "triangles": 973893,
+        "sha256": "c28ca36d9d03725e6ca0aa6e59de83d82c70f48910e25ec2e944b79d403dcde2",
         "bounds": {
           "min": [
             -39.1646614074707,
@@ -7416,6 +7431,21 @@
     {
       "code": "PEA",
       "name": "Peacock Theatre",
+      "closeupImage": "pea-paired-entrance",
+      "detailView": {
+        "label": "剧院门头",
+        "position": [
+          -57.90470886230469,
+          4.400000095367432,
+          41.84454345703125
+        ],
+        "target": [
+          -63.687828063964844,
+          1.7000000476837158,
+          28.112627029418945
+        ],
+        "fov": 40
+      },
       "address": "Portugal Street",
       "status": "facade",
       "interior": true,
@@ -7488,49 +7518,49 @@
         "max": [
           -54.22328186035156,
           20.219999313354492,
-          31.9190673828125
+          31.919677734375
         ]
       },
       "exteriorFramingCorners": [
         [
-          -68.13151265330761,
+          -68.12724047517996,
           0.0,
-          31.939345784761763
+          31.94948994570627
         ],
         [
-          -75.1213148198488,
+          -75.12132157358542,
           0.0,
-          15.342195974239122
+          15.34220349971115
         ],
         [
-          -68.13151265330761,
+          -68.12724047517996,
           20.219999313354492,
-          31.939345784761763
+          31.94948994570627
         ],
         [
-          -75.1213148198488,
+          -75.12132157358542,
           20.219999313354492,
-          15.342195974239122
+          15.34220349971115
         ],
         [
-          -54.214741533247924,
+          -54.21047138851168,
           0.0,
-          26.07837097663065
+          26.08850766323275
         ],
         [
-          -61.20454369978913,
+          -61.20455248691713,
           0.0,
-          9.48122116610801
+          9.481221217237632
         ],
         [
-          -54.214741533247924,
+          -54.21047138851168,
           20.219999313354492,
-          26.07837097663065
+          26.08850766323275
         ],
         [
-          -61.20454369978913,
+          -61.20455248691713,
           20.219999313354492,
-          9.48122116610801
+          9.481221217237632
         ]
       ],
       "interiorBounds": {
@@ -7546,10 +7576,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/pea-exterior-8fa6a2a767d4.glb",
-        "bytes": 120196,
-        "triangles": 9049,
-        "sha256": "8fa6a2a767d4dcce2b9fefe9c80d8b1a842730d4f1d40ac99f0a57f2fea69da6",
+        "url": "/models/details/pea-exterior-d59d462380bd.glb",
+        "bytes": 106900,
+        "triangles": 7705,
+        "sha256": "d59d462380bd4f8ee2cecabb43e01aab06fe4b75145659fd029cdaad4ba6e10a",
         "bounds": {
           "min": [
             -74.89566040039062,
@@ -7559,7 +7589,7 @@
           "max": [
             -54.22328186035156,
             20.219999313354492,
-            31.9190673828125
+            31.919677734375
           ]
         }
       },
