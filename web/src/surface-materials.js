@@ -38,6 +38,8 @@ export function isGlazingMaterial(material) {
 
 // Stable semantic roles apply to both merged campus and individual buildings.
 export function outdoorSurfaceKind(name) {
+  if (/(?:^|_)CLM_V73_slate(?:\.\d+)?$/i.test(name)) return 'roof-slate';
+  if (/(?:^|_)CLM_V73_asphalt(?:\.\d+)?$/i.test(name)) return 'roof-flat';
   if (/asphalt|tarmac/i.test(name)) return 'asphalt';
   if (/Lincoln Inn Fields grass/i.test(name)) return 'grass';
   if (/PARK233_estimated_gravel/i.test(name)) return 'gravel';
@@ -134,7 +136,7 @@ export function refineMaterialFinish(material, environmentMap = null) {
   } else if (outdoorKind === "asphalt") {
     material.metalness = 0;
     material.roughness = 0.97;
-    // Keep the already dark Clement House asphalt; correct the pale base roads.
+    // Correct the pale base roads while keeping other asphalt source colours.
     if (matches(/Road asphalt/i))
       material.color.lerp(new THREE.Color(.065, .075, .082), .8);
   } else if (matches(/gold|bronze|brass|copper/)) {
@@ -158,6 +160,7 @@ export function applySurfaceDetail(material, groundTextures = null) {
   const kind = outdoorSurfaceKind(material.name);
   const asphalt = kind === 'asphalt', bark = kind === 'bark';
   const outdoor = Boolean(kind), timber = kind === 'timber';
+  const slateRoof = kind === 'roof-slate', roof = slateRoof || kind === 'roof-flat';
   const pavingGrid = kind === 'paving-grid';
   const edgeCourse = /SITE213_SITE_V47_slab_flush_edge_courses/i.test(material.name);
   const houghtonPaving = /SITE(?:172_SITE_V47_slab_\d+_Houghton|173_SITE_V47_slab_Houghton_paving_continuation)/i.test(material.name);
@@ -167,6 +170,13 @@ export function applySurfaceDetail(material, groundTextures = null) {
   // An approved authored map already supplies the visible finish. Do not
   // overwrite its sampled colour with the procedural approximation below.
   if (material.map) return;
+  if (!detail && roof) {
+    detail = {
+      kind: "noise", scale: slateRoof ? 7 : 12, bump: 0.00024,
+      colorA: material.color.clone().multiplyScalar(.87).toArray(),
+      colorB: material.color.clone().multiplyScalar(1.13).toArray(),
+    };
+  }
   if (!detail && outdoor) {
     // Preserve mapped geometry and palette; resolve aggregate and foliage tones
     // in the shared renderer rather than adding subpixel blades or leaf meshes.
@@ -215,7 +225,7 @@ export function applySurfaceDetail(material, groundTextures = null) {
     // Measured channel mean keeps wear variation centred on the authored dry finish.
     uniforms.groundRoughnessMean = {value:groundAsset.roughnessMean ?? .5};
   }
-  material.customProgramCacheKey = () => `lse-surface-finish16-${groundAsset ? "captured" : "procedural"}-${edgeCourse ? "edge-course" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : brick ? "brick" : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.customProgramCacheKey = () => `lse-surface-finish16-${groundAsset ? "captured" : "procedural"}-${roof ? kind : edgeCourse ? "edge-course" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : brick ? "brick" : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = `varying vec3 vSurfacePosition;\nvarying vec2 vSurfaceUv;\n` + shader.vertexShader;
@@ -263,10 +273,23 @@ export function applySurfaceDetail(material, groundTextures = null) {
       float coarseVisibility = 1.0 - smoothstep(0.35, 1.4, length(fwidth(surfacePoint * .16)));
       float coarseGrain = coarseVisibility > .001 ? mix(.5, surfaceNoise(surfacePoint * .16), coarseVisibility) : .5;
       float resolvedGrain = noiseVisibility > .001 ? mix(.5, surfaceNoise(surfacePoint), noiseVisibility) : .5;
-      float grain = ${outdoor ? "resolvedGrain * .55 + coarseGrain * .45" : "resolvedGrain"};
+      float grain = ${outdoor && !roof ? "resolvedGrain * .55 + coarseGrain * .45" : "resolvedGrain"};
       // Keep the source palette midpoint without oversized concrete blotches.
       vec3 surfaceColor = mix(surfaceColorA, surfaceColorB, 0.5 + (grain - 0.5) * ${paving ? "0.45" : outdoor ? "1.2" : "0.32"});
       float surfaceHeight = resolvedGrain * surfaceBump * noiseVisibility;
+      ${slateRoof ? `
+      // Use elevation for continuous courses across the curved mansard.
+      // The course height is a photographic estimate. Fade before it aliases.
+      float slateCourse = vSurfacePosition.y / .16;
+      float slateFootprint = fwidth(slateCourse);
+      float slateVisibility = 1.0 - smoothstep(mix(.26, .17, surfaceMobileFilter), mix(.75, .52, surfaceMobileFilter), slateFootprint);
+      if (slateVisibility > .001) {
+        float slateDistance = abs(fract(slateCourse + .5) - .5);
+        float slateFeather = slateFootprint * .5;
+        float slateJoint = 1.0 - smoothstep(.018 - slateFeather, .043 + slateFeather, slateDistance);
+        surfaceColor *= 1.0 - slateJoint * slateVisibility * .12;
+      }
+      ` : ""}
       ${edgeCourse ? `
       // The existing flush bands carry route-aligned metric UVs. Resolve
       // short stone lengths without adding coplanar meshes or raised kerbs.
