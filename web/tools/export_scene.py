@@ -588,7 +588,8 @@ for room in ROOM_SPACES:
     descriptor = export_detail(list(bpy.data.collections[room['collection']].all_objects), room['id'], 'interior')
     record.setdefault('interiorSpaces', []).append({
         key: room[key] for key in ['id', 'label', 'scope', 'interiorStudy', 'interiorView', 'gallery']
-    } | {'interiorAsset': descriptor['url'], 'detailedInterior': descriptor,
+    } | ({'interiorDaylight': room['interiorDaylight']} if 'interiorDaylight' in room else {})
+      | {'interiorAsset': descriptor['url'], 'detailedInterior': descriptor,
          'interiorBounds': descriptor['bounds']})
 
 
