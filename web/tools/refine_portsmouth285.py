@@ -55,8 +55,17 @@ def clip_paving(source, replacement, plan):
             for layer, _ in uv_layers
         ]
         datum = source_points[0].z
+        sloped = any(point.z != datum for point in source_points)
+        if sloped:
+            projected = [Vector((point.x, point.y, 0)) for point in source_points]
         for triangle in repair["trianglesXY"]:
-            corners = [Vector((x, y, datum)) for x, y in triangle]
+            if sloped:
+                corners = [
+                    barycentric_transform(Vector((x, y, 0)), *projected, *source_points)
+                    for x, y in triangle
+                ]
+            else:
+                corners = [Vector((x, y, datum)) for x, y in triangle]
             if (corners[1] - corners[0]).cross(corners[2] - corners[0]).z < 0:
                 corners.reverse()
             face = bm.faces.new([bm.verts.new(to_local @ point) for point in corners])
