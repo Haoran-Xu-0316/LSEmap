@@ -82,10 +82,23 @@ def geometry_policy_name(obj):
     return name.removeprefix('SAL184_').removeprefix('SAL183_').removeprefix('GLASS181_')
 
 
-def component_destination(report, default_collection):
-    """Create isolated rooms or a public assembly shared with the campus."""
+def component_destination(report, default_collection, building_root=None):
+    """Select an existing collection or create an explicitly registered assembly."""
     name = report.get('destinationCollection', default_collection)
     spec = report.get('collectionSpec')
+    if building_root is not None:
+        code = report['building']
+        assert not spec and name == f'{code}_EXTERIOR', 'A named exterior requires its own exterior collection'
+        assert building_root.startswith(f'{code}_') and building_root != name, 'Invalid building collection name'
+        assert name not in bpy.data.collections and building_root not in bpy.data.collections, 'Building collection already exists'
+        campus_buildings = bpy.data.collections['02_LSE_BUILDINGS']
+        campus = bpy.data.scenes['00_CAMPUS_COMPLETE']
+        assert campus_buildings.name in campus.collection.children
+        root = bpy.data.collections.new(building_root)
+        campus_buildings.children.link(root)
+        collection = bpy.data.collections.new(name)
+        root.children.link(collection)
+        return collection
     if not spec:
         return bpy.data.collections[name]
     assert spec['kind'] in {'independent-room', 'public-interior'}, 'Unsupported authored collection kind'
@@ -102,6 +115,22 @@ def component_destination(report, default_collection):
     if spec['kind'] == 'public-interior':
         bpy.data.scenes['00_CAMPUS_COMPLETE'].collection.children.link(collection)
     return collection
+
+
+def verify_named_exteriors(records):
+    """Check the native owner and campus-scene membership of each new exterior."""
+    campus = bpy.data.scenes['00_CAMPUS_COMPLETE']
+    campus_buildings = bpy.data.collections['02_LSE_BUILDINGS']
+    assert campus_buildings.name in campus.collection.children
+    campus_names = set(campus.objects.keys())
+    for record in records:
+        root = bpy.data.collections[record['root']]
+        collection = bpy.data.collections[record['collection']]
+        members = set(record['objects'])
+        assert root.name in campus_buildings.children and collection.name in root.children, record['building']
+        assert members == set(collection.objects.keys()) == set(root.all_objects.keys()), collection.name
+        assert members <= campus_names, collection.name
+        assert all(set(bpy.data.objects[name].users_collection) == {collection} for name in members), collection.name
 
 
 def verify_saved_model(destination=DESTINATION, proof=PROOF):
@@ -132,6 +161,8 @@ def verify_saved_model(destination=DESTINATION, proof=PROOF):
     for study in record.get('existingPublicLinks', []):
         collection = bpy.data.collections[study['collection']]
         assert all(name in collection.all_objects for name in study['objects']), study['collection']
+    if record.get('namedExteriors'):
+        verify_named_exteriors(record['namedExteriors'])
     digest = hashlib.sha256(destination.read_bytes()).hexdigest()
     assert digest == record['sourceModelSha256']
     result = dict(sourceModelSha256=digest, originalsVerified=len(baseline['fingerprints']),
@@ -168,7 +199,7 @@ def discard_unused_component_materials(material_names_before_append, report):
 
 def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
               version=194, scope='OLD exterior stone map, CBG coating and glazing, corrected road normals and two walking joins',
-              baseline_proof=None, shared_public_studies=None):
+              baseline_proof=None, shared_public_studies=None, named_exteriores=None):
     proof.mkdir(parents=True, exist_ok=True)
     assert not destination.exists(), 'Do not overwrite an accepted full campus'
     baseline_sha = hashlib.sha256(base.read_bytes()).hexdigest()
@@ -192,9 +223,13 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
             for obj in collection.all_objects:
                 room_owners.setdefault(obj.name, set()).add(collection.name)
     study_links = shared_public_studies or {}
-    assert set(study_links) <= {code for code, _, _ in reports}, 'Unregistered shared public study'
+    exterior_roots = named_exteriores or {}
+    report_keys = {code for code, _, _ in reports}
+    assert set(study_links) <= report_keys, 'Unregistered shared public study'
+    assert set(exterior_roots) <= report_keys, 'Unregistered named exterior'
+    assert not exterior_roots.keys() & study_links.keys(), 'A new exterior cannot share an existing public interior'
     added, archived, changes, independent_rooms, public_interiors = [], [], [], [], []
-    existing_public_links = []
+    existing_public_links, named_exterior_records = [], []
     for code, report_path, default_collection in reports:
         report = json.loads((ROOT / report_path).read_text())
         source_sha = report.get('baselineSha256', report.get('sourceModelSha256'))
@@ -202,9 +237,13 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
         path = ROOT / report.get('component', report.get('componentPath'))
         assert hashlib.sha256(path.read_bytes()).hexdigest() == report['componentSha256'], code
         names = report['addedObjects']
-        assert len(names) == len(set(names)) and not set(names) & set(before), code
+        assert len(names) == len(set(names)) and not set(names) & (set(before) | set(added)), code
         assert not set(report['archivedObjects']) & set(archived), 'Overlapping component ownership'
-        destination_collection = component_destination(report, default_collection)
+        building_root = exterior_roots.get(code)
+        destination_collection = component_destination(report, default_collection, building_root)
+        if building_root is not None:
+            named_exterior_records.append(dict(building=report['building'], root=building_root,
+                                               collection=destination_collection.name, objects=list(names)))
         room_conflicts = [name for name in report['archivedObjects']
                           if name in room_owners and destination_collection.name not in room_owners[name]]
         assert not room_conflicts, 'Building component would alter an independent room: ' + str(room_conflicts)
@@ -320,6 +359,8 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
                   existingPublicLinks=existing_public_links,
                   scope=scope,
                   limitations='Retained estimated building geometry and interior studies remain incomplete; no claim of an as-built survey.')
+    if named_exterior_records:
+        record['namedExteriors'] = named_exterior_records
     (proof / 'building-refinement.json').write_text(json.dumps(record, indent=2) + '\n')
     verify_saved_model(destination=destination, proof=proof)
     print(f'EXTERIOR{version}_INTEGRATED', len(added), len(archived), destination.stat().st_size, flush=True)
