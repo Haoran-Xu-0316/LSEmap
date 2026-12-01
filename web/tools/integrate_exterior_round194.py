@@ -129,6 +129,9 @@ def verify_saved_model(destination=DESTINATION, proof=PROOF):
         assert collection.name in bpy.data.scenes[public['scene']].collection.children
         assert collection.name in bpy.data.scenes['00_CAMPUS_COMPLETE'].collection.children
         assert all(name in bpy.data.collections[public['exteriorCollection']].objects for name in public['exteriorObjects'])
+    for study in record.get('existingPublicLinks', []):
+        collection = bpy.data.collections[study['collection']]
+        assert all(name in collection.all_objects for name in study['objects']), study['collection']
     digest = hashlib.sha256(destination.read_bytes()).hexdigest()
     assert digest == record['sourceModelSha256']
     result = dict(sourceModelSha256=digest, originalsVerified=len(baseline['fingerprints']),
@@ -165,7 +168,7 @@ def discard_unused_component_materials(material_names_before_append, report):
 
 def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
               version=194, scope='OLD exterior stone map, CBG coating and glazing, corrected road normals and two walking joins',
-              baseline_proof=None):
+              baseline_proof=None, shared_public_studies=None):
     proof.mkdir(parents=True, exist_ok=True)
     assert not destination.exists(), 'Do not overwrite an accepted full campus'
     baseline_sha = hashlib.sha256(base.read_bytes()).hexdigest()
@@ -188,7 +191,10 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
         if collection:
             for obj in collection.all_objects:
                 room_owners.setdefault(obj.name, set()).add(collection.name)
+    study_links = shared_public_studies or {}
+    assert set(study_links) <= {code for code, _, _ in reports}, 'Unregistered shared public study'
     added, archived, changes, independent_rooms, public_interiors = [], [], [], [], []
+    existing_public_links = []
     for code, report_path, default_collection in reports:
         report = json.loads((ROOT / report_path).read_text())
         source_sha = report.get('baselineSha256', report.get('sourceModelSha256'))
@@ -204,6 +210,15 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
         assert not room_conflicts, 'Building component would alter an independent room: ' + str(room_conflicts)
         spec = report.get('collectionSpec')
         is_public = bool(spec and spec['kind'] == 'public-interior')
+        existing_study = None
+        if code in study_links:
+            authored = next(record for record in metadata['buildings'] if record['code'] == code)
+            assert not spec and authored['interior'] and not authored.get('interiorStudy'), code
+            assert study_links[code] == authored.get('interiorCollection'), code
+            existing_study = bpy.data.collections[study_links[code]]
+            assert existing_study != destination_collection, code
+            assert any(name in existing_study.all_objects for name in report['archivedObjects']), code
+            existing_public_links.append(dict(collection=existing_study.name, objects=list(names)))
         shared = report.get('sharedObjects', [])
         exterior_names = report.get('exteriorObjects', [])
         public_names = report.get('publicObjects', names if is_public else [])
@@ -274,6 +289,8 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
                 collections = [destination_collection] if obj.name in public_names else []
                 if obj.name in exterior_names:
                     collections.append(exterior_collection)
+            if existing_study is not None:
+                collections.append(existing_study)
             for collection in collections:
                 if obj.name not in collection.objects:
                     collection.objects.link(obj)
@@ -300,6 +317,7 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
                   sourceModelSha256=hashlib.sha256(destination.read_bytes()).hexdigest(),
                   changes=changes, addedObjects=added, archivedObjects=archived, changedObjects=[],
                   addedFingerprints=new_state, allUnrelatedMeshesPreserved=True, independentRooms=independent_rooms, publicInteriors=public_interiors,
+                  existingPublicLinks=existing_public_links,
                   scope=scope,
                   limitations='Retained estimated building geometry and interior studies remain incomplete; no claim of an as-built survey.')
     (proof / 'building-refinement.json').write_text(json.dumps(record, indent=2) + '\n')
