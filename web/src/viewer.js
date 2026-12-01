@@ -9,7 +9,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
 import { createRenderPipeline, stablePixelRatio } from "./rendering-quality.js";
-import { applyInteriorLighting, disposeInteriorLighting } from "./interior-lighting.js";
+import { applyInteriorLighting, disposeInteriorLighting, interiorDaylight } from "./interior-lighting.js";
 
 import { loadOutdoorEnvironment, installOutdoorBackdrop, DAYLIGHT_DIRECTION } from "./outdoor-environment.js";
 import {loadDistrictContext} from "./district-context.js";
@@ -662,8 +662,10 @@ export class CampusViewer {
     this.fitSunShadow(this.campusBounds);
   }
 
-  setInteriorLighting(interior) {
-    applyInteriorLighting(this, interior);
+  setInteriorLighting(interior, record) {
+    const daylight = interior ? interiorDaylight(record) : null;
+    applyInteriorLighting(this, interior, record?.interiorBounds, daylight);
+    return daylight;
   }
 
   showCampus() {
@@ -881,8 +883,8 @@ export class CampusViewer {
     for (const [name, group] of this.interiors) group.visible = name === key;
     this.clearInteriorSection();
     this.mode = "interior";
-    this.setInteriorLighting(true);
-    this.fitSunShadow(boxFromData(interior.interiorBounds));
+    const daylight = this.setInteriorLighting(true, interior);
+    this.fitSunShadow(boxFromData(interior.interiorBounds), daylight);
     this.toggleContext(this.contextVisible);
     this.updateCameraProjection();
     this.controls.maxPolarAngle = Math.PI;
@@ -1051,16 +1053,16 @@ export class CampusViewer {
   }
 
   // Spend the shadow-map resolution on the space currently being inspected.
-  fitSunShadow(bounds) {
+  fitSunShadow(bounds, daylight = null) {
     const centre = bounds.getCenter(new THREE.Vector3());
-    const radius = Math.max(12, bounds.getSize(new THREE.Vector3()).length() * 0.65);
+    const radius = Math.max(daylight ? 2 : 12, bounds.getSize(new THREE.Vector3()).length() * 0.65);
     this.sun.target.position.copy(centre);
     this.sun.position.copy(centre).addScaledVector(
-      DAYLIGHT_DIRECTION, radius * 3,
+      daylight ?? DAYLIGHT_DIRECTION, radius * 3,
     );
     Object.assign(this.sun.shadow.camera, {
       left: -radius, right: radius, top: radius, bottom: -radius,
-      near: 0.1, far: radius * 6,
+      near: daylight ? radius * 2 : 0.1, far: radius * (daylight ? 4 : 6),
     });
     this.sun.shadow.camera.updateProjectionMatrix();
     this.sun.target.updateMatrixWorld();
