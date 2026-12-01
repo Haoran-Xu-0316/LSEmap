@@ -2882,5 +2882,61 @@
       ],
       "fov": 71
     }
+  },
+  {
+    "code": "LCH",
+    "name": "lch-interior",
+    "label": "入口与主楼梯",
+    "view": {
+      "position": [
+        -23.234508514404297,
+        1.2599999904632568,
+        -20.794677734375
+      ],
+      "target": [
+        -23.885562896728516,
+        0.7200000286102295,
+        -18.575077056884766
+      ],
+      "fov": 72
+    }
+  },
+  {
+    "code": "LAK",
+    "name": "lak-philosophy-common-room-interior",
+    "label": "四层哲学博士休息室",
+    "spaceId": "lak-philosophy-common-room",
+    "view": {
+      "position": [
+        0.69,
+        1.52,
+        -0.3
+      ],
+      "target": [
+        2.25,
+        1.31,
+        -3.29
+      ],
+      "fov": 65
+    }
+  },
+  {
+    "code": "SAL",
+    "name": "sal-lg05b-common-room-interior",
+    "label": "经济系本科生休息室",
+    "spaceId": "sal-lg05b",
+    "view": {
+      "position": [
+        5.27,
+        1.57,
+        -0.62
+      ],
+      "target": [
+        2.25,
+        1.12,
+        -3.82
+      ],
+      "fov": 61
+    }
   }
 ]
