@@ -5989,7 +5989,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 306,
+  "sourceVersion": 307,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6102,7 +6102,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 306, "folder": "v306-verified"},
+  "nativeSource": {"version": 307, "folder": "v307-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6550,6 +6550,32 @@
       "SAR": {
         "captureDate": "2022-03-22",
         "scope": "Red-brick main frontage. The 2025 published pale stone photograph shows the adjacent wing."
+      }
+    }
+  },
+  "campusReview307": {
+    "version": 307,
+    "sourceModelSha256": "5d5afa1009470d194efa57bf0d95723cbfe5d4e82a386a7c8806e3459b52d645",
+    "nativeProof": "result/blender/v307-verified/stage307/independent-verification.json",
+    "components": {
+      "PAR": [
+        "result/blender/parish-dormer-tiles307/audit.json",
+        "result/blender/parish-dormer-gables307/audit.json",
+        "result/blender/parish-dormer-flashings307/audit.json"
+      ],
+      "PAN": [
+        "result/blender/pankhurst-return307/audit.json"
+      ]
+    },
+    "photographs": {
+      "PAR": {
+        "captureDate": "2023-08-04",
+        "url": "https://commons.wikimedia.org/wiki/File:Former_St_Clement_Dane%27s_Church_Vestry_Hall,_London,_August_2023.jpg"
+      },
+      "PAN": {
+        "captureDate": null,
+        "url": "https://info.lse.ac.uk/current-students/your-first-weeks/assets/documents/self-guided-campus-tour.pdf#page=16",
+        "scope": "Photographed glazing on the first return directly beside the automatic door."
       }
     }
   }
