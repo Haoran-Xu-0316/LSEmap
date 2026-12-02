@@ -8,13 +8,16 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 310 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 40 selectable room studies. The combined editable
-model is kept locally at `result/blender/v310-verified/LSE_campus_detailed_v310.blend`. GitHub contains
+Edition 311 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 41 selectable room studies. The combined editable
+model is kept locally at `result/blender/v311-verified/LSE_campus_detailed_v311.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage310` acceptance records beside the native file accompany the model. Integration
+The `stage311` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 311 restores the two photographed 51 Lincoln’s Inn Fields stone stringcourses,
+adds the Peacock Theatre ticket foyer, and closes the southwest Lincoln’s Inn Fields asphalt seam.
 
 Edition 310 rebuilds the central north gable and oriel at Sir Arthur Lewis Building,
 adds the independently loaded Sheikh Zayed Theatre, and improves two Lincoln’s Inn Fields crossing approaches.
@@ -81,7 +84,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 238 gallery images use the
+finishes and public structural elements. All 241 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
