@@ -5740,6 +5740,32 @@
         "fov": 57
       },
       "gallery": "pea-ticket-foyer-interior"
+    },
+    {
+      "code": "CBG",
+      "id": "cbg-b102-auditorium",
+      "label": "CBG.B1.02 Malaysia Auditorium",
+      "collection": "CBG_B102_AUDITORIUM312_study",
+      "scope": "参照LSE及建筑摄影实拍重建平层礼堂、舞台、穿孔木墙、裸露风管与可移动课桌椅。校方公布容量为200人，图中展示一种教学布置。尺寸与门外过渡区为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "CBG.B1.02 Malaysia Auditorium",
+        "scope": "参照LSE及建筑摄影实拍重建平层礼堂、舞台、穿孔木墙、裸露风管与可移动课桌椅。校方公布容量为200人，图中展示一种教学布置。尺寸与门外过渡区为估算。"
+      },
+      "interiorView": {
+        "position": [
+          -5.94,
+          1.6,
+          -13.95
+        ],
+        "target": [
+          -0.22,
+          2.11,
+          -2.09
+        ],
+        "fov": 49
+      },
+      "gallery": "cbg-b102-auditorium-arrival-interior"
     }
   ],
   "presentationReview": {
@@ -6041,7 +6067,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 311,
+  "sourceVersion": 312,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6154,7 +6180,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 311, "folder": "v311-verified"},
+  "nativeSource": {"version": 312, "folder": "v312-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6781,6 +6807,41 @@
         "https://www.linkedin.com/posts/london-school-of-economics_were-celebrating-world-photography-day-with-activity-7231193290593751040-xyDp",
         "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-7-the-cheng-kin-ku-building-to-sir-arthur-lewis-building",
         "https://www.openstreetmap.org/way/1337628689"
+      ]
+    }
+  },
+  "campusReview312": {
+    "version": 312,
+    "sourceModelSha256": "a89bb90b6c7431212a2f0a72e015f4f4fa3d7d5c77fedf91c55f7e80cd5ead13",
+    "nativeProof": "result/blender/v312-verified/stage312/independent-verification.json",
+    "components": {
+      "49L": [
+        "result/blender/coopers-frontage312/audit.json"
+      ],
+      "CBG": [
+        "result/blender/cbg-auditorium312/audit.json"
+      ],
+      "SITE": [
+        "result/blender/lse-square-realm312/audit.json"
+      ]
+    },
+    "references": {
+      "49L": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=48",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/Coopers-49L.jpg"
+      ],
+      "CBG": [
+        "https://joas-souza-n1um.squarespace.com/lse",
+        "https://joas-souza-n1um.squarespace.com/lse",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/room-booking-venue-hire/Secure/hire-conference-facilities",
+        "https://www.lse.ac.uk/admin/timetables/confirmed_old/ttrooms/cbg/19.htm",
+        "https://www.lse.ac.uk/news/latest-news-from-lse/a-january-25/malaysian-prime-minister-discusses-global-strategy-at-lse"
+      ],
+      "SITE": [
+        "https://www.shutterstock.com/image-photo/london-uk-mar-25-2026-street-2759516575",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=45",
+        "https://primary.outweb.lse.ac.uk/study-at-lse/Assets/PDF/Open-Day/Open-Day-22-April-2026-Programme.pdf#page=18",
+        "https://www.openstreetmap.org/way/23659749"
       ]
     }
   }
