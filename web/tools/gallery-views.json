@@ -3285,5 +3285,79 @@
       ],
       "fov": 60
     }
+  },
+  {
+    "code": "49L",
+    "name": "49l-corner-crown",
+    "label": "Coopers转角卷饰与蓝灰首层",
+    "view": {
+      "position": [
+        -66.8,
+        7.2,
+        -73.2
+      ],
+      "target": [
+        -53.7,
+        6.4,
+        -63.6
+      ],
+      "fov": 51
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "old-clare-market-granite",
+    "label": "Clare Market花岗岩铺装",
+    "view": {
+      "position": [
+        22.23,
+        5.6,
+        40.6
+      ],
+      "target": [
+        -10.38,
+        0.35,
+        34.4
+      ],
+      "fov": 36
+    }
+  },
+  {
+    "code": "CBG",
+    "spaceId": "cbg-b102-auditorium",
+    "name": "cbg-b102-auditorium-arrival-interior",
+    "label": "入口与舞台",
+    "view": {
+      "position": [
+        -5.94,
+        1.6,
+        -13.95
+      ],
+      "target": [
+        -0.22,
+        2.11,
+        -2.09
+      ],
+      "fov": 49
+    }
+  },
+  {
+    "code": "CBG",
+    "spaceId": "cbg-b102-auditorium",
+    "name": "cbg-b102-auditorium-stage-interior",
+    "label": "从舞台看向座席",
+    "view": {
+      "position": [
+        3.73,
+        1.86,
+        -1.49
+      ],
+      "target": [
+        -1.65,
+        1.85,
+        -12.18
+      ],
+      "fov": 51
+    }
   }
 ]
