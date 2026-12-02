@@ -76,9 +76,9 @@ export const buildingDetails = {
     ]
 },
   "PAR": {
-    description: "尖拱砖券与石质题字横梁下，左侧是深绿木门，右侧单扇玻璃门内可见地垫与台阶。红瓦坡屋顶上排列四座屋顶窗和两个通风帽。",
+    description: "尖拱砖券与石质题字横梁下，左侧是深绿木门，右侧单扇玻璃门内可见地垫与台阶。红瓦坡屋顶上排列四座带扇形斜撑的屋顶窗和两个通风帽。",
     note: "入口参照公开踏勘记录，玻璃门净宽0.76米。坡度、门槛和可见台阶依据照片估算。",
-    images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall玻璃入口与深绿木门"], ["par-roof", "Parish Hall尖拱窗列与屋顶通风帽"]],
+    images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall玻璃入口与深绿木门"], ["par-roof", "红瓦屋顶窗与扇形斜撑"]],
   },
   "PEA": {
     "description": "Peacock Theatre入口以三组双扇玻璃门、14枚铜色星芒、立体剧院名和悬挑双面招牌展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
@@ -264,11 +264,12 @@ export const buildingDetails = {
   },
   PAN: {
     description:
-      "与Fawcett House相接的灰色预制板塔楼。水平窗带延伸至转角，底部为双旋转门共用入口。",
+      "与Fawcett House相接的灰色预制板塔楼。水平窗带延伸至转角，底部为双旋转门共用入口，旁侧转角采用深色反光玻璃。",
     note: "13层依据地图属性，44m高度为估计；入口家具位置参考照片。",
     images: [
       ["pan-faw-exterior", "Pankhurst House外观"],
       ["pan-faw-entrance", "双旋转门与镂空门楣"],
+      ["pan-return", "首层转角玻璃与窗框"],
       ["pan-201-teaching-wall-interior", "PAN.2.01教学墙与协作座位"],
     ],
   },
