@@ -15,17 +15,32 @@ OLD_EDGE_BATCHES = frozenset({
 SAW_BRICK_BATCHES = frozenset(f'SAW_NEXT_SCREEN_flush_{index}' for index in range(9))
 
 
+def reviewed_bevel_source(obj, objects_by_name, expected_sources):
+    """Resolve a reviewed batch through retained source objects and aliases."""
+    visited = set()
+    while obj is not None and obj.name not in visited:
+        visited.add(obj.name)
+        if obj.name in expected_sources:
+            return obj.name
+        alias = obj.get('webGeometrySource')
+        if alias in expected_sources:
+            return alias
+        obj = objects_by_name.get(obj.get('originalObject'))
+    return None
+
+
 def budget_web_bevels(objects):
     """Apply a checked one-segment chamfer only to the reviewed edge batches."""
     states = []
     seen_sources = set()
     expected_sources = OLD_EDGE_BATCHES | SAW_BRICK_BATCHES
-    for obj in objects:
+    objects_by_name = {obj.name: obj for obj in objects}
+    for obj in objects_by_name.values():
         if obj.hide_render:
             continue
         # Replacement editions inherit the source policy instead of changing
         # tessellation merely because the editable object has a new name.
-        source = obj.name if obj.name in expected_sources else obj.get('webGeometrySource', obj.name)
+        source = reviewed_bevel_source(obj, objects_by_name, expected_sources)
         width = .018 if source in OLD_EDGE_BATCHES else .003 if source in SAW_BRICK_BATCHES else None
         if width is None:
             continue
