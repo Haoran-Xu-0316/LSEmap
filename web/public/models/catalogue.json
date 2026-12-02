@@ -37,8 +37,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "308",
-  "sourceModelSha256": "8bd544379c61bf9f8f1f1675527643cb1324eefbbb1f4d8f402a6a6d5602dad9",
+  "version": "309",
+  "sourceModelSha256": "f4e1cfc0eb15b33a9888016b651ea20dffee5ae9d54ae986f603a914f7fd2f4b",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -9598,10 +9598,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/sal-exterior-abf563d48fb2.glb",
-        "bytes": 5447468,
-        "triangles": 447992,
-        "sha256": "abf563d48fb256518f4a06069db8a3c4fb85229190424da9465071661682c11b",
+        "url": "/models/details/sal-exterior-83bc58d96041.glb",
+        "bytes": 5503208,
+        "triangles": 452344,
+        "sha256": "83bc58d960416bd19df99e21c4571c7d1c4823e7cee9aaae51aea331aab654dd",
         "bounds": {
           "min": [
             91.78036499023438,
@@ -9967,10 +9967,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/stc-exterior-958af01d4262.glb",
-        "bytes": 4279256,
-        "triangles": 352555,
-        "sha256": "958af01d42626114af71fa4bbc4030e0aa69f62d251734b8416e3d481f2f6e76",
+        "url": "/models/details/stc-exterior-d46f7fa6155e.glb",
+        "bytes": 4282140,
+        "triangles": 352659,
+        "sha256": "d46f7fa6155e47c1ab6510a7b3d4b607af5e9e54638713bcae0e92e0cec269ad",
         "bounds": {
           "min": [
             -17.60181427001953,
