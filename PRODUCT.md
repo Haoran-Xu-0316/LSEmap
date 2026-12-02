@@ -24,9 +24,9 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 307 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 39 named room studies. It revises the George IV
-street glazing and the No. 50 threshold, and adds a separate ground-floor bar study.
+Edition 308 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 39 named room studies. It revises Cowdray House street glazing, the Pankhurst House entrance fascia, and the silver-framed
+Garrick entrance on Houghton Street.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
 approach shows the mapped zebra crossing. Mobile startup refreshes stale descriptors.
@@ -67,7 +67,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 230 website gallery views use the production CampusViewer and exported GLBs.
+All 231 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
