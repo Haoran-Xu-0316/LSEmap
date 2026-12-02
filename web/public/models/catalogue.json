@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "313",
-  "sourceModelSha256": "08789f72529ac0aa15c30ec30c7529959e65b9cffe9caf8cfd293243a0c2d8de",
+  "version": "314",
+  "sourceModelSha256": "d59ac33ac86e345603f038c6ccd26290d3c06a9795e2a4c2b73cc1453638c01a",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -1628,6 +1628,61 @@
               8.8100004196167,
               6.170000076293945,
               0.1899999976158142
+            ]
+          }
+        },
+        {
+          "id": "ckk-k54",
+          "label": "K54 · 首层",
+          "scope": "根据LSE Food官方视频复原沿街座席、深色格栅柜台、玻璃展柜和木吧凳。房间尺度、家具摆位和短门厅衔接为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "K54 · 首层",
+            "scope": "根据LSE Food官方视频复原沿街座席、深色格栅柜台、玻璃展柜和木吧凳。房间尺度、家具摆位和短门厅衔接为估算。"
+          },
+          "interiorView": {
+            "position": [
+              5.13,
+              1.67,
+              -0.88
+            ],
+            "target": [
+              8.68,
+              1.76,
+              -6.04
+            ],
+            "fov": 53
+          },
+          "gallery": "ckk-k54-counter-interior",
+          "interiorAsset": "/models/details/ckk-k54-interior-7e7f81479078.glb",
+          "detailedInterior": {
+            "url": "/models/details/ckk-k54-interior-7e7f81479078.glb",
+            "bytes": 301288,
+            "triangles": 25532,
+            "sha256": "7e7f81479078877a438d3da94531062ab94d4f87d8b6367e2bb8cb4fb131727f",
+            "bounds": {
+              "min": [
+                -0.3100000023841858,
+                -0.27000001072883606,
+                -11.279999732971191
+              ],
+              "max": [
+                14.100000381469727,
+                3.6470000743865967,
+                2.009999990463257
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -0.3100000023841858,
+              -0.27000001072883606,
+              -11.279999732971191
+            ],
+            "max": [
+              14.100000381469727,
+              3.6470000743865967,
+              2.009999990463257
             ]
           }
         }
@@ -6244,10 +6299,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/mar-exterior-b8b2cc897aa2.glb",
-        "bytes": 3088800,
-        "triangles": 282085,
-        "sha256": "b8b2cc897aa2cbee3350b195050073bf01ae99f771ddb5c326a1e1c085a492d5",
+        "url": "/models/details/mar-exterior-db19a5ed3f36.glb",
+        "bytes": 3082244,
+        "triangles": 280837,
+        "sha256": "db19a5ed3f36d74616a9aa17951d44b135560e4fb45cc1d44ba7cf7af8ff02c5",
         "bounds": {
           "min": [
             -45.36549377441406,
@@ -6262,10 +6317,10 @@
         }
       },
       "detailedInterior": {
-        "url": "/models/details/mar-interior-f3c7491968e5.glb",
-        "bytes": 607752,
+        "url": "/models/details/mar-interior-1b06b42d44c1.glb",
+        "bytes": 608824,
         "triangles": 60043,
-        "sha256": "f3c7491968e5c9302c2fb30265c2ff4d0ff6a948e3e4bee07233b1b03193b5a9",
+        "sha256": "1b06b42d44c1403cf7daa9deb02a0488e1416a25a89dc03f23d1403481f97c2c",
         "bounds": {
           "min": [
             -44.53135299682617,
