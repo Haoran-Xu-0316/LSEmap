@@ -24,9 +24,9 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 309 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 39 named room studies. It restores the north frontage at Sir Arthur Lewis Building, the photographed St Clement’s attic window and Clare Market glazing,
-and the southern gateway into Clement’s Inn.
+Edition 310 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 40 named room studies. It restores the central gable at Sir Arthur Lewis Building,
+adds Sheikh Zayed Theatre, and improves two Lincoln’s Inn Fields crossing approaches.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
 approach shows the mapped zebra crossing. Mobile startup refreshes stale descriptors.
@@ -67,7 +67,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 234 website gallery views use the production CampusViewer and exported GLBs.
+All 238 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
