@@ -65,14 +65,15 @@ export const buildingDetails = {
     ]
 },
   "51L": {
-    "description": "51 Lincoln’s Inn Fields的街角木门上方有叠层拱石、卷饰和中央楔石，两侧深色石基脚托住红砖窗列。",
-    "note": "入口依据LSE物业照片，石材局部尺寸与饰面估算。",
+    "description": "51 Lincoln’s Inn Fields的两道浅石檐带绕过红砖转角。街角木门上方有层叠拱石、卷饰和中央楔石。",
+    "note": "转角檐带按2026年LSE手册与校方刊照配准。石檐截面与外挑深度为估算。",
     "images": [
         [
             "51l-exterior",
             "51 Lincoln’s Inn Fields街角"
         ],
-        ["51l-corner-pediment", "街角叠层石门头与深色基脚"]
+        ["51l-corner-pediment", "街角叠层石门头与深色基脚"],
+        ["51l-curved-stone-belts", "转角两道石檐带"]
     ]
 },
   "PAR": {
@@ -82,8 +83,8 @@ export const buildingDetails = {
   },
   "PEA": {
     "description": "Peacock Theatre入口以三组双扇玻璃门、14枚铜色星芒、立体剧院名和悬挑双面招牌展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
-    "note": "外观依据场馆页面实拍，准确拍摄日期未核实。内部按2022DWG与2023技术规格重建，846席为样本；后台、门厅及当前内装未复原。",
-    "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"]]
+    "note": "观众厅依据2022年图纸和2023年技术规格建模。售票门厅依据2026年场馆导览，家具和楼梯尺寸为估算。",
+    "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"], ["pea-ticket-foyer-interior", "售票门厅与圆形吊顶"], ["pea-ticket-stair-interior", "红地毯楼梯与候场座席"]]
 },
   "PEL": {
     "description": "Pethick-Lawrence House入口采用外挑银色金属门楣、黄色侧边、首层窗盒和旋转玻璃门。",
