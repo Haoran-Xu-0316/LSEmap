@@ -5792,6 +5792,32 @@
         "fov": 58
       },
       "gallery": "lrb-womens-reading-room-interior"
+    },
+    {
+      "code": "CKK",
+      "id": "ckk-k54",
+      "label": "K54 · 首层",
+      "collection": "CKK_K54_CAFE314_study",
+      "scope": "根据LSE Food官方视频复原沿街座席、深色格栅柜台、玻璃展柜和木吧凳。房间尺度、家具摆位和短门厅衔接为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "K54 · 首层",
+        "scope": "根据LSE Food官方视频复原沿街座席、深色格栅柜台、玻璃展柜和木吧凳。房间尺度、家具摆位和短门厅衔接为估算。"
+      },
+      "interiorView": {
+        "position": [
+          5.13,
+          1.67,
+          -0.88
+        ],
+        "target": [
+          8.68,
+          1.76,
+          -6.04
+        ],
+        "fov": 53
+      },
+      "gallery": "ckk-k54-counter-interior"
     }
   ],
   "presentationReview": {
@@ -6093,7 +6119,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 313,
+  "sourceVersion": 314,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6206,7 +6232,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 313, "folder": "v313-verified"},
+  "nativeSource": {"version": 314, "folder": "v314-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6905,6 +6931,46 @@
         "https://content.tfl.gov.uk/developer-guidance-for-santander-cycles.pdf#page=7",
         "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/route-plan-2-clement-house-to-the-old-building",
         "https://www.westminster.gov.uk/place-shaping/strand-aldwych"
+      ]
+    }
+  },
+  "campusReview314": {
+    "version": 314,
+    "sourceModelSha256": "d59ac33ac86e345603f038c6ccd26290d3c06a9795e2a4c2b73cc1453638c01a",
+    "nativeProof": "result/blender/v314-verified/stage314/independent-verification.json",
+    "components": {
+      "MAR": [
+        "result/blender/mar-portland314/audit.json"
+      ],
+      "CKK": [
+        "result/blender/ckk-k54-cafe314/audit.json"
+      ],
+      "CONTEXT": [
+        "result/blender/webster-frontage314/audit.json"
+      ]
+    },
+    "references": {
+      "MAR": [
+        "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846578083",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=31",
+        "https://techrete.com/wp-content/uploads/2019/09/CQ279_Summer-2022_Marshall-extract.pdf#page=4",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/development-projects/The-Marshall-Building"
+      ],
+      "CKK": [
+        "https://food.lse.ac.uk/story/42652390/k54-coming-soon",
+        "https://food.lse.ac.uk/story/42652390/k54-coming-soon",
+        "https://food.lse.ac.uk/story/14464834/ps275-sticky-chicken-and-rice-bowls-from-k54",
+        "https://food.lse.ac.uk/story/14464834/ps275-sticky-chicken-and-rice-bowls-from-k54",
+        "https://food.lse.ac.uk/story/14464834/ps275-sticky-chicken-and-rice-bowls-from-k54",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Cap-Dev/2025-October-CD-Newsletter-FINAL.pdf#page=1"
+      ],
+      "CONTEXT": [
+        "https://commons.wikimedia.org/wiki/File:Club_Quarters_Hotel_Covent_Garden_Holborn.jpg",
+        "https://thewebsterhotel.com/london/eat-drink/the-terrace/",
+        "https://thewebsterhotel.com/london/",
+        "https://www.camden.gov.uk/documents/d/guest/2-mb-pack-61-lincoln-s-inn-fields#page=11",
+        "https://reddeer.co.uk/portfolio-item/the-webster/",
+        "https://www.openstreetmap.org/way/181939043"
       ]
     }
   }
