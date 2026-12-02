@@ -24,9 +24,9 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 310 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 40 named room studies. It restores the central gable at Sir Arthur Lewis Building,
-adds Sheikh Zayed Theatre, and improves two Lincoln’s Inn Fields crossing approaches.
+Edition 311 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 41 named room studies. It restores the curved stone stringcourses at 51 Lincoln’s Inn Fields,
+adds the Peacock Theatre ticket foyer, and repairs the southwest park junction.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
 approach shows the mapped zebra crossing. Mobile startup refreshes stale descriptors.
@@ -67,7 +67,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 238 website gallery views use the production CampusViewer and exported GLBs.
+All 241 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
