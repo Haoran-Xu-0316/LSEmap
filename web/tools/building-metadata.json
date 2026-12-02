@@ -5714,6 +5714,32 @@
         "fov": 45
       },
       "gallery": "ckk-lg08-theatre-interior"
+    },
+    {
+      "code": "PEA",
+      "id": "pea-ticket-foyer",
+      "label": "Peacock Theatre售票门厅",
+      "collection": "PEA_TICKET_FOYER311_study",
+      "scope": "按场馆2026年导览的实拍重建Portugal Street售票门厅、红地毯座椅和通往楼座的首段楼梯。导览复用旧照片，采光及多数尺寸为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Peacock Theatre售票门厅",
+        "scope": "按场馆2026年导览的实拍重建Portugal Street售票门厅、红地毯座椅和通往楼座的首段楼梯。导览复用旧照片，采光及多数尺寸为估算。"
+      },
+      "interiorView": {
+        "position": [
+          0.66,
+          1.05,
+          -0.6
+        ],
+        "target": [
+          -1.66,
+          1.65,
+          -9.23
+        ],
+        "fov": 57
+      },
+      "gallery": "pea-ticket-foyer-interior"
     }
   ],
   "presentationReview": {
@@ -6015,7 +6041,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 310,
+  "sourceVersion": 311,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6128,7 +6154,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 310, "folder": "v310-verified"},
+  "nativeSource": {"version": 311, "folder": "v311-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6719,6 +6745,42 @@
         "https://www.openstreetmap.org/way/1337628689",
         "https://www.openstreetmap.org/way/1337628686",
         "https://www.openstreetmap.org/node/9620045684"
+      ]
+    }
+  },
+  "campusReview311": {
+    "version": 311,
+    "sourceModelSha256": "7c6717da016bb066d6a29e4ccd380424951c0a71a8af5e9ac4c59db28084e090",
+    "nativeProof": "result/blender/v311-verified/stage311/independent-verification.json",
+    "components": {
+      "51L": [
+        "result/blender/51l-exterior311/audit.json"
+      ],
+      "PEA": [
+        "result/blender/peacock-interior311/audit.json"
+      ],
+      "SITE": [
+        "result/blender/lincoln-road-join311/audit.json"
+      ]
+    },
+    "references": {
+      "51L": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=29",
+        "https://www.lse.ac.uk/global-school-of-sustainability/news/2025/first-recipients-Global-Sustainability-Research-Fund"
+      ],
+      "PEA": [
+        "https://sadlers-wells-assets.s3.amazonaws.com/uploads/2026/11/The-Snowman-Visual-Story.pdf#page=31",
+        "https://sadlers-wells-assets.s3.amazonaws.com/uploads/2021/09/PVS3.jpg",
+        "https://sadlers-wells-assets.s3.amazonaws.com/uploads/2021/09/PVS6.jpg",
+        "https://sadlers-wells-assets.s3.amazonaws.com/uploads/2021/09/PVS7.jpg",
+        "https://sadlers-wells-assets.s3.amazonaws.com/uploads/2021/09/PVS4.jpg",
+        "https://sadlers-wells-assets.s3.amazonaws.com/uploads/2021/09/PVS8.jpg"
+      ],
+      "SITE": [
+        "https://www.london.gov.uk/sites/default/files/gla_migrate_files_destination/Evidence%20received%20from%20London%20Boroughs.pdf#page=49",
+        "https://www.linkedin.com/posts/london-school-of-economics_were-celebrating-world-photography-day-with-activity-7231193290593751040-xyDp",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-7-the-cheng-kin-ku-building-to-sir-arthur-lewis-building",
+        "https://www.openstreetmap.org/way/1337628689"
       ]
     }
   }
