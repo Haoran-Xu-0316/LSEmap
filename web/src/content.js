@@ -146,6 +146,8 @@ export const buildingDetails = {
       ["col-houghton", "Houghton街立面与屋顶窗"],
       ["col-garrick-entrance", "Garrick街角入口"],
       ["col-garrick-houghton", "Houghton Street的Garrick玻璃门"],
+      ["houghton-aldwych-gateway", "Houghton Street南口通往Aldwych"],
+      ["houghton-cycle-station", "Houghton Street自行车站"],
       ["col-entrance", "木门、铭牌与石门廊"],
     ],
   },
@@ -217,7 +219,7 @@ export const buildingDetails = {
     description:
       "葡萄牙街侧设历史三联窗和阁楼窗，Carey Street侧为五组大拱窗、三层凸窗与圆角入口。北向采光圆顶下方是螺旋坡道和玻璃电梯。",
     note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
-    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
+    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
       ["lrb-watkins-entrance", "Watkins广场入口与台阶"]
     ],
   },
@@ -235,8 +237,8 @@ export const buildingDetails = {
   },
   OLD: {
     description:
-      "Houghton Street的传统石材立面，入口深凹石拱内为Recycle Group的Final Sale网格装置，配以蓝色窗框与连续石材窗列。",
-    note: "Houghton Street主拱门两侧有红色校牌与深色立体楼名。Clare Market侧为Student Services Centre。",
+      "Houghton Street一侧以暖灰石块、放射拱石和蓝色推拉窗为主。深凹主拱内是Recycle Group的Final Sale网格装置。",
+    note: "两侧石材质感参考2026年9月街景和近照，石材色与细颗粒为照片估算。Clare Market侧为Student Services Centre。",
     images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "入口四级台阶与长斜切角"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
     ],
