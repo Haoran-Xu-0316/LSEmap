@@ -8,13 +8,16 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 306 contains 32 building records, 31 building exteriors, a construction-site
+Edition 307 contains 32 building records, 31 building exteriors, a construction-site
 exterior, 28 interior views and 39 selectable room studies. The combined editable
-model is kept locally at `result/blender/v306-verified/LSE_campus_detailed_v306.blend`. GitHub contains
+model is kept locally at `result/blender/v307-verified/LSE_campus_detailed_v307.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage306` acceptance records beside the native file accompany the model. Integration
+The `stage307` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 307 restores four photographed dormers at Parish Hall and revises the reflective glazing
+on the first Pankhurst House return beside the automatic door. Roof profiles and glass coefficients are photo estimates.
 
 Edition 306 fits the Old Building principal entrance names to the photographed plaque offsets,
 updates the Old Curiosity Shop glazing and displays, and restores the rubbed-brick arches
@@ -69,7 +72,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 229 gallery images use the
+finishes and public structural elements. All 230 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
