@@ -226,7 +226,10 @@ export const buildingDetails = {
     note: "屋顶及中庭尺寸依据照片估计。2025/26计划中的Cafe54改造后布局尚未核实。",
     images: [["ckk-exterior", "Cheng Kin Ku正立面与坡屋顶"], ["ckk-entrance", "中央拱形采光窗与柱式门厅"], ["ckk-roof-pavilion", "玻璃会议亭与遮阳露台"], ["ckk-interior", "Cheng Kin Ku公共中庭"], ["ckk-sounding-board-interior", "公共中庭木墙与双层廊桥"], ["ckk-115-rear-windows-interior", "CKK.1.15排式座位与转角窗"],
       ["ckk-110-teaching-interior", "CKK.1.10十八席U形桌与教学端"],
-      ["ckk-110-seating-interior", "CKK.1.10来源椅位、两窗湾与完整天花"]
+      ["ckk-110-seating-interior", "CKK.1.10来源椅位、两窗湾与完整天花"],
+      ["ckk-lg08-theatre-interior", "Sheikh Zayed Theatre座席与舞台"],
+      ["ckk-lg08-stage-interior", "Sheikh Zayed Theatre舞台与投影"],
+      ["lincoln-crossing-approaches", "林肯公园南侧过街铺面与警示灯"]
     ],
   },
   OLD: {
@@ -239,9 +242,9 @@ export const buildingDetails = {
   },
   SAL: {
     description:
-      "Sir Arthur Lewis Building的北立面面向Lincoln’s Inn Fields。八道铅皮落水管沿红砖窗间带分布，两座角塔分列中部门廊两侧。",
+      "Sir Arthur Lewis Building的北立面面向Lincoln’s Inn Fields。两座角塔之间是双层卷曲山墙，凸窗下方设石雕纹章。八道铅皮落水管沿红砖窗间带分布。",
     note: "立面主要尺度依据照片估计，未见背面仍简化。",
-    images: [["sal-interior", "公共走廊与楼梯"], ["sal-lg-stairs-interior", "LG公共主梯"], ["sal-g-corridor-interior", "G公共环廊"], ["sal-connected-entry-interior", "入口亭与公共通廊"], ["sal-exterior", "Sir Arthur Lewis Building沿街立面"], ["sal-north-frontage", "北立面红砖与铅皮落水管"], ["sal-tower-roofs", "塔楼屋顶"], ["sal-oriels", "凸窗侧窗与蓝色窗框"], ["sal-public-entrance", "玻璃入口亭与公共接待"], ["sal-entrance-exterior", "公共入口与历史立面"], ["sal-b01-seating-interior", "SAL.B.01二十席与入口窗湾"]],
+    images: [["sal-interior", "公共走廊与楼梯"], ["sal-lg-stairs-interior", "LG公共主梯"], ["sal-g-corridor-interior", "G公共环廊"], ["sal-connected-entry-interior", "入口亭与公共通廊"], ["sal-exterior", "Sir Arthur Lewis Building沿街立面"], ["sal-north-frontage", "北立面红砖与铅皮落水管"], ["sal-central-gable", "中央山墙、凸窗与石雕纹章"], ["sal-tower-roofs", "塔楼屋顶"], ["sal-oriels", "凸窗侧窗与蓝色窗框"], ["sal-public-entrance", "玻璃入口亭与公共接待"], ["sal-entrance-exterior", "公共入口与历史立面"], ["sal-b01-seating-interior", "SAL.B.01二十席与入口窗湾"]],
   },
   CLM: {
     description:
