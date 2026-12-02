@@ -3229,5 +3229,61 @@
       ],
       "fov": 42
     }
+  },
+  {
+    "code": "51L",
+    "name": "51l-curved-stone-belts",
+    "label": "51 Lincoln’s Inn Fields转角石檐带",
+    "view": {
+      "position": [
+        -59.51333236694336,
+        16.850000381469727,
+        -90.2712173461914
+      ],
+      "target": [
+        -64.7879409790039,
+        11.350000381469727,
+        -56.88531494140625
+      ],
+      "fov": 39
+    }
+  },
+  {
+    "code": "PEA",
+    "spaceId": "pea-ticket-foyer",
+    "name": "pea-ticket-foyer-interior",
+    "label": "Peacock Theatre弧形吊顶与售票门厅",
+    "view": {
+      "position": [
+        0.66,
+        1.05,
+        -0.6
+      ],
+      "target": [
+        -1.66,
+        1.65,
+        -9.23
+      ],
+      "fov": 57
+    }
+  },
+  {
+    "code": "PEA",
+    "spaceId": "pea-ticket-foyer",
+    "name": "pea-ticket-stair-interior",
+    "label": "Peacock Theatre红地毯楼梯与过渡平台",
+    "view": {
+      "position": [
+        2.73,
+        1.55,
+        -2.44
+      ],
+      "target": [
+        2.72,
+        -0.48,
+        -6.7
+      ],
+      "fov": 60
+    }
   }
 ]
