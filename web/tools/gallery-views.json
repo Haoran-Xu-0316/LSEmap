@@ -3155,5 +3155,79 @@
       ],
       "fov": 40
     }
+  },
+  {
+    "code": "SAL",
+    "name": "sal-central-gable",
+    "label": "中央山墙、凸窗与石雕纹章",
+    "view": {
+      "position": [
+        105.15604400634766,
+        24.100000381469727,
+        -152.90943908691406
+      ],
+      "target": [
+        120.35892486572266,
+        27.100000381469727,
+        -122.46994018554688
+      ],
+      "fov": 38
+    }
+  },
+  {
+    "code": "CKK",
+    "spaceId": "ckk-lg08",
+    "name": "ckk-lg08-theatre-interior",
+    "label": "Sheikh Zayed Theatre阶梯座席与舞台",
+    "view": {
+      "position": [
+        0,
+        4.39,
+        -19.74
+      ],
+      "target": [
+        0,
+        1.94,
+        -2.08
+      ],
+      "fov": 45
+    }
+  },
+  {
+    "code": "CKK",
+    "spaceId": "ckk-lg08",
+    "name": "ckk-lg08-stage-interior",
+    "label": "Sheikh Zayed Theatre舞台与投影",
+    "view": {
+      "position": [
+        4.22,
+        2.16,
+        -9.37
+      ],
+      "target": [
+        -0.19,
+        2.44,
+        -0.45
+      ],
+      "fov": 59
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "lincoln-crossing-approaches",
+    "label": "林肯公园南侧过街铺面与警示灯",
+    "view": {
+      "position": [
+        -70.52742004394531,
+        26.0,
+        -84.49343872070312
+      ],
+      "target": [
+        -68.42159271240234,
+        0.6000000238418579,
+        -72.50232696533203
+      ],
+      "fov": 42
+    }
   }
 ]
