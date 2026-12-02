@@ -1,14 +1,16 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v308-verified/LSE_campus_detailed_v308.blend。
+当前合并原生模型为result/blender/v309-verified/LSE_campus_detailed_v309.blend。
 
-原生SHA256为8bd544379c61bf9f8f1f1675527643cb1324eefbbb1f4d8f402a6a6d5602dad9。
+原生SHA256为f4e1cfc0eb15b33a9888016b651ea20dffee5ae9d54ae986f603a914f7fd2f4b。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
 32个楼宇条目包含31栋独立建筑外观及35L施工地块，另有28个内部视图及39个可选空间研究。完整内部、其余房间及未见立面待核实资料。
 
 ## 本轮范围
+
+309版按2025年实拍恢复Sir Arthur Lewis Building北立面八道铅皮落水管及偏红砖色。St Clement’s按LSE实拍补回Thames艺术板上方的退台单窗，并修正Clare Market侧56组玻璃。Clement’s Inn南口按实拍和地图补双扇铁门、独立步行门及路桩。构件尺寸、饰面和透光按照片估算。
 
 308版将Cowdray House沿街65组上层窗和屋顶窗改为中性透光玻璃，保持原窗框和开口。Pankhurst House按实拍延续入口第一折面的银色菱网与黄压边。Columbia House按踏勘恢复Houghton Street一侧的Garrick银框玻璃双门。光学参数、饰面和门上局部尺寸为照片估计。
 
