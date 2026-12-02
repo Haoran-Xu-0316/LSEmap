@@ -19,6 +19,15 @@
       "nativeImage": "OLD194_Portland_stone_original_paint_study"
     },
     {
+      "name": "PAN308_expanded_silver_tile",
+      "sha256": "4aa69e1b9af4a36af54fdcd4b3d42c270273fd9e179f097898e5ae59e4714ca3",
+      "bytes": 491,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Original periodic tone study of the photographed expanded silver fascia over its retained solid backing",
+      "nativeImage": "PAN308_expanded_silver_tile"
+    },
+    {
       "name": "globe-map-India-green",
       "sha256": "19925e6f107d449d8f5175910f437a251d824b74efe66f59cccf475c969d9c49",
       "bytes": 357348,
@@ -28,8 +37,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "307",
-  "sourceModelSha256": "5d5afa1009470d194efa57bf0d95723cbfe5d4e82a386a7c8806e3459b52d645",
+  "version": "308",
+  "sourceModelSha256": "8bd544379c61bf9f8f1f1675527643cb1324eefbbb1f4d8f402a6a6d5602dad9",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -2238,10 +2247,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/col-exterior-a903eceacdab.glb",
-        "bytes": 759160,
-        "triangles": 56889,
-        "sha256": "a903eceacdabe378456bb0767f814c74091bbf65a6d688fc126999a92de12959",
+        "url": "/models/details/col-exterior-5f74bcfb3065.glb",
+        "bytes": 774152,
+        "triangles": 58264,
+        "sha256": "5f74bcfb30652205565b3e6a2602d60c881755c77a6a012aaacecb3ad289b35e",
         "bounds": {
           "min": [
             2.9004480838775635,
@@ -2864,10 +2873,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cow-exterior-b1cfc011cff3.glb",
-        "bytes": 3308436,
+        "url": "/models/details/cow-exterior-fbb92f59a85a.glb",
+        "bytes": 3309908,
         "triangles": 257276,
-        "sha256": "b1cfc011cff3a28748eb627652c2bd8c9667660bbe5a9d56660673f105673267",
+        "sha256": "fbb92f59a85ad2c7a7326f1f3d286ef64b8aa062f964c65ca0ec5a7660734a2a",
         "bounds": {
           "min": [
             -6.818561553955078,
@@ -7406,44 +7415,44 @@
       },
       "exteriorFramingCorners": [
         [
-          85.9008684469546,
+          85.90391754943761,
           -0.05000000074505806,
-          64.5989577730051
+          64.60414802275628
         ],
         [
-          75.86471533467746,
+          75.85926128522729,
           -0.05000000074505806,
-          88.63718957307772
+          88.64058392255083
         ],
         [
-          85.9008684469546,
+          85.90391754943761,
           44.22999954223633,
-          64.5989577730051
+          64.60414802275628
         ],
         [
-          75.86471533467746,
+          75.85926128522729,
           44.22999954223633,
-          88.63718957307772
+          88.64058392255083
         ],
         [
-          58.70291007791387,
+          58.709153029259,
           -0.05000000074505806,
-          53.24359366788785
+          53.239648604867476
         ],
         [
-          48.66675696563672,
+          48.66449676504868,
           -0.05000000074505806,
-          77.28182546796047
+          77.27608450466202
         ],
         [
-          58.70291007791387,
+          58.709153029259,
           44.22999954223633,
-          53.24359366788785
+          53.239648604867476
         ],
         [
-          48.66675696563672,
+          48.66449676504868,
           44.22999954223633,
-          77.28182546796047
+          77.27608450466202
         ]
       ],
       "interiorBounds": {
@@ -7459,10 +7468,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/pan-exterior-93f128229d6c.glb",
-        "bytes": 1321540,
-        "triangles": 111889,
-        "sha256": "93f128229d6c7efb0e9c8b8a819e5363167547ab121ddd9d22899f6bffcbe53e",
+        "url": "/models/details/pan-exterior-e8b6e9a53f21.glb",
+        "bytes": 1323632,
+        "triangles": 111901,
+        "sha256": "e8b6e9a53f21c87244ec1c978b3692f8354eb825bda7fd50bdeddb712f617cbb",
         "bounds": {
           "min": [
             53.72006607055664,
