@@ -37,8 +37,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "310",
-  "sourceModelSha256": "0c8ee35da6c9ff6aee4d159d235cd97c6f2680f7dfb09e90f04ce7c182f2a7a6",
+  "version": "311",
+  "sourceModelSha256": "7c6717da016bb066d6a29e4ccd380424951c0a71a8af5e9ac4c59db28084e090",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -5240,10 +5240,10 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/51l-exterior-df31ba6c4ccd.glb",
-        "bytes": 2807568,
-        "triangles": 216391,
-        "sha256": "df31ba6c4ccd0ca3b86d3dbd42ac05f133c92b506cf6d60c987f426e80e97ced",
+        "url": "/models/details/51l-exterior-9ab8a3150da3.glb",
+        "bytes": 2841348,
+        "triangles": 218819,
+        "sha256": "9ab8a3150da32141eb2d67f1e96d3ef13cde5b7ff889071ec98b17e64c74a0fd",
         "bounds": {
           "min": [
             -74.71239471435547,
@@ -8002,7 +8002,64 @@
             10.789999961853027
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "pea-ticket-foyer",
+          "label": "Peacock Theatre售票门厅",
+          "scope": "按场馆2026年导览的实拍重建Portugal Street售票门厅、红地毯座椅和通往楼座的首段楼梯。导览复用旧照片，采光及多数尺寸为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Peacock Theatre售票门厅",
+            "scope": "按场馆2026年导览的实拍重建Portugal Street售票门厅、红地毯座椅和通往楼座的首段楼梯。导览复用旧照片，采光及多数尺寸为估算。"
+          },
+          "interiorView": {
+            "position": [
+              0.66,
+              1.05,
+              -0.6
+            ],
+            "target": [
+              -1.66,
+              1.65,
+              -9.23
+            ],
+            "fov": 57
+          },
+          "gallery": "pea-ticket-foyer-interior",
+          "interiorAsset": "/models/details/pea-ticket-foyer-interior-e1becc5e834f.glb",
+          "detailedInterior": {
+            "url": "/models/details/pea-ticket-foyer-interior-e1becc5e834f.glb",
+            "bytes": 220124,
+            "triangles": 14868,
+            "sha256": "e1becc5e834f160366e31fb852834f51a9af6797996b046e1fd99fdafa581c3b",
+            "bounds": {
+              "min": [
+                -4.630000114440918,
+                -2.0450000762939453,
+                -11.720000267028809
+              ],
+              "max": [
+                5.25,
+                4.949999809265137,
+                0.1599999964237213
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -4.630000114440918,
+              -2.0450000762939453,
+              -11.720000267028809
+            ],
+            "max": [
+              5.25,
+              4.949999809265137,
+              0.1599999964237213
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "PEL",
