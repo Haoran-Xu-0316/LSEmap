@@ -10,15 +10,6 @@
       "nativeImage": "COL195_Portland_stone_original_tone_study"
     },
     {
-      "name": "old-portland-stone194",
-      "sha256": "e76109dd514a7ec988ebaba2efbd0e4a392d808af36e66c4cc9fcb381b6e3540",
-      "bytes": 80194,
-      "kind": "material-finish",
-      "source": "Original generated material finish",
-      "scope": "Photo-guided neutral warm limestone; original periodic tone study, not measured weathering",
-      "nativeImage": "OLD194_Portland_stone_original_paint_study"
-    },
-    {
       "name": "PAN308_expanded_silver_tile",
       "sha256": "4aa69e1b9af4a36af54fdcd4b3d42c270273fd9e179f097898e5ae59e4714ca3",
       "bytes": 491,
@@ -37,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "312",
-  "sourceModelSha256": "a89bb90b6c7431212a2f0a72e015f4f4fa3d7d5c77fedf91c55f7e80cd5ead13",
+  "version": "313",
+  "sourceModelSha256": "08789f72529ac0aa15c30ec30c7529959e65b9cffe9caf8cfd293243a0c2d8de",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -5686,7 +5677,64 @@
             27.380033493041992
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "lrb-womens-reading-room",
+          "label": "Women’s Library Reading Room · 4层",
+          "scope": "按校方四层导览图、阅览室刊照及桌椅供货商实拍复原Carey Street侧阅览室。可查看拱窗、实木桌、金字门楣及一段走廊。家具数量与摆位、细部尺寸和门外衔接为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Women’s Library Reading Room · 4层",
+            "scope": "按校方四层导览图、阅览室刊照及桌椅供货商实拍复原Carey Street侧阅览室。可查看拱窗、实木桌、金字门楣及一段走廊。家具数量与摆位、细部尺寸和门外衔接为估算。"
+          },
+          "interiorView": {
+            "position": [
+              5.61,
+              1.64,
+              -8.45
+            ],
+            "target": [
+              11.15,
+              1.61,
+              -1.3
+            ],
+            "fov": 58
+          },
+          "gallery": "lrb-womens-reading-room-interior",
+          "interiorAsset": "/models/details/lrb-womens-reading-room-interior-c5f7a2cee8ce.glb",
+          "detailedInterior": {
+            "url": "/models/details/lrb-womens-reading-room-interior-c5f7a2cee8ce.glb",
+            "bytes": 271836,
+            "triangles": 22644,
+            "sha256": "c5f7a2cee8ce06101022be6e5b38483771ad8cbd68e94bb71f43dd91e82d1e51",
+            "bounds": {
+              "min": [
+                -6.780220031738281,
+                -0.1340000033378601,
+                -17.549999237060547
+              ],
+              "max": [
+                18.41997528076172,
+                3.805000066757202,
+                0.23999999463558197
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -6.780220031738281,
+              -0.1340000033378601,
+              -17.549999237060547
+            ],
+            "max": [
+              18.41997528076172,
+              3.805000066757202,
+              0.23999999463558197
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "MAR",
@@ -6880,10 +6928,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-9ff0f81d18de.glb",
-        "bytes": 11754796,
+        "url": "/models/details/old-exterior-2196566db44b.glb",
+        "bytes": 11526272,
         "triangles": 973893,
-        "sha256": "9ff0f81d18dea010508d11a9c3b5c2e57d25f78eeb14314af39ea871e18f5035",
+        "sha256": "2196566db44bd79a22593654ed232bc2584ed4e1d2670dcccc420cc02f32ceff",
         "bounds": {
           "min": [
             -39.1646614074707,
