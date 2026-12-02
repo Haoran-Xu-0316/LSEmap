@@ -8,13 +8,16 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 313 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 43 selectable room studies. The combined editable
-model is kept locally at `result/blender/v313-verified/LSE_campus_detailed_v313.blend`. GitHub contains
+Edition 314 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 44 selectable room studies. The combined editable
+model is kept locally at `result/blender/v314-verified/LSE_campus_detailed_v314.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage313` acceptance records beside the native file accompany the model. Integration
+The `stage314` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 314 restores the Marshall Building’s pale north elevation and carved entry signage,
+adds the newly opened K54 dining room, and reconstructs The Webster’s park-facing townhouse frontage.
 
 Edition 313 restores the restrained Portland stone finish at Old Building, adds the fourth-floor
 Women’s Library Reading Room, and improves the Houghton Street gateway at Aldwych.
@@ -90,7 +93,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 249 gallery images use the
+finishes and public structural elements. All 253 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
