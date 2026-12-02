@@ -24,9 +24,9 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 312 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 42 named room studies. It restores the Coopers street colours and curved roof crown,
-adds the Centre Building lower-ground auditorium, and joins the pavement along Clare Market.
+Edition 313 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 43 named room studies. It restores the Old Building Portland stone finish, adds the Women’s
+Library Reading Room, and improves the Houghton Street gateway.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
 approach shows the mapped zebra crossing. Mobile startup refreshes stale descriptors.
@@ -67,7 +67,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 245 website gallery views use the production CampusViewer and exported GLBs.
+All 249 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
