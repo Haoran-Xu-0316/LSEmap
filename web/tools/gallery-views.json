@@ -3433,5 +3433,79 @@
       ],
       "fov": 72
     }
+  },
+  {
+    "code": "MAR",
+    "name": "mar-entry-limestone",
+    "label": "北入口石刻与斜顶玻璃",
+    "view": {
+      "position": [
+        -23.465288162231445,
+        4.5,
+        -77.87760925292969
+      ],
+      "target": [
+        -18.424030303955078,
+        6.800000190734863,
+        -64.59921264648438
+      ],
+      "fov": 49
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "lincoln-webster-frontage",
+    "label": "The Webster临林肯公园立面",
+    "view": {
+      "position": [
+        -95.3807,
+        11.74,
+        -177.02107
+      ],
+      "target": [
+        -122.70306,
+        7.77,
+        -161.59868
+      ],
+      "fov": 40
+    }
+  },
+  {
+    "code": "CKK",
+    "spaceId": "ckk-k54",
+    "name": "ckk-k54-counter-interior",
+    "label": "深色格栅与玻璃展柜",
+    "view": {
+      "position": [
+        5.13,
+        1.67,
+        -0.88
+      ],
+      "target": [
+        8.68,
+        1.76,
+        -6.04
+      ],
+      "fov": 53
+    }
+  },
+  {
+    "code": "CKK",
+    "spaceId": "ckk-k54",
+    "name": "ckk-k54-window-interior",
+    "label": "沿街玻璃与用餐座席",
+    "view": {
+      "position": [
+        12.25,
+        1.65,
+        -5.46
+      ],
+      "target": [
+        5.1,
+        1.56,
+        -0.97
+      ],
+      "fov": 58
+    }
   }
 ]
