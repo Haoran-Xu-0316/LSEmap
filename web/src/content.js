@@ -88,7 +88,7 @@ export const buildingDetails = {
   "PEL": {
     "description": "Pethick-Lawrence House入口采用外挑银色金属门楣、黄色侧边、首层窗盒和旋转玻璃门。",
     "note": "入口依据未注明拍摄日期的校方照片及2021年公共空间资料建模，尺寸与色彩为估算。塔楼上层窗列、屋顶和完整内部仍待核准。",
-    "images": [["pel-exterior", "Pethick-Lawrence House塔楼"], ["pel-entrance", "银色门楣与旋转玻璃门"]]
+    "images": [["pel-exterior", "Pethick-Lawrence House塔楼"], ["pel-entrance", "银色门楣与旋转玻璃门"], ["clements-inn-gateway", "Clement’s Inn南口与步行门"]]
 },
   "POR": {
     "description": "1 Portsmouth Street的The Gilded Acorn转角书店：斜切入口、外挑招牌、铅条橱窗、街名牌与上层木窗分别建模，配以暖色砖墙、灰白窗框和照片可见的屋顶烟囱。",
@@ -127,12 +127,13 @@ export const buildingDetails = {
     ]
 },
   STC: {
-    description: "Clare Market主入口沿1.38米坡道接入玻璃门，通行门洞净宽0.90米。沿街凹入窗列、退后顶层与红色平台延伸至转角的Thames艺术面板。",
+    description: "Clare Market主入口沿1.38米坡道接入玻璃门，通行门洞净宽0.90米。Clare Market侧采用凹入的中性透光窗。转角Thames艺术板上方是退台单窗。",
     note: "门框厚度、可见门厅进深及艺术面板局部细节依据照片估算。",
     images: [
       ["stc-exterior", "St Clement’s窗列与转角平台"],
       ["stc-entrance", "红色门侧、招牌与凹入入口"],
       ["stc-artwork", "Thames与银色艺术轮廓"],
+      ["stc-attic-corner", "Thames艺术板与退台单窗"],
     ],
   },
   COL: {
@@ -238,9 +239,9 @@ export const buildingDetails = {
   },
   SAL: {
     description:
-      "面向Lincoln’s Inn Fields的Sir Arthur Lewis Building，以砖石立面、连续窗列和底部入口呈现历史街区尺度。",
+      "Sir Arthur Lewis Building的北立面面向Lincoln’s Inn Fields。八道铅皮落水管沿红砖窗间带分布，两座角塔分列中部门廊两侧。",
     note: "立面主要尺度依据照片估计，未见背面仍简化。",
-    images: [["sal-interior", "公共走廊与楼梯"], ["sal-lg-stairs-interior", "LG公共主梯"], ["sal-g-corridor-interior", "G公共环廊"], ["sal-connected-entry-interior", "入口亭与公共通廊"], ["sal-exterior", "Sir Arthur Lewis Building沿街立面"], ["sal-tower-roofs", "塔楼屋顶"], ["sal-oriels", "凸窗侧窗与蓝色窗框"], ["sal-public-entrance", "玻璃入口亭与公共接待"], ["sal-entrance-exterior", "公共入口与历史立面"], ["sal-b01-seating-interior", "SAL.B.01二十席与入口窗湾"]],
+    images: [["sal-interior", "公共走廊与楼梯"], ["sal-lg-stairs-interior", "LG公共主梯"], ["sal-g-corridor-interior", "G公共环廊"], ["sal-connected-entry-interior", "入口亭与公共通廊"], ["sal-exterior", "Sir Arthur Lewis Building沿街立面"], ["sal-north-frontage", "北立面红砖与铅皮落水管"], ["sal-tower-roofs", "塔楼屋顶"], ["sal-oriels", "凸窗侧窗与蓝色窗框"], ["sal-public-entrance", "玻璃入口亭与公共接待"], ["sal-entrance-exterior", "公共入口与历史立面"], ["sal-b01-seating-interior", "SAL.B.01二十席与入口窗湾"]],
   },
   CLM: {
     description:
