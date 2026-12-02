@@ -29,8 +29,8 @@ export const buildingDetails = {
     images: [["5lf-exterior", "5 Lincoln’s Inn Fields砖立面与入口"]],
   },
   "COW": {
-    description: "Cowdray House以红砖、浅色转角石带和斜折屋顶形成街道轮廓。细窗格、尖顶屋顶窗、齿饰檐口与转角石材门廊呈现近看的层次。",
-    note: "沿街立面依据归档照片继续细化，保留原有地图轮廓。楼高、窗距、装饰截面、屋顶进深与未见背面仍为估计；未建立内部。",
+    description: "Cowdray House以红砖、浅色转角石带和斜折屋顶形成街道轮廓。上层木窗和屋顶窗采用中性反光玻璃，转角保留浅石窗套与齿饰檐口。",
+    note: "沿街玻璃色和透光依据照片估算。室内可查看2019年项目照片支持的研讨厅局部。",
     images: [["cow-exterior", "Cowdray House屋顶窗与砖石转角"], ["cow-entrance", "Cowdray House拱券、柱饰与入口细节"], ["cow-short-street", "短街面红砖与转角石饰"]],
   },
   GIV: {
@@ -137,12 +137,13 @@ export const buildingDetails = {
   },
   COL: {
     description:
-      "Columbia House以浅色石材立面沿Aldwych与Houghton Street转角展开。凹入窗洞、石材分缝、连续檐口与Garrick转角店面构成沿街层次。",
+      "Columbia House以浅色石材立面沿Aldwych与Houghton Street转角展开。凹入窗洞、石材分缝与连续檐口沿街展开。Houghton Street另有一处Garrick银框玻璃双门。",
     note: "Houghton窗列与檐线依据2020现状图；屋顶进深、饰面和未见背面为估计，完整内部未建立。",
     images: [
       ["col-exterior", "Columbia House光整石柱与街角块石"],
       ["col-houghton", "Houghton街立面与屋顶窗"],
       ["col-garrick-entrance", "Garrick街角入口"],
+      ["col-garrick-houghton", "Houghton Street的Garrick玻璃门"],
       ["col-entrance", "木门、铭牌与石门廊"],
     ],
   },
@@ -264,7 +265,7 @@ export const buildingDetails = {
   },
   PAN: {
     description:
-      "与Fawcett House相接的灰色预制板塔楼。水平窗带延伸至转角，底部为双旋转门共用入口，旁侧转角采用深色反光玻璃。",
+      "与Fawcett House相接的灰色预制板塔楼。水平窗带延伸至转角，底部为双旋转门共用入口，旁侧深色玻璃上方延续银色菱网和黄色下缘。",
     note: "13层依据地图属性，44m高度为估计；入口家具位置参考照片。",
     images: [
       ["pan-faw-exterior", "Pankhurst House外观"],
