@@ -5766,6 +5766,32 @@
         "fov": 49
       },
       "gallery": "cbg-b102-auditorium-arrival-interior"
+    },
+    {
+      "code": "LRB",
+      "id": "lrb-womens-reading-room",
+      "label": "Women’s Library Reading Room · 4层",
+      "collection": "LRB_WOMENS_READING_ROOM313_study",
+      "scope": "按校方四层导览图、阅览室刊照及桌椅供货商实拍复原Carey Street侧阅览室。可查看拱窗、实木桌、金字门楣及一段走廊。家具数量与摆位、细部尺寸和门外衔接为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Women’s Library Reading Room · 4层",
+        "scope": "按校方四层导览图、阅览室刊照及桌椅供货商实拍复原Carey Street侧阅览室。可查看拱窗、实木桌、金字门楣及一段走廊。家具数量与摆位、细部尺寸和门外衔接为估算。"
+      },
+      "interiorView": {
+        "position": [
+          5.61,
+          1.64,
+          -8.45
+        ],
+        "target": [
+          11.15,
+          1.61,
+          -1.3
+        ],
+        "fov": 58
+      },
+      "gallery": "lrb-womens-reading-room-interior"
     }
   ],
   "presentationReview": {
@@ -6067,7 +6093,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 312,
+  "sourceVersion": 313,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6180,7 +6206,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 312, "folder": "v312-verified"},
+  "nativeSource": {"version": 313, "folder": "v313-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6842,6 +6868,43 @@
         "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=45",
         "https://primary.outweb.lse.ac.uk/study-at-lse/Assets/PDF/Open-Day/Open-Day-22-April-2026-Programme.pdf#page=18",
         "https://www.openstreetmap.org/way/23659749"
+      ]
+    }
+  },
+  "campusReview313": {
+    "version": 313,
+    "sourceModelSha256": "08789f72529ac0aa15c30ec30c7529959e65b9cffe9caf8cfd293243a0c2d8de",
+    "nativeProof": "result/blender/v313-verified/stage313/independent-verification.json",
+    "components": {
+      "OLD": [
+        "result/blender/old-portland-finish313/audit.json"
+      ],
+      "LRB": [
+        "result/blender/lrb-womens-room313/audit.json"
+      ],
+      "SITE": [
+        "result/blender/houghton-gateway313/audit.json"
+      ]
+    },
+    "references": {
+      "OLD": [
+        "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537"
+      ],
+      "LRB": [
+        "https://www.lse.ac.uk/library/assets/documents/library-floor-plans-pdf.pdf#page=7",
+        "https://blogs.lse.ac.uk/lsehistory/2023/03/16/the-history-of-the-womens-library/",
+        "https://www.thirsktables.co.uk/projects/the-womens-library-lse-london/",
+        "https://www.thirsktables.co.uk/projects/the-womens-library-lse-london/",
+        "https://www.lse.ac.uk/asset-library/library/LSE-Library-Annual-Report-2024-25.pdf#page=10"
+      ],
+      "SITE": [
+        "https://www.lse.ac.uk/study-at-lse/Graduate/Available-programmes",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=50",
+        "https://www.openstreetmap.org/way/1340125733",
+        "https://api.tfl.gov.uk/BikePoint/BikePoints_256",
+        "https://content.tfl.gov.uk/developer-guidance-for-santander-cycles.pdf#page=7",
+        "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/route-plan-2-clement-house-to-the-old-building",
+        "https://www.westminster.gov.uk/place-shaping/strand-aldwych"
       ]
     }
   }
