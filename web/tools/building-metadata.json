@@ -5989,7 +5989,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 307,
+  "sourceVersion": 308,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6102,7 +6102,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 307, "folder": "v307-verified"},
+  "nativeSource": {"version": 308, "folder": "v308-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6577,6 +6577,49 @@
         "url": "https://info.lse.ac.uk/current-students/your-first-weeks/assets/documents/self-guided-campus-tour.pdf#page=16",
         "scope": "Photographed glazing on the first return directly beside the automatic door."
       }
+    }
+  },
+  "campusReview308": {
+    "version": 308,
+    "sourceModelSha256": "8bd544379c61bf9f8f1f1675527643cb1324eefbbb1f4d8f402a6a6d5602dad9",
+    "nativeProof": "result/blender/v308-verified/stage308/independent-verification.json",
+    "components": {
+      "COW": [
+        "result/blender/cowdray-street-glazing308/audit.json"
+      ],
+      "PAN": [
+        "result/blender/pankhurst-fascia308/audit.json"
+      ],
+      "COL": [
+        "result/blender/columbia-garrick308/audit.json"
+      ]
+    },
+    "photographs": {
+      "COW": {
+        "captureDate": "2022-12-04",
+        "url": "https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane%2C_December_2022_01.jpg",
+        "scope": "Street-facing sashes and dormers above the ground story. Optical values are photo estimates."
+      },
+      "PAN": {
+        "captureDate": null,
+        "url": "https://info.lse.ac.uk/current-students/your-first-weeks/assets/documents/self-guided-campus-tour.pdf#page=16",
+        "scope": "Photographed silver diamond contrasts and a narrow yellow edge on the first Pankhurst return. The physical mesh aperture size, trim dimensions and finish are estimates."
+      },
+      "COL": {
+        "captureDate": null,
+        "url": "https://www.accessable.co.uk/london-school-of-economics/access-guides/lse-garrick",
+        "scope": "Photo-matched secondary Garrick entrance on Houghton Street. Existing stone aperture and interior recess backdrop retained. Hardware dimensions, door heights and optical finish are photo estimates."
+      }
+    },
+    "generatedFasciaTexture": {
+      "name": "PAN308_expanded_silver_tile",
+      "sha256": "4aa69e1b9af4a36af54fdcd4b3d42c270273fd9e179f097898e5ae59e4714ca3",
+      "bytes": 491,
+      "width": 64,
+      "height": 64,
+      "colourSpace": "sRGB",
+      "repeatMetres": 0.09,
+      "purpose": "Photo-guided silver diamond contrast on the retained opaque fascia backing; no photographic pixels"
     }
   }
 }
