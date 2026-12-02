@@ -5688,6 +5688,32 @@
         "fov": 61
       },
       "gallery": "sal-lg05b-common-room-interior"
+    },
+    {
+      "code": "CKK",
+      "id": "ckk-lg08",
+      "label": "CKK.LG.08 Sheikh Zayed Theatre",
+      "collection": "CKK_LG08_ROOM310_study",
+      "scope": "按LSE座席示意图及AV改造实拍重建CKK地下层Sheikh Zayed Theatre的三组阶梯座席、橡木长桌、舞台和投影设备。排数、尺寸、坡度和高差为估算，独立加载。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "CKK.LG.08 Sheikh Zayed Theatre",
+        "scope": "按LSE座席示意图及AV改造实拍重建CKK地下层Sheikh Zayed Theatre的三组阶梯座席、橡木长桌、舞台和投影设备。排数、尺寸、坡度和高差为估算，独立加载。"
+      },
+      "interiorView": {
+        "position": [
+          0,
+          4.39,
+          -19.74
+        ],
+        "target": [
+          0,
+          1.94,
+          -2.08
+        ],
+        "fov": 45
+      },
+      "gallery": "ckk-lg08-theatre-interior"
     }
   ],
   "presentationReview": {
@@ -5989,7 +6015,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 309,
+  "sourceVersion": 310,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6102,7 +6128,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 309, "folder": "v309-verified"},
+  "nativeSource": {"version": 310, "folder": "v310-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6653,6 +6679,47 @@
         "url": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=46",
         "scope": "Clement’s Inn Strand gateway with the photographed black vehicle gates, a separate open pedestrian leaf, two bollards and red plates. Existing road and paving geometry retained."
       }
+    }
+  },
+  "campusReview310": {
+    "version": 310,
+    "sourceModelSha256": "0c8ee35da6c9ff6aee4d159d235cd97c6f2680f7dfb09e90f04ce7c182f2a7a6",
+    "nativeProof": "result/blender/v310-verified/stage310/independent-verification.json",
+    "components": {
+      "SAL": [
+        "result/blender/sal-gable310/audit.json"
+      ],
+      "CKK": [
+        "result/blender/ckk-interior310/audit.json"
+      ],
+      "SITE": [
+        "result/blender/lincolns-inn-fields310/audit.json"
+      ]
+    },
+    "references": {
+      "SAL": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=41",
+        "https://commons.wikimedia.org/wiki/File:Sir_Arthur_Lewis_Building_September_2023.jpg",
+        "https://commons.wikimedia.org/wiki/File:Sir_Arthur_Lewis_Building,_Lincoln%27s_Inn_Fields.jpg"
+      ],
+      "CKK": [
+        "https://info.lse.ac.uk/staff/divisions/communications-division/events-office/Assets/Documents/SZT-Healthandsafety.pdf",
+        "https://info.lse.ac.uk/staff/divisions/Eden-Centre/Assets-EC/Documents/BCUR2024/BCUR24-Programme-FINAL.pdf#page=5",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/room-booking-venue-hire/Secure/hire-conference-facilities",
+        "https://media.extron.com/public/download/files/articles/london_school_of_economics_cs_251010.pdf",
+        "https://www.svconline.com/markets/education/case-study-sheikh-zayed-theatre-london"
+      ],
+      "SITE": [
+        "https://www.linkedin.com/posts/london-school-of-economics_were-celebrating-world-photography-day-with-activity-7231193290593751040-xyDp",
+        "https://www.lse.ac.uk/study-at-lse/Assets/Images/Study-Landing-Meet-Visit-Discover-4x3.jpg",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=58",
+        "https://www.london.gov.uk/sites/default/files/gla_migrate_files_destination/Evidence%20received%20from%20London%20Boroughs.pdf#page=49",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-7-the-cheng-kin-ku-building-to-sir-arthur-lewis-building",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-6-20-kingsway-to-the-cheng-kin-ku-building",
+        "https://www.openstreetmap.org/way/1337628689",
+        "https://www.openstreetmap.org/way/1337628686",
+        "https://www.openstreetmap.org/node/9620045684"
+      ]
     }
   }
 }
