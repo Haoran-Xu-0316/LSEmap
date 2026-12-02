@@ -37,8 +37,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "309",
-  "sourceModelSha256": "f4e1cfc0eb15b33a9888016b651ea20dffee5ae9d54ae986f603a914f7fd2f4b",
+  "version": "310",
+  "sourceModelSha256": "0c8ee35da6c9ff6aee4d159d235cd97c6f2680f7dfb09e90f04ce7c182f2a7a6",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -1527,6 +1527,61 @@
               4.324999809265137,
               3.130000114440918,
               3.5799999237060547
+            ]
+          }
+        },
+        {
+          "id": "ckk-lg08",
+          "label": "CKK.LG.08 Sheikh Zayed Theatre",
+          "scope": "按LSE座席示意图及AV改造实拍重建CKK地下层Sheikh Zayed Theatre的三组阶梯座席、橡木长桌、舞台和投影设备。排数、尺寸、坡度和高差为估算，独立加载。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "CKK.LG.08 Sheikh Zayed Theatre",
+            "scope": "按LSE座席示意图及AV改造实拍重建CKK地下层Sheikh Zayed Theatre的三组阶梯座席、橡木长桌、舞台和投影设备。排数、尺寸、坡度和高差为估算，独立加载。"
+          },
+          "interiorView": {
+            "position": [
+              0,
+              4.39,
+              -19.74
+            ],
+            "target": [
+              0,
+              1.94,
+              -2.08
+            ],
+            "fov": 45
+          },
+          "gallery": "ckk-lg08-theatre-interior",
+          "interiorAsset": "/models/details/ckk-lg08-interior-5a34b9fa1b64.glb",
+          "detailedInterior": {
+            "url": "/models/details/ckk-lg08-interior-5a34b9fa1b64.glb",
+            "bytes": 264156,
+            "triangles": 22768,
+            "sha256": "5a34b9fa1b640f9f34ec90d480d55a030d0adef11536af2dc8ebade550227d50",
+            "bounds": {
+              "min": [
+                -8.8100004196167,
+                -0.15000000596046448,
+                -20.709999084472656
+              ],
+              "max": [
+                8.8100004196167,
+                6.170000076293945,
+                0.1899999976158142
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -8.8100004196167,
+              -0.15000000596046448,
+              -20.709999084472656
+            ],
+            "max": [
+              8.8100004196167,
+              6.170000076293945,
+              0.1899999976158142
             ]
           }
         }
@@ -9539,7 +9594,7 @@
         ],
         "max": [
           159.88121032714844,
-          33.85000228881836,
+          37.04820251464844,
           -76.38041687011719
         ]
       },
@@ -9556,12 +9611,12 @@
         ],
         [
           141.89933102021797,
-          33.85000228881836,
+          37.04820251464844,
           -137.70665101298113
         ],
         [
           160.522552029703,
-          33.85000228881836,
+          37.04820251464844,
           -96.5565566527721
         ],
         [
@@ -9576,12 +9631,12 @@
         ],
         [
           90.50142389941256,
-          33.85000228881836,
+          37.04820251464844,
           -114.44559660671655
         ],
         [
           109.12464490889761,
-          33.85000228881836,
+          37.04820251464844,
           -73.29550224650751
         ]
       ],
@@ -9598,10 +9653,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/sal-exterior-83bc58d96041.glb",
-        "bytes": 5503208,
-        "triangles": 452344,
-        "sha256": "83bc58d960416bd19df99e21c4571c7d1c4823e7cee9aaae51aea331aab654dd",
+        "url": "/models/details/sal-exterior-05f5925c94e4.glb",
+        "bytes": 5506288,
+        "triangles": 452244,
+        "sha256": "05f5925c94e4dfb61118abb12b862e6f3c405f682a066e0af2701d7e3bf2da49",
         "bounds": {
           "min": [
             91.78036499023438,
@@ -9610,7 +9665,7 @@
           ],
           "max": [
             159.88121032714844,
-            33.85000228881836,
+            37.04820251464844,
             -76.38041687011719
           ]
         }
