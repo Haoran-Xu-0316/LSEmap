@@ -1,5 +1,6 @@
 """Assemble the reviewed Cowdray, 5 Lincoln's Inn Fields and Portsmouth work."""
 
+import hashlib
 import sys
 from pathlib import Path
 
@@ -70,7 +71,7 @@ def detached_room_membership(room):
 
 
 def verify_model_integration(base, baseline_sha, destination, output, components, audits,
-                             protected_independent_rooms=()):
+                             protected_independent_rooms=(), expected_images=()):
     record = read(output / "building-refinement.json")
     digest = sha(destination)
     assert digest == record["sourceModelSha256"]
@@ -130,7 +131,14 @@ def verify_model_integration(base, baseline_sha, destination, output, components
         selected = {obj.name for obj in public_interior_objects(building) if not obj.hide_render}
         assert set(link["objects"]) <= selected & added, collection
         linked_public_interiors[collection] = len(link["objects"])
-    assert set(bpy.data.images.keys()) == images and sha(base) == baseline_sha and sha(destination) == digest
+    expected_images = {image["name"]: image for image in expected_images}
+    assert images.isdisjoint(expected_images)
+    assert set(bpy.data.images.keys()) == images | expected_images.keys()
+    for name, image in expected_images.items():
+        packed = bpy.data.images[name].packed_file
+        assert packed and packed.size == image["bytes"], name
+        assert hashlib.sha256(packed.data).hexdigest() == image["sha256"], name
+    assert sha(base) == baseline_sha and sha(destination) == digest
     write(output / "independent-verification.json", {
         "status": "passed-bounded-integration", "completeCampusSavedAndReopened": True,
         "freshBlenderProcess": True, "baselineSha256": baseline_sha, "sourceModelSha256": digest,
@@ -139,7 +147,7 @@ def verify_model_integration(base, baseline_sha, destination, output, components
         "newIndependentRooms": independent_rooms, "retainedIndependentRooms": retained_independent_rooms,
         "linkedPublicInteriors": linked_public_interiors,
         "addedObjects": len(added),
-        "archivedObjects": len(archived), "addedMaterials": len(new_materials), "addedImages": 0,
+        "archivedObjects": len(archived), "addedMaterials": len(new_materials), "addedImages": len(expected_images),
         "componentFits": fits,
     })
     print(f"CAMPUS{record['version']}_INDEPENDENT_REOPEN", len(added), len(archived), len(rooms), flush=True)
