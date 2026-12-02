@@ -5989,7 +5989,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 308,
+  "sourceVersion": 309,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6102,7 +6102,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 308, "folder": "v308-verified"},
+  "nativeSource": {"version": 309, "folder": "v309-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6620,6 +6620,39 @@
       "colourSpace": "sRGB",
       "repeatMetres": 0.09,
       "purpose": "Photo-guided silver diamond contrast on the retained opaque fascia backing; no photographic pixels"
+    }
+  },
+  "campusReview309": {
+    "version": 309,
+    "sourceModelSha256": "f4e1cfc0eb15b33a9888016b651ea20dffee5ae9d54ae986f603a914f7fd2f4b",
+    "nativeProof": "result/blender/v309-verified/stage309/independent-verification.json",
+    "components": {
+      "SAL": [
+        "result/blender/sal-north-frontage309/audit.json"
+      ],
+      "STC": [
+        "result/blender/stc-glazing309/audit.json"
+      ],
+      "SITE": [
+        "result/blender/clements-inn-gateway309/audit.json"
+      ]
+    },
+    "photographs": {
+      "SAL": {
+        "captureDate": "2025-09-14",
+        "url": "https://commons.wikimedia.org/wiki/File:Sir_Arthur_Lewis_Building,_Lincoln%27s_Inn_Fields.jpg",
+        "scope": "Eight photographed north-front lead rainwater runs and terracotta brick tone; finish and dimensions are photo estimates."
+      },
+      "STC": {
+        "captureDate": "2024",
+        "url": "https://www.linkedin.com/posts/london-school-of-economics_whats-your-favourite-piece-of-art-on-campus-activity-7231963424417542145-cYpX",
+        "scope": "Photographed single corner attic window above the Thames mural and upper Clare Market window glazing. Aperture dimensions and optical values are photograph-based estimates."
+      },
+      "SITE": {
+        "captureDate": null,
+        "url": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=46",
+        "scope": "Clement’s Inn Strand gateway with the photographed black vehicle gates, a separate open pedestrian leaf, two bollards and red plates. Existing road and paving geometry retained."
+      }
     }
   }
 }
