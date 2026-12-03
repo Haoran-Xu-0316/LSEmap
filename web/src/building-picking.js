@@ -2,7 +2,7 @@ import { Box3, Matrix4, Vector3 } from 'three';
 
 /** Bounds are cached only for static architecture. Exact mesh raycasts retain
  * glass, openings and occlusion; a nearer box alone never selects a building. */
-export function createBuildingPicker() {
+export function createBuildingPicker(surfaceRaycasts) {
   const bounds = new WeakMap();
   const members = new WeakMap();
   const point = new Vector3();
@@ -48,7 +48,8 @@ export function createBuildingPicker() {
       // Later boxes cannot precede this exact hit; retain a small rounding guard.
       if (nearest && candidate.distance > nearest.distance + 1e-7 * Math.max(1, nearest.distance)) break;
       intersections.length = 0;
-      raycaster.intersectObject(candidate.object, false, intersections);
+      if (!surfaceRaycasts?.cast(candidate.object, raycaster, intersections))
+        raycaster.intersectObject(candidate.object, false, intersections);
       const hit = intersections.find(acceptHit);
       if (hit && (!nearest || hit.distance < nearest.distance ||
           (hit.distance === nearest.distance && candidate.order < nearestOrder))) {
