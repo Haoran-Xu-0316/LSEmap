@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "325",
-  "sourceModelSha256": "e5020d0741abba04ae8570ad29ac2e7816f6fbb67865858268a2a4124c8cab71",
+  "version": "326",
+  "sourceModelSha256": "0284f9c237c725245a1b06edc852e7b921b06d12b52a1a50358ace24f61e9601",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -728,6 +728,18 @@
         ],
         "audit": "result/blender/cbg-roof-garden323/audit.json"
       },
+      "review326": {
+        "scope": "Lower three storeys of the teaching-wing braced glazing at LSE Square.",
+        "limitations": [
+          "Photo-fit frame dimensions, transom positions and glass appearance. Photo capture dates are unlisted. Retained axes are not an as-built measurement.",
+          "The surveyed image establishes the direction of the warm and neutral fin faces. Red and orange material assignments follow the retained project palette."
+        ],
+        "references": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate",
+          "https://www.dobler-metallbau.com/projekte/london-school-of-economics-london/?lang=en",
+          "https://rshp.com/projects/education/lse-centre-building/"
+        ]
+      },
       "bounds": {
         "min": [
           3.49135684967041,
@@ -795,10 +807,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cbg-exterior-2722a4aa3a0b.glb",
-        "bytes": 4917804,
-        "triangles": 421991,
-        "sha256": "2722a4aa3a0bf69c72efd72f5f35852606f914b0b9eba67f38b43d173a299238",
+        "url": "/models/details/cbg-exterior-4970fe7bb224.glb",
+        "bytes": 4918252,
+        "triangles": 421895,
+        "sha256": "4970fe7bb2240cec0f83300d5b5e7f757f07aa9727480cd87d1d2bb5f1461525",
         "bounds": {
           "min": [
             3.49135684967041,
@@ -1859,6 +1871,21 @@
           154.14
         ],
         "fov": 35
+      },
+      "review326": {
+        "scope": "Bush House north portico, its two colonnade screens, and the adjacent Aldwych footway connection.",
+        "limitations": [
+          "The mapped front width is registration. Height, niche depth, sculpture silhouettes and stone finishes are estimated from images.",
+          "The adjoining wing volumes, north carriageway levels and other exterior elevations retain the source treatment.",
+          "Old Clement’s Inn levels in the 2014 archaeological survey predate the redevelopment and cannot establish the two post-construction landings."
+        ],
+        "references": [
+          "https://commons.wikimedia.org/wiki/File:Bush_House_2025-02-28.jpg",
+          "https://commons.wikimedia.org/wiki/File:Aldwych_and_Kingsway_2026-07-08.jpg",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1066492",
+          "https://www.kcl.ac.uk/assets/pdf24/bush-house-detail-map2025.pdf#page=1",
+          "https://www.openstreetmap.org/way/25904239"
+        ]
       },
       "bounds": {
         "min": [
@@ -3868,6 +3895,24 @@
         ],
         "audit": "result/blender/kgs-portal324/audit.json"
       },
+      "review326": {
+        "scope": "按Westminster公开实测图重建首层店铺、Portugal Street门面与后院拱窗。地面、货架和灯轨采用2026年改造图，陈列衣物为示意。",
+        "limitations": [
+          "The sixth source is a design illustration. Post-refurbishment interior photography and current dimensions have not been independently documented.",
+          "Finish colours and fitting details are design-based estimates. Display stock and short court sightlines are illustrative.",
+          "Ray probes verify the room geometry. Public access and wheelchair clearances were not assessed on site."
+        ],
+        "references": [
+          "https://idoxpa.westminster.gov.uk/online-applications/files/2C70BD06CB0FE054B62F142C93DB2161/pdf/26_02125_ADV-EXISTING_GROUND_FLOOR_PLAN-8975435.pdf",
+          "https://idoxpa.westminster.gov.uk/online-applications/files/A9AFC72532D29256DD94E2669B66BF27/pdf/26_02125_ADV-EXISTING_SECTIONS-8975433.pdf",
+          "https://idoxpa.westminster.gov.uk/online-applications/files/50E00649457EE6276C3F7EE3399A9CB7/pdf/26_02125_ADV-DESIGN_ACCESS_STATEMENT-8960037.pdf",
+          "https://idoxpa.westminster.gov.uk/online-applications/files/95D01E4C2BA3884B48BCE18A64D35B52/pdf/26_02303_LBC-PROPOSED_GROUND_FLOOR_PLAN-8970989.pdf",
+          "https://idoxpa.westminster.gov.uk/online-applications/files/3AA2156176B81E9274516029E69C3A4F/pdf/26_02303_LBC-REFLECTED_CEILING_PLAN_-_TRACK_LIGHTING_LAYOUT-8970998.pdf",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Cap-Dev/2026-April-CD-Newsletter-FINAL.pdf#page=5",
+          "https://idoxpa.westminster.gov.uk/online-applications/applicationDetails.do?activeTab=documents&keyVal=TD63VORP2WU00",
+          "https://www.lsesu.com/support/cost-of-living/"
+        ]
+      },
       "bounds": {
         "min": [
           -33.602169036865234,
@@ -3969,7 +4014,64 @@
             5.599999904632568
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "kgs-rag-shop",
+          "label": "King’s Chambers首层RAG慈善店",
+          "scope": "按Westminster公开实测图重建首层店铺、Portugal Street门面与后院拱窗。地面、货架和灯轨采用2026年改造图，陈列衣物为示意。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "King’s Chambers首层RAG慈善店",
+            "scope": "按Westminster公开实测图重建首层店铺、Portugal Street门面与后院拱窗。地面、货架和灯轨采用2026年改造图，陈列衣物为示意。"
+          },
+          "interiorView": {
+            "position": [
+              -3.17,
+              1.61,
+              0.48
+            ],
+            "target": [
+              2.81,
+              1.58,
+              0.11
+            ],
+            "fov": 55
+          },
+          "gallery": "kgs-rag-shop-floor-interior",
+          "interiorAsset": "/models/details/kgs-rag-shop-interior-e6c73f3a02f0.glb",
+          "detailedInterior": {
+            "url": "/models/details/kgs-rag-shop-interior-e6c73f3a02f0.glb",
+            "bytes": 313120,
+            "triangles": 19508,
+            "sha256": "e6c73f3a02f08e7ea0771a12382445f291def7d4db6eb618e8801592d8325b92",
+            "bounds": {
+              "min": [
+                -6.707942962646484,
+                -0.23000000417232513,
+                -2.680314064025879
+              ],
+              "max": [
+                7.140797138214111,
+                3.9600000381469727,
+                2.6553101539611816
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -6.707942962646484,
+              -0.23000000417232513,
+              -2.680314064025879
+            ],
+            "max": [
+              7.140797138214111,
+              3.9600000381469727,
+              2.6553101539611816
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "KSW",
