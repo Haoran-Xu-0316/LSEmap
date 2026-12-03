@@ -3802,5 +3802,61 @@
       ],
       "fov": 48
     }
+  },
+  {
+    "code": "OLD",
+    "name": "old-houghton-glazing",
+    "label": "Houghton Street窗框与内收玻璃",
+    "view": {
+      "position": [
+        19.096210479736328,
+        10.199999809265137,
+        111.983642578125
+      ],
+      "target": [
+        -0.7192859649658203,
+        9.399999618530273,
+        78.25907897949219
+      ],
+      "fov": 51
+    }
+  },
+  {
+    "code": "PAR",
+    "spaceId": "par-203",
+    "name": "par-203-tables-and-trusses-interior",
+    "label": "案例桌、分组座位和白色屋架",
+    "view": {
+      "position": [
+        -5.92,
+        1.65,
+        2.68
+      ],
+      "target": [
+        2.9,
+        2.13,
+        -0.28
+      ],
+      "fov": 55
+    }
+  },
+  {
+    "code": "PAR",
+    "spaceId": "par-203",
+    "name": "par-203-dual-screens-interior",
+    "label": "双投影、讲台与原有窗洞",
+    "view": {
+      "position": [
+        5.97,
+        1.66,
+        2.38
+      ],
+      "target": [
+        -2.32,
+        1.95,
+        -2.3
+      ],
+      "fov": 51
+    }
   }
 ]
