@@ -8,13 +8,19 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 319 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 49 selectable room studies. The combined editable
-model is kept locally at `result/blender/v319-verified/LSE_campus_detailed_v319.blend`. GitHub contains
+Edition 320 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 50 selectable room studies. The combined editable
+model is kept locally at `result/blender/v320-verified/LSE_campus_detailed_v320.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage319` acceptance records beside the native file accompany the model. Integration
+The `stage320` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 320 reopens both ends of the Centre Building east passage, restores two
+park-facing fanlights at 51 Lincoln’s Inn Fields, models the 30-seat KSW.2.02
+seminar room, and places the four listed Carey Street telephone kiosks
+on the mapped approach. Photos establish the layout and finishes. Heights and
+other unverified dimensions remain estimates.
 
 Edition 319 restores 84 Houghton Street window panes with translucent glass and
 recessed backing, and adds Parish Hall’s 56-seat PAR.2.03 case teaching room.
