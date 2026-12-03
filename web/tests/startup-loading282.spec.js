@@ -226,8 +226,27 @@ test.describe('touch startup', () => {
   test.use({viewport:{width:390, height:844}, hasTouch:true, isMobile:true});
 
   test('mobile launch starts the verified mobile bytes directly from the packaged HTML', async ({page, request}) => {
-    const {transport} = await (await request.get('/models/mobile-campus.json')).json();
-    await expectPackagedTransfer(page, 'mobile', transport.url, '/models/mobile-campus.json');
+    const {parts} = await (await request.get('/models/mobile-campus.json')).json();
+    await expectPackagedTransfer(page, 'mobile', parts[0].compressed.path, '/models/mobile-campus.json');
+  });
+
+  test('a damaged mobile gzip retries only its corresponding raw segment', async ({page, request}) => {
+    const {parts,url} = await (await request.get('/models/mobile-campus.json')).json();
+    const broken = parts.at(-1);
+    const files = new Set([url,...parts.flatMap(part=>[part.compressed.path,part.path])]);
+    const transfers = [];
+    await page.route(target => files.has(target.pathname), async route => {
+      const path = new URL(route.request().url()).pathname;
+      transfers.push(path);
+      if (path === broken.compressed.path) {
+        await route.fulfill({contentType:'application/gzip',body:Buffer.from('invalid gzip bytes')});
+      } else await route.continue();
+    });
+    await page.goto('/');
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
+    await expect(page.locator('canvas')).toHaveAttribute('data-resource-profile','mobile');
+    expect(transfers.sort()).toEqual([...parts.map(part=>part.compressed.path),broken.path].sort());
+    await expect(page.locator('#fallback')).toBeHidden();
   });
 
   test('mobile startup refreshes a descriptor carrying the previous model revision', async ({page, request}) => {
