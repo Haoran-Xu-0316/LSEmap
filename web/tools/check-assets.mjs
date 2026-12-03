@@ -63,6 +63,10 @@ const release = JSON.parse(await readFile(join(output, 'release.json'), 'utf8'))
 const html = await readFile(join(output, 'index.html'), 'utf8');
 assert.equal(html.match(/<meta name="lse-campus-revision" content="([a-f0-9]{64})"/)?.[1],
   release.sourceModelSha256, 'Startup HTML refers to a different campus release');
+const inlineTransport = html.match(/<script id="campus-transport" type="application\/json">([^<]*)<\/script>/)?.[1];
+assert(inlineTransport, 'Startup HTML is missing the verified transport descriptors');
+assert.deepEqual(JSON.parse(inlineTransport), {desktop:transport,mobile},
+  'Startup transport differs from the verified release files');
 assert.equal(transport.sourceModelSha256, release.sourceModelSha256);
 assert(!release.assets['/models/campus.glb']);
 const declaredFiles = new Set([
