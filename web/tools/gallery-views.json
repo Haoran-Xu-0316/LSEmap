@@ -3951,5 +3951,61 @@
       ],
       "fov": 52
     }
+  },
+  {
+    "code": "SAW",
+    "spaceId": "saw-desert-room",
+    "name": "saw-desert-room-interior",
+    "label": "Desert Room彩玻、圆柱与座席",
+    "view": {
+      "position": [
+        -0.9,
+        1.53,
+        4.43
+      ],
+      "target": [
+        0.13,
+        1.42,
+        -3.47
+      ],
+      "fov": 50
+    }
+  },
+  {
+    "code": "SAW",
+    "spaceId": "saw-desert-room",
+    "name": "saw-desert-glass-interior",
+    "label": "Desert Room三联彩色玻璃",
+    "view": {
+      "position": [
+        1.58,
+        1.58,
+        0.6
+      ],
+      "target": [
+        0.03,
+        1.42,
+        -4.77
+      ],
+      "fov": 49
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "remnant-crossing",
+    "label": "Remnant Street落坡路缘与过街白点",
+    "view": {
+      "position": [
+        -183.45578002929688,
+        5.809999942779541,
+        -198.6680908203125
+      ],
+      "target": [
+        -190.03204345703125,
+        0.1599999964237213,
+        -202.1484375
+      ],
+      "fov": 44
+    }
   }
 ]
