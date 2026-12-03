@@ -1,8 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {gzipSync} from 'node:zlib';
+import {brotliCompressSync, brotliDecompressSync, gzipSync} from 'node:zlib';
 import {downloadCampusModel} from '../src/model-loading.js';
+import worker from '../worker.js';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 function fixture() {
   const bytes = new Uint8Array(120);
@@ -67,5 +68,53 @@ test('HTTP gzip bodies already decoded by fetch are never decompressed twice',as
   const actual=await downloadCampusModel('/models/campus.glb',{fetchModel:transport(f,requests,
     (url,part)=>url.endsWith('.gz')?new Response(part.raw,{headers:{'Content-Encoding':'gzip'}}):undefined)});
   assert.deepEqual(new Uint8Array(actual),f.bytes);
+  assert.equal(requests.filter(url=>url.endsWith('.bin')).length,0);
+});
+
+function withBrotli(fixture) {
+  fixture.manifest.sourceModelSha256 = 'f'.repeat(64);
+  for (const [index,segment] of fixture.parts.entries()) {
+    segment.brotli = brotliCompressSync(segment.raw);
+    const sha256 = hash(segment.brotli);
+    fixture.manifest.parts[index].brotli = {
+      path:`/models/campus-${index}-${sha256.slice(0,12)}.bin.br`,
+      encoding:'br', bytes:segment.brotli.length, sha256,
+    };
+  }
+  return fixture;
+}
+
+test('the campus Worker serves the verified Brotli bytes for the requested release',async()=>{
+  const f = withBrotli(fixture());
+  const env = {ASSETS:{fetch:async request=>{
+    const path = new URL(request.url).pathname;
+    return path.endsWith('parts.json') ? Response.json(f.manifest) : new Response(f.parts[0].brotli);
+  }}};
+  const url = `https://campus.test/models/campus.glb?br=0&v=${f.manifest.sourceModelSha256}`;
+  const response = await worker.fetch(new Request(url,{headers:{'Accept-Encoding':'gzip, br'}}),env);
+  assert.equal(response.headers.get('Content-Encoding'),'br');
+  assert.equal(response.headers.get('X-LSE-Model-Transport'),'brotli');
+  assert.deepEqual(new Uint8Array(brotliDecompressSync(Buffer.from(await response.arrayBuffer()))),f.parts[0].raw);
+  const declined = await worker.fetch(new Request(url,{headers:{'Accept-Encoding':'gzip, br;q=0'}}),env);
+  assert.equal(declined.status,406);
+  const stale = await worker.fetch(new Request(url.replace('f'.repeat(64),'e'.repeat(64)),{
+    headers:{'Accept-Encoding':'br'},
+  }),env);
+  assert.equal(stale.status,404);
+});
+
+test('HTTP-decoded Brotli uses gzip only for the segment a static preview cannot serve',async()=>{
+  const f = withBrotli(fixture());
+  const requests = [];
+  const mock = transport(f,requests,(url)=>{
+    if (!url.includes('?br=')) return;
+    const index = Number(new URL(url,'https://campus.test').searchParams.get('br'));
+    if (index===1) return new Response(f.bytes);
+    return new Response(f.parts[index].raw,{headers:{'Content-Encoding':'br','X-LSE-Model-Transport':'brotli'}});
+  });
+  const actual = await downloadCampusModel('/models/campus.glb',{fetchModel:mock});
+  assert.deepEqual(new Uint8Array(actual),f.bytes);
+  assert.equal(requests.filter(url=>url.includes('?br=')).length,3);
+  assert.deepEqual(requests.filter(url=>url.endsWith('.gz')),[f.parts[1].compressed.path]);
   assert.equal(requests.filter(url=>url.endsWith('.bin')).length,0);
 });
