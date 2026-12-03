@@ -43,6 +43,30 @@ test('desktop launch starts verified segments directly from the packaged HTML', 
   await expectPackagedTransfer(page, 'desktop', parts[0].compressed.path, '/models/campus-parts.json');
 });
 
+for (const broken of [false, true]) {
+  test(`heavy building detail ${broken ? 'recovers from corrupt gzip' : 'uses lossless gzip on demand'}`,
+    async ({page,request}) => {
+      const catalogue = await (await request.get('/models/catalogue.json')).json();
+      const asset = catalogue.buildings.find(building => building.code === 'OLD').detailedExterior;
+      const gzipPath = asset.url + '.gz';
+      const transfers = [];
+      await page.route(url => [asset.url, gzipPath].includes(url.pathname), async route => {
+        const path = new URL(route.request().url()).pathname;
+        transfers.push(path);
+        if (broken && path === gzipPath) {
+          await route.fulfill({contentType:'application/gzip', body:Buffer.from('invalid gzip bytes')});
+        } else await route.continue();
+      });
+      await page.goto('/');
+      await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+      expect(transfers).toEqual([]);
+      await page.locator('#building-search').fill('OLD');
+      await page.locator('.building-row[data-code="OLD"]').click();
+      await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', 'exterior-OLD');
+      expect(transfers).toEqual(broken ? [gzipPath, asset.url] : [gzipPath]);
+    });
+}
+
 test('a stalled gallery manifest does not block the interactive campus', async ({page}) => {
   const release = await hold(page, '**/gallery-manifest.json');
   try {
