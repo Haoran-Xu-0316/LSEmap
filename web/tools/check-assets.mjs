@@ -38,43 +38,35 @@ async function verifyBrotli(descriptor, original, gzipBytes) {
   assert(compressed.length < gzipBytes && compressed.length < 25 * 1024 * 1024);
   assert(brotliDecompressSync(compressed).equals(original),'Brotli transport changed model bytes');
 }
-const chunks = [];
-for (const part of transport.parts) {
-  const bytes = await readFile(join(output, part.path));
-  assert.equal(bytes.length, part.bytes);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), part.sha256);
-  assert(bytes.length < 25 * 1024 * 1024);
-  if (part.compressed) {
+async function verifyCampusTransport(descriptor, original) {
+  assert(descriptor.parts.length > 0 && descriptor.parts.length <= 4);
+  const chunks = [];
+  for (const part of descriptor.parts) {
+    const bytes = await readFile(join(output, part.path));
+    assert.equal(bytes.length, part.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), part.sha256);
+    assert(bytes.length < 25 * 1024 * 1024);
     const compressed = await readFile(join(output, part.compressed.path));
     assert.equal(part.compressed.encoding, 'gzip');
     assert.equal(compressed.length, part.compressed.bytes);
     assert.equal(createHash('sha256').update(compressed).digest('hex'), part.compressed.sha256);
     assert(compressed.length < 25 * 1024 * 1024);
     assert(gunzipSync(compressed).equals(bytes), 'Compressed campus segment changed model bytes');
+    if (part.brotli) await verifyBrotli(part.brotli,bytes,part.compressed.bytes);
+    chunks.push(bytes);
   }
-  if (part.brotli) await verifyBrotli(part.brotli,bytes,part.compressed.bytes);
-  chunks.push(bytes);
+  assert.equal(descriptor.transferBytes, descriptor.parts.reduce((sum,part)=>sum+part.compressed.bytes,0));
+  assert.equal(descriptor.brotliTransferBytes, descriptor.parts.reduce((sum,part)=>sum+(part.brotli ?? part.compressed).bytes,0));
+  assert(descriptor.transferBytes < descriptor.bytes);
+  const assembled = Buffer.concat(chunks);
+  assert.equal(assembled.length, descriptor.bytes);
+  assert.equal(createHash('sha256').update(assembled).digest('hex'), descriptor.sha256);
+  assert(assembled.equals(original));
 }
-assert.equal(transport.transferBytes, transport.parts.reduce((sum,part)=>sum+part.compressed.bytes,0));
-assert.equal(transport.brotliTransferBytes, transport.parts.reduce((sum,part)=>sum+(part.brotli ?? part.compressed).bytes,0));
-assert(transport.transferBytes < transport.bytes);
-const assembled = Buffer.concat(chunks);
-assert.equal(assembled.length, transport.bytes);
-assert.equal(createHash('sha256').update(assembled).digest('hex'), transport.sha256);
-assert(assembled.equals(await readFile(join(output, 'models/campus.glb'))));
+await verifyCampusTransport(transport,await readFile(join(output, 'models/campus.glb')));
 const mobile = JSON.parse(await readFile(join(output,'models/mobile-campus.json'),'utf8'));
-assert.equal(mobile.transport?.url,mobile.url+'.gz');
-assert.equal(mobile.transport.encoding,'gzip');
-const mobileCompressed=await readFile(join(output,mobile.transport.url));
-const mobileOriginal=await readFile(join(output,mobile.url));
-assert.equal(mobileCompressed.length,mobile.transport.bytes);
-assert.equal(createHash('sha256').update(mobileCompressed).digest('hex'),mobile.transport.sha256);
-assert(gunzipSync(mobileCompressed).equals(mobileOriginal),'Mobile transport changed model bytes');
-assert(mobileCompressed.length<mobileOriginal.length);
-if (mobile.brotli) {
-  assert.equal(mobile.brotli.path,mobile.url+'.br');
-  await verifyBrotli(mobile.brotli,mobileOriginal,mobileCompressed.length);
-}
+assert.equal(mobile.sourceModelSha256,transport.sourceModelSha256);
+await verifyCampusTransport(mobile,await readFile(join(output,mobile.url)));
 const release = JSON.parse(await readFile(join(output, 'release.json'), 'utf8'));
 const html = await readFile(join(output, 'index.html'), 'utf8');
 assert.equal(html.match(/<meta name="lse-campus-revision" content="([a-f0-9]{64})"/)?.[1],
