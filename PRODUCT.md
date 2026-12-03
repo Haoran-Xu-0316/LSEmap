@@ -24,10 +24,10 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 322 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 52 named room studies. The 35 Lincoln’s Inn Fields
-study includes the documented topping-out timber frame. The library has an independently
-loaded Blue Booth Seats study, and Clement House connects to the Strand crossing.
+Edition 323 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 53 named room studies. Centre Building has its documented level-six roof garden,
+the Garrick includes a bounded SKVP study, and the library footway connects to Carey Street.
+Panel previews are sized for their display slots. The gallery retains full-resolution stills.
 Campus downloads prefer browser-native Brotli with lossless gzip and verified raw fallback.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
