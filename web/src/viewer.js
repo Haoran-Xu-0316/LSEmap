@@ -15,7 +15,7 @@ import { loadOutdoorEnvironment, installOutdoorBackdrop, DAYLIGHT_DIRECTION } fr
 import {loadDistrictContext} from "./district-context.js";
 import { createGroundTextureState, loadGroundTextures, disposeGroundTextures } from "./ground-textures.js";
 import { ModelCache } from "./model-cache.js";
-import { loadModelInStages, downloadVerifiedModel, downloadCampusModel, startCampusDownload } from "./model-loading.js";
+import { compressedDetailUrl, loadModelInStages, downloadVerifiedModel, downloadCampusModel, startCampusDownload } from "./model-loading.js";
 import {parseSegmentedCampus} from "./segmented-campus.js";
 import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDetail, refineMaterialFinish, prepareMeshShadows, prepareGlazingSides, isGlazingMaterial } from "./surface-materials.js";
 
@@ -315,7 +315,7 @@ export class CampusViewer {
     });
   }
 
-  async loadAsset(url, onProgress, beforeDecode, {priority = "high", signal: requestSignal, sha256, expectedBytes, fallbackUrl} = {}) {
+  async loadAsset(url, onProgress, beforeDecode, {priority = "high", signal: requestSignal} = {}) {
     const cancellation = combineAbortSignals([this.loadController.signal, requestSignal]);
     const signal = cancellation.signal;
     // Fixed model names must follow the freshly loaded catalogue across releases.
@@ -327,10 +327,15 @@ export class CampusViewer {
     const assets = this.buildings.flatMap(building => [building.detailedExterior,
       building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)]);
     const asset = assets.find(asset => asset?.url === url);
-    const expectedSha256 = sha256 ?? asset?.sha256;
-    expectedBytes ??= asset?.bytes;
+    const compressed = import.meta.env.PROD && typeof DecompressionStream === "function"
+      ? compressedDetailUrl(asset) : undefined;
+    const download = url.startsWith("/models/campus.glb") ? downloadCampusModel : downloadVerifiedModel;
     return loadModelInStages(
-      progress => (url.startsWith("/models/campus.glb") ? downloadCampusModel : downloadVerifiedModel)(url, {signal: transferController.signal, onProgress: progress, expectedSha256, expectedBytes, fallbackUrl, priority}),
+      progress => download(compressed ?? url, {
+        signal: transferController.signal, onProgress: progress, priority,
+        expectedSha256: asset?.sha256, expectedBytes: asset?.bytes,
+        fallbackUrl: compressed ? url : undefined,
+      }),
       bytes => this.loader.parseAsync(bytes, THREE.LoaderUtils.extractUrlBase(url)),
       {
         signal,
