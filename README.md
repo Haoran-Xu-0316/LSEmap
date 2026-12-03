@@ -8,13 +8,18 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 320 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 50 selectable room studies. The combined editable
-model is kept locally at `result/blender/v320-verified/LSE_campus_detailed_v320.blend`. GitHub contains
+Edition 321 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 51 selectable room studies. The combined editable
+model is kept locally at `result/blender/v321-verified/LSE_campus_detailed_v321.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage320` acceptance records beside the native file accompany the model. Integration
+The `stage321` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 321 restores the Old Building Clare Market glazing and deep blue
+frames, models the Faith Centre’s SAW.2.02 Desert Room, connects the
+Remnant Street crossing and restores the brick and Portland stone east
+range of the Royal Courts of Justice behind the Carey Street kiosks.
 
 Edition 320 reopens both ends of the Centre Building east passage, restores two
 park-facing fanlights at 51 Lincoln’s Inn Fields, models the 30-seat KSW.2.02
