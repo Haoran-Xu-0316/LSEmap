@@ -8,13 +8,18 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 322 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 52 selectable room studies. The combined editable
-model is kept locally at `result/blender/v322-verified/LSE_campus_detailed_v322.blend`. GitHub contains
+Edition 323 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 53 selectable room studies. The combined editable
+model is kept locally at `result/blender/v323-verified/LSE_campus_detailed_v323.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage322` acceptance records beside the native file accompany the model. Integration
+The `stage323` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 323 restores the Centre Building level-six roof garden, adds a lower-ground
+SKVP study at the Garrick, and connects the northern Grange Court footway along the library.
+The sidebar uses smaller previews rendered from the checked gallery originals. Opening a preview
+loads its full-resolution still.
 
 Edition 322 adds the documented topping-out timber structure at 35 Lincoln’s Inn Fields,
 models the five third-floor Blue Booth Seats, and connects Clement House to the Strand
