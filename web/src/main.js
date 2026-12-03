@@ -464,7 +464,7 @@ async function start() {
   startupController?.abort();
   startupController = new AbortController();
   const startupSignal = startupController.signal;
-  const {mobile} = deviceBudget();
+  const {mobile, decoderWorkers} = deviceBudget();
   $("#loading").hidden = false;
   $("#loading-copy").textContent = "正在准备校园模型…";
   $("#fallback").hidden = true;
@@ -484,6 +484,12 @@ async function start() {
   const beginDownload = revision => startCampusDownload({
     mobile, sourceModelSha256:revision, signal:startupSignal, onProgress, startupTransport,
   });
+  const decoderReady = import("./campus-decoder.js").then(({createCampusDecoder, disposeCampusDecoder}) => {
+    if (startupSignal.aborted) return null;
+    const loader = createCampusDecoder(decoderWorkers);
+    return {loader, dispose: () => disposeCampusDecoder(loader)};
+  });
+  void decoderReady.catch(() => {});
   try {
     const viewerModule = import("./viewer.js");
     // Observe an early module failure while the metadata requests are pending.
@@ -522,7 +528,7 @@ async function start() {
       if (code) selectBuilding(code, false);
     }
     startupDownload ??= beginDownload(modelRevision);
-    const { CampusViewer } = await viewerModule;
+    const [{CampusViewer}, decoder] = await Promise.all([viewerModule, decoderReady]);
     if (attempt !== loadAttempt) return;
     candidate = new CampusViewer(
       $("#canvas-container"),
@@ -536,6 +542,7 @@ async function start() {
       updateDetailQuality,
       modelRevision,
       (bearing) => { northArrow.style.transform = `rotate(${bearing}deg)`; },
+      decoder?.loader,
     );
     viewer = candidate;
     await candidate.load(onProgress, {sourceModelSha256:modelRevision, startupDownload});
@@ -568,6 +575,8 @@ async function start() {
         ? "模型未能加载。请重试，或从建筑目录查看细节图。"
         : "建筑目录未能加载，请检查网络后重试。",
     );
+  } finally {
+    if (!candidate) void decoderReady.then(decoder => decoder?.dispose(), () => {});
   }
 }
 
