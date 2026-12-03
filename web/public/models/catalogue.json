@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "315",
-  "sourceModelSha256": "1f05b23d1d3dabaab072ef579eb3578ca787f3467ad73e3cb39fb82d3f173a68",
+  "version": "316",
+  "sourceModelSha256": "2c702213f299204bea2b1342744044f59a9a69fa3f1e6b68fbb38e73e478060f",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -1320,10 +1320,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/ckk-exterior-fd7ccdbf11b6.glb",
-        "bytes": 3034608,
-        "triangles": 258407,
-        "sha256": "fd7ccdbf11b62cf91b0e1cca3ef9803e85b35afd494e65e5d58cf5a05f73a925",
+        "url": "/models/details/ckk-exterior-b17f80dbd2d4.glb",
+        "bytes": 3041204,
+        "triangles": 258773,
+        "sha256": "b17f80dbd2d4f8586d522702a51a23157a5169ad37b6e841694b5fed96f1067a",
         "bounds": {
           "min": [
             -138.37171936035156,
@@ -2165,6 +2165,61 @@
               7.544000148773193,
               3.4800000190734863,
               3.2279999256134033
+            ]
+          }
+        },
+        {
+          "id": "clm-402",
+          "label": "CLM.4.02四层教室",
+          "scope": "依据LSE同房号平面和实拍还原120座、两道纵向过道、绿侧墙、双木门和教学白板。现有资料确认2026年仍在使用，图示为照片所见布局，尺寸为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "CLM.4.02四层教室",
+            "scope": "依据LSE同房号平面和实拍还原120座、两道纵向过道、绿侧墙、双木门和教学白板。现有资料确认2026年仍在使用，图示为照片所见布局，尺寸为估算。"
+          },
+          "interiorView": {
+            "position": [
+              4.79,
+              1.7,
+              -3.77
+            ],
+            "target": [
+              -0.84,
+              1.44,
+              2.66
+            ],
+            "fov": 52
+          },
+          "gallery": "clm-402-teaching-wall-interior",
+          "interiorAsset": "/models/details/clm-402-interior-b130ebdb0126.glb",
+          "detailedInterior": {
+            "url": "/models/details/clm-402-interior-b130ebdb0126.glb",
+            "bytes": 318116,
+            "triangles": 26320,
+            "sha256": "b130ebdb0126ac5b9163375a307f02279027c771502306685ad09fe5ba26f416",
+            "bounds": {
+              "min": [
+                -6.5254998207092285,
+                -0.14000000059604645,
+                -4.724530220031738
+              ],
+              "max": [
+                6.885499954223633,
+                3.1700000762939453,
+                4.409999847412109
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -6.5254998207092285,
+              -0.14000000059604645,
+              -4.724530220031738
+            ],
+            "max": [
+              6.885499954223633,
+              3.1700000762939453,
+              4.409999847412109
             ]
           }
         }
