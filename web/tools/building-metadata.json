@@ -3244,6 +3244,10 @@
       "review319": {
         "audit": "result/blender/old-glazing319/audit.json",
         "scope": "Recessed translucent glass in 84 ordinary blue-framed windows along Houghton Street."
+      },
+      "review321": {
+        "audit": "result/blender/old-clare321/audit.json",
+        "scope": "Clare Market’s nine main window bays, satin cobalt steel, and fine Portland stone finish."
       }
     },
     {
@@ -4297,6 +4301,10 @@
         "archivedObjects": 7,
         "source": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/SAW/Final-Web-version-of-Occupants-Guide.pdf",
         "publicationYear": 2014
+      },
+      "review321": {
+        "audit": "result/blender/saw-desert-room321/audit.json",
+        "scope": "依据校方同址照片复原Faith Centre二层Desert Room的三联彩玻、木地板、暗红圆柱、侧窗和活动座席，局部尺寸及家具布置依图估算。"
       }
     },
     {
@@ -6027,6 +6035,32 @@
         "fov": 53
       },
       "gallery": "ksw-202-seminar-tables-interior"
+    },
+    {
+      "code": "SAW",
+      "id": "saw-desert-room",
+      "label": "SAW.2.02 Desert Room",
+      "collection": "SAW_DESERT_ROOM321_study",
+      "scope": "依据校方同址照片复原Faith Centre二层Desert Room的三联彩玻、木地板、暗红圆柱、侧窗和活动座席，局部尺寸及家具布置依图估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "SAW.2.02 Desert Room",
+        "scope": "依据校方同址照片复原Faith Centre二层Desert Room的三联彩玻、木地板、暗红圆柱、侧窗和活动座席，局部尺寸及家具布置依图估算。"
+      },
+      "interiorView": {
+        "position": [
+          -0.9,
+          1.53,
+          4.43
+        ],
+        "target": [
+          0.13,
+          1.42,
+          -3.47
+        ],
+        "fov": 50
+      },
+      "gallery": "saw-desert-room-interior"
     }
   ],
   "presentationReview": {
@@ -6328,7 +6362,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 320,
+  "sourceVersion": 321,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6475,8 +6509,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 320,
-    "folder": "v320-verified"
+    "version": 321,
+    "folder": "v321-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -7415,5 +7449,52 @@
       ]
     },
     "sourceModelSha256": "bdd18da035854fd630aff0f08b1e963f93b2bf86fa3163ebc1223f6eb425c824"
+  },
+  "campusReview321": {
+    "version": 321,
+    "nativeProof": "result/blender/v321-verified/stage321/independent-verification.json",
+    "components": {
+      "OLD": [
+        "result/blender/old-clare321/audit.json"
+      ],
+      "SAW": [
+        "result/blender/saw-desert-room321/audit.json"
+      ],
+      "SITE": [
+        "result/blender/remnant-street-crossing321/audit.json"
+      ],
+      "CONTEXT": [
+        "result/blender/carey-court321/audit.json"
+      ]
+    },
+    "references": {
+      "OLD": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london",
+        "User-provided photograph of the Student Services Centre frontage.",
+        "User-provided oblique photograph of all four ground-floor bays."
+      ],
+      "SAW": [
+        "https://info.lse.ac.uk/current-students/Faith-Centre/Assets/Images/Desert-Room-interior-with-table.JPG",
+        "https://info.lse.ac.uk/current-students/Faith-Centre/Assets/Images/Stained-Glass-Window-Header.JPG",
+        "https://info.lse.ac.uk/current-students/Faith-Centre/Assets/Documents/LSE-Faith-Centre-Religion-and-Belief-Guide-20253.pdf#page=12",
+        "https://images.adsttc.com/media/images/5437/26d5/c07a/80a7/4a00/0060/large_jpg/floor_(4).jpg?1412900554",
+        "https://info.lse.ac.uk/current-students/Faith-Centre/Faith-Centre-Spaces/Desert-Room",
+        "https://info.lse.ac.uk/current-students/Faith-Centre/Faith-Centre-Spaces/Stained-Glass-WIndow",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/saw-swee-hock-student-centre",
+        "https://www.lsesu.com/welcomeback-2026/venues/",
+        "https://www.findtheneedle.co.uk/companies/andrew-moor-associates/news/lse-interfaith-chapel"
+      ],
+      "SITE": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-9-the-cheng-kin-ku-building-to-holborn-station",
+        "https://www.openstreetmap.org/way/1332091729",
+        "https://www.camden.gov.uk/making-travel-safer-in-camden#holborn-project-2021---2023"
+      ],
+      "CONTEXT": [
+        "https://historicengland.org.uk/listing/the-list/list-entry/1264258",
+        "https://commons.wikimedia.org/wiki/File:1209639_II_K2_TELEPHONE_KIOSK,_THE_EASTERNMOST_OF_GROUP_OF_FOUR_KIOSKS_TO_NORTH_OF_ROYAL_COURTS_OF_JUSTICE_London_20250615_0001.jpg",
+        "https://commons.wikimedia.org/wiki/File:1357245_II_K6_TELEPHONE_KIOSK_ADJACENT_TO_EASTERNMOST_OF_GROUP_OF_FOUR_KIOSKS_TO_NORTH_OF_ROYAL_COURTS_OF_JUSTICE_London_20250615_0001.jpg"
+      ]
+    },
+    "sourceModelSha256": "50966c915c60d49e929ea199974cf3d7c7966d7c01148285f5c9ad4ec8d5b793"
   }
 }
