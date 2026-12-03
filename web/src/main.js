@@ -1,6 +1,6 @@
 import "./style.css";
 import {deviceBudget} from "./device-budget.js";
-import {loadStartupMetadata} from "./startup-metadata.js";
+import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
 import {startCampusDownload} from "./model-loading.js";
 import { startReleaseSync } from "./release-sync.js";
 import { detailFor } from "./content.js";
@@ -14,6 +14,7 @@ const northArrow = $("#north svg");
 const mobile = matchMedia("(max-width: 700px)");
 const packagedRevision = $('meta[name="lse-campus-revision"]')?.content;
 const earlyRevision = /^[a-f0-9]{64}$/.test(packagedRevision ?? "") ? packagedRevision : null;
+const startupTransport = readStartupTransport(document);
 let buildings = [];
 let modelRevision = "";
 let modelEdition = "";
@@ -427,7 +428,7 @@ async function start() {
     if (copy.textContent !== text) copy.textContent = text;
   };
   const beginDownload = revision => startCampusDownload({
-    mobile, sourceModelSha256:revision, signal:startupSignal, onProgress,
+    mobile, sourceModelSha256:revision, signal:startupSignal, onProgress, startupTransport,
   });
   try {
     const viewerModule = import("./viewer.js");
