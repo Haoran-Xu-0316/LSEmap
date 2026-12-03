@@ -4378,5 +4378,79 @@
       ],
       "fov": 46
     }
+  },
+  {
+    "code": "35L",
+    "name": "35l-east-worksite",
+    "label": "35号东侧露台与施工木构",
+    "view": {
+      "position": [
+        111.4152,
+        34.99,
+        -98.6766
+      ],
+      "target": [
+        94.5067,
+        25.55,
+        -85.1697
+      ],
+      "fov": 44
+    }
+  },
+  {
+    "code": "OLD",
+    "name": "old-ffr-servery-interior",
+    "spaceId": "old-fourth-floor-restaurant",
+    "label": "四层餐厅取餐区",
+    "view": {
+      "position": [
+        1.72,
+        1.68,
+        3.7
+      ],
+      "target": [
+        0.34,
+        1.15,
+        -4.37
+      ],
+      "fov": 54
+    }
+  },
+  {
+    "code": "OLD",
+    "name": "old-ffr-salad-counter",
+    "spaceId": "old-fourth-floor-restaurant",
+    "label": "弧形沙拉台与玻璃罩",
+    "view": {
+      "position": [
+        -1.34,
+        1.65,
+        0.1
+      ],
+      "target": [
+        1.17,
+        1.41,
+        -2.24
+      ],
+      "fov": 49
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "bush-house-aldwych-wings",
+    "label": "Bush House两翼、柱廊与街道",
+    "view": {
+      "position": [
+        -59.85621,
+        13.8,
+        129.30574
+      ],
+      "target": [
+        -44.43254,
+        13.2,
+        173.50157
+      ],
+      "fov": 83.85
+    }
   }
 ]
