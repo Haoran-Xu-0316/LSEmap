@@ -1523,7 +1523,17 @@
           ],
           "audit": "result/blender/kgs_exterior176/verification.json"
         }
-      ]
+      ],
+      "portalReview324": {
+        "version": 324,
+        "scope": "按校方同址照片和踏勘校正葡萄牙街入口花岗岩、红色木门、弧阶及两侧弯曲扶手。",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=24",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1235528",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/king-s-chambers"
+        ],
+        "audit": "result/blender/kgs-portal324/audit.json"
+      }
     },
     {
       "code": "KSW",
@@ -6145,6 +6155,32 @@
         "fov": 51
       },
       "gallery": "col-skvp-interior"
+    },
+    {
+      "code": "PAR",
+      "id": "par-lg03",
+      "label": "PAR.LG.03地下层案例教学室",
+      "collection": "PAR_LG03_ROOM324_study",
+      "scope": "按同房号校方及AccessAble实照重建Parish Hall地下层案例教室，含两排60席白色拨片桌组、双投影与木门。照片反映早期布置，尺度与座位位置为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "PAR.LG.03地下层案例教学室",
+        "scope": "按同房号校方及AccessAble实照重建Parish Hall地下层案例教室，含两排60席白色拨片桌组、双投影与木门。照片反映早期布置，尺度与座位位置为估算。"
+      },
+      "interiorView": {
+        "position": [
+          -6.76,
+          1.69,
+          3.34
+        ],
+        "target": [
+          2.15,
+          1.58,
+          -1.56
+        ],
+        "fov": 56
+      },
+      "gallery": "par-lg03-case-tables-interior"
     }
   ],
   "presentationReview": {
@@ -6446,7 +6482,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 323,
+  "sourceVersion": 324,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6593,8 +6629,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 323,
-    "folder": "v323-verified"
+    "version": 324,
+    "folder": "v324-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -7653,5 +7689,42 @@
       ]
     },
     "sourceModelSha256": "e4154b41238f94f929b15a509e9a5e2b8680dca8e79a181377afe870ac90694a"
+  },
+  "campusReview324": {
+    "version": 324,
+    "nativeProof": "result/blender/v324-verified/stage324/independent-verification.json",
+    "components": {
+      "KGS": [
+        "result/blender/kgs-portal324/audit.json"
+      ],
+      "PAR": [
+        "result/blender/par-lg03-room324/audit.json"
+      ],
+      "CONTEXT": [
+        "result/blender/lincoln-square324/audit.json"
+      ]
+    },
+    "references": {
+      "KGS": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=24",
+        "https://historicengland.org.uk/listing/the-list/list-entry/1235528",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/king-s-chambers"
+      ],
+      "PAR": [
+        "https://www.lse.ac.uk/assets/roomInformation/images/photos/PAR.LG.03.jpg",
+        "https://phoenixstoragelive.blob.core.windows.net/sectionimages/bc5d1e38-b70d-7f4f-a3f6-aa84e5e4b478",
+        "https://phoenixstoragelive.blob.core.windows.net/sectionimages/254659a9-6a9e-a94a-b776-7e18aad31baa",
+        "https://www.lse.ac.uk/admin/timetables/confirmed/code/PAR.LG.03.htm"
+      ],
+      "CONTEXT": [
+        "https://www.plparchitecture.com/projects/lincoln-square",
+        "https://content.knightfrank.com/resources/knightfrank.ae/pdf/lincoln-square-host-brochure-lr.pdf#page=29",
+        "https://www.ianvisits.co.uk/articles/londons-public-art-lincoln-square-bench-84232/",
+        "https://www.openstreetmap.org/relation/15475912",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=69",
+        "https://www.schneider-facades.co.uk/projects/lincoln-square/"
+      ]
+    },
+    "sourceModelSha256": "3df23603b9a51c79b1468cba651ddcd6af17d9fa70274b4b64146f3f872eb074"
   }
 }
