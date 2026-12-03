@@ -3,6 +3,7 @@
 import math
 import sys
 from collections import defaultdict
+from functools import cache
 from pathlib import Path
 
 import bmesh
@@ -57,12 +58,6 @@ SOURCES = (
      None, None, "Source of the vector mark already modelled in the native campus."),
 )
 
-RING = next(building["rings"][0] for building in read(ROOT / "result/blender/site_geometry.json")["buildings"]
-            if building["code"] == "COW")
-START, END = (Vector((*RING[index], 0)) for index in (4, 5))
-ORIGIN = (START + END) / 2
-AXIS = (END - START).normalized()
-OUTWARD = Vector((-AXIS.y, AXIS.x, 0))
 UP = Vector((0, 0, 1))
 FRAME_FRONT = .021
 PANE_FRONT = -.063
@@ -74,13 +69,24 @@ FAN_RADIUS, FAN_RISE, SPRING = .84, .74, 2.92
 ANGLES = (12, 36, 61, 90, 119, 144, 168)
 
 
+@cache
+def entrance_frame():
+    buildings = read(ROOT / "result/blender/site_geometry.json")["buildings"]
+    ring = next(building["rings"][0] for building in buildings if building["code"] == "COW")
+    start, end = (Vector((*ring[index], 0)) for index in (4, 5))
+    axis = (end - start).normalized()
+    return (start + end) / 2, axis, Vector((-axis.y, axis.x, 0))
+
+
 def world(x, depth, z):
-    return ORIGIN + AXIS * x + OUTWARD * depth + UP * z
+    origin, axis, outward = entrance_frame()
+    return origin + axis * x + outward * depth + UP * z
 
 
 def local(point):
-    offset = point - ORIGIN
-    return offset.dot(AXIS), offset.dot(OUTWARD), point.z
+    origin, axis, outward = entrance_frame()
+    offset = point - origin
+    return offset.dot(axis), offset.dot(outward), point.z
 
 
 def mesh_vertices(obj):
@@ -331,7 +337,7 @@ def verify_fit():
     scene, graph = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
 
     def front(x, z, probe_depth=.72, ray_length=1.05):
-        hit, point, _, _, obj, _ = scene.ray_cast(graph, world(x, probe_depth, z), -OUTWARD, distance=ray_length)
+        hit, point, _, _, obj, _ = scene.ray_cast(graph, world(x, probe_depth, z), -entrance_frame()[2], distance=ray_length)
         return (obj.name, local(point)[1]) if hit else (None, None)
 
     def expect(x, z, name, depth):
@@ -498,7 +504,8 @@ def review(before_sha=None):
     before = snapshot()
     originals = set(before["objects"])
     visibility = {name: (bpy.data.objects[name].hide_viewport, bpy.data.objects[name].hide_get()) for name in originals}
-    scene = review_scene(bpy.data.collections[COLLECTION], {"frame": {"right": list(-AXIS), "outward": list(OUTWARD)}})
+    _, axis, outward = entrance_frame()
+    scene = review_scene(bpy.data.collections[COLLECTION], {"frame": {"right": list(-axis), "outward": list(outward)}})
     scene.collection.objects.link(bpy.data.objects["SITE216_Expanded_flat_map_datum"])
     scene.camera.location = world(1.02, 11.7, 3.22)
     target = world(.015, .03, 2.60)
