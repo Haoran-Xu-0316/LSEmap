@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "314",
-  "sourceModelSha256": "d59ac33ac86e345603f038c6ccd26290d3c06a9795e2a4c2b73cc1453638c01a",
+  "version": "315",
+  "sourceModelSha256": "1f05b23d1d3dabaab072ef579eb3578ca787f3467ad73e3cb39fb82d3f173a68",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -4574,7 +4574,64 @@
             -16.78389549255371
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "lch-volunteer-centre",
+          "label": "Volunteer Centre首层",
+          "scope": "依据LSE 2025年开幕实拍复原首层志愿服务台、临街玻璃、青绿檐线和木地板休息区。2026年校方确认使用位置，空间尺寸及家具位置为照片估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Volunteer Centre首层",
+            "scope": "依据LSE 2025年开幕实拍复原首层志愿服务台、临街玻璃、青绿檐线和木地板休息区。2026年校方确认使用位置，空间尺寸及家具位置为照片估算。"
+          },
+          "interiorView": {
+            "position": [
+              -18.313282012939453,
+              1.6699999570846558,
+              -16.210308074951172
+            ],
+            "target": [
+              -20.379526138305664,
+              1.6099998950958252,
+              -19.725011825561523
+            ],
+            "fov": 56
+          },
+          "gallery": "lch-volunteer-reception-interior",
+          "interiorAsset": "/models/details/lch-volunteer-centre-interior-3b58eab4dda6.glb",
+          "detailedInterior": {
+            "url": "/models/details/lch-volunteer-centre-interior-3b58eab4dda6.glb",
+            "bytes": 214392,
+            "triangles": 15772,
+            "sha256": "3b58eab4dda6b373e3fb56645c579c9248d5b479cd9a62eec3ed76fab384ad0b",
+            "bounds": {
+              "min": [
+                -24.305137634277344,
+                -0.12999999523162842,
+                -24.104732513427734
+              ],
+              "max": [
+                -14.301441192626953,
+                3.75,
+                -11.222291946411133
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -24.305137634277344,
+              -0.12999999523162842,
+              -24.104732513427734
+            ],
+            "max": [
+              -14.301441192626953,
+              3.75,
+              -11.222291946411133
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "5LF",
@@ -5146,7 +5203,7 @@
       },
       "bounds": {
         "min": [
-          -51.70192337036133,
+          -51.70297622680664,
           -4.7683716530855236e-08,
           -54.27339553833008
         ],
@@ -5199,13 +5256,13 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/50l-exterior-c664995b3315.glb",
-        "bytes": 243736,
-        "triangles": 15308,
-        "sha256": "c664995b3315d8ad48462261b20218be3893b810d63469ee7124610f3546b364",
+        "url": "/models/details/50l-exterior-a4a92d180615.glb",
+        "bytes": 251348,
+        "triangles": 15516,
+        "sha256": "a4a92d18061545ef5a2331cd85d1bb15e694b7bd99978f931dead24033d7c2e5",
         "bounds": {
           "min": [
-            -51.70192337036133,
+            -51.70297622680664,
             -4.7683716530855236e-08,
             -54.27339553833008
           ],
