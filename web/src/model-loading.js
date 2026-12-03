@@ -90,7 +90,7 @@ function modelTransport(signal, idleTimeout) {
 }
 
 const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
-const brotliRoute = /^\/models\/campus\.glb\?br=(?:[0-3]|mobile)&v=[a-f0-9]{64}$/;
+const brotliRoute = /^\/models\/campus\.glb\?br=(?:(?:mobile-)?[0-3]|mobile)&v=[a-f0-9]{64}$/;
 const brotliUrl = (revision, selection) => `/models/campus.glb?br=${selection}&v=${revision}`;
 
 function requireBrotliResponse(response) {
@@ -114,6 +114,7 @@ function validMobileTransport(descriptor, source) {
   if (!descriptor || descriptor.sourceModelSha256 !== source ||
       !/^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb$/.test(descriptor.url) ||
       !validHash(descriptor.sha256) || descriptor.decodedBytes > 96 * 1024 * 1024) return false;
+  if (descriptor.parts !== undefined) return validCampusManifest(descriptor, true);
   const gzip = descriptor.transport;
   const brotli = descriptor.brotli;
   return (!gzip || (gzip.encoding === 'gzip' && gzip.url === descriptor.url + '.gz')) &&
@@ -127,7 +128,7 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
   const cancellation = combineAbortSignals([signal, controller.signal]);
   const cancel = () => controller.abort();
   let publishSegments;
-  const segments = mobile ? null : new Promise(resolve => { publishSegments = resolve; });
+  const segments = new Promise(resolve => { publishSegments = resolve; });
   const promise = loadModelInStages(async progress => {
     const signal = cancellation.signal;
     if (!mobile) {
@@ -148,6 +149,13 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
           if (!validMobileTransport(metadata, source)) throw Error('Invalid mobile overview descriptor');
         },
       });
+    if (descriptor.parts) {
+      const bytes = await downloadCampusModel(descriptor.url, {
+        signal, onProgress:progress, onSegments:publishSegments, mobile:true,
+        expectedSourceModel:source, embeddedManifest:descriptor,
+      });
+      return {url:descriptor.url, bytes};
+    }
     const transports = [
       descriptor.brotli && brotliUrl(source,'mobile'),
       descriptor.transport && typeof DecompressionStream === 'function' && descriptor.transport.url,
@@ -290,34 +298,38 @@ export async function downloadVerifiedModel(url, {
   }
 }
 
-function validCampusManifest(manifest) {
-  const validCompression = (transport,encoding,pattern) => !transport || (
-    transport.encoding === encoding && pattern.test(transport.path) &&
+function validCampusManifest(manifest, mobile) {
+  const segmentPath = mobile ? /^\/models\/campus-mobile-\d+-[a-f0-9]{12}\.bin$/ :
+    /^\/models\/campus-\d+-[a-f0-9]{12}\.bin$/;
+  const validCompression = (transport,encoding,suffix) => !transport || (
+    transport.encoding === encoding && typeof transport.path === 'string' &&
+    transport.path.endsWith(suffix) && segmentPath.test(transport.path.slice(0,-suffix.length)) &&
     Number.isSafeInteger(transport.bytes) && transport.bytes > 0 &&
     transport.bytes < 25 * 1024 * 1024 && validHash(transport.sha256)
   );
   return manifest && Number.isSafeInteger(manifest.bytes) && manifest.bytes >= 20 &&
     validHash(manifest.sha256) && Array.isArray(manifest.parts) &&
     manifest.parts.length > 0 && manifest.parts.length <= 4 && manifest.parts.every(part =>
-      part && /^\/models\/campus-\d+-[a-f0-9]{12}\.bin$/.test(part.path) &&
+      part && segmentPath.test(part.path) &&
       Number.isSafeInteger(part.bytes) && part.bytes > 0 && part.bytes < 25 * 1024 * 1024 &&
       validHash(part.sha256) &&
-      validCompression(part.compressed,'gzip',/^\/models\/campus-\d+-[a-f0-9]{12}\.bin\.gz$/) &&
-      validCompression(part.brotli,'br',/^\/models\/campus-\d+-[a-f0-9]{12}\.bin\.br$/)) &&
+      validCompression(part.compressed,'gzip','.gz') &&
+      validCompression(part.brotli,'br','.br')) &&
     manifest.parts.reduce((sum,part) => sum+part.bytes,0) === manifest.bytes;
 }
 
 /** Download lossless compressed campus segments concurrently into the final GLB. */
 export async function downloadCampusModel(url, options = {}) {
-  const {signal, onProgress, onSegments, fetchModel = fetch, priority = "high",
+  const {signal, onProgress, onSegments, fetchModel = fetch, priority = "high", mobile = false,
     supportsCompression = typeof DecompressionStream === 'function',
     byteCache = campusByteCache, expectedSourceModel, embeddedManifest,
     fallbackIdleTimeout = preferredTransportIdleTimeout} = options;
   const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
   throwIfAborted(signal);
   const embeddedMatches = expectedSourceModel &&
-    embeddedManifest?.sourceModelSha256 === expectedSourceModel && validCampusManifest(embeddedManifest);
-  const manifest = embeddedMatches ? embeddedManifest : await fetchStartupJson('/models/campus-parts.json' + query, {
+    embeddedManifest?.sourceModelSha256 === expectedSourceModel && validCampusManifest(embeddedManifest,mobile);
+  const descriptorPath = mobile ? '/models/mobile-campus.json' : '/models/campus-parts.json';
+  const manifest = embeddedMatches ? embeddedManifest : await fetchStartupJson(descriptorPath + query, {
     signal,
     allowMissing: true,
     fetchResource: (path, request) => fetchModel(path, {...request, priority}),
@@ -326,7 +338,7 @@ export async function downloadCampusModel(url, options = {}) {
   if (manifest === undefined) return downloadVerifiedModel(url, options);
   if (expectedSourceModel && manifest?.sourceModelSha256 !== expectedSourceModel)
     throw Error('Campus segment revision differs');
-  if (!validCampusManifest(manifest))
+  if (!validCampusManifest(manifest,mobile))
     throw new Error('Invalid campus segment index');
 
   const digest = async data => [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))]
@@ -410,7 +422,7 @@ export async function downloadCampusModel(url, options = {}) {
       const done = (async () => {
         const variants = [
           part.brotli && validHash(manifest.sourceModelSha256) &&
-            {path:brotliUrl(manifest.sourceModelSha256,index),encoding:'br'},
+            {path:brotliUrl(manifest.sourceModelSha256,mobile ? `mobile-${index}` : index),encoding:'br'},
           supportsCompression && part.compressed,
         ].filter(Boolean);
         for (const transport of variants) {
