@@ -39,9 +39,9 @@ export const buildingDetails = {
     images: [["giv-exterior", "George IV街角与屋顶"], ["giv-entrance", "Portugal Street拱窗与转角徽牌"]],
   },
   "KGS": {
-    description: "King’s Chambers的两组石材凸窗向街道展开，绿色陶瓷顶层、铅色弧顶与三角山花构成屋顶轮廓。中央入口保留拱券、卷饰和带金色字样的绿色铭牌。",
-    note: "沿街外观与入口根据归档照片继续细化，保留原有地图轮廓。楼高、窗距、装饰截面、屋顶进深与未见背面仍为估计；未建立内部。",
-    images: [["kgs-exterior", "King’s Chambers顶部凸窗与绿色陶砖"], ["kgs-entrance", "King’s Chambers石材拱券与绿色入口铭牌"], ["kgs-cupola", "King’s Chambers穹顶与铅皮拼缝"]],
+    description: "King’s Chambers的两组石材凸窗向街道展开，绿色陶瓷顶层与铅色弧顶构成屋顶轮廓。中央红色木门前有花岗岩门套、浅色弧阶和弯曲扶手。",
+    note: "入口参照校方物业手册的同址照片与公开踏勘。颜色、扶手弧度和局部尺寸按图照估算。",
+    images: [["kgs-exterior", "King’s Chambers顶部凸窗与绿色陶砖"], ["kgs-portugal-portal", "King’s Chambers花岗岩入口与弧阶"], ["kgs-entrance", "King’s Chambers石材拱券与绿色入口铭牌"], ["kgs-cupola", "King’s Chambers穹顶与铅皮拼缝"]],
   },
   LAK: {
     description: "Lakatos Building的两侧街面分别采用大幅店面玻璃和拱形底层窗，上层保留细格推拉窗、石材窗楣、转角石带与齿饰檐口。",
@@ -80,8 +80,8 @@ export const buildingDetails = {
 },
   "PAR": {
     description: "尖拱砖券与石质题字横梁下，左侧是深绿木门，右侧单扇玻璃门内可见地垫与台阶。红瓦坡屋顶上排列四座带扇形斜撑的屋顶窗和两个通风帽。",
-    note: "入口参照公开踏勘记录，玻璃门净宽0.76米。坡度、门槛和可见台阶依据照片估算。",
-    images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall玻璃入口与深绿木门"], ["par-roof", "红瓦屋顶窗与扇形斜撑"], ["par-203-dual-screens-interior", "PAR.2.03双投影、讲台与原有窗洞"]],
+    note: "入口参照公开踏勘记录，玻璃门净宽0.76米。地下层PAR.LG.03按同室照片及校方布局资料重建十组案例桌，家具尺寸为估算。",
+    images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall玻璃入口与深绿木门"], ["par-roof", "红瓦屋顶窗与扇形斜撑"], ["par-203-dual-screens-interior", "PAR.2.03双投影、讲台与原有窗洞"], ["par-lg03-teaching-wall-interior", "PAR.LG.03双投影、木门与原窗"]],
   },
   "PEA": {
     "description": "Peacock Theatre入口以三组双扇玻璃门、14枚铜色星芒、立体剧院名和悬挑双面招牌展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
@@ -230,7 +230,8 @@ export const buildingDetails = {
     note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
     images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["carey-telephone-kiosks", "Carey Street红色电话亭与石板人行道"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["lrb-blue-booth-detail-interior", "隔音卡座与转角书桌"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
       ["lrb-watkins-entrance", "Watkins广场入口与台阶"],
-      ["grange-court-library-walk", "Grange Court图书馆北侧步道"]
+      ["grange-court-library-walk", "Grange Court图书馆北侧步道"],
+      ["lincoln-square-carey-corner", "Lincoln Square沿Carey Street街角"]
     ],
   },
   CKK: {
