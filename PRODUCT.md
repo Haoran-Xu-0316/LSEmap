@@ -24,10 +24,10 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 319 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 49 named room studies. It restores 84 Old Building
-street-facing panes and adds the PAR.2.03 case teaching room. The verified network
-transfer can start after a bounded browser-cache lookup.
+Edition 320 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 50 named room studies. It reconnects the Centre Building
+east passage, restores two 51 Lincoln’s Inn Fields fanlights, adds KSW.2.02 and
+installs the four listed Carey Street kiosks.
 Large details use lossless gzip with verified raw fallback.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
