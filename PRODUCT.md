@@ -24,11 +24,9 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 328 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 57 named room studies. Its new scenes cover the 35L
-east worksite, Old Building fourth-floor servery and the Bush House wings. The mobile
-overview packages the original GLB as independently verified segments. The
-known black band in the Aldwych carriageway was traced to overlapping asphalt and repaired.
+Edition 329 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 58 named room studies. It adds the documented Old Building
+return, Peacock public circulation and verified corrections to overlapping asphalt.
 Panel previews are sized for their display slots. The gallery retains full-resolution stills.
 Campus downloads prefer browser-native Brotli with lossless gzip and verified raw fallback.
 Edition 304 gives George IV an independent
@@ -71,7 +69,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 302 website gallery views use the production CampusViewer and exported GLBs.
+All 306 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
