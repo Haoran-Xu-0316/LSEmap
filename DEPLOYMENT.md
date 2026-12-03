@@ -61,11 +61,11 @@ to check motion stability without counting real camera displacement as flicker.
 actual portrait, landscape and tablet attachments, HDR colour and native fallback.
 Keep browser-owned display allocations separate from the offscreen buffer budget.
 
-The release build also writes a lossless `.glb.gz` mobile transport, records it in
-`mobile-campus.json` and checks that decompression exactly reproduces the original
-GLB. `_headers` identifies this asset as a gzip file; capable browsers decompress its stream explicitly. This also tolerates an extra HTTP compression layer from the edge. Content-addressed model
-files use immutable caching; mutable catalogue, transport and release descriptors
-remain revalidated. No domain or routing changes are part of this optimization.
+The release build packages the mobile overview as independently verified
+segments in `mobile-campus.json`. Browsers prefer Brotli from the Worker and
+retry the affected segment with gzip or raw bytes. Build checks reconstruct the
+original GLB byte for byte. Content-addressed files use immutable caching, and
+the mobile, catalogue and release descriptors are revalidated.
 
 `web/tests/mobile-transfer282.mjs` compares original and compressed transfers over
 the same bounded local connection in WebKit and verifies a cache-only model
