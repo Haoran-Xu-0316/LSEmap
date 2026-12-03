@@ -88,8 +88,8 @@ export const buildingDetails = {
     "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"], ["pea-ticket-foyer-interior", "售票门厅与圆形吊顶"], ["pea-ticket-stair-interior", "红地毯楼梯与候场座席"]]
 },
   "PEL": {
-    "description": "Pethick-Lawrence House入口采用外挑银色金属门楣、黄色侧边、首层窗盒和旋转玻璃门。",
-    "note": "入口依据未注明拍摄日期的校方照片及2021年公共空间资料建模，尺寸与色彩为估算。塔楼上层窗列、屋顶和完整内部仍待核准。",
+    "description": "Pethick-Lawrence House入口采用外挑银色菱纹门楣、黄色窗框、内收透光窗和旋转玻璃门。",
+    "note": "门楣与窗面参考2026版校方物业手册的同址照片，光学参数与窗膛深度为估算。",
     "images": [["pel-exterior", "Pethick-Lawrence House塔楼"], ["pel-entrance", "银色门楣与旋转玻璃门"], ["clements-inn-gateway", "Clement’s Inn南口与步行门"]]
 },
   "POR": {
@@ -137,6 +137,7 @@ export const buildingDetails = {
       ["stc-entrance", "红色门侧、招牌与凹入入口"],
       ["stc-artwork", "Thames与银色艺术轮廓"],
       ["stc-attic-corner", "Thames艺术板与退台单窗"],
+      ["stc-s08-teaching-wall-interior", "STC.S08教室的教学端与六组桌岛"],
     ],
   },
   COL: {
@@ -246,7 +247,7 @@ export const buildingDetails = {
     description:
       "Houghton Street一侧以暖灰石块、放射拱石和蓝色推拉窗为主。深凹主拱内是Recycle Group的Final Sale网格装置。",
     note: "两侧石材质感参考2026年9月街景和近照，石材色与细颗粒为照片估算。Clare Market侧为Student Services Centre。",
-    images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "入口四级台阶与长斜切角"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
+    images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
     ],
   },
@@ -285,6 +286,7 @@ export const buildingDetails = {
       ["pan-faw-exterior", "Pankhurst House外观"],
       ["pan-faw-entrance", "双旋转门与镂空门楣"],
       ["pan-return", "首层转角玻璃与窗框"],
+      ["clements-inn-apron", "Clement’s Inn沥青前坪"],
       ["pan-201-teaching-wall-interior", "PAN.2.01教学墙与协作座位"],
     ],
   },
