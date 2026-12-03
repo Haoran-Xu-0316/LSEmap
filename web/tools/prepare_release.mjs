@@ -92,7 +92,9 @@ if (!entryScript) throw new Error('Missing application entry script');
 if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</head>'))
   throw new Error('Unable to bind the campus revision to the release HTML');
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
-await writeFile(htmlPath, html.replace('</head>', `  ${revisionTag}\n  </head>`));
+const startupTransport = JSON.stringify({desktop:campusTransport,mobile}).replaceAll('<','\\u003c');
+const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
+await writeFile(htmlPath, html.replace('</head>', `  ${revisionTag}\n  ${transportTag}\n  </head>`));
 for (const file of await readdir(join(root, 'assets'))) paths.push(`assets/${file}`);
 const assets = {};
 for (const path of paths) {
