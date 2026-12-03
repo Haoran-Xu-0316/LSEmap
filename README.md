@@ -8,13 +8,18 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 323 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 53 selectable room studies. The combined editable
-model is kept locally at `result/blender/v323-verified/LSE_campus_detailed_v323.blend`. GitHub contains
+Edition 324 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 54 selectable room studies. The combined editable
+model is kept locally at `result/blender/v324-verified/LSE_campus_detailed_v324.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage323` acceptance records beside the native file accompany the model. Integration
+The `stage324` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 324 restores King’s Chambers’ granite entrance and curved steps, adds the
+60-seat PAR.LG.03 classroom, and models the Lincoln Square frontage across from the library.
+The viewer stops requesting frames when settled and uses the same multisampled scene buffer
+for paused browsing and the full-quality gallery.
 
 Edition 323 restores the Centre Building level-six roof garden, adds a lower-ground
 SKVP study at the Garrick, and connects the northern Grange Court footway along the library.
