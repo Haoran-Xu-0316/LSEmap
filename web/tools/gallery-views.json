@@ -3581,5 +3581,80 @@
       ],
       "fov": 59
     }
+  },
+  {
+    "code": "CKK",
+    "name": "ckk-stone-arch",
+    "label": "中央放射石拱与内收玻璃",
+    "view": {
+      "position": [
+        -77.628456,
+        4.8,
+        -89.920731
+      ],
+      "target": [
+        -89.258514,
+        4.3,
+        -86.138641
+      ],
+      "fov": 44
+    }
+  },
+  {
+    "code": "CLM",
+    "spaceId": "clm-402",
+    "name": "clm-402-teaching-wall-interior",
+    "label": "白板、木门与纵向过道",
+    "view": {
+      "position": [
+        4.79,
+        1.7,
+        -3.77
+      ],
+      "target": [
+        -0.84,
+        1.44,
+        2.66
+      ],
+      "fov": 52
+    }
+  },
+  {
+    "code": "CLM",
+    "spaceId": "clm-402",
+    "name": "clm-402-seating-interior",
+    "label": "120席、六排双人桌与侧墙百叶",
+    "view": {
+      "position": [
+        -4.68,
+        1.72,
+        -3.37
+      ],
+      "target": [
+        2.1,
+        1.41,
+        1.89
+      ],
+      "fov": 51
+    }
+  },
+  {
+    "code": "CBG",
+    "name": "grange-court-cbg",
+    "label": "Grange Court石板步道与铁栏",
+    "view": {
+      "position": [
+        65.9432,
+        3.75,
+        49.59959
+      ],
+      "target": [
+        70.7066,
+        0.75,
+        43.01117
+      ],
+      "fov": 46
+    },
+    "context": true
   }
 ]
