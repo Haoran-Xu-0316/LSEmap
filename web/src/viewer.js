@@ -365,6 +365,7 @@ export class CampusViewer {
         signal,
         onProgress,
         beforeDecode,
+        idleTimeout: Infinity,
         cancelDownload: () => transferController.abort(),
         discardModel: model => disposeModel(model.scene),
       },
