@@ -4304,5 +4304,79 @@
       ],
       "fov": 53
     }
+  },
+  {
+    "code": "CBG",
+    "name": "cbg-square-braced-glazing",
+    "label": "Centre Building广场侧X撑与三列玻璃",
+    "view": {
+      "position": [
+        38.83079528808594,
+        6.03000020980835,
+        35.441383361816406
+      ],
+      "target": [
+        32.04380798339844,
+        6.650000095367432,
+        48.37492752075195
+      ],
+      "fov": 49
+    }
+  },
+  {
+    "code": "KGS",
+    "spaceId": "kgs-rag-shop",
+    "name": "kgs-rag-shop-floor-interior",
+    "label": "King’s Chambers首层RAG慈善店",
+    "view": {
+      "position": [
+        -3.17,
+        1.61,
+        0.48
+      ],
+      "target": [
+        2.81,
+        1.58,
+        0.11
+      ],
+      "fov": 55
+    }
+  },
+  {
+    "code": "KGS",
+    "spaceId": "kgs-rag-shop",
+    "name": "kgs-rag-shop-window-interior",
+    "label": "RAG慈善店陈列与街面",
+    "view": {
+      "position": [
+        3.34,
+        1.63,
+        0.12
+      ],
+      "target": [
+        -3.46,
+        1.52,
+        0.28
+      ],
+      "fov": 54
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "bush-house-aldwych-frontage",
+    "label": "Bush House中央门廊与Aldwych人行道",
+    "view": {
+      "position": [
+        -74.41509,
+        10.2,
+        134.51059
+      ],
+      "target": [
+        -45.74051,
+        13.4,
+        169.98706
+      ],
+      "fov": 46
+    }
   }
 ]
