@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "321",
-  "sourceModelSha256": "50966c915c60d49e929ea199974cf3d7c7966d7c01148285f5c9ad4ec8d5b793",
+  "version": "322",
+  "sourceModelSha256": "d5f482c227133c937016ac220df42917f2520bcdab9d3c76341d8a8dd55c365c",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -4933,25 +4933,29 @@
       "status": "construction",
       "interior": false,
       "localRefinement": {
-        "description": "Indicative hoarding post foot plates",
-        "newComponents": 74,
-        "scope": "Schematic construction boundary only, not the current workstage"
+        "description": "Two photographed upper glulam construction levels, deck edges and open atrium",
+        "newComponents": 6,
+        "scope": "Partial topping-out record registered against approved plans and photographs published in October and November 2026."
       },
       "latestReview": {
-        "version": 294,
-        "status": "documented-retained-masonry",
-        "scope": "依据2024年报批保留图建模Lincoln’s Inn Fields和Portugal Street两面保留的砖石立面与63处窗洞。2026年11月现场记录显示工程仍在施工。",
+        "version": 322,
+        "status": "documented-partial-topping-out-frame",
+        "scope": "按2026年封顶照片及结构剖面补入两层胶合木构架、楼板边和中庭开口。",
         "sourceUrls": [
-          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/5kyl3zrltr13uag6.pdf",
-          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9ry97b52v0px7mpi.pdf",
-          "https://www.passivhaustrust.org.uk/news/detail/?nId=1637"
+          "https://www.lse.ac.uk/news/lse-celebrates-topping-out-ceremony-at-the-firoz-lalji-global-hub",
+          "https://davidchipperfield.com/news/2026/topping-out-ceremony-for-lses-firoz-lalji-global-hub",
+          "https://www.passivhaustrust.org.uk/news/detail/?nId=1637",
+          "https://tyrensakt.com/projects/lse-firoz-lalji-global-hub/",
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/aenqs6b75wbw6k5f.pdf",
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/wocg23pr0utder4s.pdf",
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9vtz6ukftpzc8lzm.pdf",
+          "https://plota.co.uk/application/pkhkbdeb"
         ],
         "limitations": [
-          "保留部分按图纸和地图拟合。",
-          "围挡仍为示意，最新施工结构及室内尚待完整资料。"
+          "拍摄日期与剩余工序待核实。结构尺寸按剖面配准估算，围挡仍为示意。"
         ],
-        "audit": "result/blender/35l-site294/audit.json",
-        "addedObjects": 2,
+        "audit": "result/blender/35l-timber322/audit.json",
+        "addedObjects": 6,
         "archivedObjects": 0
       },
       "toppingOutReview276": {
@@ -5016,6 +5020,23 @@
           "archivedObjects": 0,
           "changedObjects": 0,
           "audit": "result/blender/stage206/official-update-review.json"
+        },
+        {
+          "version": 294,
+          "status": "documented-retained-masonry",
+          "scope": "依据2024年报批保留图建模Lincoln’s Inn Fields和Portugal Street两面保留的砖石立面与63处窗洞。2026年11月现场记录显示工程仍在施工。",
+          "sourceUrls": [
+            "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/5kyl3zrltr13uag6.pdf",
+            "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9ry97b52v0px7mpi.pdf",
+            "https://www.passivhaustrust.org.uk/news/detail/?nId=1637"
+          ],
+          "limitations": [
+            "保留部分按图纸和地图拟合。",
+            "围挡仍为示意，最新施工结构及室内尚待完整资料。"
+          ],
+          "audit": "result/blender/35l-site294/audit.json",
+          "addedObjects": 2,
+          "archivedObjects": 0
         }
       ],
       "bounds": {
@@ -5026,7 +5047,7 @@
         ],
         "max": [
           108.66145324707031,
-          18.76222038269043,
+          30.643999099731445,
           -57.32981872558594
         ]
       },
@@ -5043,12 +5064,12 @@
         ],
         [
           57.68413247759747,
-          18.76222038269043,
+          30.643999099731445,
           -109.16502450194703
         ],
         [
           108.65841759527338,
-          18.76222038269043,
+          30.643999099731445,
           -109.67551270082794
         ],
         [
@@ -5063,20 +5084,20 @@
         ],
         [
           58.20451643244769,
-          18.76222038269043,
+          30.643999099731445,
           -57.20260863543056
         ],
         [
           109.1788015501236,
-          18.76222038269043,
+          30.643999099731445,
           -57.71309683431147
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/35l-exterior-966c2021a127.glb",
-        "bytes": 87080,
-        "triangles": 6482,
-        "sha256": "966c2021a1272c90ce348ce787a9726199b827a5ac1eeec9c322c975e078fdaa",
+        "url": "/models/details/35l-exterior-546a5646b6f0.glb",
+        "bytes": 110060,
+        "triangles": 8290,
+        "sha256": "546a5646b6f09e46d336659ab98d5b5fda9ba2eb446b1a5e6b61399fa278e561",
         "bounds": {
           "min": [
             57.855247497558594,
@@ -5085,7 +5106,7 @@
           ],
           "max": [
             108.66145324707031,
-            18.76222038269043,
+            30.643999099731445,
             -57.32981872558594
           ]
         }
@@ -6022,6 +6043,61 @@
               18.41997528076172,
               3.805000066757202,
               0.23999999463558197
+            ]
+          }
+        },
+        {
+          "id": "lrb-blue-booths",
+          "label": "三层蓝色学习卡座",
+          "scope": "Grange Court一侧的五个开放式学习卡座，按校方楼层图与实照重建局部。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "三层蓝色学习卡座",
+            "scope": "Grange Court一侧的五个开放式学习卡座，按校方楼层图与实照重建局部。"
+          },
+          "interiorView": {
+            "position": [
+              -3.03,
+              2.72,
+              3.16
+            ],
+            "target": [
+              0.5,
+              0.87,
+              -0.35
+            ],
+            "fov": 44
+          },
+          "gallery": "lrb-blue-booths-interior",
+          "interiorAsset": "/models/details/lrb-blue-booths-interior-250d2f0fd112.glb",
+          "detailedInterior": {
+            "url": "/models/details/lrb-blue-booths-interior-250d2f0fd112.glb",
+            "bytes": 230928,
+            "triangles": 17412,
+            "sha256": "250d2f0fd1126cb0404325fb767ea1f2f5d0e888ca333dc6028aee5d40cd0838",
+            "bounds": {
+              "min": [
+                -3.4000000953674316,
+                -0.11400000005960464,
+                -4.184999942779541
+              ],
+              "max": [
+                3.4749999046325684,
+                2.940000057220459,
+                3.7049999237060547
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -3.4000000953674316,
+              -0.11400000005960464,
+              -4.184999942779541
+            ],
+            "max": [
+              3.4749999046325684,
+              2.940000057220459,
+              3.7049999237060547
             ]
           }
         }
