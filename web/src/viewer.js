@@ -4,6 +4,7 @@ import {combineAbortSignals} from "./abort-utils.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { useTimeBasedDamping, stopControlInertia } from "./control-timing.js";
 import { createBuildingPicker } from "./building-picking.js";
+import { SurfaceRaycasts } from "./surface-raycasts.js";
 import { LocalSceneContext } from "./scene-context.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createCampusDecoder, disposeCampusDecoder } from "./campus-decoder.js";
@@ -252,8 +253,9 @@ export class CampusViewer {
       this.budget.mobile ? 1 : (matchMedia("(max-width: 720px)").matches ? 2 : 3),
     );
     this.raycaster = new THREE.Raycaster();
-    this.pickBuilding = createBuildingPicker();
-    this.pickSurface = createBuildingPicker();
+    this.surfaceRaycasts = new SurfaceRaycasts(this.budget.mobile);
+    this.pickBuilding = createBuildingPicker(this.surfaceRaycasts);
+    this.pickSurface = this.pickBuilding;
     this.pointer = new THREE.Vector2();
     // Pointer capture lets a drag starting on a label continue on the model.
     // A stationary tap still activates that label; keyboard clicks stay native.
@@ -455,6 +457,9 @@ export class CampusViewer {
     this.home(false);
     this.needsRender = true;
     this.canvas.dataset.ready = "true";
+    if (!this.budget.mobile) void this.waitForBackgroundFrame().then(ready => {
+      if (ready) this.surfaceRaycasts.prepare(this.campus);
+    });
     this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this),
       loadDistrictContext(this)]);
   }
@@ -790,6 +795,7 @@ export class CampusViewer {
       const base = kind === "exterior" ? this.groups.get(building.code) : this.interiors.get(interiorKey);
       if (base) base.visible = false;
       group.visible = true;
+      this.surfaceRaycasts.prepare(group);
       if (kind === "interior") {
         const section = interior?.interiorSections?.find(item => item.id === this.canvas.dataset.interiorSection);
         this.applyInteriorDisplayGroups(section?.displayGroups);
@@ -1480,6 +1486,7 @@ export class CampusViewer {
     this.cancelFrame();
     this.resizeObserver.disconnect();
     this.controls.dispose();
+    this.surfaceRaycasts.dispose();
     disposeCampusDecoder(this.draco);
     this.renderPipeline.dispose();
     this.environmentTarget.dispose();
