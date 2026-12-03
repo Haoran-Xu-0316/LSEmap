@@ -4618,5 +4618,116 @@
       ],
       "fov": 57
     }
+  },
+  {
+    "code": "CBG",
+    "name": "cbg-square-upper-glazing-shades",
+    "label": "广场塔楼阶梯玻璃与遮阳",
+    "view": {
+      "position": [
+        2.1747474670410156,
+        31.200000762939453,
+        9.007444381713867
+      ],
+      "target": [
+        45.838104248046875,
+        34.099998474121094,
+        45.822669982910156
+      ],
+      "fov": 41
+    }
+  },
+  {
+    "code": "CBG",
+    "name": "cbg-square-upper-stair-glazing",
+    "label": "双层楼梯窗与外挑遮阳近景",
+    "view": {
+      "position": [
+        25.544452667236328,
+        29.899999618530273,
+        19.966768264770508
+      ],
+      "target": [
+        47.105430603027344,
+        35.20000076293945,
+        43.667701721191406
+      ],
+      "fov": 39
+    }
+  },
+  {
+    "code": "PEL",
+    "spaceId": "pel-entrance-reception",
+    "name": "pel-entrance-reception",
+    "label": "Clement’s Inn入口与接待台",
+    "view": {
+      "position": [
+        -0.1,
+        1.61,
+        0.32
+      ],
+      "target": [
+        0.08,
+        1.4,
+        -5.25
+      ],
+      "fov": 63.0
+    }
+  },
+  {
+    "code": "PEL",
+    "spaceId": "pel-entrance-reception",
+    "name": "pel-reception-lift",
+    "label": "接待台至客梯通道",
+    "view": {
+      "position": [
+        0.91,
+        1.59,
+        -6.92
+      ],
+      "target": [
+        -0.1,
+        1.28,
+        -10.06
+      ],
+      "fov": 56.0
+    }
+  },
+  {
+    "code": "PEL",
+    "spaceId": "pel-entrance-reception",
+    "name": "pel-entry-photographed-approach",
+    "label": "Clement’s Inn入口正面",
+    "view": {
+      "position": [
+        -0.31,
+        1.65,
+        4.14
+      ],
+      "target": [
+        -0.4,
+        1.49,
+        -0.48
+      ],
+      "fov": 56.5
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "clements-inn-lower-approach",
+    "label": "Clement’s Inn下端直梯与触感铺面",
+    "view": {
+      "position": [
+        75.85365295410156,
+        2.4800000190734863,
+        60.544193267822266
+      ],
+      "target": [
+        68.41192626953125,
+        0.9800000190734863,
+        57.087100982666016
+      ],
+      "fov": 52.0
+    }
   }
 ]
