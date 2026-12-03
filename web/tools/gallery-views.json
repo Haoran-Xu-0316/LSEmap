@@ -4526,5 +4526,97 @@
       ],
       "fov": 53
     }
+  },
+  {
+    "code": "MAR",
+    "name": "mar-lincolns-inn-loggias",
+    "label": "Lincoln’s Inn Fields折角窗与石材",
+    "view": {
+      "position": [
+        -31.17272186279297,
+        5.599999904632568,
+        -104.96257019042969
+      ],
+      "target": [
+        -15.161088943481445,
+        7.199999809265137,
+        -66.13323211669922
+      ],
+      "fov": 26
+    }
+  },
+  {
+    "code": "MAR",
+    "name": "mar-lincolns-inn-returns",
+    "label": "广场侧内退玻璃与栏杆",
+    "view": {
+      "position": [
+        -2.996922492980957,
+        5.599999904632568,
+        -92.61857604980469
+      ],
+      "target": [
+        -14.792081832885742,
+        8.0,
+        -66.82159423828125
+      ],
+      "fov": 42
+    }
+  },
+  {
+    "code": "LRB",
+    "spaceId": "lrb-life-reception",
+    "name": "lrb-life-entry-gates",
+    "label": "LSE LIFE引道和闸机",
+    "view": {
+      "position": [
+        0.55,
+        1.67,
+        4.96
+      ],
+      "target": [
+        -0.76,
+        1.48,
+        -3.83
+      ],
+      "fov": 59
+    }
+  },
+  {
+    "code": "LRB",
+    "spaceId": "lrb-life-reception",
+    "name": "lrb-life-reception-workspace",
+    "label": "弧形接待台与Workspace 1",
+    "view": {
+      "position": [
+        0.72,
+        1.66,
+        0.09
+      ],
+      "target": [
+        1.76,
+        1.54,
+        -6.1
+      ],
+      "fov": 65
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "clements-inn-upper-crossing",
+    "label": "Grange Court上平台与Centre Building步道",
+    "view": {
+      "position": [
+        66.2811279296875,
+        2.2799999713897705,
+        53.219730377197266
+      ],
+      "target": [
+        62.73392105102539,
+        0.15000000596046448,
+        50.36172103881836
+      ],
+      "fov": 57
+    }
   }
 ]
