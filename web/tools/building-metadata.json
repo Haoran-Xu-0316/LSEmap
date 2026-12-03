@@ -5870,6 +5870,32 @@
         "fov": 52
       },
       "gallery": "clm-402-teaching-wall-interior"
+    },
+    {
+      "code": "49L",
+      "id": "coopers-dining-2026",
+      "label": "Coopers餐厅2026年翻修用餐区",
+      "collection": "COOPERS_DINING317_study",
+      "scope": "按官方翻修后照片还原首层一角的橄榄绿护墙、白柱、暖色壁灯和座席。家具摆位、尺寸和未显示边界为照片估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Coopers餐厅2026年翻修用餐区",
+        "scope": "按官方翻修后照片还原首层一角的橄榄绿护墙、白柱、暖色壁灯和座席。家具摆位、尺寸和未显示边界为照片估算。"
+      },
+      "interiorView": {
+        "position": [
+          2.85,
+          1.6,
+          2.54
+        ],
+        "target": [
+          -0.99,
+          1.49,
+          -1.91
+        ],
+        "fov": 47
+      },
+      "gallery": "coopers-2026-dining-interior"
     }
   ],
   "presentationReview": {
@@ -6171,7 +6197,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 316,
+  "sourceVersion": 317,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6284,7 +6310,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 316, "folder": "v316-verified"},
+  "nativeSource": {"version": 317, "folder": "v317-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -7091,6 +7117,29 @@
         "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/EstatesNews/25-0204-Clements-Inn-closure-map-April-2025.jpg",
         "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-3-pankhurst-house-fawcett-house-pethick-lawrence-house-to-the-lionel-robbins-building",
         "https://www.openstreetmap.org/way/4075812"
+      ]
+    }
+  },
+  "campusReview317": {
+    "version": 317,
+    "sourceModelSha256": "8ad88d34eec219d8848bee30780f89429494ef9a60d2d9636f669b58fceac707",
+    "nativeProof": "result/blender/v317-verified/stage317/independent-verification.json",
+    "components": {
+      "SHF": [
+        "result/blender/shf-glazing317/audit.json"
+      ],
+      "49L": [
+        "result/blender/coopers-dining317/audit.json"
+      ]
+    },
+    "references": {
+      "SHF": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=40",
+        "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-aerial-2848876823"
+      ],
+      "49L": [
+        "https://www.coopersrestaurant.co.uk/cdn/shop/files/Coopers_Restaurant_2026517.jpg?width=650",
+        "https://www.coopersrestaurant.co.uk/cdn/shop/files/Coopers_Restaurant_2026579.jpg?width=650"
       ]
     }
   }
