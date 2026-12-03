@@ -3,8 +3,10 @@
 const DATABASE = 'lsemap-model-bytes';
 const STORE = 'current-model';
 const SLOT = 'campus';
+const LOOKUP_BUDGET_MS = 250;
+const WRITE_BUDGET_MS = 800;
 
-async function withStore(mode, operation) {
+async function withStore(mode, operation, readResult = value => value) {
   if (typeof indexedDB === 'undefined') return null;
   return new Promise(resolve => {
     let finished = false, database;
@@ -12,7 +14,8 @@ async function withStore(mode, operation) {
       if (finished) return;
       finished = true; clearTimeout(timer); database?.close(); resolve(value);
     };
-    const timer = setTimeout(() => finish(null), 800);
+    const timer = setTimeout(() => finish(null),
+      mode === 'readonly' ? LOOKUP_BUDGET_MS : WRITE_BUDGET_MS);
     let request;
     try { request = indexedDB.open(DATABASE, 1); }
     catch { finish(null); return; }
@@ -26,7 +29,14 @@ async function withStore(mode, operation) {
         const result = operation(transaction.objectStore(STORE));
         let value = null;
         result.onsuccess = () => { value = result.result ?? true; };
-        transaction.oncomplete = () => finish(value);
+        transaction.oncomplete = () => {
+          if (finished) return;
+          database.close();
+          database = undefined;
+          // Keep the lookup deadline active across file-backed reads as well
+          // as the IndexedDB transaction. Storage is only a startup shortcut.
+          Promise.resolve().then(() => readResult(value)).then(finish, () => finish(null));
+        };
         transaction.onerror = transaction.onabort = () => finish(null);
       } catch { finish(null); }
     };
@@ -34,14 +44,14 @@ async function withStore(mode, operation) {
 }
 
 export const campusByteCache = {
-  async read(sha256) {
-    const record = await withStore('readonly', store => store.get(SLOT));
-    if (record?.sha256 !== sha256) return null;
-    if (record.buffer instanceof ArrayBuffer) return record.buffer;
-    if (!(record.blob instanceof Blob)) return null;
-    // IndexedDB clones only the Blob handle. Read binary bytes outside its
-    // transaction, avoiding a second 50MB structured clone on the main thread.
-    return record.blob.arrayBuffer();
+  read(sha256) {
+    return withStore('readonly', store => store.get(SLOT), record => {
+      if (record?.sha256 !== sha256) return null;
+      if (record.buffer instanceof ArrayBuffer) return record.buffer;
+      if (!(record.blob instanceof Blob)) return null;
+      // IndexedDB clones only the Blob handle. Read bytes outside the transaction.
+      return record.blob.arrayBuffer();
+    });
   },
   async write(sha256, bytes) {
     // Small overviews use binary records on WebKit, which can reject Blob writes.
