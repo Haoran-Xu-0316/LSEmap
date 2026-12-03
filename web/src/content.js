@@ -217,7 +217,7 @@ export const buildingDetails = {
     description:
       "Centre Building以红色为主、橙色侧面的遮阳构件组织立面，配合灰白框架与玻璃幕墙。面向Houghton Street形成开放的首层空间。",
     note: "塔楼、教学翼、裙房与广场铺装按资料配准，尺寸和未见内部仍含估计。",
-    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"]],
+    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"]],
   },
   LRB: {
     description:
@@ -231,7 +231,7 @@ export const buildingDetails = {
     description:
       "面向Lincoln’s Inn Fields的石材立面以中央拱形门厅、两侧窄窗组和双排老虎窗坡顶组成。屋顶设玻璃会议亭和遮阳露台，内部设木饰面公共中庭。",
     note: "K54首层餐厅依据2026年校方开业实拍建模，家具摆位和室内尺度为照片估算。",
-    images: [["ckk-exterior", "Cheng Kin Ku正立面与坡屋顶"], ["ckk-entrance", "中央拱形采光窗与柱式门厅"], ["ckk-roof-pavilion", "玻璃会议亭与遮阳露台"], ["ckk-interior", "Cheng Kin Ku公共中庭"], ["ckk-sounding-board-interior", "公共中庭木墙与双层廊桥"], ["ckk-115-rear-windows-interior", "CKK.1.15排式座位与转角窗"],
+    images: [["ckk-exterior", "Cheng Kin Ku正立面与坡屋顶"], ["ckk-entrance", "中央拱形采光窗与柱式门厅"], ["ckk-stone-arch", "中央放射石拱与内收玻璃"], ["ckk-roof-pavilion", "玻璃会议亭与遮阳露台"], ["ckk-interior", "Cheng Kin Ku公共中庭"], ["ckk-sounding-board-interior", "公共中庭木墙与双层廊桥"], ["ckk-115-rear-windows-interior", "CKK.1.15排式座位与转角窗"],
       ["ckk-110-teaching-interior", "CKK.1.10十八席U形桌与教学端"],
       ["ckk-110-seating-interior", "CKK.1.10来源椅位、两窗湾与完整天花"],
       ["ckk-lg08-theatre-interior", "Sheikh Zayed Theatre座席与舞台"],
@@ -259,7 +259,7 @@ export const buildingDetails = {
     description:
       "面向Aldwych的凸弧石材立面带跨层高窗和窄阳台。柱廊下的双扇木门经短坡连接玻璃内门，上方是带老虎窗的阁楼屋顶。",
     note: "外木门净宽1.53米，玻璃内门净宽1.45米。入口坡面与门框细节依据踏勘照片估算。",
-    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"]],
+    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"]],
   },
   KSW: {
     description:
