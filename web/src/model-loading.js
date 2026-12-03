@@ -2,6 +2,9 @@ import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
 import {campusByteCache, persistCampusBytes} from "./model-byte-cache.js";
 import {fetchStartupJson} from "./startup-metadata.js";
 
+const modelIdleTimeout = 45000;
+const preferredTransportIdleTimeout = 12000;
+
 /** A progressing download has no fixed deadline. Decoding has its own budget. */
 export function loadModelInStages(download, decode, {
   signal,
@@ -9,7 +12,7 @@ export function loadModelInStages(download, decode, {
   cancelDownload = () => {},
   beforeDecode,
   discardModel = () => {},
-  idleTimeout = 45000,
+  idleTimeout = modelIdleTimeout,
   decodeTimeout = 90000,
 } = {}) {
   return new Promise((resolve, reject) => {
@@ -64,6 +67,26 @@ export function loadModelInStages(download, decode, {
       resolve(model);
     }).catch(fail);
   });
+}
+
+/** A stalled representation must release its request before a fallback starts. */
+function modelTransport(signal, idleTimeout) {
+  const controller = new AbortController();
+  const cancellation = combineAbortSignals([signal, controller.signal]);
+  let timer;
+  const received = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => controller.abort(new Error('Model transport stalled')), idleTimeout);
+  };
+  received();
+  return {
+    signal: cancellation.signal,
+    received,
+    dispose() {
+      clearTimeout(timer);
+      cancellation.dispose();
+    },
+  };
 }
 
 const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
@@ -136,7 +159,7 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
       expectedBytes:descriptor.bytes, fallbackUrls, byteCache:campusByteCache,
     });
     return {url, bytes};
-  }, result => result, {signal:cancellation.signal, onProgress, cancelDownload:cancel}).finally(cancellation.dispose);
+  }, result => result, {signal:cancellation.signal, onProgress, idleTimeout:Infinity, cancelDownload:cancel}).finally(cancellation.dispose);
   // A renderer import or catalogue transition may finish after the transfer.
   const finish = () => publishSegments?.(null);
   promise.then(finish, finish);
@@ -177,6 +200,7 @@ async function decodedModelStream(response, signal) {
 export async function downloadVerifiedModel(url, {
   signal, onProgress, expectedSha256, expectedBytes, fallbackUrl, fallbackUrls = fallbackUrl ? [fallbackUrl] : [],
   fetchModel = fetch, priority = "auto",
+  fallbackIdleTimeout = preferredTransportIdleTimeout,
   byteCache = /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb(?:\.gz)?$/.test(url) ? campusByteCache : null,
 } = {}) {
   const digest = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
@@ -203,9 +227,13 @@ export async function downloadVerifiedModel(url, {
   const integrityError = () => Object.assign(new Error('Model download failed integrity validation'),{name:'ModelIntegrityError'});
   const attempts = [url,...(fallbackUrls.length ? fallbackUrls : [url])];
   for (const [attempt,requestUrl] of attempts.entries()) {
+    const canSwitch = fallbackUrls.length > 0 && attempt + 1 < attempts.length;
+    const transfer = modelTransport(signal, canSwitch ? fallbackIdleTimeout : modelIdleTimeout);
+    const requestSignal = transfer.signal;
     try {
-      throwIfAborted(signal);
-      const response = await fetchModel(requestUrl, {signal, cache: attempt ? 'reload' : 'default', priority});
+      throwIfAborted(requestSignal);
+      const response = await fetchModel(requestUrl, {signal:requestSignal, cache: attempt ? 'reload' : 'default', priority});
+      throwIfAborted(requestSignal);
       if (!response.ok) {
         const error = new Error(`Model request failed: HTTP${response.status}`);
         error.retryable = response.status === 408 || response.status === 429 || response.status >= 500 || fallbackUrls.length > 0;
@@ -218,22 +246,28 @@ export async function downloadVerifiedModel(url, {
       let loaded = 0;
       const total = expectedBytes || Number(response.headers.get('Content-Length')) || 0;
       const append = value => {
+        throwIfAborted(requestSignal);
         if (bytes) {
           if (loaded + value.byteLength > bytes.byteLength) throw integrityError();
           bytes.set(value,loaded);
         } else chunks.push(value);
         loaded += value.byteLength;
+        if (value.byteLength) transfer.received();
         onProgress?.({loaded,total,lengthComputable:total>0});
       };
-      const body = requestUrl.endsWith('.glb.gz') ? await decodedModelStream(response, signal) : response.body;
+      const body = requestUrl.endsWith('.glb.gz') ? await decodedModelStream(response, requestSignal) : response.body;
       const reader = body?.getReader();
       if (reader) {
         try {
-          for (;;) {const {done,value}=await reader.read();if(done)break;throwIfAborted(signal);append(value);}
+          for (;;) {
+            const {done,value} = await reader.read();
+            if (done) break;
+            append(value);
+          }
         } catch (error) {await reader.cancel(error).catch(()=>{});throw error;}
         finally {reader.releaseLock();}
       } else append(new Uint8Array(await response.arrayBuffer()));
-      throwIfAborted(signal);
+      throwIfAborted(requestSignal);
       if (!bytes) {
         bytes = new Uint8Array(loaded);
         let offset = 0;
@@ -243,13 +277,15 @@ export async function downloadVerifiedModel(url, {
       const expected=expectedSha256 || (/^[a-f0-9]{64}$/i.test(etag||'')?etag:null);
       if (loaded !== bytes.byteLength || !validHeader(bytes.buffer) || (expected && await digest(bytes)!==expected.toLowerCase()))
         throw integrityError();
-      throwIfAborted(signal);
+      throwIfAborted(requestSignal);
       if (byteCache && cacheHash) persistCampusBytes(byteCache,cacheHash,bytes.buffer,signal);
       return bytes.buffer;
     } catch (error) {
       throwIfAborted(signal);
       if (attempt + 1 === attempts.length || (!fallbackUrls.length && !error.retryable &&
           !['TypeError','ModelIntegrityError'].includes(error.name))) throw error;
+    } finally {
+      transfer.dispose();
     }
   }
 }
@@ -275,7 +311,8 @@ function validCampusManifest(manifest) {
 export async function downloadCampusModel(url, options = {}) {
   const {signal, onProgress, onSegments, fetchModel = fetch, priority = "high",
     supportsCompression = typeof DecompressionStream === 'function',
-    byteCache = campusByteCache, expectedSourceModel, embeddedManifest} = options;
+    byteCache = campusByteCache, expectedSourceModel, embeddedManifest,
+    fallbackIdleTimeout = preferredTransportIdleTimeout} = options;
   const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
   throwIfAborted(signal);
   const embeddedMatches = expectedSourceModel &&
@@ -323,38 +360,47 @@ export async function downloadCampusModel(url, options = {}) {
   });
 
   async function readSegment(part, index, begin, transport) {
-    throwIfAborted(controller.signal);
-    const result = await fetchModel(transport.path,
-      {signal:controller.signal, priority});
-    if (!result.ok) throw new Error(`Campus segment request failed: HTTP${result.status}`);
-    if (transport.encoding === 'br') requireBrotliResponse(result);
-    let stream = result.body;
-    if (!stream) stream = new Blob([await result.arrayBuffer()]).stream();
-    // Some static hosts advertise HTTP gzip. Fetch already decodes that body;
-    // decode manually only when the host serves the compressed file as raw bytes.
-    const decodedByFetch = /\bgzip\b/i.test(result.headers.get('Content-Encoding') || '');
-    if (transport.encoding === 'gzip' && !decodedByFetch)
-      stream = stream.pipeThrough(new DecompressionStream('gzip'));
-    const reader = stream.getReader();
+    const idleTimeout = transport === part ? modelIdleTimeout : fallbackIdleTimeout;
+    const attempt = modelTransport(controller.signal, idleTimeout);
+    const requestSignal = attempt.signal;
     received[index] = 0;
+    let reader;
     try {
+      throwIfAborted(requestSignal);
+      const result = await fetchModel(transport.path, {signal:requestSignal, priority});
+      throwIfAborted(requestSignal);
+      if (!result.ok) throw new Error(`Campus segment request failed: HTTP${result.status}`);
+      if (transport.encoding === 'br') requireBrotliResponse(result);
+      let stream = result.body;
+      if (!stream) stream = new Blob([await result.arrayBuffer()]).stream();
+      // Decode manually only when HTTP has left the gzip envelope in place.
+      const decodedByFetch = /\bgzip\b/i.test(result.headers.get('Content-Encoding') || '');
+      if (transport.encoding === 'gzip' && !decodedByFetch)
+        stream = stream.pipeThrough(new DecompressionStream('gzip'));
+      reader = stream.getReader();
       for (;;) {
         const {done,value} = await reader.read();
         if (done) break;
-        throwIfAborted(controller.signal);
+        throwIfAborted(requestSignal);
         if (received[index]+value.byteLength > part.bytes)
           throw new Error('Campus segment length mismatch');
         bytes.set(value,begin+received[index]);
         received[index] += value.byteLength;
+        if (value.byteLength) attempt.received();
         reportProgress();
       }
+      throwIfAborted(requestSignal);
       if (received[index] !== part.bytes ||
           await digest(bytes.subarray(begin,begin+part.bytes)) !== part.sha256)
         throw new Error('Campus segment integrity mismatch');
+      throwIfAborted(requestSignal);
     } catch (error) {
-      await reader.cancel(error).catch(()=>{});
+      if (reader) void reader.cancel(error).catch(()=>{});
       throw error;
-    } finally { reader.releaseLock(); }
+    } finally {
+      reader?.releaseLock();
+      attempt.dispose();
+    }
   }
 
   try {
