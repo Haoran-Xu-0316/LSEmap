@@ -6338,6 +6338,32 @@
         "fov": 54
       },
       "gallery": "old-ffr-servery-interior"
+    },
+    {
+      "code": "PEA",
+      "id": "pea-stalls-approach",
+      "label": "Peacock Theatre楼梯、电梯与池座酒吧",
+      "collection": "PEA_STALLS_APPROACH329_study",
+      "scope": "依据场馆导览与实拍重建折返楼梯、跨层电梯、池座酒吧和通往Row Y入口的三级台阶。两部电梯净尺寸来自AccessAble，楼层标高及其余平面尺寸为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Peacock Theatre楼梯、电梯与池座酒吧",
+        "scope": "依据场馆导览与实拍重建折返楼梯、跨层电梯、池座酒吧和通往Row Y入口的三级台阶。两部电梯净尺寸来自AccessAble，楼层标高及其余平面尺寸为估算。"
+      },
+      "interiorView": {
+        "position": [
+          6.5,
+          4.78,
+          -0.13
+        ],
+        "target": [
+          2.86,
+          2.56,
+          -2.66
+        ],
+        "fov": 54
+      },
+      "gallery": "pea-stair-lift-switchback"
     }
   ],
   "presentationReview": {
@@ -6639,7 +6665,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 328,
+  "sourceVersion": 329,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6786,8 +6812,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 328,
-    "folder": "v328-verified"
+    "version": 329,
+    "folder": "v329-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -8002,5 +8028,36 @@
     },
     "scope": "Remove the connected same-height asphalt overlap verified inside the Aldwych carriageway.",
     "sourceModelSha256": "29aa360e96595ddaa1310287009c57300c6bc9b787326791480f45f54a1f85aa"
+  },
+  "campusReview329": {
+    "version": 329,
+    "nativeProof": "result/blender/v329-verified/stage329/independent-verification.json",
+    "components": {
+      "OLD": [
+        "result/blender/old-exterior329/audit.json"
+      ],
+      "PEA": [
+        "result/blender/peacock-route329/audit.json"
+      ],
+      "SITE": [
+        "result/blender/asphalt329/audit.json"
+      ]
+    },
+    "references": {
+      "OLD": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london",
+        "https://www.hawkinsbrown.com/projects/lse-old-building/"
+      ],
+      "PEA": [
+        "https://www.sadlerswells.com/your-visit/accessibility/getting-to-our-theatres/peacock-theatre-visual-guide/",
+        "https://help.sadlerswells.com/hc/en-gb/articles/4792125391007-Which-of-your-seats-offer-step-free-access",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/peacock-theatre"
+      ],
+      "SITE": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=56",
+        "https://www.openstreetmap.org/copyright"
+      ]
+    },
+    "sourceModelSha256": "755964a4320bd2621ee4df37b4c5ae7edb844732b6968102560ddb098f63fbb7"
   }
 }
