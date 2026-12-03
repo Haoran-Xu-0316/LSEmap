@@ -5,12 +5,13 @@ const releaseIdentity=JSON.parse(await readFile('dist/release.json'));
 const folder='result/web/release'+catalogue.version+'/image-loading';
 
 const campusImage=request=>new URL(request.url()).pathname==='/images/campus.webp';
+const campusSegment=url=>/^\/models\/campus-\d+-[a-f0-9]{12}\.bin(?:\.gz)?$/.test(url.pathname);
 async function record(name,data){await mkdir(folder,{recursive:true});await writeFile(`${folder}/${name}.json`,JSON.stringify(data,null,2)+'\n');}
 
 test('hidden fallback and gallery images do not compete with the initial model transfer',async({page})=>{
  const images=[];page.on('request',request=>{if(campusImage(request))images.push(request.url());});
  let release;const gate=new Promise(resolve=>{release=resolve;});
- await page.route('**/models/campus-parts.json*',async route=>{await gate;await route.abort().catch(()=>{});});
+ await page.route(campusSegment,async route=>{await gate;await route.abort().catch(()=>{});});
  try{
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-model-revision',/[a-f0-9]{64}/);
@@ -24,7 +25,7 @@ test('hidden fallback and gallery images do not compete with the initial model t
 
 test('model failure loads one current fallback image and the building gallery remains usable',async({page})=>{
  const images=[];page.on('request',request=>{if(campusImage(request))images.push(request.url());});
- await page.route('**/models/campus-parts.json*',route=>route.fulfill({status:503,body:'Unavailable'}));
+ await page.route(campusSegment,route=>route.fulfill({status:503,body:'Unavailable'}));
  await page.goto('/#OLD');await expect(page.locator('#fallback')).toBeVisible();
  await expect.poll(()=>page.locator('#fallback img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
  expect(images).toHaveLength(1);
