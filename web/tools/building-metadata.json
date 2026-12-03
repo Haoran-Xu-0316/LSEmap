@@ -1379,7 +1379,11 @@
       },
       "closeupImage": "giv-entrance",
       "interiorCollection": "GIV_BEAVERS_RETREAT304_study",
-      "interiorDaylight": [1, 0.36, 0.11],
+      "interiorDaylight": [
+        1,
+        0.36,
+        0.11
+      ],
       "interiorStudy": {
         "kind": "room-sample",
         "label": "一层Beaver’s Retreat活动室",
@@ -2457,7 +2461,10 @@
           "https://www.accessable.co.uk/london-school-of-economics/access-guides/marshall-building",
           "https://www.flickr.com/photos/lseinpictures/53100239119/"
         ],
-        "captureDates": ["2022-03-08", "2022-07-05"],
+        "captureDates": [
+          "2022-03-08",
+          "2022-07-05"
+        ],
         "limitations": "The door height, threshold profile, sloping panel positions and optical finish follow photographic estimates."
       },
       "portsmouthFacadeReview291": {
@@ -2882,7 +2889,9 @@
       "latestReview": {
         "version": 297,
         "scope": "Match the two lines of Student Services Centre entrance lettering to the photographed width and finishes, mount them against the original blue panel and restore the satin-metal head flashing.",
-        "sourceUrls": ["https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london"],
+        "sourceUrls": [
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london"
+        ],
         "audit": "result/blender/old-ssc-front297/audit.json",
         "limitations": "Photo dates are unknown. Lettering size, finish and trim depth follow photographic proportions."
       },
@@ -3215,6 +3224,10 @@
         "projectCompletionYear": 2024,
         "imageCaptureDate": null,
         "limitations": "Corner proportions are photographic estimates, not circular arcs, measurements or accessibility certification. Upper foyer and all other architecture remain unresolved or unchanged."
+      },
+      "review318": {
+        "audit": "result/blender/old-houghton-entry318/audit.json",
+        "scope": "Continuous stepped granite returns and restrained riser joints, with left paving infill clipped to the existing surface boundary. Preserves recorded treads and upper landing. Joint thickness and pavement limits estimated from photographs and model geometry."
       }
     },
     {
@@ -3667,7 +3680,11 @@
             "Only the curved revolving front becomes partly transparent; its existing opaque rear glazing proxy remains. No complete lobby or new room is inferred."
           ]
         }
-      ]
+      ],
+      "review318": {
+        "audit": "result/blender/pethick-entrance318/audit.json",
+        "scope": "One silver expanded-metal surround replaces overlapping cheek and spandrel meshes within the original envelope. Canopy fascia receives the same screen finish. Upper yellow-framed window becomes single-surface tinted glazing with a shallow dark reveal."
+      }
     },
     {
       "code": "POR",
@@ -3797,8 +3814,16 @@
       },
       "detailView": {
         "label": "木框玻璃门与挂招牌",
-        "position": [-90.80307, 3.48, -57.94147],
-        "target": [-83.54192, 2.18, -50.74593],
+        "position": [
+          -90.80307,
+          3.48,
+          -57.94147
+        ],
+        "target": [
+          -83.54192,
+          2.18,
+          -50.74593
+        ],
         "fov": 35
       },
       "closeupImage": "sar-windows",
@@ -4650,6 +4675,10 @@
         "reversedShells": 192,
         "batchCount": 6,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
+      },
+      "review318": {
+        "audit": "result/blender/stc-room318/audit.json",
+        "scope": "依据LSE同房号平面和室内照片还原36席计算机教室、六组双面桌岛、教学白板和沿墙显示屏。现行校方名录确认房间用途，照片拍摄日期未标注，尺度和局部构造为估算。"
       }
     }
   ],
@@ -5666,7 +5695,11 @@
       "code": "SAL",
       "id": "sal-lg05b",
       "collection": "SAL_LG05B_ROOM303_study",
-      "interiorDaylight": [-1, 0.33, 0.07],
+      "interiorDaylight": [
+        -1,
+        0.33,
+        0.07
+      ],
       "label": "经济系本科生休息室",
       "scope": "根据LSE地产部2025年10月与2026年1月同房号资料，重建SAL.LG.05B的沿窗座席、弧形组合沙发和茶水柜。房间于2025年10月完工。模型覆盖实拍可辨区域，尺寸与茶水柜相对位置按照片及前期方案估算。",
       "interiorStudy": {
@@ -5896,6 +5929,32 @@
         "fov": 47
       },
       "gallery": "coopers-2026-dining-interior"
+    },
+    {
+      "code": "STC",
+      "id": "stc-s08",
+      "label": "STC.S08地下计算机教室",
+      "collection": "STCS08_ROOM318_study",
+      "scope": "依据LSE同房号平面和室内照片还原36席计算机教室、六组双面桌岛、教学白板和沿墙显示屏。现行校方名录确认房间用途，照片拍摄日期未标注，尺度和局部构造为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "STC.S08地下计算机教室",
+        "scope": "依据LSE同房号平面和室内照片还原36席计算机教室、六组双面桌岛、教学白板和沿墙显示屏。现行校方名录确认房间用途，照片拍摄日期未标注，尺度和局部构造为估算。"
+      },
+      "interiorView": {
+        "position": [
+          -5.3,
+          1.68,
+          -0.86
+        ],
+        "target": [
+          3.05,
+          1.53,
+          0.46
+        ],
+        "fov": 49
+      },
+      "gallery": "stc-s08-computer-islands-interior"
     }
   ],
   "presentationReview": {
@@ -6197,8 +6256,41 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 317,
-  "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
+  "sourceVersion": 318,
+  "requiredBuildingCodes": [
+    "61A",
+    "CBG",
+    "CKK",
+    "CLM",
+    "COL",
+    "CON",
+    "COW",
+    "FAW",
+    "GIV",
+    "KGS",
+    "KSW",
+    "LAK",
+    "LCH",
+    "5LF",
+    "35L",
+    "49L",
+    "50L",
+    "51L",
+    "LRB",
+    "MAR",
+    "OLD",
+    "OCS",
+    "PAN",
+    "PAR",
+    "PEA",
+    "PEL",
+    "POR",
+    "SAR",
+    "SAW",
+    "SHF",
+    "SAL",
+    "STC"
+  ],
   "campusReview304": {
     "version": 304,
     "sourceModelSha256": "c79eeabecb35e562fa61dff2c531a9b2497efb8bf06fbd224fd96ec17b5a4551",
@@ -6310,7 +6402,10 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 317, "folder": "v317-verified"},
+  "nativeSource": {
+    "version": 318,
+    "folder": "v318-verified"
+  },
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -7142,5 +7237,40 @@
         "https://www.coopersrestaurant.co.uk/cdn/shop/files/Coopers_Restaurant_2026579.jpg?width=650"
       ]
     }
+  },
+  "campusReview318": {
+    "version": 318,
+    "nativeProof": "result/blender/v318-verified/stage318/independent-verification.json",
+    "components": {
+      "OLD": [
+        "result/blender/old-houghton-entry318/audit.json"
+      ],
+      "PEL": [
+        "result/blender/pethick-entrance318/audit.json"
+      ],
+      "STC": [
+        "result/blender/stc-room318/audit.json"
+      ],
+      "SITE": [
+        "result/blender/public-passage318/audit.json"
+      ]
+    },
+    "references": {
+      "OLD": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/old-building#entrance-main-entrance",
+        "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537"
+      ],
+      "PEL": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=36"
+      ],
+      "STC": [
+        "https://www.lse.ac.uk/admin/timetables/confirmed_old/ttrooms/st_clements/1.htm"
+      ],
+      "SITE": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=12",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-3-pankhurst-house-fawcett-house-pethick-lawrence-house-to-the-lionel-robbins-building"
+      ]
+    },
+    "sourceModelSha256": "af8d2e70689a90fbe32d225b680cfcd85b52bbcf7b53ff9c916c957bddd78cdc"
   }
 }
