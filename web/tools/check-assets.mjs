@@ -4,7 +4,8 @@ import { resolve, relative, join, sep } from "node:path";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { brotliDecompressSync, gunzipSync } from "node:zlib";
-import { detailFor } from "../src/content.js";
+import sharp from "sharp";
+import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from "../src/gallery-images.js";
 import { compressedDetailUrl } from "../src/model-loading.js";
 import { verifyApprovedImageMaps } from "./approved_image_maps.mjs";
 
@@ -120,10 +121,22 @@ for (const building of catalogue.buildings) {
       [...building.bounds.min, ...building.bounds.max].every(Number.isFinite),
     );
 }
-for (const building of catalogue.buildings) {
-  const detail = detailFor(building);
-  for (const [image] of detail.images)
-    await stat(join(output, `images/${image}.webp`));
+const galleryImages = galleryImagesForRelease(catalogue.buildings);
+for (const [name, variants] of galleryImages) {
+  const original = `/images/${name}.webp`;
+  const source = await sharp(join(output, original)).metadata();
+  for (const variant of variants) {
+    const path = galleryPreviewPath(name, variant);
+    const bytes = await readFile(join(output, path));
+    const preview = await sharp(bytes).metadata();
+    assert.equal(preview.format, "webp", path);
+    assert.equal(preview.width, Math.min(source.width, previewWidths[variant]), path);
+    assert(Math.abs(preview.height - preview.width * source.height / source.width) <= 1, path);
+    assert(bytes.length < release.assets[original].bytes, `Preview is larger than its original: ${path}`);
+    assert.deepEqual(release.assets[path], {
+      bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'),
+    }, path);
+  }
 }
 const detailAssets = catalogue.buildings.flatMap((building) =>
   [building.detailedExterior, building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)].filter(Boolean));
