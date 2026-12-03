@@ -8,13 +8,16 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 314 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 44 selectable room studies. The combined editable
-model is kept locally at `result/blender/v314-verified/LSE_campus_detailed_v314.blend`. GitHub contains
+Edition 315 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 45 selectable room studies. The combined editable
+model is kept locally at `result/blender/v315-verified/LSE_campus_detailed_v315.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage314` acceptance records beside the native file accompany the model. Integration
+The `stage315` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 315 improves the 50 Lincoln’s Inn Fields frontage, adds the Volunteer Centre study at Lincoln Chambers,
+and continues the Sheffield Street paving and drainage along the shopfront.
 
 Edition 314 restores the Marshall Building’s pale north elevation and carved entry signage,
 adds the newly opened K54 dining room, and reconstructs The Webster’s park-facing townhouse frontage.
@@ -93,7 +96,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 253 gallery images use the
+finishes and public structural elements. All 257 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
@@ -777,13 +780,12 @@ self-hosted font licences are included with the release.
 
 ## Resource loading
 
-Mobile loading uses a lossless gzip copy of the existing overview, reducing
-its transfer from15,454,084 to10,193,732 bytes. The decoded GLB checksum, native
-model, textures and rendering quality stay unchanged. A failed compressed request
-can fall back to the original verified file.
+Mobile loading uses lossless gzip with validation against the original GLB checksum.
+The loader retries the original verified file if the compressed request fails.
 
 One content-checked model cache retains the current overview for repeat visits.
-Startup fetches the mobile descriptor alongside the application, reuses the
-loaded catalogue, and bounds metadata waits. The optional gallery index cannot
+The built page embeds both verified transport descriptors. Model downloads can
+begin before the catalogue response, with the standalone descriptors available when
+the packaged revision differs. The optional gallery index cannot
 hold the model indefinitely. Known model sizes allow direct streaming into the
 final buffer without retaining every downloaded chunk.
