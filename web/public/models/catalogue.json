@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "328",
-  "sourceModelSha256": "29aa360e96595ddaa1310287009c57300c6bc9b787326791480f45f54a1f85aa",
+  "version": "329",
+  "sourceModelSha256": "755964a4320bd2621ee4df37b4c5ae7edb844732b6968102560ddb098f63fbb7",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -7565,10 +7565,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-c97b7ec8fc17.glb",
-        "bytes": 11477068,
-        "triangles": 973240,
-        "sha256": "c97b7ec8fc17d972f7842881fca1928f007b9938a542fa3d507eb25541609dc5",
+        "url": "/models/details/old-exterior-cdf76fd0d266.glb",
+        "bytes": 11127196,
+        "triangles": 954914,
+        "sha256": "cdf76fd0d2662fe80fe751a8bd3f5dbb58e8dc2b107e1c8efc606347426a10b4",
         "bounds": {
           "min": [
             -39.1646614074707,
@@ -8978,6 +8978,61 @@
               5.25,
               4.949999809265137,
               0.1599999964237213
+            ]
+          }
+        },
+        {
+          "id": "pea-stalls-approach",
+          "label": "Peacock Theatre楼梯、电梯与池座酒吧",
+          "scope": "依据场馆导览与实拍重建折返楼梯、跨层电梯、池座酒吧和通往Row Y入口的三级台阶。两部电梯净尺寸来自AccessAble，楼层标高及其余平面尺寸为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Peacock Theatre楼梯、电梯与池座酒吧",
+            "scope": "依据场馆导览与实拍重建折返楼梯、跨层电梯、池座酒吧和通往Row Y入口的三级台阶。两部电梯净尺寸来自AccessAble，楼层标高及其余平面尺寸为估算。"
+          },
+          "interiorView": {
+            "position": [
+              6.5,
+              4.78,
+              -0.13
+            ],
+            "target": [
+              2.86,
+              2.56,
+              -2.66
+            ],
+            "fov": 54
+          },
+          "gallery": "pea-stair-lift-switchback",
+          "interiorAsset": "/models/details/pea-stalls-approach-interior-8c673c3a9d8a.glb",
+          "detailedInterior": {
+            "url": "/models/details/pea-stalls-approach-interior-8c673c3a9d8a.glb",
+            "bytes": 207812,
+            "triangles": 16013,
+            "sha256": "8c673c3a9d8ae8f9100d1ed63f99707edf1cd6f629d734ae27b96d8d55b04059",
+            "bounds": {
+              "min": [
+                -2.7149999141693115,
+                -0.22699999809265137,
+                -4.75
+              ],
+              "max": [
+                7.184999942779541,
+                9.039999961853027,
+                8.02400016784668
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -2.7149999141693115,
+              -0.22699999809265137,
+              -4.75
+            ],
+            "max": [
+              7.184999942779541,
+              9.039999961853027,
+              8.02400016784668
             ]
           }
         }
