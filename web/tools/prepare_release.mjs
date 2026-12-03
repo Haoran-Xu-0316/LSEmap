@@ -2,7 +2,7 @@
 import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { compressCampusSegment } from './campus_transport.mjs';
+import { compressCampusBrotli, compressCampusSegment } from './campus_transport.mjs';
 import { detailFor } from '../src/content.js';
 import { compressedDetailUrl } from '../src/model-loading.js';
 import { galleryRendererSignature, galleryModelSignature } from './gallery_signature.mjs';
@@ -28,8 +28,15 @@ const mobileCompressed = compressCampusSegment(mobileBytes);
 mobile.transport = {url:mobile.url+'.gz',encoding:'gzip',bytes:mobileCompressed.length,
   sha256:createHash('sha256').update(mobileCompressed).digest('hex')};
 await writeFile(join(root,mobile.transport.url),mobileCompressed);
+const mobileBrotli = compressCampusBrotli(mobileBytes);
+if (mobileBrotli.length < mobileCompressed.length) {
+  mobile.brotli = {path:mobile.url+'.br',encoding:'br',bytes:mobileBrotli.length,
+    sha256:createHash('sha256').update(mobileBrotli).digest('hex')};
+  await writeFile(join(root,mobile.brotli.path),mobileBrotli);
+}
 await writeFile(join(root,'models/mobile-campus.json'),JSON.stringify(mobile,null,2)+'\n');
 const models = new Set(['campus.glb', 'catalogue.json','mobile-campus.json',mobile.url.replace('/models/',''),mobile.transport.url.replace('/models/','')]);
+if (mobile.brotli) models.add(mobile.brotli.path.replace('/models/',''));
 const detailTransports = new Map();
 for (const building of catalogue.buildings) {
   for (const detail of [building.detailedExterior, building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)].filter(Boolean)) {
@@ -69,13 +76,23 @@ for (let offset = 0; offset < campus.length; offset += 16 * 1024 * 1024) {
   const compressedHash = createHash('sha256').update(compressed).digest('hex');
   const compressedPath = `models/campus-${parts.length}-${compressedHash.slice(0,12)}.bin.gz`;
   await writeFile(join(root, compressedPath), compressed);
-  parts.push({path:'/'+path, bytes:bytes.length, sha256:hash,
-    compressed:{path:'/'+compressedPath, bytes:compressed.length, sha256:compressedHash, encoding:'gzip'}});
+  const part = {path:'/'+path, bytes:bytes.length, sha256:hash,
+    compressed:{path:'/'+compressedPath, bytes:compressed.length, sha256:compressedHash, encoding:'gzip'}};
+  const brotli = compressCampusBrotli(bytes);
+  if (brotli.length < compressed.length) {
+    const sha256 = createHash('sha256').update(brotli).digest('hex');
+    const brotliPath = `models/campus-${parts.length}-${sha256.slice(0,12)}.bin.br`;
+    await writeFile(join(root,brotliPath),brotli);
+    part.brotli = {path:'/'+brotliPath,bytes:brotli.length,sha256,encoding:'br'};
+    models.add(brotliPath.replace('models/',''));
+  }
+  parts.push(part);
   models.add(path.replace('models/',''));
   models.add(compressedPath.replace('models/',''));
 }
 const campusTransport = {bytes:campus.length, sha256:campusHash, sourceModelSha256:catalogue.sourceModelSha256,
-  transferBytes:parts.reduce((sum,part)=>sum+part.compressed.bytes,0), parts};
+  transferBytes:parts.reduce((sum,part)=>sum+part.compressed.bytes,0),
+  brotliTransferBytes:parts.reduce((sum,part)=>sum+(part.brotli ?? part.compressed).bytes,0),parts};
 await writeFile(join(root, 'models/campus-parts.json'), JSON.stringify(campusTransport)+'\n');
 models.delete('campus.glb');models.add('campus-parts.json');
 const paths = [...models].map(name => `models/${name}`).concat([...images].map(name => `images/${name}.webp`));
