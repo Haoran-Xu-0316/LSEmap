@@ -175,6 +175,8 @@ export const buildingDetails = {
     note: "内部涵盖公共大厅、局部楼层、教室及B2体育馆。体育馆采用校方公布的净尺寸，观景廊和球场线位置按图照估算。",
     images: [["mar-exterior", "Marshall Building北立面"], ["mar-first-transfer-interior", "一层至二层结构支承"], ["mar-second-void-interior", "二层菱形挑空"], ["mar-second-lift-openings-interior", "二层电梯井开口"], ["mar-third-lift-openings-interior", "三层井口与混凝土核心"],
       ["mar-rear-wall", "西侧石墙、板缝与相邻窗列"],
+      ["mar-lincolns-inn-loggias", "广场侧折角窗"],
+      ["mar-lincolns-inn-returns", "内退玻璃与栏杆"],
       ["mar-academic-wings", "办公翼窗格"],
       ["mar-lse-sign", "LSE立体标志"],
       ["mar-entrance", "Lincoln’s Inn Fields斜窗顶与两种入口门"],
@@ -225,7 +227,7 @@ export const buildingDetails = {
     description:
       "红色遮阳与橙色侧面围合Centre Building的玻璃幕墙。教学翼六层屋顶设开放露台、花池、木座凳和透明栏杆。",
     note: "屋顶露台按建筑师实照和六层图纸配准，铺面、栏杆与植被的局部尺度为估算。",
-    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"],
+    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["clements-inn-upper-crossing", "Clement’s Inn上平台连接"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"],
       ["cbg-square-braced-glazing", "Centre Building广场侧X撑与三列玻璃"]
     ],
   },
@@ -234,6 +236,7 @@ export const buildingDetails = {
       "葡萄牙街侧设历史三联窗和阁楼窗，Carey Street侧为五组大拱窗、三层凸窗与圆角入口。北向采光圆顶下方是螺旋坡道和玻璃电梯。",
     note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
     images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["carey-telephone-kiosks", "Carey Street红色电话亭与石板人行道"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["lrb-blue-booth-detail-interior", "隔音卡座与转角书桌"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
+      ["lrb-life-reception-workspace", "LSE LIFE弧形接待台与学习区"],
       ["lrb-watkins-entrance", "Watkins广场入口与台阶"],
       ["grange-court-library-walk", "Grange Court图书馆北侧步道"],
       ["lincoln-square-carey-corner", "Lincoln Square沿Carey Street街角"]
