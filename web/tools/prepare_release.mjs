@@ -24,20 +24,10 @@ if(mobile.sourceModelSha256!==catalogue.sourceModelSha256||mobile.decodedBytes>9
 const mobileBytes=await readFile(join(root,mobile.url));
 if(mobileBytes.length!==mobile.bytes||createHash('sha256').update(mobileBytes).digest('hex')!==mobile.sha256)
   throw Error('Mobile overview integrity mismatch');
-// Preserve every original GLB byte while reducing the mobile transfer.
-const mobileCompressed = compressCampusSegment(mobileBytes);
-mobile.transport = {url:mobile.url+'.gz',encoding:'gzip',bytes:mobileCompressed.length,
-  sha256:createHash('sha256').update(mobileCompressed).digest('hex')};
-await writeFile(join(root,mobile.transport.url),mobileCompressed);
-const mobileBrotli = compressCampusBrotli(mobileBytes);
-if (mobileBrotli.length < mobileCompressed.length) {
-  mobile.brotli = {path:mobile.url+'.br',encoding:'br',bytes:mobileBrotli.length,
-    sha256:createHash('sha256').update(mobileBrotli).digest('hex')};
-  await writeFile(join(root,mobile.brotli.path),mobileBrotli);
-}
+const models = new Set(['campus.glb','catalogue.json','mobile-campus.json',mobile.url.replace('/models/','')]);
+// Smaller mobile segments let decoding begin sooner and bound a stalled retry.
+Object.assign(mobile, await packCampusTransport(mobileBytes,'campus-mobile',8*1024*1024));
 await writeFile(join(root,'models/mobile-campus.json'),JSON.stringify(mobile,null,2)+'\n');
-const models = new Set(['campus.glb', 'catalogue.json','mobile-campus.json',mobile.url.replace('/models/',''),mobile.transport.url.replace('/models/','')]);
-if (mobile.brotli) models.add(mobile.brotli.path.replace('/models/',''));
 const detailTransports = new Map();
 for (const building of catalogue.buildings) {
   for (const detail of [building.detailedExterior, building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)].filter(Boolean)) {
@@ -73,38 +63,43 @@ for (const [name, variants] of images) {
     previews.push(path);
   }
 }
-// Preserve the GLB byte-for-byte while fitting the static asset size limit.
-const campus = await readFile(join(root, 'models/campus.glb'));
-const campusHash = createHash('sha256').update(campus).digest('hex');
-const parts = [];
-for (let offset = 0; offset < campus.length; offset += 16 * 1024 * 1024) {
-  const bytes = campus.subarray(offset, offset + 16 * 1024 * 1024);
-  const hash = createHash('sha256').update(bytes).digest('hex');
-  const path = `models/campus-${parts.length}-${hash.slice(0,12)}.bin`;
-  await writeFile(join(root, path), bytes);
-  // Gzip is lossless on the already-compressed GLB and stream-decodable in browsers.
-  // Retain the raw segment for clients without DecompressionStream support.
-  const compressed = compressCampusSegment(bytes);
-  const compressedHash = createHash('sha256').update(compressed).digest('hex');
-  const compressedPath = `models/campus-${parts.length}-${compressedHash.slice(0,12)}.bin.gz`;
-  await writeFile(join(root, compressedPath), compressed);
-  const part = {path:'/'+path, bytes:bytes.length, sha256:hash,
-    compressed:{path:'/'+compressedPath, bytes:compressed.length, sha256:compressedHash, encoding:'gzip'}};
-  const brotli = compressCampusBrotli(bytes);
-  if (brotli.length < compressed.length) {
-    const sha256 = createHash('sha256').update(brotli).digest('hex');
-    const brotliPath = `models/campus-${parts.length}-${sha256.slice(0,12)}.bin.br`;
-    await writeFile(join(root,brotliPath),brotli);
-    part.brotli = {path:'/'+brotliPath,bytes:brotli.length,sha256,encoding:'br'};
-    models.add(brotliPath.replace('models/',''));
+// Keep both representations byte-identical while fitting the host asset limit.
+async function packCampusTransport(campus, name, partSize) {
+  const parts = [];
+  for (let offset = 0; offset < campus.length; offset += partSize) {
+    const bytes = campus.subarray(offset, offset + partSize);
+    const stem = `${name}-${parts.length}`;
+    const hash = createHash('sha256').update(bytes).digest('hex');
+    const raw = `${stem}-${hash.slice(0,12)}.bin`;
+    await writeFile(join(root,'models',raw),bytes);
+    models.add(raw);
+    const compressed = compressCampusSegment(bytes);
+    const compressedHash = createHash('sha256').update(compressed).digest('hex');
+    const gzip = `${stem}-${compressedHash.slice(0,12)}.bin.gz`;
+    await writeFile(join(root,'models',gzip),compressed);
+    models.add(gzip);
+    const part = {path:'/models/'+raw, bytes:bytes.length, sha256:hash,
+      compressed:{path:'/models/'+gzip, bytes:compressed.length, sha256:compressedHash, encoding:'gzip'}};
+    const brotli = compressCampusBrotli(bytes);
+    if (brotli.length < compressed.length) {
+      const sha256 = createHash('sha256').update(brotli).digest('hex');
+      const compressedBrotli = `${stem}-${sha256.slice(0,12)}.bin.br`;
+      await writeFile(join(root,'models',compressedBrotli),brotli);
+      models.add(compressedBrotli);
+      part.brotli = {path:'/models/'+compressedBrotli, bytes:brotli.length, sha256, encoding:'br'};
+    }
+    parts.push(part);
   }
-  parts.push(part);
-  models.add(path.replace('models/',''));
-  models.add(compressedPath.replace('models/',''));
+  return {
+    bytes:campus.length, sha256:createHash('sha256').update(campus).digest('hex'),
+    sourceModelSha256:catalogue.sourceModelSha256,
+    transferBytes:parts.reduce((sum,part)=>sum+part.compressed.bytes,0),
+    brotliTransferBytes:parts.reduce((sum,part)=>sum+(part.brotli ?? part.compressed).bytes,0),
+    parts,
+  };
 }
-const campusTransport = {bytes:campus.length, sha256:campusHash, sourceModelSha256:catalogue.sourceModelSha256,
-  transferBytes:parts.reduce((sum,part)=>sum+part.compressed.bytes,0),
-  brotliTransferBytes:parts.reduce((sum,part)=>sum+(part.brotli ?? part.compressed).bytes,0),parts};
+const campus = await readFile(join(root,'models/campus.glb'));
+const campusTransport = await packCampusTransport(campus,'campus',16*1024*1024);
 await writeFile(join(root, 'models/campus-parts.json'), JSON.stringify(campusTransport)+'\n');
 models.delete('campus.glb');models.add('campus-parts.json');
 const paths = [
