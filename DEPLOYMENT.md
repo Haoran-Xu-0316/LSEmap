@@ -29,6 +29,9 @@ Keep the existing Worker name, URL and self-hosted runtime dependencies.
 The optional HDR sky, compact2048px sky backdrop, four512px ground colour/data textures and their source/license record belong to the verified release
 asset set. Gallery capture waits for optional sky and ground loading and records its renderer signature.
 After renderer changes, regenerate all current gallery views before building.
+A background worker indexes dense static meshes for pointer and zoom raycasts.
+The index has separate mobile and desktop limits. Loading, unsupported meshes and
+worker errors use the regular exact raycast against the original render buffers.
 The existing campus Worker route serves precompressed Brotli for the desktop
 segments and mobile overview when the browser accepts it. Gzip and raw
 fallbacks produce the same decoded bytes. A single version-checked file-backed
