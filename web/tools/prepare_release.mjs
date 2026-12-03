@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { compressCampusSegment } from './campus_transport.mjs';
 import { detailFor } from '../src/content.js';
+import { compressedDetailUrl } from '../src/model-loading.js';
 import { galleryRendererSignature, galleryModelSignature } from './gallery_signature.mjs';
 const root = 'dist';
 const catalogue = JSON.parse(await readFile(join(root, 'models/catalogue.json'), 'utf8'));
@@ -29,9 +30,19 @@ mobile.transport = {url:mobile.url+'.gz',encoding:'gzip',bytes:mobileCompressed.
 await writeFile(join(root,mobile.transport.url),mobileCompressed);
 await writeFile(join(root,'models/mobile-campus.json'),JSON.stringify(mobile,null,2)+'\n');
 const models = new Set(['campus.glb', 'catalogue.json','mobile-campus.json',mobile.url.replace('/models/',''),mobile.transport.url.replace('/models/','')]);
+const detailTransports = new Map();
 for (const building of catalogue.buildings) {
-  for (const detail of [building.detailedExterior, building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)].filter(Boolean)) models.add(detail.url.replace('/models/', ''));
+  for (const detail of [building.detailedExterior, building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)].filter(Boolean)) {
+    models.add(detail.url.replace('/models/', ''));
+    const compressed = compressedDetailUrl(detail);
+    if (compressed) detailTransports.set(compressed, detail.url);
+  }
   if (building.interior) models.add(`${building.code.toLowerCase()}-interior.glb`);
+}
+for (const [compressed, original] of detailTransports) {
+  const bytes = await readFile(join(root, original));
+  await writeFile(join(root, compressed), compressCampusSegment(bytes));
+  models.add(compressed.replace('/models/', ''));
 }
 for (const entry of await readdir(join(root, 'models/details'))) {
   if (!models.has(`details/${entry}`)) await rm(join(root, 'models/details', entry));
