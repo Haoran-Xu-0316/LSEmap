@@ -10,6 +10,39 @@ async function hold(page, pattern) {
   return release;
 }
 
+async function withoutPackagedTransport(page) {
+  await page.route(url => url.pathname === '/', async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/<script id="campus-transport"[^>]*>[^<]*<\/script>/, '');
+    await route.fulfill({response, body});
+  });
+}
+
+async function expectPackagedTransfer(page, profile, modelPath, descriptorPath) {
+  const requested = new Set();
+  page.on('request', request => requested.add(new URL(request.url()).pathname));
+  let releaseCatalogue;
+  const gate = new Promise(resolve => { releaseCatalogue = resolve; });
+  await page.route('**/models/catalogue.json', async route => {
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await expect.poll(() => requested.has(modelPath)).toBe(true);
+    expect(requested.has(descriptorPath)).toBe(false);
+    releaseCatalogue();
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('canvas')).toHaveAttribute('data-resource-profile', profile);
+    expect(requested.has(descriptorPath)).toBe(false);
+  } finally { releaseCatalogue(); }
+}
+
+test('desktop launch starts verified segments directly from the packaged HTML', async ({page,request}) => {
+  const {parts} = await (await request.get('/models/campus-parts.json')).json();
+  await expectPackagedTransfer(page, 'desktop', parts[0].compressed.path, '/models/campus-parts.json');
+});
+
 test('a stalled gallery manifest does not block the interactive campus', async ({page}) => {
   const release = await hold(page, '**/gallery-manifest.json');
   try {
@@ -67,32 +100,12 @@ test('campus bytes start while the renderer module is still loading', async ({pa
   }
 });
 
-test('the packaged campus starts downloading before the catalogue is available', async ({page}) => {
-  let releaseCatalogue;
-  const gate = new Promise(resolve => { releaseCatalogue = resolve; });
-  await page.route('**/models/catalogue.json', async route => {
-    await gate;
-    await route.continue();
-  });
-  const transfer = page.waitForRequest(request => /\/models\/campus-\d+-.*\.bin(?:\.gz)?$/.test(request.url()));
-  try {
-    await page.goto('/', {waitUntil:'domcontentloaded'});
-    await transfer;
-    await expect(page.locator('canvas')).toHaveCount(0);
-    releaseCatalogue();
-    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
-    await expect(page.locator('#fallback')).toBeHidden();
-  } finally {
-    releaseCatalogue();
-  }
-});
-
 test('a previous HTML revision yields to the catalogue before displaying the campus', async ({page, request}) => {
   const catalogue = await (await request.get('/models/catalogue.json')).json();
   const stale = 'f'.repeat(64);
   await page.route('**/', async route => {
     const response = await route.fetch();
-    const body = (await response.text()).replace(`content="${catalogue.sourceModelSha256}"`, `content="${stale}"`);
+    const body = (await response.text()).replaceAll(catalogue.sourceModelSha256, stale);
     await route.fulfill({response, body});
   });
   let releaseCatalogue;
@@ -106,9 +119,11 @@ test('a previous HTML revision yields to the catalogue before displaying the cam
     const url = new URL(request.url());
     if (url.pathname === '/models/campus-parts.json') manifestRequests.push(url.searchParams.get('v'));
   });
+  const transfer = page.waitForRequest(request => /\/models\/campus-\d+-.*\.bin(?:\.gz)?$/.test(request.url()));
   try {
     await page.goto('/', {waitUntil:'domcontentloaded'});
-    await expect.poll(() => manifestRequests).toContain(stale);
+    await transfer;
+    expect(manifestRequests).toEqual([]);
     await expect(page.locator('canvas')).toHaveCount(0);
     releaseCatalogue();
     await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
@@ -164,6 +179,7 @@ test('a transient catalogue service error recovers without a manual reload', asy
 });
 
 test('desktop startup recovers from a temporary gateway page at the campus index', async ({page}) => {
+  await withoutPackagedTransport(page);
   let indexRequests = 0;
   await page.route(url => url.pathname === '/models/campus-parts.json', route => {
     indexRequests++;
@@ -185,7 +201,13 @@ test('desktop startup recovers from a temporary gateway page at the campus index
 test.describe('touch startup', () => {
   test.use({viewport:{width:390, height:844}, hasTouch:true, isMobile:true});
 
+  test('mobile launch starts the verified mobile bytes directly from the packaged HTML', async ({page, request}) => {
+    const {transport} = await (await request.get('/models/mobile-campus.json')).json();
+    await expectPackagedTransfer(page, 'mobile', transport.url, '/models/mobile-campus.json');
+  });
+
   test('mobile startup refreshes a descriptor carrying the previous model revision', async ({page, request}) => {
+    await withoutPackagedTransport(page);
     const descriptor = await (await request.get('/models/mobile-campus.json')).json();
     const revisions = [];
     await page.route(url => url.pathname === '/models/mobile-campus.json', async route => {
