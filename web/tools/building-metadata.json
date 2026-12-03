@@ -3228,6 +3228,10 @@
       "review318": {
         "audit": "result/blender/old-houghton-entry318/audit.json",
         "scope": "Continuous stepped granite returns and restrained riser joints, with left paving infill clipped to the existing surface boundary. Preserves recorded treads and upper landing. Joint thickness and pavement limits estimated from photographs and model geometry."
+      },
+      "review319": {
+        "audit": "result/blender/old-glazing319/audit.json",
+        "scope": "Recessed translucent glass in 84 ordinary blue-framed windows along Houghton Street."
       }
     },
     {
@@ -3495,6 +3499,10 @@
         "reversedShells": 33,
         "batchCount": 4,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
+      },
+      "review319": {
+        "audit": "result/blender/par-room319/audit.json",
+        "scope": "按校方同房号平面、室内实拍与教学空间研究重建56席、八组拨片形桌、双投影和白色木桁架。2026年活动与现行设备名录确认房间仍在使用。家具样式、尺度和屋架构造按历史资料估算。"
       }
     },
     {
@@ -5955,6 +5963,32 @@
         "fov": 49
       },
       "gallery": "stc-s08-computer-islands-interior"
+    },
+    {
+      "code": "PAR",
+      "id": "par-203",
+      "label": "PAR.2.03二层案例教学室",
+      "collection": "PAR203_ROOM319_study",
+      "scope": "按校方同房号平面、室内实拍与教学空间研究重建56席、八组拨片形桌、双投影和白色木桁架。2026年活动与现行设备名录确认房间仍在使用。家具样式、尺度和屋架构造按历史资料估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "PAR.2.03二层案例教学室",
+        "scope": "按校方同房号平面、室内实拍与教学空间研究重建56席、八组拨片形桌、双投影和白色木桁架。2026年活动与现行设备名录确认房间仍在使用。家具样式、尺度和屋架构造按历史资料估算。"
+      },
+      "interiorView": {
+        "position": [
+          -5.92,
+          1.65,
+          2.68
+        ],
+        "target": [
+          2.9,
+          2.13,
+          -0.28
+        ],
+        "fov": 55
+      },
+      "gallery": "par-203-tables-and-trusses-interior"
     }
   ],
   "presentationReview": {
@@ -6256,7 +6290,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 318,
+  "sourceVersion": 319,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6403,8 +6437,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 318,
-    "folder": "v318-verified"
+    "version": 319,
+    "folder": "v319-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -7272,5 +7306,29 @@
       ]
     },
     "sourceModelSha256": "af8d2e70689a90fbe32d225b680cfcd85b52bbcf7b53ff9c916c957bddd78cdc"
+  },
+  "campusReview319": {
+    "version": 319,
+    "nativeProof": "result/blender/v319-verified/stage319/independent-verification.json",
+    "components": {
+      "OLD": [
+        "result/blender/old-glazing319/audit.json"
+      ],
+      "PAR": [
+        "result/blender/par-room319/audit.json"
+      ]
+    },
+    "references": {
+      "OLD": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=32",
+        "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537",
+        "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-260nw-2848859977.jpg"
+      ],
+      "PAR": [
+        "https://www.lse.ac.uk/assets/roomInformation/images/PAR.2.03.gif",
+        "https://www.lse.ac.uk/assets/roomInformation/images/photos/PAR.2.03.jpg"
+      ]
+    },
+    "sourceModelSha256": "338e37d70d6221e48259324d8b65e29feb11ac9d60d3e170f2879d715ac1052b"
   }
 }
