@@ -8,13 +8,20 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 326 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 56 selectable room studies. The combined editable
-model is kept locally at `result/blender/v326-verified/LSE_campus_detailed_v326.blend`. GitHub contains
+Edition 328 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 57 selectable room studies. The combined editable
+model is kept locally at `result/blender/v328-verified/LSE_campus_detailed_v328.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage326` acceptance records beside the native file accompany the model. Integration
+The `stage328` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 328 removes the documented overlap of two asphalt layers in the Aldwych
+carriageway and preserves the road level along the new footway.
+
+Edition 327 adds the eastern construction terrace and visible timber roof end at 35 Lincoln’s Inn Fields,
+the photographed Old Building fourth-floor servery, and Bush House’s two Aldwych wings.
+Mobile browsers download independently verified, lossless segments and retry a failed segment locally.
 
 Edition 326 restores the plaza-facing Centre Building glazing, adds the King’s Chambers
 RAG shop and rebuilds the Bush House Aldwych frontage. On phones the building
@@ -145,7 +152,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 298 gallery images use the
+finishes and public structural elements. All 302 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
