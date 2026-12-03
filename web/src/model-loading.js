@@ -68,6 +68,14 @@ export function loadModelInStages(download, decode, {
 
 const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
 
+/** Package larger, content-addressed detail models as lossless gzip. */
+export function compressedDetailUrl(asset) {
+  if (!asset || !/^\/models\/details\/[a-z0-9-]+-[a-f0-9]{12}\.glb$/.test(asset.url) ||
+      !Number.isSafeInteger(asset.bytes) || asset.bytes < 1024 * 1024 || !validHash(asset.sha256))
+    return undefined;
+  return asset.url + '.gz';
+}
+
 function validMobileTransport(descriptor, source) {
   if (!descriptor || descriptor.sourceModelSha256 !== source ||
       !/^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb$/.test(descriptor.url) ||
@@ -221,7 +229,8 @@ export async function downloadVerifiedModel(url, {
       return bytes.buffer;
     } catch (error) {
       throwIfAborted(signal);
-      if (attempt || (!error.retryable && !['TypeError','ModelIntegrityError'].includes(error.name))) throw error;
+      if (attempt || (!fallbackUrl && !error.retryable &&
+          !['TypeError','ModelIntegrityError'].includes(error.name))) throw error;
     }
   }
 }
