@@ -1,5 +1,13 @@
 import {combineAbortSignals, throwIfAborted} from './abort-utils.js';
 
+/** Read the optional, inert descriptors included in the production HTML. */
+export function readStartupTransport(document) {
+  const text = document.getElementById('campus-transport')?.textContent;
+  if (!text) return null;
+  try { return JSON.parse(text); }
+  catch { return null; }
+}
+
 /** Bound headers and JSON-body loading without requiring newer iOS abort APIs. */
 export async function fetchStartupJson(url, {
   signal, timeout = 8000, attempts = 2, fetchResource = fetch, allowMissing = false, validate,
