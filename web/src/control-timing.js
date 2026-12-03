@@ -11,6 +11,7 @@ export function useTimeBasedDamping(controls, now = () => performance.now()) {
     controls.dampingFactor = 1 - Math.pow(1 - responseAt60Hz, elapsed * 60);
     return update(deltaTime);
   };
+  return () => { previous = now(); };
 }
 
 /** Clear residual orbit/pan input while preserving the current visible pose. */
