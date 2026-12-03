@@ -457,12 +457,42 @@ canvas {
   padding: 20px 22px 24px;
 }
 .back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12px;
   padding: 8px 0;
   margin-bottom: 12px;
   color: var(--muted);
   min-height: 40px;
 }
+.detail-back-arrow {
+  display: inline-block;
+  position: relative;
+  width: 14px;
+  height: 12px;
+}
+.detail-back-arrow::before,
+.detail-back-arrow::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+}
+.detail-back-arrow::before {
+  top: 3px;
+  width: 6px;
+  height: 6px;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+  transform: rotate(45deg);
+}
+.detail-back-arrow::after {
+  top: 5.5px;
+  width: 11px;
+  height: 1.5px;
+  background: currentColor;
+}
+.detail-disclosure { display: none; }
 .detail-code {
   color: var(--accent);
   font-weight: 700;
@@ -815,47 +845,65 @@ dialog::backdrop {
     box-shadow: 0 -4px 20px #172c3814;
   }
   .sidebar.show-detail .detail-panel {
+    height: auto;
     max-height: calc(44dvh - 24px);
-    padding: 12px 20px 20px;
+    padding: 0 14px max(12px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .detail-header {
     display: grid;
-    grid-template-columns: 1fr 100px;
-    gap: 0 16px;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .detail-panel[data-expanded="true"] .detail-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface);
   }
   .detail-panel .back-button {
-    grid-column: 1 / -1;
-    margin-bottom: 4px;
-    padding: 2px 0;
-    min-height: 30px;
-    width: max-content;
-    font-size: 11px;
+    margin: 0;
+    padding: 0;
+    min-height: 44px;
+    width: 44px;
+    justify-content: center;
+  }
+  .detail-back-text { display: none; }
+  .detail-disclosure {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--ink);
+    background: var(--surface-soft);
+    font-size: 12px;
   }
   .detail-code {
     font-size: 11px;
-    margin-bottom: 3px;
+    margin-bottom: 1px;
   }
   .detail-panel h2 {
-    font-size: 20px;
-    grid-column: 1;
+    font-size: clamp(16px, 4.6vw, 20px);
     line-height: 1.18;
-    margin-bottom: 7px;
+    margin: 0;
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
   }
   .detail-address {
-    grid-column: 1;
-    font-size: 11px;
+    font-size: 12px;
     margin-bottom: 10px;
   }
   .detail-panel .room-study-caption {
-    grid-column: 1 / -1;
     margin: 8px 0 2px;
     line-height: 1.6;
   }
-  .detail-photo {
-    grid-column: 2;
-    grid-row: 2 / 6;
-    align-self: start;
-  }
   .detail-photo img {
-    height: 88px;
+    height: clamp(108px, 20dvh, 145px);
   }
   .detail-photo > span {
     font-size: 9px;
@@ -864,25 +912,37 @@ dialog::backdrop {
     padding: 3px;
   }
   .detail-description {
-    grid-column: 1 / -1;
     margin: 10px 0 0;
     font-size: 12px;
     line-height: 1.65;
   }
   .detail-actions {
-    grid-column: 1 / -1;
+    gap: 6px;
     margin: 12px 0 0;
   }
   .detail-actions button {
-    min-height: 38px;
-    padding: 9px;
+    min-height: 44px;
+    padding: 8px;
   }
+  .detail-panel[data-expanded="false"] :is(.detail-address, .detail-photo, .detail-information) {
+    display: none;
+  }
+  .detail-panel[data-expanded="false"] .detail-actions { margin-top: 0; }
+  .detail-panel[data-expanded="false"] .detail-interior-controls {
+    display: flex;
+    gap: 6px;
+  }
+  .detail-panel[data-expanded="false"] .interior-sections {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 6px 0 0;
+  }
+  .detail-panel[data-expanded="false"] .interior-sections :is(label, p) { display: none; }
+  .detail-panel .interior-sections select { font-size: 16px; }
   .detail-gallery {
-    grid-column: 1 / -1;
     margin-bottom: 0;
   }
   .detail-note {
-    grid-column: 1 / -1;
     margin-top: 14px;
     padding-top: 10px;
   }
@@ -900,8 +960,8 @@ dialog::backdrop {
     max-width: calc(100% - 20px);
   }
   .map-toolbar button {
-    height: 40px;
-    min-width: 37px;
+    height: 44px;
+    min-width: 44px;
     padding: 6px 8px;
     font-size: 11px;
     gap: 4px;
@@ -933,7 +993,7 @@ dialog::backdrop {
     display: none;
   }
   .detail-open .map-toolbar {
-    bottom: calc(44% + 12px);
+    bottom: calc(var(--detail-sheet-height, 0px) + 12px);
   }
   .detail-open .map-caption,
   .detail-open .attribution {
@@ -961,7 +1021,7 @@ dialog::backdrop {
     bottom: 100px;
   }
   .detail-open .fallback > div {
-    bottom: 46%;
+    bottom: calc(var(--detail-sheet-height, 0px) + 72px);
   }
 }
 /* Floating navigation reserves clear space so close views stay fully inspectable. */
