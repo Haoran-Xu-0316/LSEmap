@@ -24,11 +24,11 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 321 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 51 named room studies. It restores Old Building’s
-Clare Market glazing, models the SAW.2.02 Desert Room, connects the Remnant Street
-crossing and adds the brick and Portland stone range behind the Carey Street kiosks.
-Large details use lossless gzip with verified raw fallback.
+Edition 322 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 52 named room studies. The 35 Lincoln’s Inn Fields
+study includes the documented topping-out timber frame. The library has an independently
+loaded Blue Booth Seats study, and Clement House connects to the Strand crossing.
+Campus downloads prefer browser-native Brotli with lossless gzip and verified raw fallback.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
 approach shows the mapped zebra crossing. Mobile startup refreshes stale descriptors.
