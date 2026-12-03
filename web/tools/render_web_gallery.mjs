@@ -23,7 +23,7 @@ await Promise.all(catalogue.buildings.filter(b=>b.detailedExterior).map(b=>viewe
 viewer.toggleLabels(false);
 window.renderGalleryView=async(job)=>{
  const building=catalogue.buildings.find(b=>b.code===job.code);
- const interior=job.name.endsWith('-interior')||['mar-hall','mar-stair'].includes(job.name);
+ const interior=Boolean(job.spaceId)||job.name.endsWith('-interior')||['mar-hall','mar-stair'].includes(job.name);
  if(job.code==='CAMPUS') viewer.home(false);
  else {
   viewer.select(building);
