@@ -5,15 +5,16 @@ import {brotliCompressSync, brotliDecompressSync, gzipSync} from 'node:zlib';
 import {downloadCampusModel, downloadVerifiedModel} from '../src/model-loading.js';
 import worker from '../worker.js';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-function fixture() {
+function fixture(mobile = false) {
   const bytes = new Uint8Array(120);
   const header = new DataView(bytes.buffer);
   header.setUint32(0,0x46546c67,true);header.setUint32(4,2,true);header.setUint32(8,bytes.length,true);
   for(let index=20;index<bytes.length;index++)bytes[index]=index;
   const parts = [0,40,80].map((begin,index)=>{
     const raw=bytes.slice(begin,begin+40),gzip=gzipSync(raw),sha256=hash(raw),compressedHash=hash(gzip);
-    return {path:`/models/campus-${index}-${sha256.slice(0,12)}.bin`,bytes:raw.length,sha256,
-      compressed:{path:`/models/campus-${index}-${compressedHash.slice(0,12)}.bin.gz`,bytes:gzip.length,sha256:compressedHash,encoding:'gzip'},raw,gzip};
+    const stem = mobile ? `campus-mobile-${index}` : `campus-${index}`;
+    return {path:`/models/${stem}-${sha256.slice(0,12)}.bin`,bytes:raw.length,sha256,
+      compressed:{path:`/models/${stem}-${compressedHash.slice(0,12)}.bin.gz`,bytes:gzip.length,sha256:compressedHash,encoding:'gzip'},raw,gzip};
   });
   const manifest={bytes:bytes.length,sha256:hash(bytes),parts:parts.map(({raw,gzip,...part})=>part)};
   return {bytes,parts,manifest};
@@ -77,7 +78,7 @@ function withBrotli(fixture) {
     segment.brotli = brotliCompressSync(segment.raw);
     const sha256 = hash(segment.brotli);
     fixture.manifest.parts[index].brotli = {
-      path:`/models/campus-${index}-${sha256.slice(0,12)}.bin.br`,
+      path:segment.path.replace(/-[a-f0-9]{12}\.bin$/,`-${sha256.slice(0,12)}.bin.br`),
       encoding:'br', bytes:segment.brotli.length, sha256,
     };
   }
@@ -174,6 +175,62 @@ test('a stalled desktop Brotli body switches only that segment to gzip', async (
   assert.deepEqual(new Uint8Array(received), f.bytes);
   assert.deepEqual(requests.filter(url => url.endsWith('.gz')), [f.parts[1].compressed.path]);
   assert.equal(stalledSignal.aborted, true);
+});
+
+test('a stalled mobile segment retries alone and verified siblings stay readable', async () => {
+  const f = withBrotli(fixture(true));
+  const raw = `/models/details/campus-mobile-${f.manifest.sha256.slice(0,12)}.glb`;
+  const requests = [];
+  let firstRead, published, stalledSignal;
+  const transfer = downloadCampusModel(raw, {
+    mobile:true, expectedSourceModel:f.manifest.sourceModelSha256, embeddedManifest:f.manifest,
+    signal:AbortSignal.timeout(500), fallbackIdleTimeout:20, byteCache:null,
+    onSegments(segments) {
+      published = segments;
+      firstRead = segments.read(0,40);
+    },
+    fetchModel(url,{signal}) {
+      requests.push(url);
+      const selection = new URL(url,'https://campus.test').searchParams.get('br');
+      if (!selection) {
+        assert.equal(url,f.parts[1].compressed.path);
+        assert(stalledSignal.aborted);
+        return new Response(f.parts[1].gzip);
+      }
+      const index = Number(selection.at(-1));
+      const {raw:bytes} = f.parts[index];
+      const headers = {'Content-Encoding':'br','X-LSE-Model-Transport':'brotli'};
+      if (index !== 1) return new Response(bytes,{headers});
+      stalledSignal = signal;
+      return new Response(new ReadableStream({start(controller) {
+        controller.enqueue(bytes.subarray(0,12));
+        signal.addEventListener('abort', () => controller.error(signal.reason), {once:true});
+      }}),{headers});
+    },
+  });
+  await Promise.resolve();
+  assert.deepEqual(new Uint8Array(await firstRead), f.parts[0].raw);
+  assert.equal(stalledSignal.aborted, false);
+  assert.deepEqual(new Uint8Array(await transfer), f.bytes);
+  assert.equal(published.byteLength,f.bytes.length);
+  assert.deepEqual(requests.filter(path=>path.endsWith('.gz')),[f.parts[1].compressed.path]);
+  assert.equal(requests.filter(path=>path.includes('?br=mobile-')).length,3);
+});
+
+test('the mobile Worker selects the requested asset from the mobile descriptor', async () => {
+  const f = withBrotli(fixture(true));
+  const part = f.manifest.parts[1];
+  const paths = [];
+  const environment = {ASSETS:{async fetch(request) {
+    const path = new URL(request.url).pathname;
+    paths.push(path);
+    return path === '/models/mobile-campus.json' ? Response.json(f.manifest) : new Response(f.parts[1].brotli);
+  }}};
+  const url = `https://campus.test/models/campus.glb?br=mobile-1&v=${f.manifest.sourceModelSha256}`;
+  const response = await worker.fetch(new Request(url,{headers:{'Accept-Encoding':'br'}}),environment);
+  assert.deepEqual(paths,['/models/mobile-campus.json',part.brotli.path]);
+  assert.equal(response.headers.get('Content-Encoding'),'br');
+  assert.deepEqual(new Uint8Array(brotliDecompressSync(Buffer.from(await response.arrayBuffer()))),f.parts[1].raw);
 });
 
 test('a preferred transfer can exceed its idle limit while bytes keep arriving', async t => {
