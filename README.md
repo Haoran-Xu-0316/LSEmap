@@ -8,13 +8,18 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 321 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 51 selectable room studies. The combined editable
-model is kept locally at `result/blender/v321-verified/LSE_campus_detailed_v321.blend`. GitHub contains
+Edition 322 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 52 selectable room studies. The combined editable
+model is kept locally at `result/blender/v322-verified/LSE_campus_detailed_v322.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage321` acceptance records beside the native file accompany the model. Integration
+The `stage322` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 322 adds the documented topping-out timber structure at 35 Lincoln’s Inn Fields,
+models the five third-floor Blue Booth Seats, and connects Clement House to the Strand
+crossing beside Gladstone Memorial. Browser-native Brotli reduces desktop and mobile
+model transfer while preserving the same decoded GLB. Gzip and raw fallbacks are verified.
 
 Edition 321 restores the Old Building Clare Market glazing and deep blue
 frames, models the Faith Centre’s SAW.2.02 Desert Room, connects the
