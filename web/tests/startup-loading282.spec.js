@@ -104,7 +104,7 @@ test('outer London loads after the campus is usable and follows the context swit
   }
 });
 
-test('campus bytes start while the renderer module is still loading', async ({page}) => {
+test('campus and decoder bytes start while the renderer module is still loading', async ({page}) => {
   let releaseRenderer;
   const holdRenderer = new Promise(resolve => { releaseRenderer = resolve; });
   await page.route(/\/assets\/viewer-[^/]+\.js$/, async route => {
@@ -112,13 +112,23 @@ test('campus bytes start while the renderer module is still loading', async ({pa
     await route.continue();
   });
   const transfer = page.waitForRequest(request => /\/models\/campus-\d+-.*\.bin(?:\.gz)?$/.test(request.url()));
+  const decoderRequests = new Map([
+    ['/draco/draco_wasm_wrapper.js', 0],
+    ['/draco/draco_decoder.wasm', 0],
+  ]);
+  page.on('request', request => {
+    const {pathname} = new URL(request.url());
+    if (decoderRequests.has(pathname)) decoderRequests.set(pathname, decoderRequests.get(pathname) + 1);
+  });
   try {
     await page.goto('/', {waitUntil:'domcontentloaded'});
     await transfer;
+    await expect.poll(() => [...decoderRequests.values()]).toEqual([1, 1]);
     await expect(page.locator('canvas')).toHaveCount(0);
     releaseRenderer();
     await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
     await expect(page.locator('#fallback')).toBeHidden();
+    expect([...decoderRequests.values()]).toEqual([1, 1]);
   } finally {
     releaseRenderer();
   }
