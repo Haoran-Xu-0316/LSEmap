@@ -66,8 +66,18 @@ export function loadModelInStages(download, decode, {
   });
 }
 
+const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
+
+function validMobileTransport(descriptor, source) {
+  if (!descriptor || descriptor.sourceModelSha256 !== source ||
+      !/^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb$/.test(descriptor.url) ||
+      !validHash(descriptor.sha256) || descriptor.decodedBytes > 96 * 1024 * 1024) return false;
+  return !descriptor.transport || (descriptor.transport.encoding === 'gzip' &&
+    descriptor.transport.url === descriptor.url + '.gz');
+}
+
 /** Start one verified overview transfer before the WebGL module is ready. */
-export function startCampusDownload({mobile, sourceModelSha256, signal, onProgress}) {
+export function startCampusDownload({mobile, sourceModelSha256, signal, onProgress, startupTransport}) {
   const controller = new AbortController();
   const cancellation = combineAbortSignals([signal, controller.signal]);
   const cancel = () => controller.abort();
@@ -80,21 +90,19 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
         ? `/models/campus.glb?v=${encodeURIComponent(sourceModelSha256)}` : '/models/campus.glb';
       const bytes = await downloadCampusModel(url, {
         signal, onProgress:progress, expectedSourceModel:sourceModelSha256, onSegments:publishSegments,
+        embeddedManifest:startupTransport?.desktop,
       });
       return {url, bytes};
     }
     const source = sourceModelSha256 ?? (await fetchStartupJson('/models/catalogue.json', {signal})).sourceModelSha256;
-    const descriptor = await fetchStartupJson(`/models/mobile-campus.json?v=${encodeURIComponent(source)}`, {
-      signal,
-      validate(metadata) {
-        if (metadata?.sourceModelSha256 !== source) throw Error('Mobile campus revision differs');
-      },
-    });
-    if (!/^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb$/.test(descriptor.url) ||
-        !/^[a-f0-9]{64}$/.test(descriptor.sha256) || descriptor.decodedBytes > 96*1024*1024)
-      throw Error('Invalid mobile campus');
-    if (descriptor.transport && (descriptor.transport.encoding !== 'gzip' || descriptor.transport.url !== descriptor.url+'.gz'))
-      throw Error('Invalid mobile transport');
+    const packaged = startupTransport?.mobile;
+    const descriptor = validMobileTransport(packaged, source) ? packaged : await fetchStartupJson(
+      `/models/mobile-campus.json?v=${encodeURIComponent(source)}`, {
+        signal,
+        validate(metadata) {
+          if (!validMobileTransport(metadata, source)) throw Error('Invalid mobile overview descriptor');
+        },
+      });
     const compressed = descriptor.transport && typeof DecompressionStream === 'function';
     const url = compressed ? descriptor.transport.url : descriptor.url;
     const bytes = await downloadVerifiedModel(url, {
@@ -218,37 +226,41 @@ export async function downloadVerifiedModel(url, {
   }
 }
 
-/** Download lossless compressed campus segments concurrently into the final GLB. */
-export async function downloadCampusModel(url, options = {}) {
-  const {signal, onProgress, onSegments, fetchModel = fetch, priority = "high",
-    supportsCompression = typeof DecompressionStream === 'function',
-    byteCache = campusByteCache, expectedSourceModel} = options;
-  const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
-  throwIfAborted(signal);
-  const manifest = await fetchStartupJson('/models/campus-parts.json' + query, {
-    signal,
-    allowMissing: true,
-    fetchResource: (path, request) => fetchModel(path, {...request, priority}),
-  });
-  // Development serves the original GLB without the release-only segment index.
-  if (manifest === undefined)
-    return downloadVerifiedModel(url, options);
-  if (expectedSourceModel && manifest.sourceModelSha256 !== expectedSourceModel)
-    throw Error('Campus segment revision differs');
-  const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
+function validCampusManifest(manifest) {
   const validCompression = part => !part.compressed || (
     part.compressed.encoding === 'gzip' &&
     /^\/models\/campus-\d+-[a-f0-9]{12}\.bin\.gz$/.test(part.compressed.path) &&
     Number.isSafeInteger(part.compressed.bytes) && part.compressed.bytes > 0 &&
     part.compressed.bytes < 25 * 1024 * 1024 && validHash(part.compressed.sha256)
   );
-  if (!manifest || !Number.isSafeInteger(manifest.bytes) || manifest.bytes < 20 ||
-      !validHash(manifest.sha256) || !Array.isArray(manifest.parts) || !manifest.parts.length ||
-      manifest.parts.length > 4 || manifest.parts.some(part =>
-        !/^\/models\/campus-\d+-[a-f0-9]{12}\.bin$/.test(part.path) ||
-        !Number.isSafeInteger(part.bytes) || part.bytes <= 0 || part.bytes >= 25 * 1024 * 1024 ||
-        !validHash(part.sha256) || !validCompression(part)) ||
-      manifest.parts.reduce((sum,part) => sum+part.bytes,0) !== manifest.bytes)
+  return manifest && Number.isSafeInteger(manifest.bytes) && manifest.bytes >= 20 &&
+    validHash(manifest.sha256) && Array.isArray(manifest.parts) &&
+    manifest.parts.length > 0 && manifest.parts.length <= 4 && manifest.parts.every(part =>
+      part && /^\/models\/campus-\d+-[a-f0-9]{12}\.bin$/.test(part.path) &&
+      Number.isSafeInteger(part.bytes) && part.bytes > 0 && part.bytes < 25 * 1024 * 1024 &&
+      validHash(part.sha256) && validCompression(part)) &&
+    manifest.parts.reduce((sum,part) => sum+part.bytes,0) === manifest.bytes;
+}
+
+/** Download lossless compressed campus segments concurrently into the final GLB. */
+export async function downloadCampusModel(url, options = {}) {
+  const {signal, onProgress, onSegments, fetchModel = fetch, priority = "high",
+    supportsCompression = typeof DecompressionStream === 'function',
+    byteCache = campusByteCache, expectedSourceModel, embeddedManifest} = options;
+  const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
+  throwIfAborted(signal);
+  const embeddedMatches = expectedSourceModel &&
+    embeddedManifest?.sourceModelSha256 === expectedSourceModel && validCampusManifest(embeddedManifest);
+  const manifest = embeddedMatches ? embeddedManifest : await fetchStartupJson('/models/campus-parts.json' + query, {
+    signal,
+    allowMissing: true,
+    fetchResource: (path, request) => fetchModel(path, {...request, priority}),
+  });
+  // Development serves the original GLB without the release-only segment index.
+  if (manifest === undefined) return downloadVerifiedModel(url, options);
+  if (expectedSourceModel && manifest?.sourceModelSha256 !== expectedSourceModel)
+    throw Error('Campus segment revision differs');
+  if (!validCampusManifest(manifest))
     throw new Error('Invalid campus segment index');
 
   const digest = async data => [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))]
