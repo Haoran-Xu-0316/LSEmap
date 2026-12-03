@@ -524,6 +524,17 @@
       "review320": {
         "audit": "result/blender/cbg-east-passage320/audit.json",
         "scope": "Open the two surveyed ends of the ground-floor passage and connect its outside paving."
+      },
+      "roofTerraceReview323": {
+        "version": 323,
+        "scope": "按建筑师建成实照与六层图纸复原教学翼开放屋顶、三组花池、浅石铺面及透明分板栏杆。",
+        "sourceUrls": [
+          "https://oss.gooood.cn/uploads/2021/11/027-LSE-Centre-Building-by-RSHP.jpg",
+          "https://images.adsttc.com/media/images/6157/85c7/1248/3401/6477/b805/large_jpg/10190-n26900.jpg?1633125936",
+          "https://rshp.com/projects/education/lse-centre-building/",
+          "https://info.lse.ac.uk/current-students/estates-division/Assets/Documents/26-0096-Facilities-Guide-2026-27-high-res.PDF#page=33"
+        ],
+        "audit": "result/blender/cbg-roof-garden323/audit.json"
       }
     },
     {
@@ -6108,6 +6119,32 @@
         "fov": 44
       },
       "gallery": "lrb-blue-booths-interior"
+    },
+    {
+      "code": "COL",
+      "id": "col-skvp",
+      "label": "Garrick地下层SKVP",
+      "collection": "COL_SKVP323_study",
+      "scope": "依据校方同址实照复原Columbia House地下层SKVP的点餐窗、木货架和近侧餐桌。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Garrick地下层SKVP",
+        "scope": "依据校方同址实照复原Columbia House地下层SKVP的点餐窗、木货架和近侧餐桌。"
+      },
+      "interiorView": {
+        "position": [
+          1.65,
+          1.76,
+          3.82
+        ],
+        "target": [
+          0.15,
+          1.4,
+          -1.15
+        ],
+        "fov": 51
+      },
+      "gallery": "col-skvp-interior"
     }
   ],
   "presentationReview": {
@@ -6409,7 +6446,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 322,
+  "sourceVersion": 323,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6556,8 +6593,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 322,
-    "folder": "v322-verified"
+    "version": 323,
+    "folder": "v323-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -7582,5 +7619,39 @@
       ]
     },
     "sourceModelSha256": "d5f482c227133c937016ac220df42917f2520bcdab9d3c76341d8a8dd55c365c"
+  },
+  "campusReview323": {
+    "version": 323,
+    "nativeProof": "result/blender/v323-verified/stage323/independent-verification.json",
+    "components": {
+      "CBG": [
+        "result/blender/cbg-roof-garden323/audit.json"
+      ],
+      "COL": [
+        "result/blender/col-skvp323/audit.json"
+      ],
+      "SITE": [
+        "result/blender/grange-court-north323/audit.json"
+      ]
+    },
+    "references": {
+      "CBG": [
+        "https://oss.gooood.cn/uploads/2021/11/027-LSE-Centre-Building-by-RSHP.jpg",
+        "https://images.adsttc.com/media/images/6157/85c7/1248/3401/6477/b805/large_jpg/10190-n26900.jpg?1633125936",
+        "https://rshp.com/projects/education/lse-centre-building/",
+        "https://info.lse.ac.uk/current-students/estates-division/Assets/Documents/26-0096-Facilities-Guide-2026-27-high-res.PDF#page=33"
+      ],
+      "COL": [
+        "https://campuslife-browzer-platform.s3.eu-west-2.amazonaws.com/images/9a1bd9628ecdb945404369ab72977d70",
+        "https://skvp.co.uk/wp-content/uploads/2025/10/IMG-20251118-WA0005.jpg"
+      ],
+      "SITE": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=49",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=68",
+        "https://info.lse.ac.uk/current-students/estates-division/Assets/Documents/26-0096-Facilities-Guide-2026-27-high-res.PDF#page=27",
+        "https://www.openstreetmap.org/way/4075812"
+      ]
+    },
+    "sourceModelSha256": "e4154b41238f94f929b15a509e9a5e2b8680dca8e79a181377afe870ac90694a"
   }
 }
