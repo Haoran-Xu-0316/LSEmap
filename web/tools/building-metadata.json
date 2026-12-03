@@ -5818,6 +5818,32 @@
         "fov": 53
       },
       "gallery": "ckk-k54-counter-interior"
+    },
+    {
+      "code": "LCH",
+      "id": "lch-volunteer-centre",
+      "label": "Volunteer Centre首层",
+      "collection": "LCH_VOLUNTEER315_study",
+      "scope": "依据LSE 2025年开幕实拍复原首层志愿服务台、临街玻璃、青绿檐线和木地板休息区。2026年校方确认使用位置，空间尺寸及家具位置为照片估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Volunteer Centre首层",
+        "scope": "依据LSE 2025年开幕实拍复原首层志愿服务台、临街玻璃、青绿檐线和木地板休息区。2026年校方确认使用位置，空间尺寸及家具位置为照片估算。"
+      },
+      "interiorView": {
+        "position": [
+          -18.313282012939453,
+          1.6699999570846558,
+          -16.210308074951172
+        ],
+        "target": [
+          -20.379526138305664,
+          1.6099998950958252,
+          -19.725011825561523
+        ],
+        "fov": 56
+      },
+      "gallery": "lch-volunteer-reception-interior"
     }
   ],
   "presentationReview": {
@@ -6119,7 +6145,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 314,
+  "sourceVersion": 315,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6232,7 +6258,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 314, "folder": "v314-verified"},
+  "nativeSource": {"version": 315, "folder": "v315-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -6971,6 +6997,40 @@
         "https://www.camden.gov.uk/documents/d/guest/2-mb-pack-61-lincoln-s-inn-fields#page=11",
         "https://reddeer.co.uk/portfolio-item/the-webster/",
         "https://www.openstreetmap.org/way/181939043"
+      ]
+    }
+  },
+  "campusReview315": {
+    "version": 315,
+    "sourceModelSha256": "1f05b23d1d3dabaab072ef579eb3578ca787f3467ad73e3cb39fb82d3f173a68",
+    "nativeProof": "result/blender/v315-verified/stage315/independent-verification.json",
+    "components": {
+      "50L": [
+        "result/blender/fifty-lincoln-frontage315/audit.json"
+      ],
+      "LCH": [
+        "result/blender/lch-volunteer315/audit.json"
+      ],
+      "SITE": [
+        "result/blender/sheffield-realm315/audit.json"
+      ]
+    },
+    "references": {
+      "50L": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=28",
+        "https://docs.planning.org.uk/20220826/115/RELXRTRPFZ800/0pnwogrxo2kei759.pdf#page=1",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate"
+      ],
+      "LCH": [
+        "https://blogs.lse.ac.uk/vcb/2025/06/05/2338/",
+        "https://blogs.lse.ac.uk/vcb/2025/06/05/2338/",
+        "https://blogs.lse.ac.uk/vcb/2025/06/05/2338/"
+      ],
+      "SITE": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=59",
+        "https://www.openstreetmap.org/way/23613992"
       ]
     }
   }
