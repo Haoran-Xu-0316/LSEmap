@@ -1,9 +1,10 @@
 /** Package only current runtime assets; archived local model variants stay untouched. */
-import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
+import sharp from 'sharp';
 import { compressCampusBrotli, compressCampusSegment } from './campus_transport.mjs';
-import { detailFor } from '../src/content.js';
+import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from '../src/gallery-images.js';
 import { compressedDetailUrl } from '../src/model-loading.js';
 import { galleryRendererSignature, galleryModelSignature } from './gallery_signature.mjs';
 const root = 'dist';
@@ -54,12 +55,23 @@ for (const [compressed, original] of detailTransports) {
 for (const entry of await readdir(join(root, 'models/details'))) {
   if (!models.has(`details/${entry}`)) await rm(join(root, 'models/details', entry));
 }
-const images = new Set(['campus', ...catalogue.buildings.flatMap(building => detailFor(building).images.map(([name]) => name))]);
-for (const name of images) {
+const images = galleryImagesForRelease(catalogue.buildings);
+const previews = [];
+await mkdir(join(root, 'images/previews'), {recursive:true});
+// Use the same Lanczos implementation on the local and Cloudflare build hosts.
+sharp.simd(false);
+for (const [name, variants] of images) {
   const record = gallery.images.find(image => image.name === name);
   if (!record || record.sourceModelSha256 !== catalogue.sourceModelSha256) throw new Error(`Missing current render: ${name}`);
   const bytes = await readFile(join(root, `images/${name}.webp`));
   if (createHash('sha256').update(bytes).digest('hex') !== record.sha256) throw new Error(`Stale gallery render: ${name}`);
+  for (const variant of variants) {
+    const path = galleryPreviewPath(name, variant).slice(1);
+    const thumbnail = await sharp(bytes).resize({width:previewWidths[variant], withoutEnlargement:true})
+      .webp({quality:86}).toBuffer();
+    await writeFile(join(root, path), thumbnail);
+    previews.push(path);
+  }
 }
 // Preserve the GLB byte-for-byte while fitting the static asset size limit.
 const campus = await readFile(join(root, 'models/campus.glb'));
@@ -95,7 +107,11 @@ const campusTransport = {bytes:campus.length, sha256:campusHash, sourceModelSha2
   brotliTransferBytes:parts.reduce((sum,part)=>sum+(part.brotli ?? part.compressed).bytes,0),parts};
 await writeFile(join(root, 'models/campus-parts.json'), JSON.stringify(campusTransport)+'\n');
 models.delete('campus.glb');models.add('campus-parts.json');
-const paths = [...models].map(name => `models/${name}`).concat([...images].map(name => `images/${name}.webp`));
+const paths = [
+  ...[...models].map(name => `models/${name}`),
+  ...[...images.keys()].map(name => `images/${name}.webp`),
+  ...previews,
+];
 // These public files are loaded at runtime rather than imported by Vite.
 // Keep them in the same verified upload set as the model and application.
 paths.push('gallery-manifest.json', 'index.html', 'favicon.svg', 'logo-lse.svg',
@@ -130,4 +146,4 @@ for (const path of paths) {
   assets[`/${path}`] = { bytes: data.length, sha256: createHash('sha256').update(data).digest('hex') };
 }
 await writeFile(join(root, 'release.json'), JSON.stringify({ version: catalogue.version, sourceModelSha256: catalogue.sourceModelSha256, modelAssetsSha256, rendererSha256, entryScript, campusTransport, assets }, null, 2)+'\n');
-console.log(`Prepared edition ${catalogue.version}: ${models.size} model files and ${images.size} gallery images.`);
+console.log(`Prepared edition ${catalogue.version}: ${models.size} model files, ${images.size} gallery images and ${previews.length} previews.`);
