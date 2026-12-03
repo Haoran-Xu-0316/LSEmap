@@ -41,7 +41,9 @@ export const buildingDetails = {
   "KGS": {
     description: "King’s Chambers的两组石材凸窗向街道展开，绿色陶瓷顶层与铅色弧顶构成屋顶轮廓。中央红色木门前有花岗岩门套、浅色弧阶和弯曲扶手。",
     note: "入口参照校方物业手册的同址照片与公开踏勘。颜色、扶手弧度和局部尺寸按图照估算。",
-    images: [["kgs-exterior", "King’s Chambers顶部凸窗与绿色陶砖"], ["kgs-portugal-portal", "King’s Chambers花岗岩入口与弧阶"], ["kgs-entrance", "King’s Chambers石材拱券与绿色入口铭牌"], ["kgs-cupola", "King’s Chambers穹顶与铅皮拼缝"]],
+    images: [["kgs-exterior", "King’s Chambers顶部凸窗与绿色陶砖"], ["kgs-portugal-portal", "King’s Chambers花岗岩入口与弧阶"], ["kgs-entrance", "King’s Chambers石材拱券与绿色入口铭牌"], ["kgs-cupola", "King’s Chambers穹顶与铅皮拼缝"],
+      ["kgs-rag-shop-window-interior", "RAG慈善店陈列与街面"]
+    ],
   },
   LAK: {
     description: "Lakatos Building的两侧街面分别采用大幅店面玻璃和拱形底层窗，上层保留细格推拉窗、石材窗楣、转角石带与齿饰檐口。",
@@ -223,7 +225,9 @@ export const buildingDetails = {
     description:
       "红色遮阳与橙色侧面围合Centre Building的玻璃幕墙。教学翼六层屋顶设开放露台、花池、木座凳和透明栏杆。",
     note: "屋顶露台按建筑师实照和六层图纸配准，铺面、栏杆与植被的局部尺度为估算。",
-    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"]],
+    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"],
+      ["cbg-square-braced-glazing", "Centre Building广场侧X撑与三列玻璃"]
+    ],
   },
   LRB: {
     description:
@@ -268,7 +272,9 @@ export const buildingDetails = {
     description:
       "面向Aldwych的凸弧石材立面带跨层高窗和窄阳台。柱廊下的双扇木门经短坡连接玻璃内门，上方是带老虎窗的阁楼屋顶。",
     note: "外木门净宽1.53米，玻璃内门净宽1.45米。入口坡面与门框细节依据踏勘照片估算。",
-    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clement-aldwych-footway", "Clement House临Aldwych步道"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"]],
+    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clement-aldwych-footway", "Clement House临Aldwych步道"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"],
+      ["bush-house-aldwych-frontage", "Bush House中央门廊与Aldwych人行道"]
+    ],
   },
   KSW: {
     description:
