@@ -24,8 +24,10 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 317 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 47 named room studies. It restores Sheffield Street glazing and adds the rebuilt Coopers ground-floor dining corner.
+Edition 318 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 48 named room studies. It connects the Old Building entrance
+steps and apron, refines Pethick-Lawrence entrance glazing and silverwork, adds STC.S08,
+and extends the lower Clement’s Inn asphalt approach.
 Large details use lossless gzip with verified raw fallback.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
