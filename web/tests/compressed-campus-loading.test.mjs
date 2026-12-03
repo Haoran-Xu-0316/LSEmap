@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {brotliCompressSync, brotliDecompressSync, gzipSync} from 'node:zlib';
-import {downloadCampusModel} from '../src/model-loading.js';
+import {downloadCampusModel, downloadVerifiedModel} from '../src/model-loading.js';
 import worker from '../worker.js';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 function fixture() {
@@ -117,4 +117,91 @@ test('HTTP-decoded Brotli uses gzip only for the segment a static preview cannot
   assert.equal(requests.filter(url=>url.includes('?br=')).length,3);
   assert.deepEqual(requests.filter(url=>url.endsWith('.gz')),[f.parts[1].compressed.path]);
   assert.equal(requests.filter(url=>url.endsWith('.bin')).length,0);
+});
+
+test('a mobile Brotli request without headers switches to the verified gzip asset', async () => {
+  const f = withBrotli(fixture());
+  const brotli = `/models/campus.glb?br=mobile&v=${f.manifest.sourceModelSha256}`;
+  const gzip = `/models/details/campus-mobile-${f.manifest.sha256.slice(0,12)}.glb.gz`;
+  const requests = [];
+  let stalledSignal;
+  const received = await downloadVerifiedModel(brotli, {
+    signal: AbortSignal.timeout(500),
+    fallbackIdleTimeout: 20,
+    fallbackUrls: [gzip],
+    expectedBytes: f.bytes.length,
+    expectedSha256: f.manifest.sha256,
+    byteCache: null,
+    fetchModel(url, {signal}) {
+      requests.push(url);
+      if (url === gzip) return new Response(gzipSync(f.bytes));
+      stalledSignal = signal;
+      return new Promise((_resolve, reject) => signal.addEventListener('abort',
+        () => reject(signal.reason), {once:true}));
+    },
+  });
+  assert.deepEqual(new Uint8Array(received), f.bytes);
+  assert.deepEqual(requests, [brotli,gzip]);
+  assert.equal(stalledSignal.aborted, true);
+});
+
+test('a stalled desktop Brotli body switches only that segment to gzip', async () => {
+  const f = withBrotli(fixture());
+  const requests = [];
+  let stalledSignal;
+  const received = await downloadCampusModel('/models/campus.glb', {
+    signal: AbortSignal.timeout(500),
+    fallbackIdleTimeout: 20,
+    byteCache: null,
+    fetchModel(url, {signal}) {
+      requests.push(url);
+      if (url.includes('parts.json')) return Response.json(f.manifest);
+      if (!url.includes('?br=')) {
+        const part = f.parts.find(item => item.compressed.path === url);
+        return new Response(part.gzip);
+      }
+      const index = Number(new URL(url, 'https://campus.test').searchParams.get('br'));
+      const raw = f.parts[index].raw;
+      const headers = {'Content-Encoding':'br','X-LSE-Model-Transport':'brotli'};
+      if (index !== 1) return new Response(raw, {headers});
+      stalledSignal = signal;
+      return new Response(new ReadableStream({start(controller) {
+        controller.enqueue(raw.subarray(0, 12));
+        signal.addEventListener('abort', () => controller.error(signal.reason), {once:true});
+      }}), {headers});
+    },
+  });
+  assert.deepEqual(new Uint8Array(received), f.bytes);
+  assert.deepEqual(requests.filter(url => url.endsWith('.gz')), [f.parts[1].compressed.path]);
+  assert.equal(stalledSignal.aborted, true);
+});
+
+test('a preferred transfer can exceed its idle limit while bytes keep arriving', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const f = withBrotli(fixture());
+  const brotli = `/models/campus.glb?br=mobile&v=${f.manifest.sourceModelSha256}`;
+  const requests = [];
+  let writer, resolveProgress;
+  const received = downloadVerifiedModel(brotli, {
+    fallbackIdleTimeout: 20,
+    fallbackUrls: ['/models/details/fallback.glb'],
+    expectedSha256: f.manifest.sha256,
+    expectedBytes: f.bytes.length,
+    onProgress: () => resolveProgress(),
+    byteCache: null,
+    fetchModel(url) {
+      requests.push(url);
+      const body = new ReadableStream({start(controller) { writer = controller; }});
+      return new Response(body, {headers:{'Content-Encoding':'br','X-LSE-Model-Transport':'brotli'}});
+    },
+  });
+  for (let offset = 0; offset < f.bytes.length; offset += 30) {
+    const progress = new Promise(resolve => { resolveProgress = resolve; });
+    t.mock.timers.tick(15);
+    writer.enqueue(f.bytes.subarray(offset,offset+30));
+    await progress;
+  }
+  writer.close();
+  assert.deepEqual(new Uint8Array(await received), f.bytes);
+  assert.deepEqual(requests,[brotli]);
 });
