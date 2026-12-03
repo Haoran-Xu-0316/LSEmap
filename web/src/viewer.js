@@ -6,7 +6,7 @@ import { useTimeBasedDamping, stopControlInertia } from "./control-timing.js";
 import { createBuildingPicker } from "./building-picking.js";
 import { LocalSceneContext } from "./scene-context.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { createCampusDecoder, disposeCampusDecoder } from "./campus-decoder.js";
 
 import { createRenderPipeline, stablePixelRatio } from "./rendering-quality.js";
 import { applyInteriorLighting, disposeInteriorLighting, interiorDaylight } from "./interior-lighting.js";
@@ -66,7 +66,7 @@ const boxFromData = ({ min, max }) =>
 
 /** Rendering and camera state are separate from the accessible HTML interface. */
 export class CampusViewer {
-  constructor(container, labels, buildings, onPick, onContextLost, onDetailState = () => {}, modelRevision = "", onBearingChange = null) {
+  constructor(container, labels, buildings, onPick, onContextLost, onDetailState = () => {}, modelRevision = "", onBearingChange = null, decoder = null) {
     this.budget = deviceBudget();
     this.container = container;
     this.labelLayer = labels;
@@ -243,13 +243,7 @@ export class CampusViewer {
     this.scene.environmentIntensity = 0.35;
     environment.dispose();
     pmrem.dispose();
-    this.draco = new DRACOLoader()
-      .setDecoderPath({
-        js: "/draco/draco_wasm_wrapper.js",
-        wasm: "/draco/draco_decoder.wasm",
-      })
-      .setWorkerLimit(this.budget.decoderWorkers);
-    this.draco.preload();
+    this.draco = decoder ?? createCampusDecoder(this.budget.decoderWorkers);
     this.loader = new GLTFLoader().setDRACOLoader(this.draco);
     this.detailCache = new ModelCache(
       async (url, signal) => (await this.loadAsset(url, undefined, undefined, {signal})).scene,
@@ -1486,7 +1480,7 @@ export class CampusViewer {
     this.cancelFrame();
     this.resizeObserver.disconnect();
     this.controls.dispose();
-    this.draco.dispose();
+    disposeCampusDecoder(this.draco);
     this.renderPipeline.dispose();
     this.environmentTarget.dispose();
     this.skyTexture?.dispose();
