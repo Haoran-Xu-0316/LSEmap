@@ -11,6 +11,7 @@ export async function galleryRendererSignature() {
     'web/src/interior-lighting.js', 'web/src/wire-grid-materials.js', 'web/src/foliage-materials.js',
     'web/public/environment/daylight-1k.hdr', 'web/public/environment/daylight-sky-2k.webp',
     'web/public/environment/london-district.json', 'web/src/district-context.js',
+    'web/src/surface-raycasts.js', 'web/src/surface-index-worker.js',
     'web/src/model-loading.js', 'web/src/campus-decoder.js', 'web/src/segmented-campus.js', 'web/src/model-byte-cache.js', 'web/src/rendering-quality.js', 'web/src/temporal-antialiasing.js', 'web/src/progressive-still.js',
     'web/tools/gallery-views.json', 'web/tools/render_web_gallery.mjs',
     'web/tools/gallery_signature.mjs', 'package-lock.json',
