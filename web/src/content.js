@@ -9,9 +9,9 @@ export const statusNames = {
 };
 export const buildingDetails = {
   "35L": {
-    description: "Firoz Lalji Global Hub仍在施工。模型展示Lincoln’s Inn Fields与Portugal Street两侧保留的砖石立面及63处窗洞。",
-    note: "立面依据2024年留存图纸配准，围挡为示意。施工进度参考2026年11月现场记录。",
-    images: [["35l-retained-exterior", "Lincoln’s Inn Fields一侧保留立面"]],
+    description: "Firoz Lalji Global Hub仍在施工。两面保留砖石立面内可见封顶阶段的两层胶合木梁柱、楼板边与中庭开口。",
+    note: "木结构按2026年10月与11月公布的现场照片和结构剖面复原，局部尺寸为估算。围挡为示意。",
+    images: [["35l-timber-frame", "35号施工木结构与中庭"], ["35l-retained-exterior", "Lincoln’s Inn Fields一侧保留立面"]],
   },
   "49L": {
     description: "Coopers转角的浅奶油色砖墙与蓝灰色首层相接。圆窗上方设石雕卷饰和深灰压顶，街面保留绿色八角招牌与黑色雨篷。",
@@ -227,7 +227,7 @@ export const buildingDetails = {
     description:
       "葡萄牙街侧设历史三联窗和阁楼窗，Carey Street侧为五组大拱窗、三层凸窗与圆角入口。北向采光圆顶下方是螺旋坡道和玻璃电梯。",
     note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
-    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["carey-telephone-kiosks", "Carey Street红色电话亭与石板人行道"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
+    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["carey-telephone-kiosks", "Carey Street红色电话亭与石板人行道"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["lrb-blue-booth-detail-interior", "隔音卡座与转角书桌"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
       ["lrb-watkins-entrance", "Watkins广场入口与台阶"]
     ],
   },
@@ -263,7 +263,7 @@ export const buildingDetails = {
     description:
       "面向Aldwych的凸弧石材立面带跨层高窗和窄阳台。柱廊下的双扇木门经短坡连接玻璃内门，上方是带老虎窗的阁楼屋顶。",
     note: "外木门净宽1.53米，玻璃内门净宽1.45米。入口坡面与门框细节依据踏勘照片估算。",
-    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"]],
+    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clement-aldwych-footway", "Clement House临Aldwych步道"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"]],
   },
   KSW: {
     description:
