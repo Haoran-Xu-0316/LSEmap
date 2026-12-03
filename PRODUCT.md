@@ -24,9 +24,10 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 330 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 59 named room studies. Marshall gains recessed glazing,
-the Library gains the LSE LIFE approach and Grange Court gains a verified upper landing.
+Edition 331 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 60 named room studies. Centre Building gains corrected
+tower glazing and shading, Pethick-Lawrence House gains its public entrance and
+lift route, and Clement’s Inn gains a photographed lower approach.
 Panel previews are sized for their display slots. The gallery retains full-resolution stills.
 Campus downloads prefer browser-native Brotli with lossless gzip and verified raw fallback.
 Edition 304 gives George IV an independent
@@ -69,7 +70,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 311 website gallery views use the production CampusViewer and exported GLBs.
+All 317 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
