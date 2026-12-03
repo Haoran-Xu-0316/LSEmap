@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "316",
-  "sourceModelSha256": "2c702213f299204bea2b1342744044f59a9a69fa3f1e6b68fbb38e73e478060f",
+  "version": "317",
+  "sourceModelSha256": "8ad88d34eec219d8848bee30780f89429494ef9a60d2d9636f669b58fceac707",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -5197,7 +5197,64 @@
             3.5
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "coopers-dining-2026",
+          "label": "Coopers餐厅2026年翻修用餐区",
+          "scope": "按官方翻修后照片还原首层一角的橄榄绿护墙、白柱、暖色壁灯和座席。家具摆位、尺寸和未显示边界为照片估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Coopers餐厅2026年翻修用餐区",
+            "scope": "按官方翻修后照片还原首层一角的橄榄绿护墙、白柱、暖色壁灯和座席。家具摆位、尺寸和未显示边界为照片估算。"
+          },
+          "interiorView": {
+            "position": [
+              2.85,
+              1.6,
+              2.54
+            ],
+            "target": [
+              -0.99,
+              1.49,
+              -1.91
+            ],
+            "fov": 47
+          },
+          "gallery": "coopers-2026-dining-interior",
+          "interiorAsset": "/models/details/coopers-dining-2026-interior-b824554f0377.glb",
+          "detailedInterior": {
+            "url": "/models/details/coopers-dining-2026-interior-b824554f0377.glb",
+            "bytes": 283548,
+            "triangles": 18936,
+            "sha256": "b824554f0377a97e631385e41a68569d9c70200b0e95ebeb8aba1f7fae70c6b2",
+            "bounds": {
+              "min": [
+                -3.255000114440918,
+                -0.17100000381469727,
+                -2.575000047683716
+              ],
+              "max": [
+                3.2174999713897705,
+                2.950000047683716,
+                2.7674999237060547
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -3.255000114440918,
+              -0.17100000381469727,
+              -2.575000047683716
+            ],
+            "max": [
+              3.2174999713897705,
+              2.950000047683716,
+              2.7674999237060547
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "50L",
@@ -9647,10 +9704,10 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/shf-exterior-974bc718263e.glb",
-        "bytes": 899808,
+        "url": "/models/details/shf-exterior-6e4f97e25afb.glb",
+        "bytes": 901516,
         "triangles": 68186,
-        "sha256": "974bc718263e4f19b5e4cbc1b60af3fa6dc9894b04efb1cb7b1cf9c8e58d6717",
+        "sha256": "6e4f97e25afbd7317131ccd6038127fe09c7e1e1df123dfc7d27d0cc857f276d",
         "bounds": {
           "min": [
             -44.019718170166016,
