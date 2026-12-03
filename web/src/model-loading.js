@@ -67,6 +67,17 @@ export function loadModelInStages(download, decode, {
 }
 
 const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
+const brotliRoute = /^\/models\/campus\.glb\?br=(?:[0-3]|mobile)&v=[a-f0-9]{64}$/;
+const brotliUrl = (revision, selection) => `/models/campus.glb?br=${selection}&v=${revision}`;
+
+function requireBrotliResponse(response) {
+  // A static-only local preview can treat the query as the full raw GLB.
+  // Reject that response at the headers, before consuming the wrong body.
+  if (response.headers.get('X-LSE-Model-Transport') === 'brotli' &&
+      response.headers.get('Content-Encoding')?.toLowerCase() === 'br') return;
+  void response.body?.cancel().catch(() => {});
+  throw new Error('HTTP Brotli transport unavailable');
+}
 
 /** Package larger, content-addressed detail models as lossless gzip. */
 export function compressedDetailUrl(asset) {
@@ -80,8 +91,11 @@ function validMobileTransport(descriptor, source) {
   if (!descriptor || descriptor.sourceModelSha256 !== source ||
       !/^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb$/.test(descriptor.url) ||
       !validHash(descriptor.sha256) || descriptor.decodedBytes > 96 * 1024 * 1024) return false;
-  return !descriptor.transport || (descriptor.transport.encoding === 'gzip' &&
-    descriptor.transport.url === descriptor.url + '.gz');
+  const gzip = descriptor.transport;
+  const brotli = descriptor.brotli;
+  return (!gzip || (gzip.encoding === 'gzip' && gzip.url === descriptor.url + '.gz')) &&
+    (!brotli || (brotli.encoding === 'br' && brotli.path === descriptor.url + '.br' &&
+      validHash(brotli.sha256) && Number.isSafeInteger(brotli.bytes) && brotli.bytes > 0));
 }
 
 /** Start one verified overview transfer before the WebGL module is ready. */
@@ -111,11 +125,15 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
           if (!validMobileTransport(metadata, source)) throw Error('Invalid mobile overview descriptor');
         },
       });
-    const compressed = descriptor.transport && typeof DecompressionStream === 'function';
-    const url = compressed ? descriptor.transport.url : descriptor.url;
+    const transports = [
+      descriptor.brotli && brotliUrl(source,'mobile'),
+      descriptor.transport && typeof DecompressionStream === 'function' && descriptor.transport.url,
+      descriptor.url,
+    ].filter(Boolean);
+    const [url,...fallbackUrls] = transports;
     const bytes = await downloadVerifiedModel(url, {
       signal, onProgress:progress, priority:'high', expectedSha256:descriptor.sha256,
-      expectedBytes:descriptor.bytes, fallbackUrl:compressed ? descriptor.url : undefined,
+      expectedBytes:descriptor.bytes, fallbackUrls, byteCache:campusByteCache,
     });
     return {url, bytes};
   }, result => result, {signal:cancellation.signal, onProgress, cancelDownload:cancel}).finally(cancellation.dispose);
@@ -157,7 +175,7 @@ async function decodedModelStream(response, signal) {
 
 /** Validate complete GLB bytes before decoding and retain one verified mobile overview. */
 export async function downloadVerifiedModel(url, {
-  signal, onProgress, expectedSha256, expectedBytes, fallbackUrl,
+  signal, onProgress, expectedSha256, expectedBytes, fallbackUrl, fallbackUrls = fallbackUrl ? [fallbackUrl] : [],
   fetchModel = fetch, priority = "auto",
   byteCache = /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb(?:\.gz)?$/.test(url) ? campusByteCache : null,
 } = {}) {
@@ -183,16 +201,17 @@ export async function downloadVerifiedModel(url, {
     }
   }
   const integrityError = () => Object.assign(new Error('Model download failed integrity validation'),{name:'ModelIntegrityError'});
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const attempts = [url,...(fallbackUrls.length ? fallbackUrls : [url])];
+  for (const [attempt,requestUrl] of attempts.entries()) {
     try {
       throwIfAborted(signal);
-      const requestUrl = attempt && fallbackUrl ? fallbackUrl : url;
       const response = await fetchModel(requestUrl, {signal, cache: attempt ? 'reload' : 'default', priority});
       if (!response.ok) {
         const error = new Error(`Model request failed: HTTP${response.status}`);
-        error.retryable = response.status === 408 || response.status === 429 || response.status >= 500 || !!fallbackUrl;
+        error.retryable = response.status === 408 || response.status === 429 || response.status >= 500 || fallbackUrls.length > 0;
         throw error;
       }
+      if (brotliRoute.test(requestUrl)) requireBrotliResponse(response);
       // The catalogue length is the decoded GLB size, even for HTTP gzip.
       let bytes = knownLength ? new Uint8Array(expectedBytes) : null;
       const chunks = bytes ? null : [];
@@ -229,25 +248,26 @@ export async function downloadVerifiedModel(url, {
       return bytes.buffer;
     } catch (error) {
       throwIfAborted(signal);
-      if (attempt || (!fallbackUrl && !error.retryable &&
+      if (attempt + 1 === attempts.length || (!fallbackUrls.length && !error.retryable &&
           !['TypeError','ModelIntegrityError'].includes(error.name))) throw error;
     }
   }
 }
 
 function validCampusManifest(manifest) {
-  const validCompression = part => !part.compressed || (
-    part.compressed.encoding === 'gzip' &&
-    /^\/models\/campus-\d+-[a-f0-9]{12}\.bin\.gz$/.test(part.compressed.path) &&
-    Number.isSafeInteger(part.compressed.bytes) && part.compressed.bytes > 0 &&
-    part.compressed.bytes < 25 * 1024 * 1024 && validHash(part.compressed.sha256)
+  const validCompression = (transport,encoding,pattern) => !transport || (
+    transport.encoding === encoding && pattern.test(transport.path) &&
+    Number.isSafeInteger(transport.bytes) && transport.bytes > 0 &&
+    transport.bytes < 25 * 1024 * 1024 && validHash(transport.sha256)
   );
   return manifest && Number.isSafeInteger(manifest.bytes) && manifest.bytes >= 20 &&
     validHash(manifest.sha256) && Array.isArray(manifest.parts) &&
     manifest.parts.length > 0 && manifest.parts.length <= 4 && manifest.parts.every(part =>
       part && /^\/models\/campus-\d+-[a-f0-9]{12}\.bin$/.test(part.path) &&
       Number.isSafeInteger(part.bytes) && part.bytes > 0 && part.bytes < 25 * 1024 * 1024 &&
-      validHash(part.sha256) && validCompression(part)) &&
+      validHash(part.sha256) &&
+      validCompression(part.compressed,'gzip',/^\/models\/campus-\d+-[a-f0-9]{12}\.bin\.gz$/) &&
+      validCompression(part.brotli,'br',/^\/models\/campus-\d+-[a-f0-9]{12}\.bin\.br$/)) &&
     manifest.parts.reduce((sum,part) => sum+part.bytes,0) === manifest.bytes;
 }
 
@@ -302,17 +322,18 @@ export async function downloadCampusModel(url, options = {}) {
     loaded:received.reduce((sum,size)=>sum+size,0), total:manifest.bytes, lengthComputable:true,
   });
 
-  async function readSegment(part, index, begin, compressed) {
+  async function readSegment(part, index, begin, transport) {
     throwIfAborted(controller.signal);
-    const result = await fetchModel(compressed ? part.compressed.path : part.path,
+    const result = await fetchModel(transport.path,
       {signal:controller.signal, priority});
     if (!result.ok) throw new Error(`Campus segment request failed: HTTP${result.status}`);
+    if (transport.encoding === 'br') requireBrotliResponse(result);
     let stream = result.body;
     if (!stream) stream = new Blob([await result.arrayBuffer()]).stream();
     // Some static hosts advertise HTTP gzip. Fetch already decodes that body;
     // decode manually only when the host serves the compressed file as raw bytes.
     const decodedByFetch = /\bgzip\b/i.test(result.headers.get('Content-Encoding') || '');
-    if (compressed && !decodedByFetch)
+    if (transport.encoding === 'gzip' && !decodedByFetch)
       stream = stream.pipeThrough(new DecompressionStream('gzip'));
     const reader = stream.getReader();
     received[index] = 0;
@@ -341,16 +362,20 @@ export async function downloadCampusModel(url, options = {}) {
       const begin = offset;
       offset += part.bytes;
       const done = (async () => {
-        if (!supportsCompression || !part.compressed)
-          return readSegment(part,index,begin,false);
-        try { await readSegment(part,index,begin,true); }
-        catch (error) {
-          // A failed compressed transport can retry the identical raw segment.
-          // Cancellation still stops the complete load, including sibling streams.
-          throwIfAborted(controller.signal);
-          received[index] = 0;
-          await readSegment(part,index,begin,false);
+        const variants = [
+          part.brotli && validHash(manifest.sourceModelSha256) &&
+            {path:brotliUrl(manifest.sourceModelSha256,index),encoding:'br'},
+          supportsCompression && part.compressed,
+        ].filter(Boolean);
+        for (const transport of variants) {
+          try { return await readSegment(part,index,begin,transport); }
+          catch (error) {
+            // Every fallback serves the same decoded and unmodified segment.
+            throwIfAborted(controller.signal);
+            received[index] = 0;
+          }
         }
+        return readSegment(part,index,begin,part);
       })();
       return {begin, end:offset, done};
     });
