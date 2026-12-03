@@ -24,9 +24,9 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 315 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 45 named room studies. It improves the 50 Lincoln’s Inn Fields frontage, adds the Volunteer Centre,
-and continues the Sheffield Street paving and drainage. Built HTML carries the verified transport descriptors.
+Edition 316 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 46 named room studies. It restores the Cheng Kin Ku entrance and its upper glazing, models CLM.4.02,
+and restores part of the Grange Court paving and railing. Large details use lossless gzip with verified raw fallback.
 Edition 304 gives George IV an independent
 corner exterior and photographed Beaver’s Retreat study. The southwest park gate
 approach shows the mapped zebra crossing. Mobile startup refreshes stale descriptors.
@@ -67,7 +67,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 257 website gallery views use the production CampusViewer and exported GLBs.
+All 261 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
