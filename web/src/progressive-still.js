@@ -31,22 +31,25 @@ export class ProgressiveStill {
   reset() { this.samples = 0; }
 
   setSize(width, height) {
-    if (!this.sample) {
-      this.sample = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType });
+    if (!this.accumulation) {
       this.accumulation = new THREE.WebGLRenderTarget(width, height, {
         type: THREE.HalfFloatType, depthBuffer: false,
       });
     } else {
-      this.sample.setSize(width, height);
       this.accumulation.setSize(width, height);
     }
+    this.sample?.setSize(width, height);
     this.reset();
   }
 
-  accumulate(renderer) {
-    const { camera, sample, accumulation } = this;
+  accumulate(renderer, sharedSample) {
+    const { camera, accumulation } = this;
     const index = this.samples;
     if (index >= OFFSETS.length) return true;
+    // Standalone references can still render with their own single-sample buffer.
+    const sample = sharedSample ?? (this.sample ??= new THREE.WebGLRenderTarget(
+      accumulation.width, accumulation.height, { type: THREE.HalfFloatType },
+    ));
     const previousTarget = renderer.getRenderTarget();
     const autoClear = renderer.autoClear;
     // Match SSAARenderPass's working colour space before reading the clear colour.
