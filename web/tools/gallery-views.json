@@ -3507,5 +3507,79 @@
       ],
       "fov": 58
     }
+  },
+  {
+    "code": "50L",
+    "name": "50l-frontage",
+    "label": "50号砂岩门套与三联窗",
+    "view": {
+      "position": [
+        -56.051243,
+        6.612,
+        -45.257754
+      ],
+      "target": [
+        -49.907551,
+        6.15,
+        -49.156883
+      ],
+      "fov": 89.320482
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "sheffield-shop-frontage",
+    "label": "Sheffield Street店前红砖与约克石步道",
+    "view": {
+      "position": [
+        -42.67295,
+        4.8,
+        -19.85939
+      ],
+      "target": [
+        -43.46747,
+        0.32,
+        -10.43343
+      ],
+      "fov": 48
+    }
+  },
+  {
+    "code": "LCH",
+    "spaceId": "lch-volunteer-centre",
+    "name": "lch-volunteer-reception-interior",
+    "label": "拱形门、志愿服务台和沿街座位",
+    "view": {
+      "position": [
+        -18.313282012939453,
+        1.6699999570846558,
+        -16.210308074951172
+      ],
+      "target": [
+        -20.379526138305664,
+        1.6099998950958252,
+        -19.725011825561523
+      ],
+      "fov": 56
+    }
+  },
+  {
+    "code": "LCH",
+    "spaceId": "lch-volunteer-centre",
+    "name": "lch-volunteer-lounge-interior",
+    "label": "内院高窗、木框软椅与活动桌",
+    "view": {
+      "position": [
+        -20.164337158203125,
+        1.6699999570846558,
+        -17.660720825195312
+      ],
+      "target": [
+        -20.475215911865234,
+        1.5299999713897705,
+        -14.406577110290527
+      ],
+      "fov": 59
+    }
   }
 ]
