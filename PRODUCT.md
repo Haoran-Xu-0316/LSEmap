@@ -24,9 +24,10 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 323 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 53 named room studies. Centre Building has its documented level-six roof garden,
-the Garrick includes a bounded SKVP study, and the library footway connects to Carey Street.
+Edition 324 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 54 named room studies. The King’s Chambers entrance, PAR.LG.03 classroom and
+Lincoln Square opposite the library use photo-supported geometry. The settled map
+pauses animation callbacks and shares the gallery’s scene sampling.
 Panel previews are sized for their display slots. The gallery retains full-resolution stills.
 Campus downloads prefer browser-native Brotli with lossless gzip and verified raw fallback.
 Edition 304 gives George IV an independent
