@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "322",
-  "sourceModelSha256": "d5f482c227133c937016ac220df42917f2520bcdab9d3c76341d8a8dd55c365c",
+  "version": "323",
+  "sourceModelSha256": "e4154b41238f94f929b15a509e9a5e2b8680dca8e79a181377afe870ac90694a",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -717,6 +717,17 @@
         "audit": "result/blender/cbg-east-passage320/audit.json",
         "scope": "Open the two surveyed ends of the ground-floor passage and connect its outside paving."
       },
+      "roofTerraceReview323": {
+        "version": 323,
+        "scope": "按建筑师建成实照与六层图纸复原教学翼开放屋顶、三组花池、浅石铺面及透明分板栏杆。",
+        "sourceUrls": [
+          "https://oss.gooood.cn/uploads/2021/11/027-LSE-Centre-Building-by-RSHP.jpg",
+          "https://images.adsttc.com/media/images/6157/85c7/1248/3401/6477/b805/large_jpg/10190-n26900.jpg?1633125936",
+          "https://rshp.com/projects/education/lse-centre-building/",
+          "https://info.lse.ac.uk/current-students/estates-division/Assets/Documents/26-0096-Facilities-Guide-2026-27-high-res.PDF#page=33"
+        ],
+        "audit": "result/blender/cbg-roof-garden323/audit.json"
+      },
       "bounds": {
         "min": [
           3.49135684967041,
@@ -784,10 +795,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cbg-exterior-d8af746b714a.glb",
-        "bytes": 4687644,
-        "triangles": 411708,
-        "sha256": "d8af746b714ac7e70c018c1d8e8c82598c57a71d53965bbe1f2c29e3701f31db",
+        "url": "/models/details/cbg-exterior-2722a4aa3a0b.glb",
+        "bytes": 4917804,
+        "triangles": 421991,
+        "sha256": "2722a4aa3a0bf69c72efd72f5f35852606f914b0b9eba67f38b43d173a299238",
         "bounds": {
           "min": [
             3.49135684967041,
@@ -2496,7 +2507,64 @@
             5.5
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "col-skvp",
+          "label": "Garrick地下层SKVP",
+          "scope": "依据校方同址实照复原Columbia House地下层SKVP的点餐窗、木货架和近侧餐桌。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Garrick地下层SKVP",
+            "scope": "依据校方同址实照复原Columbia House地下层SKVP的点餐窗、木货架和近侧餐桌。"
+          },
+          "interiorView": {
+            "position": [
+              1.65,
+              1.76,
+              3.82
+            ],
+            "target": [
+              0.15,
+              1.4,
+              -1.15
+            ],
+            "fov": 51
+          },
+          "gallery": "col-skvp-interior",
+          "interiorAsset": "/models/details/col-skvp-interior-5e44406fbe3d.glb",
+          "detailedInterior": {
+            "url": "/models/details/col-skvp-interior-5e44406fbe3d.glb",
+            "bytes": 200048,
+            "triangles": 13452,
+            "sha256": "5e44406fbe3df4e1a75ea6a441111197f25cae46c54d55749543041326082dec",
+            "bounds": {
+              "min": [
+                -4.139999866485596,
+                -0.18799999356269836,
+                -2.3299999237060547
+              ],
+              "max": [
+                3.880000114440918,
+                3.0380001068115234,
+                3.9010000228881836
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -4.139999866485596,
+              -0.18799999356269836,
+              -2.3299999237060547
+            ],
+            "max": [
+              3.880000114440918,
+              3.0380001068115234,
+              3.9010000228881836
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "CON",
