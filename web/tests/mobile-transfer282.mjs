@@ -5,13 +5,21 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const out='result/web/loading282';await mkdir(out,{recursive:true});
 const mobile=JSON.parse(await readFile('dist/models/mobile-campus.json'));
+const rawMobile={...mobile}; delete rawMobile.transport;
+const rawHtml=(await readFile('dist/index.html','utf8')).replace(
+  /(<script id="campus-transport"[^>]*>)([^<]+)(<\/script>)/,
+  (_,open,content,close)=>open+JSON.stringify({...JSON.parse(content),mobile:rawMobile}).replaceAll('<','\\u003c')+close,
+);
 const payloads=new Map();for(const url of [mobile.url,mobile.transport.url])payloads.set(url,await readFile('dist'+url));
 const server=await preview({preview:{host:'127.0.0.1',port:0},logLevel:'error',plugins:[{
  name:'verified-mobile-transfer-benchmark',configurePreviewServer(server){
   server.middlewares.use((req,res,next)=>{
    const path=new URL(req.url,'http://localhost').pathname;
-   if(path==='/models/mobile-campus.json'&&req.headers['x-benchmark-mode']==='raw'){
-    const value={...mobile};delete value.transport;res.setHeader('Content-Type','application/json');res.end(JSON.stringify(value));return;
+   if(req.headers['x-benchmark-mode']==='raw'){
+    if(path==='/') {res.setHeader('Content-Type','text/html; charset=utf-8');res.end(rawHtml);return;}
+    if(path==='/models/mobile-campus.json'){
+     res.setHeader('Content-Type','application/json');res.end(JSON.stringify(rawMobile));return;
+    }
    }
    const bytes=payloads.get(path);if(!bytes){next();return;}
    const compressed=path===mobile.transport.url;
