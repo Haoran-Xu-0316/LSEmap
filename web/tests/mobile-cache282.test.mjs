@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {downloadVerifiedModel} from '../src/model-loading.js';
+import {campusByteCache} from '../src/model-byte-cache.js';
 const good=new Uint8Array(80);const header=new DataView(good.buffer);
 header.setUint32(0,0x46546c67,true);header.setUint32(4,2,true);header.setUint32(8,good.length,true);good.fill(19,20);
 const sha=createHash('sha256').update(good).digest('hex');
@@ -14,6 +15,21 @@ test('verified mobile bytes reopen without another model transfer',async()=>{
  let transfers=0;
  const result=await downloadVerifiedModel(url,{...options,byteCache:{read:async()=>good.buffer},fetchModel:async()=>{transfers++;return new Response(packed);}});
  assert.deepEqual(new Uint8Array(result),good);assert.equal(transfers,0);
+});
+test('a stalled IndexedDB open yields to the overview transfer', async t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
+  Object.defineProperty(globalThis, 'indexedDB', {
+    configurable: true,
+    value: {open: () => ({})},
+  });
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'indexedDB', original);
+    else delete globalThis.indexedDB;
+  });
+  t.mock.timers.enable({apis: ['setTimeout']});
+  const lookup = campusByteCache.read(sha);
+  t.mock.timers.tick(300);
+  assert.equal(await lookup, null);
 });
 test('corrupt cached bytes fall back to the unchanged verified network payload',async()=>{
  const bad=good.slice();bad[40]^=1;let transfers=0;
