@@ -4007,5 +4007,79 @@
       ],
       "fov": 44
     }
+  },
+  {
+    "code": "35L",
+    "name": "35l-timber-frame",
+    "label": "35号施工木结构与中庭",
+    "view": {
+      "position": [
+        80.912,
+        60,
+        -156.8367
+      ],
+      "target": [
+        81.5815,
+        18,
+        -84.7288
+      ],
+      "fov": 45
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "clement-aldwych-footway",
+    "label": "Clement House临Aldwych步道",
+    "view": {
+      "position": [
+        131.39999389648438,
+        16.399999618530273,
+        179.89999389648438
+      ],
+      "target": [
+        122.30000305175781,
+        1.25,
+        155.75
+      ],
+      "fov": 43
+    }
+  },
+  {
+    "code": "LRB",
+    "spaceId": "lrb-blue-booths",
+    "name": "lrb-blue-booths-interior",
+    "label": "Grange Court学习区",
+    "view": {
+      "position": [
+        -3.03,
+        2.72,
+        3.16
+      ],
+      "target": [
+        0.5,
+        0.87,
+        -0.35
+      ],
+      "fov": 44
+    }
+  },
+  {
+    "code": "LRB",
+    "spaceId": "lrb-blue-booths",
+    "name": "lrb-blue-booth-detail-interior",
+    "label": "隔音卡座与转角书桌",
+    "view": {
+      "position": [
+        2.87,
+        1.59,
+        2.04
+      ],
+      "target": [
+        0.79,
+        0.81,
+        0.91
+      ],
+      "fov": 42
+    }
   }
 ]
