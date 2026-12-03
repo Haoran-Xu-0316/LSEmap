@@ -3656,5 +3656,61 @@
       "fov": 46
     },
     "context": true
+  },
+  {
+    "code": "SHF",
+    "name": "shf-street-glazing",
+    "label": "Sheffield Street沿街窗与窗洞深度",
+    "view": {
+      "position": [
+        -59,
+        21,
+        -22
+      ],
+      "target": [
+        -41.15314737955729,
+        8.0583336353302,
+        -10.274536609649658
+      ],
+      "fov": 45
+    }
+  },
+  {
+    "code": "49L",
+    "spaceId": "coopers-dining-2026",
+    "name": "coopers-2026-dining-interior",
+    "label": "橄榄绿护墙与首层用餐席",
+    "view": {
+      "position": [
+        2.85,
+        1.6,
+        2.54
+      ],
+      "target": [
+        -0.99,
+        1.49,
+        -1.91
+      ],
+      "fov": 47
+    }
+  },
+  {
+    "code": "49L",
+    "spaceId": "coopers-dining-2026",
+    "name": "coopers-2026-panelling-interior",
+    "label": "暖光壁灯、皮椅与石面餐桌",
+    "view": {
+      "position": [
+        1.89,
+        1.53,
+        0.82
+      ],
+      "target": [
+        -1.63,
+        1.2,
+        -1.46
+      ],
+      "fov": 49
+    }
   }
 ]
