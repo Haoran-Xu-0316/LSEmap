@@ -6,8 +6,8 @@
       "bytes": 40546,
       "kind": "material-finish",
       "source": "Original generated material finish",
-      "scope": "Photograph-guided COL exterior stone",
-      "nativeImage": "COL195_Portland_stone_original_tone_study"
+      "scope": "Estimated architectural material finish",
+      "nativeImage": "COL195_Portland_stone_original_tone_study.001"
     },
     {
       "name": "PAN308_expanded_silver_tile",
@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "317",
-  "sourceModelSha256": "8ad88d34eec219d8848bee30780f89429494ef9a60d2d9636f669b58fceac707",
+  "version": "318",
+  "sourceModelSha256": "af8d2e70689a90fbe32d225b680cfcd85b52bbcf7b53ff9c916c957bddd78cdc",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -7085,6 +7085,10 @@
         "imageCaptureDate": null,
         "limitations": "Corner proportions are photographic estimates, not circular arcs, measurements or accessibility certification. Upper foyer and all other architecture remain unresolved or unchanged."
       },
+      "review318": {
+        "audit": "result/blender/old-houghton-entry318/audit.json",
+        "scope": "Continuous stepped granite returns and restrained riser joints, with left paving infill clipped to the existing surface boundary. Preserves recorded treads and upper landing. Joint thickness and pavement limits estimated from photographs and model geometry."
+      },
       "bounds": {
         "min": [
           -39.16532897949219,
@@ -7099,44 +7103,44 @@
       },
       "exteriorFramingCorners": [
         [
-          -8.837514707560295,
+          -8.681338702696824,
           -0.10000000149011612,
-          105.93181697378792
+          105.96305410061176
         ],
         [
-          -62.48386245717716,
+          -62.39883836504943,
           -0.10000000149011612,
-          82.14084131509725
+          82.29424517939933
         ],
         [
-          -8.837514707560295,
+          -8.681338702696824,
           32.04999923706055,
-          105.93181697378792
+          105.96305410061176
         ],
         [
-          -62.48386245717716,
+          -62.39883836504943,
           32.04999923706055,
-          82.14084131509725
+          82.29424517939933
         ],
         [
-          18.316013747374548,
+          18.327994974439736,
           -0.10000000149011612,
-          44.70323807814124
+          44.66407291775843
         ],
         [
-          -35.33033400224232,
+          -35.38950468791286,
           -0.10000000149011612,
-          20.912262419450563
+          20.995263996545997
         ],
         [
-          18.316013747374548,
+          18.327994974439736,
           32.04999923706055,
-          44.70323807814124
+          44.66407291775843
         ],
         [
-          -35.33033400224232,
+          -35.38950468791286,
           32.04999923706055,
-          20.912262419450563
+          20.995263996545997
         ]
       ],
       "interiorBounds": {
@@ -7152,10 +7156,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-2196566db44b.glb",
-        "bytes": 11526272,
-        "triangles": 973893,
-        "sha256": "2196566db44bd79a22593654ed232bc2584ed4e1d2670dcccc420cc02f32ceff",
+        "url": "/models/details/old-exterior-91528a54f6ba.glb",
+        "bytes": 11528912,
+        "triangles": 974077,
+        "sha256": "91528a54f6ba755459e80ffa2f9e024ac3780cfc23c825bee4cc58a4c46b2691",
         "bounds": {
           "min": [
             -39.1646614074707,
@@ -8488,6 +8492,10 @@
           ]
         }
       ],
+      "review318": {
+        "audit": "result/blender/pethick-entrance318/audit.json",
+        "scope": "One silver expanded-metal surround replaces overlapping cheek and spandrel meshes within the original envelope. Canopy fascia receives the same screen finish. Upper yellow-framed window becomes single-surface tinted glazing with a shallow dark reveal."
+      },
       "bounds": {
         "min": [
           100.59361267089844,
@@ -8555,10 +8563,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/pel-exterior-24ba04b6d9ce.glb",
-        "bytes": 6201168,
-        "triangles": 508895,
-        "sha256": "24ba04b6d9ce0acd2db158c71f3cbf8eeddeae628f4d86017c6eb1e85db7c144",
+        "url": "/models/details/pel-exterior-66c697975683.glb",
+        "bytes": 6188040,
+        "triangles": 507439,
+        "sha256": "66c69797568345006a4996c099650786a1f99bc7de08a743bc336c20ed8e1c86",
         "bounds": {
           "min": [
             100.59568786621094,
@@ -10339,6 +10347,10 @@
         "batchCount": 6,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
       },
+      "review318": {
+        "audit": "result/blender/stc-room318/audit.json",
+        "scope": "依据LSE同房号平面和室内照片还原36席计算机教室、六组双面桌岛、教学白板和沿墙显示屏。现行校方名录确认房间用途，照片拍摄日期未标注，尺度和局部构造为估算。"
+      },
       "bounds": {
         "min": [
           -17.60181427001953,
@@ -10440,7 +10452,64 @@
             3.25
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "stc-s08",
+          "label": "STC.S08地下计算机教室",
+          "scope": "依据LSE同房号平面和室内照片还原36席计算机教室、六组双面桌岛、教学白板和沿墙显示屏。现行校方名录确认房间用途，照片拍摄日期未标注，尺度和局部构造为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "STC.S08地下计算机教室",
+            "scope": "依据LSE同房号平面和室内照片还原36席计算机教室、六组双面桌岛、教学白板和沿墙显示屏。现行校方名录确认房间用途，照片拍摄日期未标注，尺度和局部构造为估算。"
+          },
+          "interiorView": {
+            "position": [
+              -5.3,
+              1.68,
+              -0.86
+            ],
+            "target": [
+              3.05,
+              1.53,
+              0.46
+            ],
+            "fov": 49
+          },
+          "gallery": "stc-s08-computer-islands-interior",
+          "interiorAsset": "/models/details/stc-s08-interior-a3274c5a6977.glb",
+          "detailedInterior": {
+            "url": "/models/details/stc-s08-interior-a3274c5a6977.glb",
+            "bytes": 221808,
+            "triangles": 19040,
+            "sha256": "a3274c5a69772b85a63dfc02a47ba8a5b6a8361bbe764b7128d0a722fbc3dfd0",
+            "bounds": {
+              "min": [
+                -8.523200035095215,
+                -0.125,
+                -3.559999942779541
+              ],
+              "max": [
+                8.727676391601562,
+                2.819999933242798,
+                3.9317727088928223
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -8.523200035095215,
+              -0.125,
+              -3.559999942779541
+            ],
+            "max": [
+              8.727676391601562,
+              2.819999933242798,
+              3.9317727088928223
+            ]
+          }
+        }
+      ]
     }
   ],
   "limitations": "Photo-informed architectural study. Most dimensions are estimates, not an as-built survey.",
