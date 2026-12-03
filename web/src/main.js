@@ -11,6 +11,7 @@ const sidebar = $("#sidebar");
 const stage = $("#stage");
 const list = $("#building-list");
 const detailPanel = $("#detail-panel");
+const mapToolbar = $(".map-toolbar");
 const northArrow = $("#north svg");
 const mobile = matchMedia("(max-width: 700px)");
 const packagedRevision = $('meta[name="lse-campus-revision"]')?.content;
@@ -39,6 +40,14 @@ function setSidebar(open) {
   $("#index-toggle").setAttribute("aria-expanded", String(open));
   if (!open) sidebar.classList.remove("show-detail");
   stage.classList.toggle("detail-open", open && Boolean(current));
+}
+
+function syncMobileDetailLayout() {
+  const open = mobile.matches && stage.classList.contains("detail-open");
+  const height = open ? Math.ceil(detailPanel.getBoundingClientRect().height) : 0;
+  stage.style.setProperty("--detail-sheet-height", `${height}px`);
+  const inset = open ? stage.getBoundingClientRect().bottom - mapToolbar.getBoundingClientRect().top : 0;
+  viewer?.setMobileDetailInset(Math.max(0, inset));
 }
 
 function renderList() {
@@ -115,25 +124,49 @@ function renderGallery() {
 function renderDetail(building) {
   const details = detailFor(building);
   detailPanel.replaceChildren();
-  const back = element("button", "back-button", "← 返回建筑目录");
+  detailPanel.dataset.expanded = "false";
+  const heading = element("div", "detail-header");
+  const back = element("button", "back-button");
+  back.setAttribute("aria-label", "返回建筑目录");
+  const arrow = element("span", "detail-back-arrow");
+  arrow.setAttribute("aria-hidden", "true");
+  back.append(arrow, element("span", "detail-back-text", "返回建筑目录"));
   back.addEventListener("click", () => overview(true));
-  detailPanel.append(
-    back,
+  const identity = element("div", "detail-identity");
+  identity.append(
     element("p", "detail-code", building.code),
     element("h2", "", building.name),
-    element("p", "detail-address", building.address),
   );
+  const disclosure = element("button", "detail-disclosure", "详情");
+  disclosure.id = "detail-disclosure";
+  disclosure.setAttribute("aria-expanded", "false");
+  disclosure.setAttribute("aria-controls", details.images.length
+    ? "detail-address detail-preview detail-information" : "detail-address detail-information");
+  disclosure.addEventListener("click", () => {
+    const expanded = detailPanel.dataset.expanded !== "true";
+    detailPanel.dataset.expanded = String(expanded);
+    disclosure.setAttribute("aria-expanded", String(expanded));
+    disclosure.textContent = expanded ? "收起" : "详情";
+    detailPanel.scrollTop = 0;
+    syncMobileDetailLayout();
+  });
+  heading.append(back, identity, disclosure);
+  const address = element("p", "detail-address", building.address);
+  address.id = "detail-address";
+  detailPanel.append(heading, address);
   if (details.images.length) {
     // Gallery order can lead with a public interior. The exterior selection
     // still needs its own building preview and matching enlarged image.
     const previewIndex = galleryCoverIndex(building.code, details.images);
     const [previewName, previewLabel] = details.images[previewIndex];
     const photo = element("button", "detail-photo");
+    photo.id = "detail-preview";
     photo.setAttribute("aria-label", `放大查看${previewLabel}`);
     const image = element("img");
     image.alt = previewLabel;
     image.width = 500;
     image.height = 360;
+    if (mobile.matches) image.loading = "lazy";
     setGalleryPreview(image, previewName, "card");
     photo.append(image, element("span", "", "查看细节 ↗"));
     photo.addEventListener("click", () => showGallery(details.images, previewIndex));
@@ -236,6 +269,7 @@ function renderDetail(building) {
     }
   }
   if (actions.childElementCount) detailPanel.append(actions);
+  const interiorControls = element("div", "detail-interior-controls");
   if (building.interiorSpaces?.length) {
     const panel = element("div", "interior-sections");
     panel.id = "interior-spaces";
@@ -244,6 +278,7 @@ function renderDetail(building) {
     label.htmlFor = "interior-space";
     const select = element("select", "");
     select.id = "interior-space";
+    select.setAttribute("aria-label", label.textContent);
     for (const space of [{id: "default", label: building.interiorStudy?.label || "公共空间"}, ...building.interiorSpaces]) {
       const option = element("option", "", space.label);
       option.value = space.id;
@@ -251,7 +286,7 @@ function renderDetail(building) {
     }
     select.addEventListener("change", () => openInterior(select.value === "default" ? null : select.value));
     panel.append(label, select);
-    detailPanel.append(panel);
+    interiorControls.append(panel);
   }
   if (building.interiorSections?.length) {
     const section = element("div", "interior-sections");
@@ -261,6 +296,7 @@ function renderDetail(building) {
     label.htmlFor = "interior-level";
     const select = element("select", "");
     select.id = "interior-level";
+    select.setAttribute("aria-label", label.textContent);
     for (const level of [{id: "all", label: "全部楼层"}, ...building.interiorSections]) {
       const option = element("option", "", level.label);
       option.value = level.id;
@@ -275,8 +311,9 @@ function renderDetail(building) {
       }
     });
     section.append(label, select, scope);
-    detailPanel.append(section);
+    interiorControls.append(section);
   }
+  if (interiorControls.childElementCount) detailPanel.append(interiorControls);
   if (building.detailedExterior && $("#fallback").hidden) {
     const quality = element("div", "detail-quality");
     const status = element("span", "", "正在准备建筑细节…");
@@ -290,7 +327,9 @@ function renderDetail(building) {
     quality.hidden = true;
     detailPanel.append(quality);
   }
-  detailPanel.append(element("p", "detail-description", details.description));
+  const information = element("div", "detail-information");
+  information.id = "detail-information";
+  information.append(element("p", "detail-description", details.description));
   if (details.images.length > 1) {
     const strip = element("div", "detail-gallery");
     details.images.forEach(([name, caption], index) => {
@@ -307,7 +346,7 @@ function renderDetail(building) {
       );
       strip.append(button);
     });
-    detailPanel.append(strip);
+    information.append(strip);
   }
   const note = element("details", "detail-note");
   note.append(
@@ -320,7 +359,8 @@ function renderDetail(building) {
     scope.hidden = true;
     note.append(scope);
   }
-  detailPanel.append(note);
+  information.append(note);
+  detailPanel.append(information);
   detailPanel.scrollTop = 0;
 }
 
@@ -372,6 +412,7 @@ function selectBuilding(code, updateHash = true) {
   $("#context-toggle").disabled = false;
   $("#context-toggle").setAttribute("aria-pressed", "false");
   renderDetail(building);
+  syncMobileDetailLayout();
   setSceneCopy(building);
   viewer?.select(building);
   if (!building.bounds) {
@@ -390,6 +431,7 @@ function overview(keepIndex = false, updateHash = true) {
   sidebar.classList.remove("show-detail");
   stage.classList.remove("detail-open", "interior-view");
   setSidebar(!mobile.matches || keepIndex);
+  syncMobileDetailLayout();
   $("#context-toggle").disabled = false;
   $("#context-toggle").setAttribute("aria-pressed", "true");
   setSceneCopy(null);
@@ -602,7 +644,11 @@ window.addEventListener("popstate", () => {
 mobile.addEventListener("change", () => {
   // CSS and ResizeObserver adapt layout without rebuilding the selected view.
   if (!current) setSidebar(!mobile.matches);
+  syncMobileDetailLayout();
 });
+const detailLayout = new ResizeObserver(syncMobileDetailLayout);
+detailLayout.observe(detailPanel);
+detailLayout.observe(mapToolbar);
 window.addEventListener("pagehide", () => {
   startupController?.abort();
   viewer?.dispose();
