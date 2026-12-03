@@ -51,17 +51,18 @@ export const buildingDetails = {
   LCH: {
     description: "Lincoln Chambers中央拱窗与上层三联窗连接两侧石材凸窗，红棕砖墙与浅色窗框相间。首层宽店窗围合退入式三拱门廊，保留绿色铭牌、木门与棋盘地面。",
     note: "Portsmouth Street屋面按实拍恢复两座砖山墙及三扇老虎窗。楼体尺度、局部石饰和背面为估计。",
-    images: [["lch-exterior", "Lincoln Chambers沿街立面"], ["lch-entrance", "凹入门廊、三面拱口与棋盘地面"]],
+    images: [["lch-exterior", "Lincoln Chambers沿街立面"], ["lch-entrance", "凹入门廊、三面拱口与棋盘地面"], ["lch-volunteer-reception-interior", "拱形门、志愿服务台和沿街座位"], ["lch-volunteer-lounge-interior", "内院高窗、木框软椅与活动桌"]],
   },
   "50L": {
     "description": "Portsmouth Street的50/50A连续门面以红砖、浅色窗框和石材拱形入口展开。50号双扇木门前有两级金属包边踏步和一块嵌入铺地的网格。",
-    "note": "楼体位置依据2022年规划总图，外壳覆盖50/50A。入口细节依据LSE 2025/26物业手册，照片未注明拍摄时间。尺寸、未见背面和屋顶为估计。",
+    "note": "楼体位置依据2022年规划总图，外壳覆盖50/50A。木门及入口饰面参考2026年LSE物业手册，其他临街细节参考同址实拍。构件尺度按照片估算。",
     "images": [
         [
             "50l-exterior",
             "50 Lincoln’s Inn Fields沿街立面"
         ],
-        ["50l-threshold", "50号木门门槛与金属网格"]
+        ["50l-threshold", "50号木门门槛与金属网格"],
+        ["50l-frontage", "50号砂岩门套与三联窗"]
     ]
 },
   "51L": {
@@ -205,6 +206,7 @@ export const buildingDetails = {
       ["saw-globe", "The World Turned Upside Down"],
       ["sheffield-street", "Sheffield Street"],
       ["sheffield-clay-setts", "Sheffield Street树池旁红砖铺面"],
+      ["sheffield-shop-frontage", "Sheffield Street店前红砖与约克石步道"],
       ["saw-first-second-interior", "1至2层楼梯"],
       ["saw-second-third-interior", "2至3层楼梯"],
       ["saw-third-fourth-interior", "3至4层楼梯"],
