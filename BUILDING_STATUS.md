@@ -1,14 +1,16 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v321-verified/LSE_campus_detailed_v321.blend。
+当前合并原生模型为result/blender/v322-verified/LSE_campus_detailed_v322.blend。
 
-原生SHA256为50966c915c60d49e929ea199974cf3d7c7966d7c01148285f5c9ad4ec8d5b793。
+原生SHA256为d5f482c227133c937016ac220df42917f2520bcdab9d3c76341d8a8dd55c365c。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
-32个楼宇条目包含31栋独立建筑外观及35L施工地块，另有28个内部视图及51个可选空间研究。完整内部、其余房间及未见立面待核实资料。
+32个楼宇条目包含31栋独立建筑外观及35L施工地块，另有28个内部视图及52个可选空间研究。完整内部、其余房间及未见立面待核实资料。
 
 ## 本轮范围
+
+322版按2026年10月、11月公布的施工照片和结构剖面补入35号两层胶合木构架与中庭。图书馆三层增加五个蓝色学习卡座。Clement House出口补齐至Gladstone Memorial北侧过街口约46米灰石步道。木构尺寸、家具和落坡标高按图照估算。桌面与手机首屏使用无损Brotli压缩，保留gzip和原始文件回退。
 
 321版以实照校正Old Building沿Clare Market九组主窗、深钴蓝框料和石柱。新增SAW.2.02 Desert Room，恢复三联彩玻、圆柱、木地板与室内动线。Kingsway在Remnant Street补齐过街铺面和落坡路缘。Carey Street电话亭后方恢复红砖与Portland石相间的法院立面。窗洞、室内家具位置及局部铺面尺寸按照片和图纸估算。
 
@@ -308,7 +310,7 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |LAK|303四层哲学休息室/179外观|按两期校方实拍建立拱凹口、绿卡座、木格栅和借光窗后的茶水台。原历史入口楼梯可选。房间尺寸及楼层位置尚无实测。|
 |LCH|303入口与主楼梯/301屋面|中央入口净宽99厘米，恢复门后小厅和可见上、下行梯段。沿Portsmouth Street的砖山墙和老虎窗按原实拍模型显示。|
 |5LF|147|11 existing panes retain mesh, UV and original neutral color; finite transmission with explicit browser opacity0.78. Right chimney now carries photograph-supported twin pots across frontage.44 front and44 two-metre behind-glass checks plus two pot first hits passed after reopening. Pot offsets and optical parameters estimated; unseen roof and complete interiors unverified.|
-|35L|294保留立面|按2024年报批图配准两面保留的砖石立面与63处窗洞。2026年11月施工记录确认工程进行中，围挡仍为示意。|
+|35L|322施工木构/294保留立面|保留两面砖石立面及63处窗洞。按2026年封顶资料复原两层胶合木构、楼板边和中庭。围挡为示意。|
 |49L|147|Retained street and corner glazing keeps original mesh, UV and color with explicit browser opacity0.84. Corner round window backing43mm behind glass is locally opened. Latest published2025/26 LSE handbook shows the fire-exit round feature as an opaque horizontal ventilation louvre, replacing its historical glass interpretation. A separate shared upper-wall component trims only proven interference with the widened No50 window; other upper areas retained. Dimensions and optics estimated; capture dates unknown.|
 |50L|147|50A entry and opaque external round lamp are located between upper window axes using the2022 planning photograph; frame and lower panel adopt deep blue shown in latest published2025/26 LSE handbook. No50 tripartite upper window widened with true wall clearance, while its inherited4.30–6.32m vertical datum remains estimated because photo top is cropped and reference door height is not surveyed. Other upper windows and original wooden No50 portal retained. Glass browser opacity0.82; no invented complete interior. Shared49L interference is archived and replaced in49L own exterior collection.|
 |51L|295街角门头/204玻璃|按LSE实拍补分层拱石、成对卷饰、中央楔石和深色基脚。原木门、玻璃及窗列保留，石材细部为照片估算。|
