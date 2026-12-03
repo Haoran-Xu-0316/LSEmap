@@ -18,6 +18,7 @@ from public_interior_objects import public_interior_objects, public_interior_dis
 from web_geometry_budget import SAW_BRICK_BATCHES, budget_web_bevels, restore_web_bevels
 from integrate_exterior_round194 import accepted_fingerprints, object_fingerprint
 import bmesh
+import numpy as np
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -270,7 +271,6 @@ def is_public_interior_object(obj):
 def clone_group(objects, name, target_scene, hide_basement=False):
     """Merge each semantic building into one object with its material primitives."""
     copies = []
-    points = []
     for original in objects:
         # Sub-centimetre finish belongs to on-demand views, not the initial campus download.
         if not full_detail and any(tag in source_geometry_name(original) for tag in ['_V16_', '_V17_']) and not source_geometry_name(original).startswith(('35L_', '5LF_NEXT_', 'PEA_NEXT_', '49L_NEXT_', 'COW_NEXT_', 'PAN_NEXT_', 'KSW_NEXT_', 'CLM_NEXT_', '61A_NEXT_', 'KGS_NEXT_', 'PAR_NEXT_', 'LAK_NEXT_', 'SHF_NEXT_', '50L_NEXT_', '51L_NEXT_', 'POR_NEXT_', 'LCH_NEXT_', 'STC_NEXT_', 'PEL_NEXT_', 'CKK_NEXT_', 'CON_NEXT_', 'COL_NEXT_', 'SAL_NEXT_', 'OLD_NEXT_', 'SAW_NEXT_', 'MAR_NEXT_', 'LRB_NEXT_', 'CBG_NEXT_', 'OLD_GLAZING_NEXT_', 'SAL_FRAME_NEXT_')):
@@ -320,17 +320,16 @@ def clone_group(objects, name, target_scene, hide_basement=False):
             if not mesh.polygons:
                 bpy.data.meshes.remove(mesh)
                 continue
-        points.extend(v.co.copy() for v in mesh.vertices)
         # Keep explicit primitive material indices but never ship archived photographs.
         materials = [web_material(m) for m in mesh.materials]
         # Clearing slots resets polygon indices in Blender. Preserve two-tone
         # assemblies instead of silently painting every face with the first slot.
-        material_indices = [polygon.material_index for polygon in mesh.polygons]
+        material_indices = np.empty(len(mesh.polygons), dtype=np.int32)
+        mesh.polygons.foreach_get('material_index', material_indices)
         mesh.materials.clear()
         for material in materials or [web_material(None)]:
             mesh.materials.append(material)
-        for polygon, material_index in zip(mesh.polygons, material_indices):
-            polygon.material_index = material_index
+        mesh.polygons.foreach_set('material_index', material_indices)
         clone = bpy.data.objects.new(name + '_part', mesh)
         target_scene.collection.objects.link(clone)
         copies.append(clone)
@@ -345,9 +344,12 @@ def clone_group(objects, name, target_scene, hide_basement=False):
     joined = bpy.context.view_layer.objects.active
     joined.name = name
     joined['buildingCode'] = name
-    bounds = [[min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]]
+    positions = np.empty(len(joined.data.vertices) * 3, dtype=np.float32)
+    joined.data.vertices.foreach_get('co', positions)
+    positions = positions.reshape(-1, 3)
     # glTF exports Blender Z-up as Y-up: x,y,z -> x,z,-y.
-    lo, hi = bounds
+    lo = positions.min(axis=0).tolist()
+    hi = positions.max(axis=0).tolist()
     return joined, {'min': [lo[0], lo[2], -hi[1]], 'max': [hi[0], hi[2], -lo[1]]}
 
 
