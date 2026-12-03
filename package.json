@@ -15,7 +15,8 @@
     "publish:models": "node web/tools/publish-model-staging.mjs"
   },
   "dependencies": {
-    "three": "0.186.0"
+    "three": "0.186.0",
+    "three-mesh-bvh": "0.10.0"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
