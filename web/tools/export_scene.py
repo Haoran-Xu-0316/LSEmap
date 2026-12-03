@@ -106,6 +106,7 @@ assert set(required_codes) <= codes, f'Missing campus records: {sorted(set(requi
 assert len(ROOM_SPACES) == len({room['id'] for room in ROOM_SPACES}), 'Duplicate room identity'
 assert all(room['code'] in codes for room in ROOM_SPACES), 'Room has no authored building'
 material_cache = {}
+packed_color_maps = {}
 
 
 def surface_descriptor(source):
@@ -201,8 +202,16 @@ def web_material(source):
         # Only explicitly authored, packed maps enter the release. Reference
         # photographs elsewhere in the native file are never exported by inference.
         image_node = next(n for n in source.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image)
+        image = image_node.image
+        assert image.packed_file, 'Authored image maps must be packed in the native model'
+        digest = hashlib.sha256(image.packed_file.data).hexdigest()
+        # Different façades can use the same finish with independent UVs.
+        # Bind one image datablock so glTF emits those identical bytes once.
+        shared_image = packed_color_maps.setdefault(digest, image)
+        assert (image.colorspace_settings.name, image.alpha_mode) == (
+            shared_image.colorspace_settings.name, shared_image.alpha_mode)
         texture = material.node_tree.nodes.new('ShaderNodeTexImage')
-        texture.image = image_node.image
+        texture.image = shared_image
         texture.interpolation = image_node.interpolation
         tint = tuple(source.get('webBaseColorTint', (1, 1, 1, 1)))
         if tint != (1, 1, 1, 1):
@@ -476,11 +485,11 @@ for source_name in material_cache:
     data = bytes(node.image.packed_file.data)
     digest = hashlib.sha256(data).hexdigest()
     globe = bool(source.get('globeMap'))
-    approved_maps[digest] = {'name': node.image.name, 'sha256': digest, 'bytes': len(data),
+    approved_maps.setdefault(digest, {'name': packed_color_maps[digest].name, 'sha256': digest, 'bytes': len(data),
         'kind': 'cartography' if globe else 'material-finish',
         'source': 'Natural Earth public-domain cartography' if globe else 'Original generated material finish',
         'scope': ('Authored political map with photo-estimated Australia and India fills; no source photograph'
-                  if globe else source.get('finishScope', 'Estimated architectural material finish'))}
+                  if globe else source.get('finishScope', 'Estimated architectural material finish'))})
 assert sum(record['kind'] == 'cartography' for record in approved_maps.values()) == 1
 export_scene(campus_scene, 'campus.glb')
 # glTF uses file basenames. Match every embedded image to its approved native
