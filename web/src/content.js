@@ -213,7 +213,8 @@ export const buildingDetails = {
       ["saw-first-second-interior", "1至2层楼梯"],
       ["saw-second-third-interior", "2至3层楼梯"],
       ["saw-third-fourth-interior", "3至4层楼梯"],
-      ["saw-fourth-fifth-interior", "4至5层楼梯"]
+      ["saw-fourth-fifth-interior", "4至5层楼梯"],
+      ["saw-desert-glass-interior", "Desert Room三联彩色玻璃"]
     ],
   },
   CBG: {
@@ -268,7 +269,7 @@ export const buildingDetails = {
     description:
       "Kingsway短边入口以石门廊嵌入红砖墙面，中央凸窗、石窗套与蓝色门灯形成辨识特征。",
     note: "主门面方向已根据资料校正；背面和屋顶仍为简化形态。",
-    images: [["ksw-exterior", "20 Kingsway完整主立面"], ["ksw-212-teaching-wall-interior", "KSW.2.12双屏教学墙"], ["ksw-102-seating-interior", "KSW.1.02两排写字板椅与侧窗"], ["ksw-202-teaching-wall-interior", "KSW.2.02白板、投影和研讨座席"]],
+    images: [["ksw-exterior", "20 Kingsway完整主立面"], ["ksw-212-teaching-wall-interior", "KSW.2.12双屏教学墙"], ["ksw-102-seating-interior", "KSW.1.02两排写字板椅与侧窗"], ["ksw-202-teaching-wall-interior", "KSW.2.02白板、投影和研讨座席"], ["remnant-crossing", "Remnant Street落坡路缘与过街白点"]],
   },
   OCS: {
     description:
