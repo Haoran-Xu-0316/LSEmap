@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "329",
-  "sourceModelSha256": "755964a4320bd2621ee4df37b4c5ae7edb844732b6968102560ddb098f63fbb7",
+  "version": "330",
+  "sourceModelSha256": "cb1cf827e2c804f56fd05359a1707dd44b18141cbd0aa02f232009a571449876",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -6275,6 +6275,61 @@
               3.7049999237060547
             ]
           }
+        },
+        {
+          "id": "lrb-life-reception",
+          "label": "LSE LIFE闸机、接待与学习区",
+          "scope": "依据校方首层图、2026年迎新实照及AccessAble记录，重建LSE LIFE引道、闸机、接待台和Workspace 1近段。室内采用独立坐标，未实测的距离和家具摆位按图照估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "LSE LIFE闸机、接待与学习区",
+            "scope": "依据校方首层图、2026年迎新实照及AccessAble记录，重建LSE LIFE引道、闸机、接待台和Workspace 1近段。室内采用独立坐标，未实测的距离和家具摆位按图照估算。"
+          },
+          "interiorView": {
+            "position": [
+              0.55,
+              1.67,
+              4.96
+            ],
+            "target": [
+              -0.76,
+              1.48,
+              -3.83
+            ],
+            "fov": 59
+          },
+          "gallery": "lrb-life-entry-gates",
+          "interiorAsset": "/models/details/lrb-life-reception-interior-43e3a2bb4c8e.glb",
+          "detailedInterior": {
+            "url": "/models/details/lrb-life-reception-interior-43e3a2bb4c8e.glb",
+            "bytes": 252292,
+            "triangles": 19271,
+            "sha256": "43e3a2bb4c8e8f96642aa6dcda0f2b14c8f899551a8e56d4c93ab512a33dc08f",
+            "bounds": {
+              "min": [
+                -4.315000057220459,
+                -0.09000000357627869,
+                -11.380000114440918
+              ],
+              "max": [
+                13.359999656677246,
+                3.940000057220459,
+                5.099999904632568
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -4.315000057220459,
+              -0.09000000357627869,
+              -11.380000114440918
+            ],
+            "max": [
+              13.359999656677246,
+              3.940000057220459,
+              5.099999904632568
+            ]
+          }
         }
       ]
     },
@@ -6804,10 +6859,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/mar-exterior-db19a5ed3f36.glb",
-        "bytes": 3082244,
-        "triangles": 280837,
-        "sha256": "db19a5ed3f36d74616a9aa17951d44b135560e4fb45cc1d44ba7cf7af8ff02c5",
+        "url": "/models/details/mar-exterior-aea891014f91.glb",
+        "bytes": 3063352,
+        "triangles": 280207,
+        "sha256": "aea891014f91cdb5875fc018b9a1641a833a73dd314a7f172d0bf66178818c53",
         "bounds": {
           "min": [
             -45.36549377441406,
