@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "330",
-  "sourceModelSha256": "cb1cf827e2c804f56fd05359a1707dd44b18141cbd0aa02f232009a571449876",
+  "version": "331",
+  "sourceModelSha256": "dd69c1944c63d05e1b025f5926c44fda635dae38afc9004f9768cb22ea8a2bf5",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -807,10 +807,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cbg-exterior-4970fe7bb224.glb",
-        "bytes": 4918252,
-        "triangles": 421895,
-        "sha256": "4970fe7bb2240cec0f83300d5b5e7f757f07aa9727480cd87d1d2bb5f1461525",
+        "url": "/models/details/cbg-exterior-8a02243131d5.glb",
+        "bytes": 4693396,
+        "triangles": 401651,
+        "sha256": "8a02243131d574092c89312714fec568c8c5c7c6a02e108964ea0b3671b84134",
         "bounds": {
           "min": [
             3.49135684967041,
@@ -9298,7 +9298,64 @@
             2.6500000953674316
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "pel-entrance-reception",
+          "label": "首层入口、接待与客梯",
+          "scope": "入口取自校方照片，接待与客梯动线和净宽依据AccessAble。室内墙线、台体和饰面为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "首层入口、接待与客梯",
+            "scope": "入口取自校方照片，接待与客梯动线和净宽依据AccessAble。室内墙线、台体和饰面为估算。"
+          },
+          "interiorView": {
+            "position": [
+              -0.1,
+              1.61,
+              0.32
+            ],
+            "target": [
+              0.08,
+              1.4,
+              -5.25
+            ],
+            "fov": 63.0
+          },
+          "gallery": "pel-entrance-reception",
+          "interiorAsset": "/models/details/pel-entrance-reception-interior-23b1c4ede3a9.glb",
+          "detailedInterior": {
+            "url": "/models/details/pel-entrance-reception-interior-23b1c4ede3a9.glb",
+            "bytes": 135704,
+            "triangles": 9380,
+            "sha256": "23b1c4ede3a9fef226d5c34b8425d35becb7c901192f7d22e9cc4a8f57b5f412",
+            "bounds": {
+              "min": [
+                -3.799999952316284,
+                -0.12999999523162842,
+                -11.375
+              ],
+              "max": [
+                3.619999885559082,
+                4.199999809265137,
+                4.380000114440918
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -3.799999952316284,
+              -0.12999999523162842,
+              -11.375
+            ],
+            "max": [
+              3.619999885559082,
+              4.199999809265137,
+              4.380000114440918
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "POR",
