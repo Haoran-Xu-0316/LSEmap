@@ -12,25 +12,27 @@ function acceptsBrotli(request) {
 async function serveBrotli(request, env, url) {
   const selection = url.searchParams.get('br');
   const revision = url.searchParams.get('v');
-  if (!/^[a-f0-9]{64}$/.test(revision ?? '') || !/^(?:[0-3]|mobile)$/.test(selection))
+  if (!/^[a-f0-9]{64}$/.test(revision ?? '') || !/^(?:(?:mobile-)?[0-3]|mobile)$/.test(selection))
     return new Response(null,{status:404});
   if (!acceptsBrotli(request))
     return new Response(null,{status:406,headers:{Vary:'Accept-Encoding','Cache-Control':'no-store'}});
 
-  const mobile = selection === 'mobile';
+  const wholeMobile = selection === 'mobile';
+  const mobile = selection.startsWith('mobile');
   const index = mobile ? '/models/mobile-campus.json' : '/models/campus-parts.json';
   const response = await env.ASSETS.fetch(new Request(new URL(index,url)));
   if (!response.ok) return new Response(null,{status:503});
   const manifest = await response.json();
   if (manifest.sourceModelSha256 !== revision) return new Response(null,{status:404});
-  const transport = mobile ? manifest.brotli : manifest.parts[Number(selection)]?.brotli;
-  const pattern = mobile ? /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb\.br$/ :
-    /^\/models\/campus-[0-3]-[a-f0-9]{12}\.bin\.br$/;
+  const indexNumber = Number(selection.at(-1));
+  const transport = wholeMobile ? manifest.brotli : manifest.parts?.[indexNumber]?.brotli;
+  const pattern = wholeMobile ? /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb\.br$/ :
+    new RegExp(`^/models/campus-${selection}-[a-f0-9]{12}\\.bin\\.br$`);
   if (!transport || transport.encoding !== 'br' || !pattern.test(transport.path))
     return new Response(null,{status:404});
 
   const headers = {
-    'Content-Type': mobile ? 'model/gltf-binary' : 'application/octet-stream',
+    'Content-Type': wholeMobile ? 'model/gltf-binary' : 'application/octet-stream',
     'Content-Encoding':'br',
     'Content-Length':String(transport.bytes),
     'Cache-Control':'public, max-age=31536000, immutable',
