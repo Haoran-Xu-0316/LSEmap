@@ -194,6 +194,36 @@ test('production toolbar has no navigation modes and stays compact across views 
  expect(buttons).toHaveLength(5);expect(errors).toEqual([]);await save('production-ui',{bounds,buttons,errors});await page.screenshot({path:'result/web/navigation252/mobile-toolbar.png'});
 });
 
+test('mobile building details keep the map and view actions available', async ({page}) => {
+  await page.setViewportSize({width:390,height:664});
+  const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+  await page.goto(`${origin}/#MAR`);
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-MAR');
+  const disclosure = page.locator('#detail-disclosure');
+  await expect(disclosure).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('.detail-photo')).toBeHidden();
+  await expect(page.locator('#interior-view')).toBeVisible();
+  const mapSpace = async () => page.evaluate(() => {
+    const stage = document.querySelector('#stage').getBoundingClientRect();
+    const toolbar = document.querySelector('.map-toolbar').getBoundingClientRect();
+    const detail = document.querySelector('#detail-panel').getBoundingClientRect();
+    return {ratio:(toolbar.top - stage.top)/stage.height,clearance:detail.top - toolbar.bottom};
+  });
+  const compact = await mapSpace();
+  expect(compact.ratio).toBeGreaterThan(.65);
+  expect(compact.clearance).toBeGreaterThanOrEqual(10);
+  await disclosure.click();
+  await expect(disclosure).toHaveAttribute('aria-expanded','true');
+  await expect(page.locator('.detail-photo')).toBeVisible();
+  const expanded = await mapSpace();
+  expect(expanded.ratio).toBeLessThan(compact.ratio);
+  expect(expanded.clearance).toBeGreaterThanOrEqual(10);
+  await disclosure.click();
+  await expect(page.locator('.detail-photo')).toBeHidden();
+  await page.locator('.back-button').click();
+  await expect(page.locator('#building-search')).toBeVisible();
+});
+
 test('leaving a loading page does not show a failed-model state',async({page})=>{
  const applicationErrors=[];page.on('console',message=>{if(message.text().startsWith('Campus viewer could not load:'))applicationErrors.push(message.text());});
  let abandoned=false;
