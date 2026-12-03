@@ -97,9 +97,10 @@ export class CampusViewer {
     this.labelsVisible = true;
     this.contextVisible = true;
     this.ready = false;
-    this.frame = 0;
+    this.frame = null;
+    this.tick = this.tick.bind(this);
     this.viewRequest = 0;
-    this.needsRender = true;
+    this.renderPending = true;
     this.renderer = new THREE.WebGLRenderer({
       // Keep Metal clipping stable; the output pipeline smooths edges without MSAA.
       antialias: this.budget.mobile,
@@ -152,7 +153,7 @@ export class CampusViewer {
     this.inertiaMoving = false;
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
-    useTimeBasedDamping(this.controls);
+    this.resetDampingClock = useTimeBasedDamping(this.controls);
     const updateControls = this.controls.update;
     this.controls.update = (deltaTime) => {
       const outside = this.mode !== "interior";
@@ -197,6 +198,7 @@ export class CampusViewer {
     this.interacting = false;
     this.lastNavigationAt = 0;
     this.controls.addEventListener("start", () => {
+      if (this.frame === null) this.resetDampingClock();
       this.transition = null;
       this.interacting = true;
       this.lastNavigationAt = performance.now();
@@ -300,12 +302,34 @@ export class CampusViewer {
       this.ready = false;
       onContextLost();
     });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) this.cancelFrame();
+      else this.needsRender = true;
+    }, { signal: this.loadController.signal });
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(container);
     this.configureNavigation();
     this.resize();
-    this.tick = this.tick.bind(this);
-    this.frame = requestAnimationFrame(this.tick);
+    this.requestFrame();
+  }
+
+  get needsRender() {
+    return this.renderPending;
+  }
+
+  set needsRender(pending) {
+    this.renderPending = pending;
+    if (pending) this.requestFrame();
+  }
+
+  requestFrame() {
+    if (this.frame === null && !this.disposed && !document.hidden)
+      this.frame = requestAnimationFrame(this.tick);
+  }
+
+  cancelFrame() {
+    if (this.frame !== null) cancelAnimationFrame(this.frame);
+    this.frame = null;
   }
 
   applyEnvironmentRotation(group) {
@@ -546,7 +570,13 @@ export class CampusViewer {
       }
     } finally {
       this.loadingNearbyExteriors = false;
+      if (this.needsNearbyExteriors) this.requestFrame();
     }
+  }
+
+  get needsNearbyExteriors() {
+    return this.ready && this.exteriorViewChanged && !this.loadingNearbyExteriors &&
+      !this.budget.mobile && !this.activeCode && this.mode === "campus";
   }
 
   addLabel(building) {
@@ -1180,7 +1210,11 @@ export class CampusViewer {
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? this.canvas.clientHeight : 1;
     const x = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
     const y = event.shiftKey && !event.deltaX ? 0 : event.deltaY;
+    if (this.frame === null) this.resetDampingClock();
     this.controls.pan(-x * unit, -y * unit);
+    this.lastNavigationAt = now;
+    this.exteriorViewChanged = true;
+    this.needsRender = true;
   }
 
   prepareSurfaceZoom(event) {
@@ -1355,8 +1389,17 @@ export class CampusViewer {
   }
 
   tick(time) {
-    this.frame = requestAnimationFrame(this.tick);
-    if (document.hidden) return;
+    const frame = this.frame;
+    let continueRendering = false;
+    try {
+      if (!this.disposed && !document.hidden) continueRendering = this.drawFrame(time);
+    } finally {
+      if (this.frame === frame) this.frame = null;
+    }
+    if (continueRendering) this.requestFrame();
+  }
+
+  drawFrame(time) {
     if (this.transition) {
       const state = this.transition;
       const progress = Math.min(1, (time - state.start) / state.duration);
@@ -1394,18 +1437,18 @@ export class CampusViewer {
     }
     const moving = this.interacting || this.inertiaMoving || Boolean(this.transition) ||
       performance.now() - this.lastNavigationAt < 200;
-    if (this.ready && !moving && this.exteriorViewChanged && !this.loadingNearbyExteriors &&
-        !this.budget.mobile && !this.activeCode && this.mode === "campus") {
-      this.exteriorViewChanged = false;
+    if (!moving && this.needsNearbyExteriors) {
       void this.loadCampusExteriors();
     }
     // Wheel start/end events may both precede this RAF. Keep that new frame on
     // the one-scene-draw path, then refine once after the quiet interval.
     const finalStill = this.renderPipeline.needsSettle && !moving;
-    if (this.needsRender || finalStill) {
-      this.renderPipeline.render({ moving, time, progressive: true, restart: this.needsRender });
+    const changed = this.needsRender;
+    if (changed || finalStill) {
+      this.needsRender = false;
+      this.renderPipeline.render({ moving, time, progressive: true, restart: changed });
       // Refining the same still changes samples, not HTML label positions.
-      if (this.needsRender) this.updateLabels();
+      if (changed) this.updateLabels();
       if (this.onBearingChange) {
         const bearing = Math.round(this.controls.getAzimuthalAngle() * 1800 / Math.PI) / 10;
         if (bearing !== this.lastBearing) {
@@ -1413,8 +1456,9 @@ export class CampusViewer {
           this.onBearingChange(bearing);
         }
       }
-      this.needsRender = false;
     }
+    return this.needsRender || Boolean(this.transition) || this.inertiaMoving ||
+      (!this.interacting && (this.renderPipeline.needsSettle || this.needsNearbyExteriors));
   }
 
   dispose() {
@@ -1428,7 +1472,7 @@ export class CampusViewer {
     this.localContext?.dispose();
     for (const group of this.exteriors.values()) disposeModel(group);
     this.exteriors.clear();
-    cancelAnimationFrame(this.frame);
+    this.cancelFrame();
     this.resizeObserver.disconnect();
     this.controls.dispose();
     this.draco.dispose();
