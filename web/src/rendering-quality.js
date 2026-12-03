@@ -27,23 +27,27 @@ class ColorManagedRenderPass extends SSAARenderPass {
     this.clearColorScratch = new THREE.Color();
   }
 
+  sampleTarget(width, height) {
+    // Thin stone joints and railings need coverage samples while the camera moves.
+    // Resolve MSAA in the scene buffer, keeping one scene draw per moving frame.
+    // The default framebuffer remains single-sampled for section/clipping stability.
+    if (!this._sampleRenderTarget) this._sampleRenderTarget = new THREE.WebGLRenderTarget(
+      width, height, {
+        type: THREE.HalfFloatType, samples: this.rasterSamples,
+      });
+    if (this.captureDepth && !this._sampleRenderTarget.depthTexture) {
+      this._sampleRenderTarget.dispose();
+      this._sampleRenderTarget.depthTexture = new THREE.DepthTexture(width, height);
+    }
+    return this._sampleRenderTarget;
+  }
+
   render(renderer, writeBuffer, readBuffer, deltaTime, maskActive) {
     renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
     renderer.getClearColor(this.clearColorScratch);
     this.clearColor.copy(this.clearColorScratch);
     this.clearAlpha = renderer.getClearAlpha();
     renderer.setClearColor(this.clearColorScratch, renderer.getClearAlpha());
-    // Thin stone joints and railings need coverage samples while the camera moves.
-    // Resolve MSAA in the scene buffer, keeping one scene draw per moving frame.
-    // The default framebuffer remains single-sampled for section/clipping stability.
-    if (!this._sampleRenderTarget) this._sampleRenderTarget = new THREE.WebGLRenderTarget(
-      readBuffer.width, readBuffer.height, {
-        type: THREE.HalfFloatType, samples: this.rasterSamples,
-      });
-    if (this.captureDepth && !this._sampleRenderTarget.depthTexture) {
-      this._sampleRenderTarget.dispose();
-      this._sampleRenderTarget.depthTexture = new THREE.DepthTexture(readBuffer.width, readBuffer.height);
-    }
     if (this.stillTexture) {
       this._copyUniforms.tDiffuse.value = this.stillTexture;
       this._copyUniforms.opacity.value = 1;
@@ -53,6 +57,7 @@ class ColorManagedRenderPass extends SSAARenderPass {
       renderer.setClearColor(this.clearColor, this.clearAlpha);
       return;
     }
+    this.sampleTarget(readBuffer.width, readBuffer.height);
     super.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
   }
 }
@@ -175,15 +180,17 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
       composer.setPixelRatio(renderer.getPixelRatio());
       composer.setSize(width, height);
       renderer.getDrawingBufferSize(bufferSize);
-      if (still.sample) still.setSize(bufferSize.x, bufferSize.y);
+      if (still.accumulation) still.setSize(composer.readBuffer.width, composer.readBuffer.height);
       antialiasPass.uniforms.resolution.value.set(1 / bufferSize.x, 1 / bufferSize.y);
     },
     render({ stabilize = true, moving, time, progressive = false, restart = false } = {}) {
       scenePass.stillTexture = null;
       if (progressive && moving === false && wideViewport) {
-        if (!still.sample) still.setSize(bufferSize.x, bufferSize.y);
+        const { width, height } = composer.readBuffer;
+        if (!still.accumulation) still.setSize(width, height);
         if (restart) still.reset();
-        needsSettle = !still.accumulate(renderer);
+        const sample = scenePass.sampleTarget(width, height);
+        needsSettle = !still.accumulate(renderer, sample);
         if (needsSettle) return;
         scenePass.sampleLevel = 2;
         scenePass.stillTexture = still.accumulation.texture;
