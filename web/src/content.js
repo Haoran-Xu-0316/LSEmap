@@ -74,7 +74,8 @@ export const buildingDetails = {
             "51 Lincoln’s Inn Fields街角"
         ],
         ["51l-corner-pediment", "街角叠层石门头与深色基脚"],
-        ["51l-curved-stone-belts", "转角两道石檐带"]
+        ["51l-curved-stone-belts", "转角两道石檐带"],
+        ["51l-lincoln-fanlights", "51号临公园立面拱窗"]
     ]
 },
   "PAR": {
@@ -219,13 +220,13 @@ export const buildingDetails = {
     description:
       "Centre Building以红色为主、橙色侧面的遮阳构件组织立面，配合灰白框架与玻璃幕墙。面向Houghton Street形成开放的首层空间。",
     note: "塔楼、教学翼、裙房与广场铺装按资料配准，尺寸和未见内部仍含估计。",
-    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"]],
+    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"]],
   },
   LRB: {
     description:
       "葡萄牙街侧设历史三联窗和阁楼窗，Carey Street侧为五组大拱窗、三层凸窗与圆角入口。北向采光圆顶下方是螺旋坡道和玻璃电梯。",
     note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
-    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
+    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["carey-telephone-kiosks", "Carey Street红色电话亭与石板人行道"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
       ["lrb-watkins-entrance", "Watkins广场入口与台阶"]
     ],
   },
@@ -267,7 +268,7 @@ export const buildingDetails = {
     description:
       "Kingsway短边入口以石门廊嵌入红砖墙面，中央凸窗、石窗套与蓝色门灯形成辨识特征。",
     note: "主门面方向已根据资料校正；背面和屋顶仍为简化形态。",
-    images: [["ksw-exterior", "20 Kingsway完整主立面"], ["ksw-212-teaching-wall-interior", "KSW.2.12双屏教学墙"], ["ksw-102-seating-interior", "KSW.1.02两排写字板椅与侧窗"]],
+    images: [["ksw-exterior", "20 Kingsway完整主立面"], ["ksw-212-teaching-wall-interior", "KSW.2.12双屏教学墙"], ["ksw-102-seating-interior", "KSW.1.02两排写字板椅与侧窗"], ["ksw-202-teaching-wall-interior", "KSW.2.02白板、投影和研讨座席"]],
   },
   OCS: {
     description:
