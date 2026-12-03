@@ -8,13 +8,17 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 318 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 48 selectable room studies. The combined editable
-model is kept locally at `result/blender/v318-verified/LSE_campus_detailed_v318.blend`. GitHub contains
+Edition 319 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 49 selectable room studies. The combined editable
+model is kept locally at `result/blender/v319-verified/LSE_campus_detailed_v319.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage318` acceptance records beside the native file accompany the model. Integration
+The `stage319` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 319 restores 84 Houghton Street window panes with translucent glass and
+recessed backing, and adds Parish Hall’s 56-seat PAR.2.03 case teaching room.
+A stalled browser cache now yields to the verified network transfer within 250ms.
 
 Edition 318 connects the Old Building entrance stair courses and left apron, restores the
 Pethick-Lawrence entrance screen and recessed glass, adds the 36-seat STC.S08 study, and
