@@ -5844,6 +5844,32 @@
         "fov": 56
       },
       "gallery": "lch-volunteer-reception-interior"
+    },
+    {
+      "code": "CLM",
+      "id": "clm-402",
+      "label": "CLM.4.02四层教室",
+      "collection": "CLM402_ROOM316_study",
+      "scope": "依据LSE同房号平面和实拍还原120座、两道纵向过道、绿侧墙、双木门和教学白板。现有资料确认2026年仍在使用，图示为照片所见布局，尺寸为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "CLM.4.02四层教室",
+        "scope": "依据LSE同房号平面和实拍还原120座、两道纵向过道、绿侧墙、双木门和教学白板。现有资料确认2026年仍在使用，图示为照片所见布局，尺寸为估算。"
+      },
+      "interiorView": {
+        "position": [
+          4.79,
+          1.7,
+          -3.77
+        ],
+        "target": [
+          -0.84,
+          1.44,
+          2.66
+        ],
+        "fov": 52
+      },
+      "gallery": "clm-402-teaching-wall-interior"
     }
   ],
   "presentationReview": {
@@ -6145,7 +6171,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 315,
+  "sourceVersion": 316,
   "requiredBuildingCodes": ["61A", "CBG", "CKK", "CLM", "COL", "CON", "COW", "FAW", "GIV", "KGS", "KSW", "LAK", "LCH", "5LF", "35L", "49L", "50L", "51L", "LRB", "MAR", "OLD", "OCS", "PAN", "PAR", "PEA", "PEL", "POR", "SAR", "SAW", "SHF", "SAL", "STC"],
   "campusReview304": {
     "version": 304,
@@ -6258,7 +6284,7 @@
     },
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
-  "nativeSource": {"version": 315, "folder": "v315-verified"},
+  "nativeSource": {"version": 316, "folder": "v316-verified"},
   "roomReview295": {
     "id": "mar-204",
     "scope": "依据LSE同房号平面与室内实照重建立体教室。平面可辨90个座位，包含嵌套马蹄桌、中央六席和前侧两组，按建筑师二层图的比例尺估算平面尺寸。斜梁、玻璃窗带及木条天花依据照片，台阶、层高和局部材料为估算。素材拍摄日期未知，房间独立展示。",
@@ -7031,6 +7057,40 @@
         "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
         "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=59",
         "https://www.openstreetmap.org/way/23613992"
+      ]
+    }
+  },
+  "campusReview316": {
+    "version": 316,
+    "sourceModelSha256": "2c702213f299204bea2b1342744044f59a9a69fa3f1e6b68fbb38e73e478060f",
+    "nativeProof": "result/blender/v316-verified/stage316/independent-verification.json",
+    "components": {
+      "CKK": [
+        "result/blender/ckk-entrance-finish316/audit.json"
+      ],
+      "CLM": [
+        "result/blender/clm402-room316/audit.json"
+      ],
+      "SITE": [
+        "result/blender/clements-passage316/audit.json"
+      ]
+    },
+    "references": {
+      "CKK": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17",
+        "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239",
+        "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-260nw-2846553105.jpg"
+      ],
+      "CLM": [
+        "https://www.lse.ac.uk/assets/roomInformation/images/CLM.4.02.GIF",
+        "https://www.lse.ac.uk/assets/roomInformation/images/photos/CLM.4.02.jpg",
+        "https://phoenixstoragelive.blob.core.windows.net/sectionimages/943c3291-71dc-ad46-8ee6-306557761695"
+      ],
+      "SITE": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/2022-LSE-Public-Realm-Strategy.pdf#page=68",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/EstatesNews/25-0204-Clements-Inn-closure-map-April-2025.jpg",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-3-pankhurst-house-fawcett-house-pethick-lawrence-house-to-the-lionel-robbins-building",
+        "https://www.openstreetmap.org/way/4075812"
       ]
     }
   }
