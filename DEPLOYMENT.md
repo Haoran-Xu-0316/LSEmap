@@ -33,7 +33,9 @@ The existing campus Worker route serves precompressed Brotli for the desktop
 segments and mobile overview when the browser accepts it. Gzip and raw
 fallbacks produce the same decoded bytes. A single version-checked file-backed
 browser cache avoids repeat downloads without accumulating model editions.
-Desktop Draco workers can decode binary views after the relevant raw segments
+Campus startup begins the Draco library loads in parallel with the renderer module.
+The campus and on-demand detail views share that decoder instance. Desktop Draco
+workers can decode binary views after the relevant raw segments
 pass their digests. Scene attachment follows whole-model verification.
 The ODbL district file `environment/london-district.json` is verified with
 the release and loads at low priority after the campus is ready.
