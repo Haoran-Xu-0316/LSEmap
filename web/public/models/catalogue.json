@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "320",
-  "sourceModelSha256": "bdd18da035854fd630aff0f08b1e963f93b2bf86fa3163ebc1223f6eb425c824",
+  "version": "321",
+  "sourceModelSha256": "50966c915c60d49e929ea199974cf3d7c7966d7c01148285f5c9ad4ec8d5b793",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -7160,6 +7160,10 @@
         "audit": "result/blender/old-glazing319/audit.json",
         "scope": "Recessed translucent glass in 84 ordinary blue-framed windows along Houghton Street."
       },
+      "review321": {
+        "audit": "result/blender/old-clare321/audit.json",
+        "scope": "Clare Market’s nine main window bays, satin cobalt steel, and fine Portland stone finish."
+      },
       "bounds": {
         "min": [
           -39.16532897949219,
@@ -7227,10 +7231,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-280f57c14085.glb",
-        "bytes": 11512360,
+        "url": "/models/details/old-exterior-c95b781b48e8.glb",
+        "bytes": 11470632,
         "triangles": 972925,
-        "sha256": "280f57c14085100d91e8f1fff821cf8151f2dc0a858b21ed1c7bfea767f9ab00",
+        "sha256": "c95b781b48e8837538f91ff06b419ae903db2378a6f6debb4de9b836fb8548dc",
         "bounds": {
           "min": [
             -39.1646614074707,
@@ -9524,6 +9528,10 @@
         "source": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/SAW/Final-Web-version-of-Occupants-Guide.pdf",
         "publicationYear": 2014
       },
+      "review321": {
+        "audit": "result/blender/saw-desert-room321/audit.json",
+        "scope": "依据校方同址照片复原Faith Centre二层Desert Room的三联彩玻、木地板、暗红圆柱、侧窗和活动座席，局部尺寸及家具布置依图估算。"
+      },
       "bounds": {
         "min": [
           -84.59269714355469,
@@ -9734,6 +9742,61 @@
               6.965298652648926,
               2.8399999141693115,
               7.617499828338623
+            ]
+          }
+        },
+        {
+          "id": "saw-desert-room",
+          "label": "SAW.2.02 Desert Room",
+          "scope": "依据校方同址照片复原Faith Centre二层Desert Room的三联彩玻、木地板、暗红圆柱、侧窗和活动座席，局部尺寸及家具布置依图估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "SAW.2.02 Desert Room",
+            "scope": "依据校方同址照片复原Faith Centre二层Desert Room的三联彩玻、木地板、暗红圆柱、侧窗和活动座席，局部尺寸及家具布置依图估算。"
+          },
+          "interiorView": {
+            "position": [
+              -0.9,
+              1.53,
+              4.43
+            ],
+            "target": [
+              0.13,
+              1.42,
+              -3.47
+            ],
+            "fov": 50
+          },
+          "gallery": "saw-desert-room-interior",
+          "interiorAsset": "/models/details/saw-desert-room-interior-c41629924ec4.glb",
+          "detailedInterior": {
+            "url": "/models/details/saw-desert-room-interior-c41629924ec4.glb",
+            "bytes": 190520,
+            "triangles": 11668,
+            "sha256": "c41629924ec4f6a58a8f7f856ea7b43300ec849ebaca1b21436567887c1a7307",
+            "bounds": {
+              "min": [
+                -3.947000026702881,
+                -0.12200000137090683,
+                -5.050000190734863
+              ],
+              "max": [
+                3.2125000953674316,
+                2.8980000019073486,
+                5.059999942779541
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -3.947000026702881,
+              -0.12200000137090683,
+              -5.050000190734863
+            ],
+            "max": [
+              3.2125000953674316,
+              2.8980000019073486,
+              5.059999942779541
             ]
           }
         }
