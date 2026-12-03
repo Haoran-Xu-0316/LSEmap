@@ -4,6 +4,7 @@ import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
 import {startCampusDownload} from "./model-loading.js";
 import { startReleaseSync } from "./release-sync.js";
 import { detailFor } from "./content.js";
+import { galleryCoverIndex, galleryPreviewPath } from "./gallery-images.js";
 
 const $ = (selector) => document.querySelector(selector);
 const sidebar = $("#sidebar");
@@ -84,9 +85,20 @@ function showGallery(images, index) {
   $("#gallery-dialog").showModal();
 }
 
-function galleryImageUrl(name) {
+function galleryImageUrl(name, variant) {
   const revision = galleryDigests.get(name) ?? modelRevision;
-  return `/images/${name}.webp?v=${modelEdition}-${revision.slice(0, 12)}`;
+  const path = variant ? galleryPreviewPath(name, variant) : `/images/${name}.webp`;
+  return `${path}?v=${modelEdition}-${revision.slice(0, 12)}`;
+}
+
+function setGalleryPreview(image, name, variant) {
+  image.decoding = "async";
+  if (import.meta.env.PROD) {
+    image.addEventListener("error", () => { image.src = galleryImageUrl(name); }, { once: true });
+    image.src = galleryImageUrl(name, variant);
+  } else {
+    image.src = galleryImageUrl(name);
+  }
 }
 
 function renderGallery() {
@@ -114,16 +126,15 @@ function renderDetail(building) {
   if (details.images.length) {
     // Gallery order can lead with a public interior. The exterior selection
     // still needs its own building preview and matching enlarged image.
-    const exteriorName = `${building.code.toLowerCase()}-exterior`;
-    const previewIndex = Math.max(0, details.images.findIndex(([name]) => name === exteriorName));
+    const previewIndex = galleryCoverIndex(building.code, details.images);
     const [previewName, previewLabel] = details.images[previewIndex];
     const photo = element("button", "detail-photo");
     photo.setAttribute("aria-label", `放大查看${previewLabel}`);
     const image = element("img");
-    image.src = galleryImageUrl(previewName);
     image.alt = previewLabel;
     image.width = 500;
     image.height = 360;
+    setGalleryPreview(image, previewName, "card");
     photo.append(image, element("span", "", "查看细节 ↗"));
     photo.addEventListener("click", () => showGallery(details.images, previewIndex));
     detailPanel.append(photo);
@@ -286,9 +297,10 @@ function renderDetail(building) {
       const button = element("button");
       button.setAttribute("aria-label", caption);
       const image = element("img");
-      image.src = galleryImageUrl(name);
       image.alt = "";
       image.loading = "lazy";
+      image.fetchPriority = "low";
+      setGalleryPreview(image, name, "strip");
       button.append(image);
       button.addEventListener("click", () =>
         showGallery(details.images, index),
