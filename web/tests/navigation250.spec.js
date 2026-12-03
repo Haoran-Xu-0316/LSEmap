@@ -135,6 +135,48 @@ test('surface anchoring skips hidden meshes and clipped front intersections',asy
   expect(result).toEqual({visibleWasFront:true,clippedWasBack:true});await save('surface-visibility',result);
 });
 
+test('the background index keeps clipped ray hits and the original draw buffers', async ({page}) => {
+  await openFixture(page);
+  await page.evaluate(() => {
+    const group = viewer.groups.get('MAR');
+    const mesh = group.children[0];
+    mesh.geometry.dispose();
+    mesh.geometry = new THREE.BoxGeometry(5, 10, 3, 81, 80, 1);
+    mesh.geometry.clearGroups();
+    mesh.material.side = THREE.DoubleSide;
+    const {geometry} = mesh;
+    const position = geometry.getAttribute('position');
+    const index = geometry.index;
+    const originalPosition = position.array.slice();
+    const originalIndex = index.array.slice();
+    const projected = mesh.position.clone().project(viewer.camera);
+    const event = {clientX: (projected.x + 1) * 400, clientY: (1 - projected.y) * 300};
+    const pick = () => {
+      const hit = viewer.surfaceAt(event);
+      return {mesh: hit.object === mesh, face: hit.faceIndex, point: hit.point.toArray()};
+    };
+    const front = pick();
+    viewer.renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 47)];
+    const back = pick();
+    window.surfaceCheck = {geometry, position, index, originalPosition, originalIndex, pick, front, back};
+  });
+  await page.waitForFunction(() => viewer.surfaceRaycasts.indices.has(window.surfaceCheck.geometry));
+  const result = await page.evaluate(() => {
+    const {geometry, position, index, originalPosition, originalIndex, pick, front, back} = window.surfaceCheck;
+    const accelerated = pick();
+    const sameBuffers = position === geometry.getAttribute('position') && index === geometry.index &&
+      originalPosition.every((value, idx) => value === position.array[idx]) &&
+      originalIndex.every((value, idx) => value === index.array[idx]);
+    geometry.dispose();
+    return {front, back, accelerated, sameBuffers, removed: !viewer.surfaceRaycasts.indices.has(geometry)};
+  });
+  expect(result.front.mesh && result.back.mesh).toBe(true);
+  expect(result.front.point[2]).toBeGreaterThan(47);
+  expect(result.back.point[2]).toBeLessThan(47);
+  expect(result.accelerated).toEqual(result.back);
+  expect(result.sameBuffers && result.removed).toBe(true);
+});
+
 test('production uses one gesture vocabulary across overview and selection',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/`);
