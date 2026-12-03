@@ -6364,6 +6364,32 @@
         "fov": 54
       },
       "gallery": "pea-stair-lift-switchback"
+    },
+    {
+      "code": "LRB",
+      "id": "lrb-life-reception",
+      "label": "LSE LIFE闸机、接待与学习区",
+      "collection": "LRB_LIFE_RECEPTION330_study",
+      "scope": "依据校方首层图、2026年迎新实照及AccessAble记录，重建LSE LIFE引道、闸机、接待台和Workspace 1近段。室内采用独立坐标，未实测的距离和家具摆位按图照估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "LSE LIFE闸机、接待与学习区",
+        "scope": "依据校方首层图、2026年迎新实照及AccessAble记录，重建LSE LIFE引道、闸机、接待台和Workspace 1近段。室内采用独立坐标，未实测的距离和家具摆位按图照估算。"
+      },
+      "interiorView": {
+        "position": [
+          0.55,
+          1.67,
+          4.96
+        ],
+        "target": [
+          -0.76,
+          1.48,
+          -3.83
+        ],
+        "fov": 59
+      },
+      "gallery": "lrb-life-entry-gates"
     }
   ],
   "presentationReview": {
@@ -6665,7 +6691,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 329,
+  "sourceVersion": 330,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6812,8 +6838,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 329,
-    "folder": "v329-verified"
+    "version": 330,
+    "folder": "v330-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -8059,5 +8085,34 @@
       ]
     },
     "sourceModelSha256": "755964a4320bd2621ee4df37b4c5ae7edb844732b6968102560ddb098f63fbb7"
+  },
+  "campusReview330": {
+    "version": 330,
+    "nativeProof": "result/blender/v330-verified/stage330/independent-verification.json",
+    "components": {
+      "MAR": [
+        "result/blender/mar-west330/audit.json"
+      ],
+      "LRB": [
+        "result/blender/library-entry330/audit.json"
+      ],
+      "SITE": [
+        "result/blender/clements-connection330/audit.json"
+      ]
+    },
+    "references": {
+      "MAR": [
+        "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846577907",
+        "https://nickkane.co.uk/portfolio_page/marshall-building-lse-london-grafton-architects/"
+      ],
+      "LRB": [
+        "https://info.lse.ac.uk/current-students/lse100/Assets/Documents/Welcome-26-27/LSE100-Welcome-2026.pdf#page=29",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/lse-life-lionel-robbins-building-london-10-portugal-street"
+      ],
+      "SITE": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-3-pankhurst-house-fawcett-house-pethick-lawrence-house-to-the-lionel-robbins-building"
+      ]
+    },
+    "sourceModelSha256": "cb1cf827e2c804f56fd05359a1707dd44b18141cbd0aa02f232009a571449876"
   }
 }
