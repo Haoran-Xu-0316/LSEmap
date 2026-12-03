@@ -144,7 +144,7 @@ export const buildingDetails = {
   COL: {
     description:
       "Columbia House以浅色石材立面沿Aldwych与Houghton Street转角展开。凹入窗洞、石材分缝与连续檐口沿街展开。Houghton Street另有一处Garrick银框玻璃双门。",
-    note: "Houghton窗列与檐线依据2020现状图；屋顶进深、饰面和未见背面为估计，完整内部未建立。",
+    note: "Houghton窗列与檐线依据2020现状图。Garrick地下层SKVP依据校方实照重建点餐与近侧用餐区，家具尺寸为估算。",
     images: [
       ["col-exterior", "Columbia House光整石柱与街角块石"],
       ["col-houghton", "Houghton街立面与屋顶窗"],
@@ -153,6 +153,7 @@ export const buildingDetails = {
       ["houghton-aldwych-gateway", "Houghton Street南口通往Aldwych"],
       ["houghton-cycle-station", "Houghton Street自行车站"],
       ["col-entrance", "木门、铭牌与石门廊"],
+      ["col-skvp-cart-interior", "带轮木货架与冷饮柜"],
     ],
   },
   CON: {
@@ -219,16 +220,17 @@ export const buildingDetails = {
   },
   CBG: {
     description:
-      "Centre Building以红色为主、橙色侧面的遮阳构件组织立面，配合灰白框架与玻璃幕墙。面向Houghton Street形成开放的首层空间。",
-    note: "塔楼、教学翼、裙房与广场铺装按资料配准，尺寸和未见内部仍含估计。",
-    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"]],
+      "红色遮阳与橙色侧面围合Centre Building的玻璃幕墙。教学翼六层屋顶设开放露台、花池、木座凳和透明栏杆。",
+    note: "屋顶露台按建筑师实照和六层图纸配准，铺面、栏杆与植被的局部尺度为估算。",
+    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"]],
   },
   LRB: {
     description:
       "葡萄牙街侧设历史三联窗和阁楼窗，Carey Street侧为五组大拱窗、三层凸窗与圆角入口。北向采光圆顶下方是螺旋坡道和玻璃电梯。",
     note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
     images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["carey-telephone-kiosks", "Carey Street红色电话亭与石板人行道"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["lrb-blue-booth-detail-interior", "隔音卡座与转角书桌"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
-      ["lrb-watkins-entrance", "Watkins广场入口与台阶"]
+      ["lrb-watkins-entrance", "Watkins广场入口与台阶"],
+      ["grange-court-library-walk", "Grange Court图书馆北侧步道"]
     ],
   },
   CKK: {
