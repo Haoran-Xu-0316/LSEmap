@@ -520,6 +520,10 @@
           "Geometry support/headroom/doorway checks are not structural,accessibility,fire or current-condition certification.",
           "No independentCBGroom was moved into these geographic plates."
         ]
+      },
+      "review320": {
+        "audit": "result/blender/cbg-east-passage320/audit.json",
+        "scope": "Open the two surveyed ends of the ground-floor passage and connect its outside paving."
       }
     },
     {
@@ -1623,6 +1627,10 @@
         "audit": "result/blender/ksw-exterior219/audit.json",
         "scope": "One retained glazing batch loses excess inherent blue at the same linear luminance. Retain all geometry, UVs, roughness, transmission, opacity, painted frames and brick/stone finishes.",
         "limitations": "274 rays meet existing dark recess liners14.3–66.2mm behind the panes, not a verified interior. Preserve the opaque proxy; source photograph dates unknown."
+      },
+      "review320": {
+        "audit": "result/blender/ksw202-room320/audit.json",
+        "scope": "依据校方同房号平面图和室内照片，复原五组拨片形桌、30席彩色椅、白板、讲台和吊顶。2026/27校方课表确认继续用于教学，尺寸和局部设备位置为估算。"
       }
     },
     {
@@ -2146,6 +2154,10 @@
         "reversedShells": 73,
         "batchCount": 5,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
+      },
+      "review320": {
+        "audit": "result/blender/51l-fanlights320/audit.json",
+        "scope": "Replace the straight grilles in two park-facing arched windows with photographed fanlights."
       }
     },
     {
@@ -5989,6 +6001,32 @@
         "fov": 55
       },
       "gallery": "par-203-tables-and-trusses-interior"
+    },
+    {
+      "code": "KSW",
+      "id": "ksw-202",
+      "label": "KSW.2.02二层研讨室",
+      "collection": "KSW202_ROOM320_study",
+      "scope": "依据校方同房号平面图和室内照片，复原五组拨片形桌、30席彩色椅、白板、讲台和吊顶。2026/27校方课表确认继续用于教学，尺寸和局部设备位置为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "KSW.2.02二层研讨室",
+        "scope": "依据校方同房号平面图和室内照片，复原五组拨片形桌、30席彩色椅、白板、讲台和吊顶。2026/27校方课表确认继续用于教学，尺寸和局部设备位置为估算。"
+      },
+      "interiorView": {
+        "position": [
+          3.22,
+          1.76,
+          -2.55
+        ],
+        "target": [
+          -2.34,
+          1.3,
+          0.52
+        ],
+        "fov": 53
+      },
+      "gallery": "ksw-202-seminar-tables-interior"
     }
   ],
   "presentationReview": {
@@ -6290,7 +6328,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 319,
+  "sourceVersion": 320,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6437,8 +6475,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 319,
-    "folder": "v319-verified"
+    "version": 320,
+    "folder": "v320-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -7330,5 +7368,52 @@
       ]
     },
     "sourceModelSha256": "338e37d70d6221e48259324d8b65e29feb11ac9d60d3e170f2879d715ac1052b"
+  },
+  "campusReview320": {
+    "version": 320,
+    "nativeProof": "result/blender/v320-verified/stage320/independent-verification.json",
+    "components": {
+      "CBG": [
+        "result/blender/cbg-east-passage320/audit.json"
+      ],
+      "51L": [
+        "result/blender/51l-fanlights320/audit.json"
+      ],
+      "KSW": [
+        "result/blender/ksw202-room320/audit.json"
+      ],
+      "SITE": [
+        "result/blender/carey-kiosks320/audit.json"
+      ]
+    },
+    "references": {
+      "CBG": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-3-pankhurst-house-fawcett-house-pethick-lawrence-house-to-the-lionel-robbins-building",
+        "https://rshp.com/projects/education/lse-centre-building/"
+      ],
+      "51L": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=29",
+        "https://www.lse.ac.uk/global-school-of-sustainability/news/2025/first-recipients-Global-Sustainability-Research-Fund"
+      ],
+      "KSW": [
+        "https://www.lse.ac.uk/assets/roomInformation/images/KSW.2.02.GIF",
+        "https://www.lse.ac.uk/assets/roomInformation/images/photos/KSW.2.02.jpg",
+        "https://www.lse.ac.uk/admin/timetables/confirmed_old/ttrooms/20_kingsway/6.htm",
+        "https://www.lse.ac.uk/admin/timetables/confirmed/code/KSW.2.02.htm",
+        "https://www.lse.ac.uk/school/timetables/lecture_seminar_timetable/lecture_seminar_timetable__2026_27/891.htm",
+        "https://www.lse.ac.uk/school/timetables/lecture_seminar_timetable/lecture_seminar_timetable__2026_27/892.htm",
+        "https://info.lse.ac.uk/staff/divisions/dts/services/av/teaching-room-equipment"
+      ],
+      "SITE": [
+        "https://historicengland.org.uk/listing/the-list/list-entry/1066345",
+        "https://historicengland.org.uk/listing/the-list/list-entry/1209643",
+        "https://historicengland.org.uk/listing/the-list/list-entry/1357245",
+        "https://historicengland.org.uk/listing/the-list/list-entry/1209639",
+        "https://historicengland.org.uk/listing/missing-pieces/telephone-boxes/",
+        "https://commons.wikimedia.org/wiki/File:1357245_II_K6_TELEPHONE_KIOSK_ADJACENT_TO_EASTERNMOST_OF_GROUP_OF_FOUR_KIOSKS_TO_NORTH_OF_ROYAL_COURTS_OF_JUSTICE_London_20250615_0001.jpg",
+        "https://commons.wikimedia.org/wiki/File:K2_and_K6_Telephone_Boxes_on_Carey_Street,_Holborn.jpg"
+      ]
+    },
+    "sourceModelSha256": "bdd18da035854fd630aff0f08b1e963f93b2bf86fa3163ebc1223f6eb425c824"
   }
 }
