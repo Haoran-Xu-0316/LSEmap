@@ -6390,6 +6390,32 @@
         "fov": 59
       },
       "gallery": "lrb-life-entry-gates"
+    },
+    {
+      "code": "PEL",
+      "id": "pel-entrance-reception",
+      "label": "首层入口、接待与客梯",
+      "collection": "PEL_ENTRY_RECEPTION331_study",
+      "scope": "入口取自校方照片，接待与客梯动线和净宽依据AccessAble。室内墙线、台体和饰面为估算。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "首层入口、接待与客梯",
+        "scope": "入口取自校方照片，接待与客梯动线和净宽依据AccessAble。室内墙线、台体和饰面为估算。"
+      },
+      "interiorView": {
+        "position": [
+          -0.1,
+          1.61,
+          0.32
+        ],
+        "target": [
+          0.08,
+          1.4,
+          -5.25
+        ],
+        "fov": 63.0
+      },
+      "gallery": "pel-entrance-reception"
     }
   ],
   "presentationReview": {
@@ -6691,7 +6717,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 330,
+  "sourceVersion": 331,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6838,8 +6864,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 330,
-    "folder": "v330-verified"
+    "version": 331,
+    "folder": "v331-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -8114,5 +8140,35 @@
       ]
     },
     "sourceModelSha256": "cb1cf827e2c804f56fd05359a1707dd44b18141cbd0aa02f232009a571449876"
+  },
+  "campusReview331": {
+    "version": 331,
+    "nativeProof": "result/blender/v331-verified/stage331/independent-verification.json",
+    "components": {
+      "CBG": [
+        "result/blender/cbg-upper331/audit.json"
+      ],
+      "PEL": [
+        "result/blender/pel-interior331/audit.json"
+      ],
+      "SITE": [
+        "result/blender/clements-grade331/audit.json"
+      ]
+    },
+    "references": {
+      "CBG": [
+        "https://www.shutterstock.com/image-photo/london-uk-mar-25-2026-point-2816952925",
+        "https://rshp.com/projects/education/lse-centre-building/",
+        "https://www.dobler-metallbau.com/wp-content/uploads/2021/11/LSE_eng_web.pdf"
+      ],
+      "PEL": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=36",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/pethick-lawrence-house-tower-3"
+      ],
+      "SITE": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-3-pankhurst-house-fawcett-house-pethick-lawrence-house-to-the-lionel-robbins-building"
+      ]
+    },
+    "sourceModelSha256": "dd69c1944c63d05e1b025f5926c44fda635dae38afc9004f9768cb22ea8a2bf5"
   }
 }
