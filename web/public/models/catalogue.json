@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "319",
-  "sourceModelSha256": "338e37d70d6221e48259324d8b65e29feb11ac9d60d3e170f2879d715ac1052b",
+  "version": "320",
+  "sourceModelSha256": "bdd18da035854fd630aff0f08b1e963f93b2bf86fa3163ebc1223f6eb425c824",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -713,6 +713,10 @@
           "No independentCBGroom was moved into these geographic plates."
         ]
       },
+      "review320": {
+        "audit": "result/blender/cbg-east-passage320/audit.json",
+        "scope": "Open the two surveyed ends of the ground-floor passage and connect its outside paving."
+      },
       "bounds": {
         "min": [
           3.49135684967041,
@@ -727,44 +731,44 @@
       },
       "exteriorFramingCorners": [
         [
-          26.6961840562808,
+          25.105870339370156,
           -4.491666793823242,
-          106.67812276873252
+          106.38840825151453
         ],
         [
-          -1.8081159373536408,
+          -2.9642469240837954,
           -4.491666793823242,
-          87.53263177426336
+          86.0339431964253
         ],
         [
-          26.6961840562808,
+          25.105870339370156,
           53.279998779296875,
-          106.67812276873252
+          106.38840825151453
         ],
         [
-          -1.8081159373536408,
+          -2.9642469240837954,
           53.279998779296875,
-          87.53263177426336
+          86.0339431964253
         ],
         [
-          72.91510657845495,
+          74.12449276202511,
           -4.491666793823242,
-          37.8662007691772
+          38.78857323876058
         ],
         [
-          44.41080658482051,
+          46.05437549857116,
           -4.491666793823242,
-          18.720709774708055
+          18.43410818367135
         ],
         [
-          72.91510657845495,
+          74.12449276202511,
           53.279998779296875,
-          37.8662007691772
+          38.78857323876058
         ],
         [
-          44.41080658482051,
+          46.05437549857116,
           53.279998779296875,
-          18.720709774708055
+          18.43410818367135
         ]
       ],
       "interiorBounds": {
@@ -780,10 +784,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cbg-exterior-523b61430ddd.glb",
-        "bytes": 4671888,
-        "triangles": 410984,
-        "sha256": "523b61430ddd07021f5e6ee4918db7837bca2a91d6a797d99f2a5ea5c90d52d6",
+        "url": "/models/details/cbg-exterior-d8af746b714a.glb",
+        "bytes": 4687644,
+        "triangles": 411708,
+        "sha256": "d8af746b714ac7e70c018c1d8e8c82598c57a71d53965bbe1f2c29e3701f31db",
         "bounds": {
           "min": [
             3.49135684967041,
@@ -4002,6 +4006,10 @@
         "scope": "One retained glazing batch loses excess inherent blue at the same linear luminance. Retain all geometry, UVs, roughness, transmission, opacity, painted frames and brick/stone finishes.",
         "limitations": "274 rays meet existing dark recess liners14.3–66.2mm behind the panes, not a verified interior. Preserve the opaque proxy; source photograph dates unknown."
       },
+      "review320": {
+        "audit": "result/blender/ksw202-room320/audit.json",
+        "scope": "依据校方同房号平面图和室内照片，复原五组拨片形桌、30席彩色椅、白板、讲台和吊顶。2026/27校方课表确认继续用于教学，尺寸和局部设备位置为估算。"
+      },
       "bounds": {
         "min": [
           -81.10916900634766,
@@ -4212,6 +4220,61 @@
               6.380000114440918,
               3.049999952316284,
               2.129999876022339
+            ]
+          }
+        },
+        {
+          "id": "ksw-202",
+          "label": "KSW.2.02二层研讨室",
+          "scope": "依据校方同房号平面图和室内照片，复原五组拨片形桌、30席彩色椅、白板、讲台和吊顶。2026/27校方课表确认继续用于教学，尺寸和局部设备位置为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "KSW.2.02二层研讨室",
+            "scope": "依据校方同房号平面图和室内照片，复原五组拨片形桌、30席彩色椅、白板、讲台和吊顶。2026/27校方课表确认继续用于教学，尺寸和局部设备位置为估算。"
+          },
+          "interiorView": {
+            "position": [
+              3.22,
+              1.76,
+              -2.55
+            ],
+            "target": [
+              -2.34,
+              1.3,
+              0.52
+            ],
+            "fov": 53
+          },
+          "gallery": "ksw-202-seminar-tables-interior",
+          "interiorAsset": "/models/details/ksw-202-interior-86da4c67bb74.glb",
+          "detailedInterior": {
+            "url": "/models/details/ksw-202-interior-86da4c67bb74.glb",
+            "bytes": 199600,
+            "triangles": 13636,
+            "sha256": "86da4c67bb74bfecb041dd4324b1e458989fe30c9bee6f70a67c3d328b99faae",
+            "bounds": {
+              "min": [
+                -3.937999963760376,
+                -0.11599999666213989,
+                -4.312000274658203
+              ],
+              "max": [
+                4.840000152587891,
+                2.8550000190734863,
+                4.378000259399414
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -3.937999963760376,
+              -0.11599999666213989,
+              -4.312000274658203
+            ],
+            "max": [
+              4.840000152587891,
+              2.8550000190734863,
+              4.378000259399414
             ]
           }
         }
@@ -5455,6 +5518,10 @@
         "batchCount": 5,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
       },
+      "review320": {
+        "audit": "result/blender/51l-fanlights320/audit.json",
+        "scope": "Replace the straight grilles in two park-facing arched windows with photographed fanlights."
+      },
       "bounds": {
         "min": [
           -74.71239471435547,
@@ -5510,10 +5577,10 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/51l-exterior-9ab8a3150da3.glb",
-        "bytes": 2841348,
-        "triangles": 218819,
-        "sha256": "9ab8a3150da32141eb2d67f1e96d3ef13cde5b7ff889071ec98b17e64c74a0fd",
+        "url": "/models/details/51l-exterior-e99722fde884.glb",
+        "bytes": 2844676,
+        "triangles": 219171,
+        "sha256": "e99722fde884be13994d4ae1855812723d7a5aaae488bbfebc3e84be81108d19",
         "bounds": {
           "min": [
             -74.71239471435547,
