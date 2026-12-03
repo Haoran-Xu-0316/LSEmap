@@ -93,6 +93,7 @@ export class CampusViewer {
     this.loadingNearbyExteriors = false;
     this.labels = [];
     this.activeCode = null;
+    this.mobileDetailInset = 0;
     this.mode = "campus";
     this.labelsVisible = true;
     this.contextVisible = true;
@@ -615,16 +616,28 @@ export class CampusViewer {
     this.needsRender = true;
   }
 
+  setMobileDetailInset(inset) {
+    if (Math.abs(this.mobileDetailInset - inset) < 1) return;
+    this.mobileDetailInset = inset;
+    this.updateCameraProjection();
+    this.needsRender = true;
+  }
+
+  mobileDetailFraction() {
+    if (!mobileLayout.matches || !this.activeCode || !this.viewportHeight) return 1;
+    return Math.max(0.25, 1 - this.mobileDetailInset / this.viewportHeight);
+  }
+
   updateCameraProjection() {
-    const width = this.container.clientWidth;
-    const height = this.container.clientHeight;
-    this.camera.clearViewOffset();
-    if ((this.mode === "detail" || (this.mode === "interior" && this.activeInterior?.authoredView)) &&
-        mobileLayout.matches && width > 0 && height > 0) {
-      // Keep the authored eye inside the room; shift its view above the mobile sheet.
-      this.camera.setViewOffset(width, height, 0, height * 0.22, width, height);
+    const width = this.viewportWidth;
+    const height = this.viewportHeight;
+    const fraction = this.mobileDetailFraction();
+    if (width > 0 && height > 0 && fraction < 1) {
+      // Shift the framing above the sheet while keeping the orbit pivot fixed.
+      this.camera.setViewOffset(width, height, 0, height * (1 - fraction) / 2, width, height);
+    } else {
+      this.camera.clearViewOffset();
     }
-    this.camera.updateProjectionMatrix();
   }
 
   fit(bounds, animate = true, direction = HOME_DIRECTION, framingCorners = null) {
@@ -636,7 +649,7 @@ export class CampusViewer {
     const center = framingCorners
       ? corners.reduce((sum, point) => sum.add(point), new THREE.Vector3()).divideScalar(corners.length)
       : box.getCenter(new THREE.Vector3());
-    const mobileDetail = mobileLayout.matches && this.activeCode;
+    const verticalFrame = 0.8 * this.mobileDetailFraction();
     const up = new THREE.Vector3(0, 1, 0);
     const right = new THREE.Vector3().crossVectors(up, direction);
     // An exactly vertical view still needs a horizontal frame for fitting bounds.
@@ -648,10 +661,9 @@ export class CampusViewer {
     for (const point of corners) {
       const corner = point.clone().sub(center);
       const horizontal = Math.abs(corner.dot(right)) / (tangent * this.camera.aspect);
-      const vertical = Math.abs(corner.dot(cameraUp)) / (tangent * (mobileDetail ? 0.44 : 0.8));
+      const vertical = Math.abs(corner.dot(cameraUp)) / (tangent * verticalFrame);
       distance = Math.max(distance, corner.dot(direction) + Math.max(horizontal, vertical) * 1.2);
     }
-    if (mobileDetail) center.addScaledVector(cameraUp, -distance * tangent * 0.44);
     const position = center.clone().addScaledVector(direction, distance);
     this.moveCamera(position, center, animate);
   }
@@ -807,6 +819,7 @@ export class CampusViewer {
 
   highlight(code) {
     this.activeCode = code;
+    if (mobileLayout.matches) this.updateCameraProjection();
     for (const [name, group] of this.groups) {
       if (["SITE", "CONTEXT", "LANDSCAPE"].includes(name)) continue;
       group.traverse((object) => {
@@ -841,12 +854,9 @@ export class CampusViewer {
     this.camera.fov = view.fov;
     this.updateCameraProjection();
     this.controls.minDistance = 0.15;
-    if (mobileLayout.matches) {
-      // Keep the doorway in the free upper area above the mobile detail sheet.
-      target.y -= 0.6;
-      position.y -= 0.6;
-      const offset = position.clone().sub(target).multiplyScalar(1.45);
-      position.copy(target).add(offset);
+    const fraction = this.mobileDetailFraction();
+    if (fraction < 1) {
+      position.sub(target).divideScalar(fraction).add(target);
     }
     this.moveCamera(position, target);
   }
@@ -1347,6 +1357,7 @@ export class CampusViewer {
     const height = this.viewportHeight;
     const occupied = [];
     const mobileDetail = mobileLayout.matches && this.activeCode;
+    const maxY = mobileDetail ? height * this.mobileDetailFraction() - 16 : height - 115;
     const ordered = [...this.labels].sort(
       (a, b) =>
         Number(b.code === this.activeCode) - Number(a.code === this.activeCode),
@@ -1355,7 +1366,6 @@ export class CampusViewer {
       const projected = label.position.clone().project(this.camera);
       const x = ((projected.x + 1) * width) / 2;
       const y = ((-projected.y + 1) * height) / 2;
-      const maxY = mobileDetail ? height * 0.53 : height - 115;
       let visible =
         this.labelsVisible &&
         (this.groups.get(label.code)?.visible || this.exteriors.get(label.code)?.visible || this.activeDetail?.code === label.code) &&
