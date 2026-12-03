@@ -18,7 +18,7 @@ The configured pipeline uses `npm run build`, followed by `npx wrangler deploy`.
 Recent releases required the verified direct deployment command when the connected
 build did not publish the latest source; do not infer publication from a push. The public
 `.assetsignore` excludes the oversized complete campus GLB; its verified bounded
-segments are uploaded and served by the Worker. Keep all25 default interior
+segments are uploaded and served by the Worker. Keep all 28 default interior
 models required by the build and viewer fallback, alongside detailed assets.
 
 A successful push does not guarantee a successful build. Verify the GitHub branch SHA and
@@ -29,9 +29,10 @@ Keep the existing Worker name, URL and self-hosted runtime dependencies.
 The optional HDR sky, compact2048px sky backdrop, four512px ground colour/data textures and their source/license record belong to the verified release
 asset set. Gallery capture waits for optional sky and ground loading and records its renderer signature.
 After renderer changes, regenerate all current gallery views before building.
-Campus transport uses browser-native gzip stream decoding, with raw segments as
-a compatibility fallback. A single version-checked file-backed browser cache
-avoids repeated campus downloads without accumulating model editions.
+The existing campus Worker route serves precompressed Brotli for the desktop
+segments and mobile overview when the browser accepts it. Gzip and raw
+fallbacks produce the same decoded bytes. A single version-checked file-backed
+browser cache avoids repeat downloads without accumulating model editions.
 Desktop Draco workers can decode binary views after the relevant raw segments
 pass their digests. Scene attachment follows whole-model verification.
 The ODbL district file `environment/london-district.json` is verified with
