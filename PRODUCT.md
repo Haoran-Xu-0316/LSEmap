@@ -24,10 +24,10 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 325 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 55 named room studies. The new work covers the Old Building
-Student Services entrance, Marshall sports hall and lower Clement’s Inn. A stalled
-preferred model transport releases its request before switching to a verified alternative.
+Edition 326 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 28 interior views and 56 named room studies. Its new scenes include the
+Centre Building plaza glazing, King’s Chambers RAG shop and Aldwych’s Bush House frontage.
+Mobile building details expand on demand while the view controls remain available.
 Panel previews are sized for their display slots. The gallery retains full-resolution stills.
 Campus downloads prefer browser-native Brotli with lossless gzip and verified raw fallback.
 Edition 304 gives George IV an independent
@@ -70,7 +70,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 264 website gallery views use the production CampusViewer and exported GLBs.
+All 298 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
