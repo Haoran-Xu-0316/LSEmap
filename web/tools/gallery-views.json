@@ -4230,5 +4230,79 @@
       ],
       "fov": 57
     }
+  },
+  {
+    "code": "OLD",
+    "name": "old-ssc-glass-entry",
+    "label": "Student Services Centre玻璃入口",
+    "view": {
+      "position": [
+        1.3938764333724976,
+        2.319999933242798,
+        38.0546875
+      ],
+      "target": [
+        -0.7188729643821716,
+        2.509999990463257,
+        41.355960845947266
+      ],
+      "fov": 43
+    }
+  },
+  {
+    "code": "MAR",
+    "spaceId": "mar-sports-hall",
+    "name": "mar-sports-hall-court-interior",
+    "label": "Marshall Building地下体育馆",
+    "view": {
+      "position": [
+        -14.5,
+        1.72,
+        5.85
+      ],
+      "target": [
+        6.6,
+        3.03,
+        -1.55
+      ],
+      "fov": 59
+    }
+  },
+  {
+    "code": "MAR",
+    "spaceId": "mar-sports-hall",
+    "name": "mar-sports-hall-gallery-interior",
+    "label": "B1观景廊与多功能球场",
+    "view": {
+      "position": [
+        9.85,
+        5.32,
+        -11.08
+      ],
+      "target": [
+        -6.4,
+        2.16,
+        5.71
+      ],
+      "fov": 57
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "clements-inn-lower-walk",
+    "label": "Clement’s Inn低位步道与单车架",
+    "view": {
+      "position": [
+        85.18946838378906,
+        2.5199999809265137,
+        66.49574279785156
+      ],
+      "target": [
+        75.80818176269531,
+        0.5199999809265137,
+        60.43680191040039
+      ],
+      "fov": 53
+    }
   }
 ]
