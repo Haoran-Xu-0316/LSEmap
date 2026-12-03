@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "324",
-  "sourceModelSha256": "3df23603b9a51c79b1468cba651ddcd6af17d9fa70274b4b64146f3f872eb074",
+  "version": "325",
+  "sourceModelSha256": "e5020d0741abba04ae8570ad29ac2e7816f6fbb67865858268a2a4124c8cab71",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -6622,6 +6622,24 @@
         },
         "nativeVerification": "result/blender/stage269/independent-verification.json"
       },
+      "review325": {
+        "scope": "按2026年LSESU实照、同址空场照片和Grafton楼层图重建B2多功能体育馆及B1观景廊。采用校方公布的34.5×20×7.5米场馆尺寸，设备和线位按照片估算。",
+        "limitations": [
+          "The 2017 plans verify the room topology; doors, gallery level, ducts and exact coloured marking offsets are estimates from the built photographs.",
+          "The September 2026 picture shows an event arrangement; the room shows a sports configuration without temporary exhibition furniture.",
+          "The B1 sightline behind the glazing is shallow context. Squash courts, circulation beyond the doors and building registration are outside this room sample."
+        ],
+        "references": [
+          "https://www.flickr.com/photos/199177136@N04/55587424109/",
+          "https://www.lsesu.com/sport/marshall-building/spaces/sports-hall/",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Marshall-Building/GRAFTON-ARCHITECTS-LSE-Exhibition-sports-arts-rehearsal-spaces.pdf",
+          "https://nickkane.co.uk/wp-content/uploads/2022/11/lse61_0028_5.jpg",
+          "https://nickkane.co.uk/wp-content/uploads/2022/11/lse62_0154.jpg",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/marshall-building",
+          "https://info.lse.ac.uk/current-students/estates-division/Assets/Documents/26-0096-Facilities-Guide-2026-27-high-res.PDF#page=71",
+          "https://knauf.com/en-GB/case-studies/knauf-ceiling-solutions/education/the-marshall-building-london-school-of-economics"
+        ]
+      },
       "bounds": {
         "min": [
           -45.36553955078125,
@@ -6942,6 +6960,61 @@
               6.584011554718018,
               4.630000114440918,
               6.822000026702881
+            ]
+          }
+        },
+        {
+          "id": "mar-sports-hall",
+          "label": "Marshall Building地下体育馆",
+          "scope": "按2026年LSESU实照、同址空场照片和Grafton楼层图重建B2多功能体育馆及B1观景廊。采用校方公布的34.5×20×7.5米场馆尺寸，设备和线位按照片估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Marshall Building地下体育馆",
+            "scope": "按2026年LSESU实照、同址空场照片和Grafton楼层图重建B2多功能体育馆及B1观景廊。采用校方公布的34.5×20×7.5米场馆尺寸，设备和线位按照片估算。"
+          },
+          "interiorView": {
+            "position": [
+              -14.5,
+              1.72,
+              5.85
+            ],
+            "target": [
+              6.6,
+              3.03,
+              -1.55
+            ],
+            "fov": 59
+          },
+          "gallery": "mar-sports-hall-court-interior",
+          "interiorAsset": "/models/details/mar-sports-hall-interior-3bf578909e3f.glb",
+          "detailedInterior": {
+            "url": "/models/details/mar-sports-hall-interior-3bf578909e3f.glb",
+            "bytes": 369928,
+            "triangles": 36406,
+            "sha256": "3bf578909e3f8071ce5b530b9e8a4e8fdc0b59716f1cbc93b6bb71c6f881466f",
+            "bounds": {
+              "min": [
+                -17.510000228881836,
+                0.0,
+                -14.015000343322754
+              ],
+              "max": [
+                18.31999969482422,
+                7.75,
+                10.239999771118164
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -17.510000228881836,
+              0.0,
+              -14.015000343322754
+            ],
+            "max": [
+              18.31999969482422,
+              7.75,
+              10.239999771118164
             ]
           }
         }
@@ -7318,6 +7391,16 @@
         "audit": "result/blender/old-clare321/audit.json",
         "scope": "Clare Market’s nine main window bays, satin cobalt steel, and fine Portland stone finish."
       },
+      "review325": {
+        "scope": "Clearer neutral upper door glazing, round stainless pull and the frosted LSE mark on the original outer door leaf.",
+        "limitations": [
+          "Door positions and widths follow the independently surveyed existing assembly. Glass and frost optical values, outline size and pull diameter are photo estimates."
+        ],
+        "references": [
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london",
+          "https://www.lse.ac.uk/study-at-lse/Assets/PDF/Open-Day/Open-Day-July-2026-programme.pdf#page=18"
+        ]
+      },
       "bounds": {
         "min": [
           -39.16532897949219,
@@ -7385,10 +7468,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-c95b781b48e8.glb",
-        "bytes": 11470632,
-        "triangles": 972925,
-        "sha256": "c95b781b48e8837538f91ff06b419ae903db2378a6f6debb4de9b836fb8548dc",
+        "url": "/models/details/old-exterior-c97b7ec8fc17.glb",
+        "bytes": 11477068,
+        "triangles": 973240,
+        "sha256": "c97b7ec8fc17d972f7842881fca1928f007b9938a542fa3d507eb25541609dc5",
         "bounds": {
           "min": [
             -39.1646614074707,
@@ -8016,6 +8099,17 @@
           "audit": "result/blender/pan_faw_detail166/audit.json"
         }
       ],
+      "review325": {
+        "scope": "Lower Clement’s Inn asphalt edge, photographed cycle-stand banks, flush pavement lights and round drain.",
+        "limitations": [
+          "Fixture dimensions, bank spacing, paving extent and finishes are photo-fit estimates.",
+          "The 15 steps and through lift require coordinated real levels at the two existing landings."
+        ],
+        "references": [
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-3-pankhurst-house-fawcett-house-pethick-lawrence-house-to-the-lionel-robbins-building",
+          "https://www.lse.ac.uk/study-at-lse/Assets/PDF/Open-Day/Open-Day-July-2026-programme.pdf#page=19"
+        ]
+      },
       "bounds": {
         "min": [
           53.72006607055664,
