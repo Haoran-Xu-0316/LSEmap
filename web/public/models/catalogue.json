@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "326",
-  "sourceModelSha256": "0284f9c237c725245a1b06edc852e7b921b06d12b52a1a50358ace24f61e9601",
+  "version": "328",
+  "sourceModelSha256": "29aa360e96595ddaa1310287009c57300c6bc9b787326791480f45f54a1f85aa",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -5118,25 +5118,20 @@
         "scope": "Partial topping-out record registered against approved plans and photographs published in October and November 2026."
       },
       "latestReview": {
-        "version": 322,
-        "status": "documented-partial-topping-out-frame",
-        "scope": "按2026年封顶照片及结构剖面补入两层胶合木构架、楼板边和中庭开口。",
+        "version": 327,
+        "status": "documented-east-terrace-and-roof-construction",
+        "scope": "补入东侧L06施工露台与临时护边，以及南翼屋顶端部外露胶合木构件。",
         "sourceUrls": [
           "https://www.lse.ac.uk/news/lse-celebrates-topping-out-ceremony-at-the-firoz-lalji-global-hub",
-          "https://davidchipperfield.com/news/2026/topping-out-ceremony-for-lses-firoz-lalji-global-hub",
           "https://www.passivhaustrust.org.uk/news/detail/?nId=1637",
-          "https://tyrensakt.com/projects/lse-firoz-lalji-global-hub/",
-          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/aenqs6b75wbw6k5f.pdf",
-          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/wocg23pr0utder4s.pdf",
-          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9vtz6ukftpzc8lzm.pdf",
-          "https://plota.co.uk/application/pkhkbdeb"
+          "https://davidchipperfield.com/news/2026/topping-out-ceremony-for-lses-firoz-lalji-global-hub"
         ],
         "limitations": [
-          "拍摄日期与剩余工序待核实。结构尺寸按剖面配准估算，围挡仍为示意。"
+          "施工时点为2026年10至11月。楼板轮廓和临时护边尺度按图照配准估算。"
         ],
-        "audit": "result/blender/35l-timber322/audit.json",
-        "addedObjects": 6,
-        "archivedObjects": 0
+        "addedObjects": 7,
+        "archivedObjects": 0,
+        "audit": "result/blender/hub-exterior327/audit.json"
       },
       "toppingOutReview276": {
         "version": 276,
@@ -5227,7 +5222,7 @@
         ],
         "max": [
           108.66145324707031,
-          30.643999099731445,
+          32.263999938964844,
           -57.32981872558594
         ]
       },
@@ -5244,12 +5239,12 @@
         ],
         [
           57.68413247759747,
-          30.643999099731445,
+          32.263999938964844,
           -109.16502450194703
         ],
         [
           108.65841759527338,
-          30.643999099731445,
+          32.263999938964844,
           -109.67551270082794
         ],
         [
@@ -5264,20 +5259,20 @@
         ],
         [
           58.20451643244769,
-          30.643999099731445,
+          32.263999938964844,
           -57.20260863543056
         ],
         [
           109.1788015501236,
-          30.643999099731445,
+          32.263999938964844,
           -57.71309683431147
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/35l-exterior-546a5646b6f0.glb",
-        "bytes": 110060,
-        "triangles": 8290,
-        "sha256": "546a5646b6f09e46d336659ab98d5b5fda9ba2eb446b1a5e6b61399fa278e561",
+        "url": "/models/details/35l-exterior-9d59c5da7eb7.glb",
+        "bytes": 122884,
+        "triangles": 8762,
+        "sha256": "9d59c5da7eb70b10d36daa745f5608d48749c957674b692ecc839dbfd836a7fb",
         "bounds": {
           "min": [
             57.855247497558594,
@@ -5286,7 +5281,7 @@
           ],
           "max": [
             108.66145324707031,
-            30.643999099731445,
+            32.263999938964844,
             -57.32981872558594
           ]
         }
@@ -7933,6 +7928,61 @@
               3.6999998092651367,
               3.049999952316284,
               3.759999990463257
+            ]
+          }
+        },
+        {
+          "id": "old-fourth-floor-restaurant",
+          "label": "Old Building四层餐厅取餐区",
+          "scope": "依据LSE与AccessAble照片还原四层取餐区的弧形沙拉台、玻璃罩、立柱和通道。两道取餐闸门净宽各0.85米，其余尺寸按照片估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Old Building四层餐厅取餐区",
+            "scope": "依据LSE与AccessAble照片还原四层取餐区的弧形沙拉台、玻璃罩、立柱和通道。两道取餐闸门净宽各0.85米，其余尺寸按照片估算。"
+          },
+          "interiorView": {
+            "position": [
+              1.72,
+              1.68,
+              3.7
+            ],
+            "target": [
+              0.34,
+              1.15,
+              -4.37
+            ],
+            "fov": 54
+          },
+          "gallery": "old-ffr-servery-interior",
+          "interiorAsset": "/models/details/old-fourth-floor-restaurant-interior-a5bc32729d58.glb",
+          "detailedInterior": {
+            "url": "/models/details/old-fourth-floor-restaurant-interior-a5bc32729d58.glb",
+            "bytes": 294576,
+            "triangles": 20091,
+            "sha256": "a5bc32729d58f86de57fb97974a851ef8bb9729476cd3178eec0273afe37becc",
+            "bounds": {
+              "min": [
+                -5.239999771118164,
+                -0.15000000596046448,
+                -8.720000267028809
+              ],
+              "max": [
+                5.360000133514404,
+                2.7269999980926514,
+                3.9200000762939453
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -5.239999771118164,
+              -0.15000000596046448,
+              -8.720000267028809
+            ],
+            "max": [
+              5.360000133514404,
+              2.7269999980926514,
+              3.9200000762939453
             ]
           }
         }
