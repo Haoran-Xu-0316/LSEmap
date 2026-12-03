@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "318",
-  "sourceModelSha256": "af8d2e70689a90fbe32d225b680cfcd85b52bbcf7b53ff9c916c957bddd78cdc",
+  "version": "319",
+  "sourceModelSha256": "338e37d70d6221e48259324d8b65e29feb11ac9d60d3e170f2879d715ac1052b",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -7089,6 +7089,10 @@
         "audit": "result/blender/old-houghton-entry318/audit.json",
         "scope": "Continuous stepped granite returns and restrained riser joints, with left paving infill clipped to the existing surface boundary. Preserves recorded treads and upper landing. Joint thickness and pavement limits estimated from photographs and model geometry."
       },
+      "review319": {
+        "audit": "result/blender/old-glazing319/audit.json",
+        "scope": "Recessed translucent glass in 84 ordinary blue-framed windows along Houghton Street."
+      },
       "bounds": {
         "min": [
           -39.16532897949219,
@@ -7156,10 +7160,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-91528a54f6ba.glb",
-        "bytes": 11528912,
-        "triangles": 974077,
-        "sha256": "91528a54f6ba755459e80ffa2f9e024ac3780cfc23c825bee4cc58a4c46b2691",
+        "url": "/models/details/old-exterior-280f57c14085.glb",
+        "bytes": 11512360,
+        "triangles": 972925,
+        "sha256": "280f57c14085100d91e8f1fff821cf8151f2dc0a858b21ed1c7bfea767f9ab00",
         "bounds": {
           "min": [
             -39.1646614074707,
@@ -8048,6 +8052,10 @@
         "batchCount": 4,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
       },
+      "review319": {
+        "audit": "result/blender/par-room319/audit.json",
+        "scope": "按校方同房号平面、室内实拍与教学空间研究重建56席、八组拨片形桌、双投影和白色木桁架。2026年活动与现行设备名录确认房间仍在使用。家具样式、尺度和屋架构造按历史资料估算。"
+      },
       "bounds": {
         "min": [
           -49.06182098388672,
@@ -8149,7 +8157,64 @@
             4.0
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "par-203",
+          "label": "PAR.2.03二层案例教学室",
+          "scope": "按校方同房号平面、室内实拍与教学空间研究重建56席、八组拨片形桌、双投影和白色木桁架。2026年活动与现行设备名录确认房间仍在使用。家具样式、尺度和屋架构造按历史资料估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "PAR.2.03二层案例教学室",
+            "scope": "按校方同房号平面、室内实拍与教学空间研究重建56席、八组拨片形桌、双投影和白色木桁架。2026年活动与现行设备名录确认房间仍在使用。家具样式、尺度和屋架构造按历史资料估算。"
+          },
+          "interiorView": {
+            "position": [
+              -5.92,
+              1.65,
+              2.68
+            ],
+            "target": [
+              2.9,
+              2.13,
+              -0.28
+            ],
+            "fov": 55
+          },
+          "gallery": "par-203-tables-and-trusses-interior",
+          "interiorAsset": "/models/details/par-203-interior-ddac27025c76.glb",
+          "detailedInterior": {
+            "url": "/models/details/par-203-interior-ddac27025c76.glb",
+            "bytes": 224156,
+            "triangles": 17036,
+            "sha256": "ddac27025c76212a2edfb9bf0354cfc88636d9884f3139fd2887bc0f242116aa",
+            "bounds": {
+              "min": [
+                -6.746500015258789,
+                -0.14000000059604645,
+                -4.868000030517578
+              ],
+              "max": [
+                6.746500015258789,
+                4.609645366668701,
+                4.173999786376953
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -6.746500015258789,
+              -0.14000000059604645,
+              -4.868000030517578
+            ],
+            "max": [
+              6.746500015258789,
+              4.609645366668701,
+              4.173999786376953
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "PEA",
