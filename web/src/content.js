@@ -87,8 +87,8 @@ export const buildingDetails = {
   },
   "PEA": {
     "description": "Peacock Theatre入口以三组双扇玻璃门、14枚铜色星芒、立体剧院名和悬挑双面招牌展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
-    "note": "观众厅依据2022年图纸和2023年技术规格建模。售票门厅依据2026年场馆导览，家具和楼梯尺寸为估算。",
-    "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"], ["pea-ticket-foyer-interior", "售票门厅与圆形吊顶"], ["pea-ticket-stair-interior", "红地毯楼梯与候场座席"]]
+    "note": "观众厅依据2022年图纸和2023年技术规格建模。池座入口局部依据2026年场馆导览和踏勘照片，未实测的楼梯标高和家具尺寸为估算。",
+    "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"], ["pea-ticket-foyer-interior", "售票门厅与圆形吊顶"], ["pea-ticket-stair-interior", "红地毯楼梯与候场座席"], ["pea-stalls-bar-threshold", "池座酒吧、升降台与门槛"]]
 },
   "PEL": {
     "description": "Pethick-Lawrence House入口采用外挑银色菱纹门楣、黄色窗框、内收透光窗和旋转玻璃门。",
@@ -259,6 +259,7 @@ export const buildingDetails = {
     note: "两侧石材质感参考2026年9月街景和近照，石材色与细颗粒为照片估算。Clare Market侧为Student Services Centre。",
     images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-ssc-glass-entry", "Student Services Centre磨砂标志与银色门杆"],
+      ["old-clare-market-return", "Clare Market转角拱窗与石材"],
       ["old-ffr-servery-interior", "四层餐厅取餐区"],
       ["old-ffr-salad-counter", "弧形沙拉台与玻璃罩"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
@@ -276,7 +277,8 @@ export const buildingDetails = {
     note: "外木门净宽1.53米，玻璃内门净宽1.45米。入口坡面与门框细节依据踏勘照片估算。",
     images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clement-aldwych-footway", "Clement House临Aldwych步道"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"],
       ["bush-house-aldwych-frontage", "Bush House中央门廊与Aldwych人行道"],
-      ["bush-house-aldwych-wings", "Bush House两翼、柱廊与街道"]
+      ["bush-house-aldwych-wings", "Bush House两翼、柱廊与街道"],
+      ["portugal-serle-roadway", "Portugal Street与Serle Street转角铺面"]
     ],
   },
   KSW: {
