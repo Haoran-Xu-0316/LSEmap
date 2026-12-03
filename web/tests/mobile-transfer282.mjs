@@ -5,12 +5,14 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const out='result/web/loading282';await mkdir(out,{recursive:true});
 const mobile=JSON.parse(await readFile('dist/models/mobile-campus.json'));
-const rawMobile={...mobile}; delete rawMobile.transport;
+const {parts,transport,brotli,...rawMobile}=mobile;
 const rawHtml=(await readFile('dist/index.html','utf8')).replace(
   /(<script id="campus-transport"[^>]*>)([^<]+)(<\/script>)/,
   (_,open,content,close)=>open+JSON.stringify({...JSON.parse(content),mobile:rawMobile}).replaceAll('<','\\u003c')+close,
 );
-const payloads=new Map();for(const url of [mobile.url,mobile.transport.url])payloads.set(url,await readFile('dist'+url));
+const compressedUrls=parts?.map(part=>part.compressed.path) ?? [transport.url];
+const payloads=new Map();
+for(const url of [mobile.url,...compressedUrls])payloads.set(url,await readFile('dist'+url));
 const server=await preview({preview:{host:'127.0.0.1',port:0},logLevel:'error',plugins:[{
  name:'verified-mobile-transfer-benchmark',configurePreviewServer(server){
   server.middlewares.use((req,res,next)=>{
@@ -22,11 +24,12 @@ const server=await preview({preview:{host:'127.0.0.1',port:0},logLevel:'error',p
     }
    }
    const bytes=payloads.get(path);if(!bytes){next();return;}
-   const compressed=path===mobile.transport.url;
+   const compressed=compressedUrls.includes(path);
    res.setHeader('Content-Type',compressed?'application/gzip':'model/gltf-binary');res.setHeader('Content-Length',bytes.length);res.setHeader('Cache-Control','no-store');
-   // 64KiB every40ms: identical controlled link for raw and lossless gzip.
+   // Divide the same aggregate link among the concurrent gzip requests.
+   const chunkSize=Math.floor(65536/(compressed?compressedUrls.length:1));
    let offset=0,timer;
-   const send=()=>{if(res.destroyed)return;if(offset===bytes.length){res.end();return;}res.write(bytes.subarray(offset,offset+65536));offset=Math.min(bytes.length,offset+65536);timer=setTimeout(send,40);};
+   const send=()=>{if(res.destroyed)return;if(offset===bytes.length){res.end();return;}res.write(bytes.subarray(offset,offset+chunkSize));offset=Math.min(bytes.length,offset+chunkSize);timer=setTimeout(send,40);};
    res.on('close',()=>clearTimeout(timer));send();
   });
  },
@@ -41,10 +44,11 @@ try{
    const page=await context.newPage();let requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(new URL(r.url()).pathname));
    const open=async(label)=>{requests=[];const start=Date.now();await page.goto(origin,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.ready==='true',null,{timeout:60000});
     const modelRequests=requests.filter(p=>payloads.has(p));const state=await page.locator('canvas').evaluate(c=>({profile:c.dataset.resourceProfile,lost:c.getContext('webgl2').isContextLost(),pixelRatio:c.width/c.clientWidth}));
-    const fullUrls=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/campus-mobile-.*glb/.test(e.name)).map(e=>e.name));const row={label,fullUrls,ms:Date.now()-start,modelRequests,transferBytes:modelRequests.reduce((n,p)=>n+payloads.get(p).length,0),catalogueRequests:requests.filter(p=>p==='/models/catalogue.json').length,...state};
+    const fullUrls=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/campus-mobile-.*(?:glb|bin)/.test(e.name)).map(e=>e.name));const row={label,fullUrls,ms:Date.now()-start,modelRequests,transferBytes:modelRequests.reduce((n,p)=>n+payloads.get(p).length,0),catalogueRequests:requests.filter(p=>p==='/models/catalogue.json').length,...state};
     assert.equal(state.profile,'mobile');assert.equal(state.lost,false);assert(state.pixelRatio>1.7);assert.equal(row.catalogueRequests,1);rows.push(row);await page.screenshot({path:out+'/'+label+'.png'});return row;
    };
-   const cold=await open(mode+'-cold');assert.deepEqual(cold.modelRequests,[mode==='raw'?mobile.url:mobile.transport.url]);
+   const cold=await open(mode+'-cold');
+   assert.deepEqual([...cold.modelRequests].sort(),mode==='raw'?[mobile.url]:[...compressedUrls].sort());
    if(mode==='gzip'){
     let cached=false;
     const states=[];
