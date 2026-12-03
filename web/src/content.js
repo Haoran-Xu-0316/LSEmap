@@ -16,7 +16,7 @@ export const buildingDetails = {
   "49L": {
     description: "Coopers转角的浅奶油色砖墙与蓝灰色首层相接。圆窗上方设石雕卷饰和深灰压顶，街面保留绿色八角招牌与黑色雨篷。",
     note: "街面根据2026年LSE物业手册中的照片修订。檐饰深度、细部尺度和未见背面为估算。",
-    images: [["49l-corner-crown", "Coopers转角石卷饰与蓝灰首层"], ["49l-exterior", "Coopers转角与街道"]],
+    images: [["49l-corner-crown", "Coopers转角石卷饰与蓝灰首层"], ["49l-exterior", "Coopers转角与街道"], ["coopers-2026-dining-interior", "橄榄绿护墙与首层用餐席"], ["coopers-2026-panelling-interior", "暖光壁灯、皮椅与石面餐桌"]],
   },
   "61A": {
     description: "61 Aldwych街角入口有多级石门套、三格上亮窗和四扇深铜色玻璃。中部三层窗带采用连续石柱与深色金属窗间板，屋顶角亭保留切角轮廓、分格窗和八面斜屋顶；Kingsway街翼的天窗列与连续坡屋面相接。",
@@ -118,14 +118,15 @@ export const buildingDetails = {
 },
   "SHF": {
     "description": "Sheffield Street以白色多格窗、浅色基座与棕色砖墙组成四开间立面，入口右侧为带框饰的盲墙，屋顶设四个宽窗。",
-    "note": "依据官方照片修正四组窗和斜坡屋顶；层高、屋面进深及背面仍为估计，内部待补。",
+    "note": "沿街玻璃参考2026年实拍。窗后内收深度、层高和背面为估计，内部待补。",
     "images": [
         [
             "shf-exterior",
             "Sheffield Street四开间立面"
         ],
         ["shf-roof", "四个屋顶窗与棕砖窗列"],
-        ["shf-blind-wall", "入口盲墙与门洞"]
+        ["shf-blind-wall", "入口盲墙与门洞"],
+        ["shf-street-glazing", "Sheffield Street沿街窗与窗洞深度"]
     ]
 },
   STC: {
