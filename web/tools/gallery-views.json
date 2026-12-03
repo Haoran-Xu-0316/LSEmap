@@ -4452,5 +4452,79 @@
       ],
       "fov": 83.85
     }
+  },
+  {
+    "code": "OLD",
+    "name": "old-clare-market-return",
+    "label": "Clare Market转角拱窗与石材",
+    "view": {
+      "position": [
+        -9.358824,
+        2.55,
+        27.136579
+      ],
+      "target": [
+        -20.703523,
+        7,
+        32.104697
+      ],
+      "fov": 58
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "portugal-serle-roadway",
+    "label": "Portugal Street与Serle Street转角铺面",
+    "view": {
+      "position": [
+        170,
+        14,
+        -87
+      ],
+      "target": [
+        162.8,
+        1.2,
+        -91.2
+      ],
+      "fov": 51
+    }
+  },
+  {
+    "code": "PEA",
+    "name": "pea-stair-lift-switchback",
+    "label": "Peacock Theatre楼梯、电梯与池座酒吧",
+    "spaceId": "pea-stalls-approach",
+    "view": {
+      "position": [
+        6.5,
+        4.78,
+        -0.13
+      ],
+      "target": [
+        2.86,
+        2.56,
+        -2.66
+      ],
+      "fov": 54
+    }
+  },
+  {
+    "code": "PEA",
+    "name": "pea-stalls-bar-threshold",
+    "label": "池座酒吧、升降台与门槛",
+    "spaceId": "pea-stalls-approach",
+    "view": {
+      "position": [
+        1.16,
+        1.66,
+        0.34
+      ],
+      "target": [
+        2.67,
+        1.17,
+        4.78
+      ],
+      "fov": 53
+    }
   }
 ]
