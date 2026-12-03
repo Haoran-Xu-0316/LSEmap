@@ -43,6 +43,20 @@ test('missing compressed asset retries the original file with identical checksum
  }});
  assert.deepEqual(new Uint8Array(result),good);assert.deepEqual(calls,[{path:url,priority:'high'},{path:fallbackUrl,priority:'high'}]);
 });
+
+test('an unavailable Brotli endpoint keeps the verified mobile gzip fallback',async()=>{
+ const br=`/models/campus.glb?br=mobile&v=${sha}`;
+ const calls=[];
+ const result=await downloadVerifiedModel(br,{
+  ...options,byteCache:null,fallbackUrls:[url,url.slice(0,-3)],
+  fetchModel:async path=>{
+   calls.push(path);
+   return path===br?new Response(null,{status:406}):new Response(packed);
+  },
+ });
+ assert.deepEqual(new Uint8Array(result),good);
+ assert.deepEqual(calls,[br,url]);
+});
 test('an HTTP-decoded gzip model validates without fetching the fallback', async () => {
   const calls = [];
   const body = new ReadableStream({ start(controller) {
