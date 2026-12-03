@@ -8,13 +8,17 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 315 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 45 selectable room studies. The combined editable
-model is kept locally at `result/blender/v315-verified/LSE_campus_detailed_v315.blend`. GitHub contains
+Edition 316 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 46 selectable room studies. The combined editable
+model is kept locally at `result/blender/v316-verified/LSE_campus_detailed_v316.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage315` acceptance records beside the native file accompany the model. Integration
+The `stage316` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 316 restores the documented arch and glazing at Cheng Kin Ku Building, models the
+CLM.4.02 lecture room and restores the documented Grange Court paving and railing. Larger
+building detail files use lossless gzip on demand and fall back to verified original bytes.
 
 Edition 315 improves the 50 Lincoln’s Inn Fields frontage, adds the Volunteer Centre study at Lincoln Chambers,
 and continues the Sheffield Street paving and drainage along the shopfront.
@@ -96,7 +100,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 257 gallery images use the
+finishes and public structural elements. All 261 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
