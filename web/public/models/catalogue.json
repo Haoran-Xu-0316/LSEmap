@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "323",
-  "sourceModelSha256": "e4154b41238f94f929b15a509e9a5e2b8680dca8e79a181377afe870ac90694a",
+  "version": "324",
+  "sourceModelSha256": "3df23603b9a51c79b1468cba651ddcd6af17d9fa70274b4b64146f3f872eb074",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -3858,10 +3858,20 @@
           "audit": "result/blender/kgs_exterior176/verification.json"
         }
       ],
+      "portalReview324": {
+        "version": 324,
+        "scope": "按校方同址照片和踏勘校正葡萄牙街入口花岗岩、红色木门、弧阶及两侧弯曲扶手。",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=24",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1235528",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/king-s-chambers"
+        ],
+        "audit": "result/blender/kgs-portal324/audit.json"
+      },
       "bounds": {
         "min": [
           -33.602169036865234,
-          0.0,
+          -0.05999999865889549,
           -12.12070083618164
         ],
         "max": [
@@ -3873,12 +3883,12 @@
       "exteriorFramingCorners": [
         [
           -28.624946428398136,
-          0.0,
+          -0.05999999865889549,
           -12.122950227319393
         ],
         [
           -12.007900259462245,
-          0.0,
+          -0.05999999865889549,
           -5.644429865736999
         ],
         [
@@ -3893,12 +3903,12 @@
         ],
         [
           -33.62480996286738,
-          0.0,
+          -0.05999999865889549,
           0.7014230174320168
         ],
         [
           -17.007763793931495,
-          0.0,
+          -0.05999999865889549,
           7.179943379014411
         ],
         [
@@ -3925,14 +3935,14 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/kgs-exterior-720f3c8b951c.glb",
-        "bytes": 1804832,
-        "triangles": 127219,
-        "sha256": "720f3c8b951cc38f69572dc31ae577c00fc1b55948046bccc0323c594e9a8f16",
+        "url": "/models/details/kgs-exterior-414334de021c.glb",
+        "bytes": 1838780,
+        "triangles": 127843,
+        "sha256": "414334de021c972017f3057acf76f2de932739f6cc1ef90551f3efcc42a5d84e",
         "bounds": {
           "min": [
             -33.59806823730469,
-            0.0,
+            -0.05999999865889549,
             -12.12070083618164
           ],
           "max": [
@@ -8426,6 +8436,61 @@
               6.746500015258789,
               4.609645366668701,
               4.173999786376953
+            ]
+          }
+        },
+        {
+          "id": "par-lg03",
+          "label": "PAR.LG.03地下层案例教学室",
+          "scope": "按同房号校方及AccessAble实照重建Parish Hall地下层案例教室，含两排60席白色拨片桌组、双投影与木门。照片反映早期布置，尺度与座位位置为估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "PAR.LG.03地下层案例教学室",
+            "scope": "按同房号校方及AccessAble实照重建Parish Hall地下层案例教室，含两排60席白色拨片桌组、双投影与木门。照片反映早期布置，尺度与座位位置为估算。"
+          },
+          "interiorView": {
+            "position": [
+              -6.76,
+              1.69,
+              3.34
+            ],
+            "target": [
+              2.15,
+              1.58,
+              -1.56
+            ],
+            "fov": 56
+          },
+          "gallery": "par-lg03-case-tables-interior",
+          "interiorAsset": "/models/details/par-lg03-interior-1121510f84ba.glb",
+          "detailedInterior": {
+            "url": "/models/details/par-lg03-interior-1121510f84ba.glb",
+            "bytes": 234160,
+            "triangles": 18228,
+            "sha256": "1121510f84baf6ba7654da2dca673a8e07b67d1f1780f8cb39a175b728a3f18e",
+            "bounds": {
+              "min": [
+                -7.599999904632568,
+                -0.10000000149011612,
+                -4.321000099182129
+              ],
+              "max": [
+                7.599999904632568,
+                2.869999885559082,
+                3.990000009536743
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -7.599999904632568,
+              -0.10000000149011612,
+              -4.321000099182129
+            ],
+            "max": [
+              7.599999904632568,
+              2.869999885559082,
+              3.990000009536743
             ]
           }
         }
