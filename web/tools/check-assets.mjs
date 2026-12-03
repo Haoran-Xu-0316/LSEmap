@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { detailFor } from "../src/content.js";
+import { compressedDetailUrl } from "../src/model-loading.js";
 import { verifyApprovedImageMaps } from "./approved_image_maps.mjs";
 
 const output = resolve("dist");
@@ -161,6 +162,13 @@ for (const asset of detailAssets) {
   assert.equal(buffer.length, asset.bytes);
   assert.equal(createHash("sha256").update(buffer).digest("hex"), asset.sha256);
   assert(asset.triangles > 0);
+  const gzipUrl = compressedDetailUrl(asset);
+  if (gzipUrl) {
+    const compressed = await readFile(join(output, gzipUrl));
+    assert(release.assets[gzipUrl], `Missing compressed detail in release manifest: ${gzipUrl}`);
+    assert(compressed.length < buffer.length, `Detail transport is not smaller: ${gzipUrl}`);
+    assert(gunzipSync(compressed).equals(buffer), `Detail transport changed asset bytes: ${gzipUrl}`);
+  }
 }
 
 assert.equal(mobile.sourceModelSha256,catalogue.sourceModelSha256);
