@@ -1869,25 +1869,29 @@
       "status": "construction",
       "interior": false,
       "localRefinement": {
-        "description": "Indicative hoarding post foot plates",
-        "newComponents": 74,
-        "scope": "Schematic construction boundary only, not the current workstage"
+        "description": "Two photographed upper glulam construction levels, deck edges and open atrium",
+        "newComponents": 6,
+        "scope": "Partial topping-out record registered against approved plans and photographs published in October and November 2026."
       },
       "latestReview": {
-        "version": 294,
-        "status": "documented-retained-masonry",
-        "scope": "依据2024年报批保留图建模Lincoln’s Inn Fields和Portugal Street两面保留的砖石立面与63处窗洞。2026年11月现场记录显示工程仍在施工。",
+        "version": 322,
+        "status": "documented-partial-topping-out-frame",
+        "scope": "按2026年封顶照片及结构剖面补入两层胶合木构架、楼板边和中庭开口。",
         "sourceUrls": [
-          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/5kyl3zrltr13uag6.pdf",
-          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9ry97b52v0px7mpi.pdf",
-          "https://www.passivhaustrust.org.uk/news/detail/?nId=1637"
+          "https://www.lse.ac.uk/news/lse-celebrates-topping-out-ceremony-at-the-firoz-lalji-global-hub",
+          "https://davidchipperfield.com/news/2026/topping-out-ceremony-for-lses-firoz-lalji-global-hub",
+          "https://www.passivhaustrust.org.uk/news/detail/?nId=1637",
+          "https://tyrensakt.com/projects/lse-firoz-lalji-global-hub/",
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/aenqs6b75wbw6k5f.pdf",
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/wocg23pr0utder4s.pdf",
+          "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9vtz6ukftpzc8lzm.pdf",
+          "https://plota.co.uk/application/pkhkbdeb"
         ],
         "limitations": [
-          "保留部分按图纸和地图拟合。",
-          "围挡仍为示意，最新施工结构及室内尚待完整资料。"
+          "拍摄日期与剩余工序待核实。结构尺寸按剖面配准估算，围挡仍为示意。"
         ],
-        "audit": "result/blender/35l-site294/audit.json",
-        "addedObjects": 2,
+        "audit": "result/blender/35l-timber322/audit.json",
+        "addedObjects": 6,
         "archivedObjects": 0
       },
       "toppingOutReview276": {
@@ -1953,6 +1957,23 @@
           "archivedObjects": 0,
           "changedObjects": 0,
           "audit": "result/blender/stage206/official-update-review.json"
+        },
+        {
+          "version": 294,
+          "status": "documented-retained-masonry",
+          "scope": "依据2024年报批保留图建模Lincoln’s Inn Fields和Portugal Street两面保留的砖石立面与63处窗洞。2026年11月现场记录显示工程仍在施工。",
+          "sourceUrls": [
+            "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/5kyl3zrltr13uag6.pdf",
+            "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9ry97b52v0px7mpi.pdf",
+            "https://www.passivhaustrust.org.uk/news/detail/?nId=1637"
+          ],
+          "limitations": [
+            "保留部分按图纸和地图拟合。",
+            "围挡仍为示意，最新施工结构及室内尚待完整资料。"
+          ],
+          "audit": "result/blender/35l-site294/audit.json",
+          "addedObjects": 2,
+          "archivedObjects": 0
         }
       ]
     },
@@ -6061,6 +6082,32 @@
         "fov": 50
       },
       "gallery": "saw-desert-room-interior"
+    },
+    {
+      "code": "LRB",
+      "id": "lrb-blue-booths",
+      "label": "三层蓝色学习卡座",
+      "collection": "LRB_BLUE_BOOTHS322_study",
+      "scope": "Grange Court一侧的五个开放式学习卡座，按校方楼层图与实照重建局部。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "三层蓝色学习卡座",
+        "scope": "Grange Court一侧的五个开放式学习卡座，按校方楼层图与实照重建局部。"
+      },
+      "interiorView": {
+        "position": [
+          -3.03,
+          2.72,
+          3.16
+        ],
+        "target": [
+          0.5,
+          0.87,
+          -0.35
+        ],
+        "fov": 44
+      },
+      "gallery": "lrb-blue-booths-interior"
     }
   ],
   "presentationReview": {
@@ -6362,7 +6409,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 321,
+  "sourceVersion": 322,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6509,8 +6556,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 321,
-    "folder": "v321-verified"
+    "version": 322,
+    "folder": "v322-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -7496,5 +7543,44 @@
       ]
     },
     "sourceModelSha256": "50966c915c60d49e929ea199974cf3d7c7966d7c01148285f5c9ad4ec8d5b793"
+  },
+  "campusReview322": {
+    "version": 322,
+    "nativeProof": "result/blender/v322-verified/stage322/independent-verification.json",
+    "components": {
+      "35L": [
+        "result/blender/35l-timber322/audit.json"
+      ],
+      "LRB": [
+        "result/blender/lrb-blue-booths322/audit.json"
+      ],
+      "SITE": [
+        "result/blender/clm-aldwych-walk322/audit.json"
+      ]
+    },
+    "references": {
+      "35L": [
+        "https://www.lse.ac.uk/news/lse-celebrates-topping-out-ceremony-at-the-firoz-lalji-global-hub",
+        "https://davidchipperfield.com/news/2026/topping-out-ceremony-for-lses-firoz-lalji-global-hub",
+        "https://www.passivhaustrust.org.uk/news/detail/?nId=1637",
+        "https://tyrensakt.com/projects/lse-firoz-lalji-global-hub/",
+        "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/aenqs6b75wbw6k5f.pdf",
+        "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/wocg23pr0utder4s.pdf",
+        "https://docs.planning.org.uk/20250117/115/SPPRZQRPJED00/9vtz6ukftpzc8lzm.pdf",
+        "https://plota.co.uk/application/pkhkbdeb"
+      ],
+      "LRB": [
+        "https://www.lse.ac.uk/library/assets/documents/library-floor-plans-pdf.pdf#page=6",
+        "https://libapps-eu.s3.amazonaws.com/customers/5394/images/bluebooth2.jpg",
+        "https://campuslife-browzer-platform.s3.eu-west-2.amazonaws.com/images/9f6a85d028e33779b2e97883e7cbe11e"
+      ],
+      "SITE": [
+        "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/route-plan-10-clement-house-to-temple-station",
+        "https://www.openstreetmap.org/way/4255578",
+        "https://www.openstreetmap.org/node/1928917133",
+        "https://www.westminster.gov.uk/place-shaping/strand-aldwych"
+      ]
+    },
+    "sourceModelSha256": "d5f482c227133c937016ac220df42917f2520bcdab9d3c76341d8a8dd55c365c"
   }
 }
