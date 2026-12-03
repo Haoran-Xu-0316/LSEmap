@@ -9,9 +9,9 @@ export const statusNames = {
 };
 export const buildingDetails = {
   "35L": {
-    description: "Firoz Lalji Global Hub仍在施工。两面保留砖石立面内可见封顶阶段的两层胶合木梁柱、楼板边与中庭开口。",
-    note: "木结构按2026年10月与11月公布的现场照片和结构剖面复原，局部尺寸为估算。围挡为示意。",
-    images: [["35l-timber-frame", "35号施工木结构与中庭"], ["35l-retained-exterior", "Lincoln’s Inn Fields一侧保留立面"]],
+    description: "Firoz Lalji Global Hub仍在施工。保留砖石立面内可见胶合木梁柱、东侧露台的施工板面和临时护边。",
+    note: "施工状态参考2026年10月封顶现场和11月现场参观照片。局部尺度和临时设施按图照估算。",
+    images: [["35l-east-worksite", "35号东侧露台与施工木构"], ["35l-timber-frame", "35号施工木结构与中庭"], ["35l-retained-exterior", "Lincoln’s Inn Fields一侧保留立面"]],
   },
   "49L": {
     description: "Coopers转角的浅奶油色砖墙与蓝灰色首层相接。圆窗上方设石雕卷饰和深灰压顶，街面保留绿色八角招牌与黑色雨篷。",
@@ -259,6 +259,8 @@ export const buildingDetails = {
     note: "两侧石材质感参考2026年9月街景和近照，石材色与细颗粒为照片估算。Clare Market侧为Student Services Centre。",
     images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-ssc-glass-entry", "Student Services Centre磨砂标志与银色门杆"],
+      ["old-ffr-servery-interior", "四层餐厅取餐区"],
+      ["old-ffr-salad-counter", "弧形沙拉台与玻璃罩"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
     ],
   },
@@ -273,7 +275,8 @@ export const buildingDetails = {
       "面向Aldwych的凸弧石材立面带跨层高窗和窄阳台。柱廊下的双扇木门经短坡连接玻璃内门，上方是带老虎窗的阁楼屋顶。",
     note: "外木门净宽1.53米，玻璃内门净宽1.45米。入口坡面与门框细节依据踏勘照片估算。",
     images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clement-aldwych-footway", "Clement House临Aldwych步道"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"],
-      ["bush-house-aldwych-frontage", "Bush House中央门廊与Aldwych人行道"]
+      ["bush-house-aldwych-frontage", "Bush House中央门廊与Aldwych人行道"],
+      ["bush-house-aldwych-wings", "Bush House两翼、柱廊与街道"]
     ],
   },
   KSW: {
