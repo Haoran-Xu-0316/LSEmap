@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "331",
-  "sourceModelSha256": "dd69c1944c63d05e1b025f5926c44fda635dae38afc9004f9768cb22ea8a2bf5",
+  "version": "332",
+  "sourceModelSha256": "c285dd08dbf9612f04c809f88a6cd2bd9f279dfecc261d98890725b0c4544179",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -3308,7 +3308,7 @@
         ],
         "max": [
           106.32102966308594,
-          44.22999954223633,
+          46.349998474121094,
           97.4258804321289
         ]
       },
@@ -3325,12 +3325,12 @@
         ],
         [
           71.24491511417358,
-          44.22999954223633,
+          46.349998474121094,
           92.50694966000694
         ],
         [
           74.83849083761416,
-          44.22999954223633,
+          46.349998474121094,
           73.07196966740786
         ],
         [
@@ -3345,12 +3345,12 @@
         ],
         [
           104.59603712558456,
-          44.22999954223633,
+          46.349998474121094,
           98.67365435717413
         ],
         [
           108.18961284902514,
-          44.22999954223633,
+          46.349998474121094,
           79.23867436457505
         ]
       ],
@@ -3367,10 +3367,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/faw-exterior-bec1b9ad8333.glb",
-        "bytes": 1213504,
-        "triangles": 99577,
-        "sha256": "bec1b9ad8333e19bc23e0f0edf9873b0b5b8422b45f9e2ff1e199fbcdc3e943c",
+        "url": "/models/details/faw-exterior-3f69a531aa3a.glb",
+        "bytes": 1226464,
+        "triangles": 100261,
+        "sha256": "3f69a531aa3a12555ad77c5f4a5210ccb534213b38be0af5b35a3998a783cb2a",
         "bounds": {
           "min": [
             72.36564636230469,
@@ -3379,7 +3379,7 @@
           ],
           "max": [
             106.32102966308594,
-            44.22999954223633,
+            46.349998474121094,
             97.4258804321289
           ]
         }
@@ -9323,12 +9323,12 @@
             "fov": 63.0
           },
           "gallery": "pel-entrance-reception",
-          "interiorAsset": "/models/details/pel-entrance-reception-interior-23b1c4ede3a9.glb",
+          "interiorAsset": "/models/details/pel-entrance-reception-interior-b1bff9d1a010.glb",
           "detailedInterior": {
-            "url": "/models/details/pel-entrance-reception-interior-23b1c4ede3a9.glb",
-            "bytes": 135704,
+            "url": "/models/details/pel-entrance-reception-interior-b1bff9d1a010.glb",
+            "bytes": 135712,
             "triangles": 9380,
-            "sha256": "23b1c4ede3a9fef226d5c34b8425d35becb7c901192f7d22e9cc4a8f57b5f412",
+            "sha256": "b1bff9d1a010295a63344b6e8e889d3bae14bc236ea8fd5c2c4f9340c6966287",
             "bounds": {
               "min": [
                 -3.799999952316284,
@@ -9743,7 +9743,64 @@
             2.700000047683716
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "sar-entrance-lifts",
+          "label": "入口台阶及首层客梯",
+          "scope": "依据踏勘照片复原五级入门梯、右侧平台升降机和首层客梯。通道墙线与部分尺寸为照片估算，装修现状待核实。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "入口台阶及首层客梯",
+            "scope": "依据踏勘照片复原五级入门梯、右侧平台升降机和首层客梯。通道墙线与部分尺寸为照片估算，装修现状待核实。"
+          },
+          "interiorView": {
+            "position": [
+              0.01,
+              1.65,
+              0.62
+            ],
+            "target": [
+              0.3,
+              0.88,
+              -1.25
+            ],
+            "fov": 67.0
+          },
+          "gallery": "sar-entrance-lifts",
+          "interiorAsset": "/models/details/sar-entrance-lifts-interior-a9437da7c620.glb",
+          "detailedInterior": {
+            "url": "/models/details/sar-entrance-lifts-interior-a9437da7c620.glb",
+            "bytes": 96872,
+            "triangles": 6504,
+            "sha256": "a9437da7c62063fa5c7821d2c6cb33c72e36e507ba1c878f58f230cdf48d837c",
+            "bounds": {
+              "min": [
+                -1.7300000190734863,
+                -0.14499999582767487,
+                -14.395000457763672
+              ],
+              "max": [
+                1.8200000524520874,
+                3.9000000953674316,
+                4.599999904632568
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -1.7300000190734863,
+              -0.14499999582767487,
+              -14.395000457763672
+            ],
+            "max": [
+              1.8200000524520874,
+              3.9000000953674316,
+              4.599999904632568
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "SAW",
