@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from public_interior_objects import public_interior_objects, public_interior_display_group
 from web_geometry_budget import SAW_BRICK_BATCHES, budget_web_bevels, restore_web_bevels
 from integrate_exterior_round194 import accepted_fingerprints, object_fingerprint
+from refine_exterior_glass181 import surface_components
 import bmesh
 import numpy as np
 from mathutils import Vector
@@ -110,6 +111,41 @@ material_cache = {}
 packed_color_maps = {}
 
 
+def room_glazing_opacities(rooms):
+    """Certify the native panes registered for single-sided web blending."""
+    opacities = {}
+    for room in rooms:
+        for name, opacity in room.get('closedGlazingMaterials', {}).items():
+            assert name not in opacities and 0 < opacity < 1, name
+            material = bpy.data.materials[name]
+            collection = bpy.data.collections[room['collection']]
+            meshes = [obj for obj in bpy.data.objects if obj.type == 'MESH'
+                      and not obj.hide_render and name in obj.data.materials]
+            assert meshes and all(obj.name in collection.all_objects and not obj.modifiers for obj in meshes), name
+            pane_count = 0
+            for obj in meshes:
+                mesh = bmesh.new()
+                try:
+                    mesh.from_mesh(obj.data)
+                    determinant = obj.matrix_world.to_3x3().determinant()
+                    for slot, assigned in enumerate(obj.data.materials):
+                        if assigned != material:
+                            continue
+                        for faces, closed, volume in surface_components(mesh, slot):
+                            assert closed and volume * determinant > 1e-10, obj.name
+                            assert all(edge.is_contiguous for face in faces for edge in face.edges), obj.name
+                            pane_count += 1
+                finally:
+                    mesh.free()
+            assert pane_count, name
+            opacities[name] = opacity
+            print('CERTIFIED_ROOM_GLAZING', room['id'], name, pane_count, opacity, flush=True)
+    return opacities
+
+
+room_glazing = room_glazing_opacities(ROOM_SPACES)
+
+
 def surface_descriptor(source):
     """Transfer authored procedural parameters, never archive image textures.
 
@@ -170,7 +206,11 @@ def web_material(source):
     # The renderer must read material identity, not a collection's GLAZING prefix.
     # Opaque legacy window proxies keep their optical role and their opacity.
     name = source.name if source else ''
-    physical_glazing = transmission > 0.1 or bool(source and source.get('webClosedGlazing'))
+    closed_glazing = name in room_glazing or bool(source and source.get('webClosedGlazing'))
+    if name in room_glazing:
+        assert transmission > 0.1, name
+        material.use_backface_culling = True
+    physical_glazing = transmission > 0.1 or closed_glazing
     named_glazing = bool(re.search(r'(?:^|_)glass(?:_|\.|$)', name, re.I) or
                          re.search(r'(?:^|_)glazing(?:\.\d+)?$', name, re.I) or
                          re.search(r'(?:^|_)glazing_(?:clear|optical|neutral|reflective|tinted)(?:_|$)', name, re.I) or
@@ -185,7 +225,7 @@ def web_material(source):
         node.inputs['Emission Strength'].default_value = principled.inputs['Emission Strength'].default_value
         material['webEmission'] = True
     if transmission > 0.1:
-        node.inputs['Alpha'].default_value = float(source.get('webOpacity', 0.30))
+        node.inputs['Alpha'].default_value = room_glazing.get(name, float(source.get('webOpacity', 0.30)))
         material.surface_render_method = 'DITHERED'
     if source and source.get('webWireGrid'):
         pitch = source['webWirePitch']
@@ -193,7 +233,7 @@ def web_material(source):
                                 'width': float(source['webWireWidth'])}
         node.inputs['Alpha'].default_value = 0.5
         material.surface_render_method = 'DITHERED'
-    if source and source.get('webClosedGlazing'):
+    if closed_glazing:
         material['webClosedGlazing'] = True
     material.diffuse_color = color
     descriptor = surface_descriptor(source)
