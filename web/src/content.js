@@ -136,6 +136,9 @@ export const buildingDetails = {
     description: "Clare Market主入口沿1.38米坡道接入玻璃门，通行门洞净宽0.90米。Clare Market侧采用凹入的中性透光窗。转角Thames艺术板上方是退台单窗。",
     note: "门框厚度、可见门厅进深及艺术面板局部细节依据照片估算。",
     images: [
+      ["sar-entrance-lifts", "五级石阶与平台升降机"],
+      ["sar-platform-landing", "平台升降机与入口门"],
+      ["sar-ground-floor-lift", "首层通道与红色客梯轿厢"],
       ["stc-exterior", "St Clement’s窗列与转角平台"],
       ["stc-entrance", "红色门侧、招牌与凹入入口"],
       ["stc-artwork", "Thames与银色艺术轮廓"],
@@ -278,7 +281,9 @@ export const buildingDetails = {
     description:
       "面向Aldwych的凸弧石材立面带跨层高窗和窄阳台。柱廊下的双扇木门经短坡连接玻璃内门，上方是带老虎窗的阁楼屋顶。",
     note: "外木门净宽1.53米，玻璃内门净宽1.45米。入口坡面与门框细节依据踏勘照片估算。",
-    images: [["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clement-aldwych-footway", "Clement House临Aldwych步道"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"],
+    images: [
+      ["strand-st-clement-danes-garden", "Strand花园弧形石座与种植"],
+      ["strand-st-clement-danes-approach", "St Clement Danes花园与保留步道"],["clm-exterior", "Clement House曲面立面与临街护栏"], ["clm-aldwych-entrance", "Aldwych入口木门、坡道与玻璃门"], ["clement-aldwych-footway", "Clement House临Aldwych步道"], ["clm-capitals", "入口柱头卷饰"], ["clm-inscription", "弧形檐带与校名题字"], ["clm-interior", "CLM.1.01小组教室，四组三角桌与木墙裙"], ["clm-402-teaching-wall-interior", "白板、木门与纵向过道"], ["clm-402-seating-interior", "120席、六排双人桌与侧墙百叶"], ["clm-g03-seating-interior", "CLM.G.03环绕座位与窗湾"], ["clm-102-seating-interior", "CLM.1.02五组六人桌与古典木墙"],
       ["bush-house-aldwych-frontage", "Bush House中央门廊与Aldwych人行道"],
       ["bush-house-aldwych-wings", "Bush House两翼、柱廊与街道"],
       ["portugal-serle-roadway", "Portugal Street与Serle Street转角铺面"]
@@ -317,6 +322,8 @@ export const buildingDetails = {
       "与Pankhurst House形成连续塔楼界面，灰色板缝、细金属窗框与部分遮帘表现立面节奏。",
     note: "共墙依据地理轮廓处理，未添加假窗；楼层高度仍为估计。",
     images: [
+      ["fawcett-south-roof-and-ribbon", "南侧窗带与屋顶服务平台"],
+      ["fawcett-north-roof-line", "北侧屋脊与屋面机房"],
       ["faw-exterior", "Fawcett House外观"],
       ["pan-faw-entrance", "共用入口细节"],
       ["faw-102-seating-interior", "FAW.1.02四组六人桌与木饰面隔断"],
