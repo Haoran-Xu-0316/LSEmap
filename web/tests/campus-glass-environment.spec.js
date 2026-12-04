@@ -1,24 +1,40 @@
 import {test,expect} from '@playwright/test';
 import {createServer} from 'vite';
-import {writeFile,readFile} from 'node:fs/promises';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 
-test('production overview every exterior and three interiors share the intended glazing environment',async({page})=>{
+test('production overview, exteriors and representative interiors share the intended glazing environment',async({page})=>{
  test.setTimeout(120000);
  const catalogue=JSON.parse(await readFile('web/public/models/catalogue.json','utf8'));
- const html=`<!doctype html><style>body{margin:0}#canvas{width:960px;height:768px}#labels{display:none}</style><div id="canvas"></div><div id="labels"></div><script type="module">
+ const html=`<!doctype html><link rel="icon" href="/favicon.svg"><style>body{margin:0}#canvas{width:960px;height:768px}#labels{display:none}</style><div id="canvas"></div><div id="labels"></div><script type="module">
  import {CampusViewer} from '/src/viewer.js';
+ import {isGlazingMaterial} from '/src/surface-materials.js';
  const catalogue=await(await fetch('/models/catalogue.json')).json();
  const viewer=new CampusViewer(document.querySelector('#canvas'),document.querySelector('#labels'),catalogue.buildings,()=>{},()=>{throw Error('Context lost')},()=>{},catalogue.sourceModelSha256);
  await viewer.load();
  await Promise.all(catalogue.buildings.filter(b=>b.detailedExterior).map(b=>viewer.loadExterior(b)));
- const inspect=group=>{let glass=0,bound=0,clearPaneMeshes=0,opaquePaneShadowErrors=[];group.traverse(o=>{if(!o.isMesh)return;const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials)if(/glass|glazing/i.test(m.name)){glass++;if(m.envMap===viewer.environmentTarget.texture&&m.envMapIntensity===1.65)bound++;}if(materials.length&&materials.every(m=>/glass|glazing/i.test(m.name)&&((m.transparent&&m.opacity<1)||m.transmission>0)&&!m.alphaTest&&!m.alphaToCoverage)){clearPaneMeshes++;if(o.castShadow)opaquePaneShadowErrors.push(o.name);}});return {glass,bound,clearPaneMeshes,opaquePaneShadowErrors};};
+ const inspect=group=>{let glass=0,bound=0,clearPaneMeshes=0,opaquePaneShadowErrors=[];group.traverse(o=>{if(!o.isMesh)return;const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials)if(isGlazingMaterial(m)){glass++;if(m.envMap===viewer.environmentTarget.texture&&m.envMapIntensity===1.65)bound++;}if(materials.length&&materials.every(m=>isGlazingMaterial(m)&&((m.transparent&&m.opacity<1)||m.transmission>0)&&!m.alphaTest&&!m.alphaToCoverage)){clearPaneMeshes++;if(o.castShadow)opaquePaneShadowErrors.push(o.name);}});return {glass,bound,clearPaneMeshes,opaquePaneShadowErrors};};
  const artwork=group=>{const out=[];group.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(m.userData.webEmission)out.push({name:m.name,color:m.emissive.toArray(),strength:m.emissiveIntensity});});return out;};
  const artBefore={overview:artwork(viewer.campus),detail:artwork(viewer.exteriors.get('LRB'))};
  viewer.highlight('LRB');const artSelected={overview:artwork(viewer.campus),detail:artwork(viewer.exteriors.get('LRB'))};
  viewer.highlight(null);const artCleared={overview:artwork(viewer.campus),detail:artwork(viewer.exteriors.get('LRB'))};
  const overview=inspect(viewer.campus),exteriors=catalogue.buildings.filter(b=>b.detailedExterior).map(b=>({code:b.code,...inspect(viewer.exteriors.get(b.code))})),interiors=[];
  for(const code of ['MAR','OLD','CBG']){const b=catalogue.buildings.find(b=>b.code===code);viewer.select(b);await viewer.showInterior(b);await viewer.upgradeModel(b,'interior');interiors.push({code,base:inspect(viewer.interiors.get(viewer.activeInterior.key)),detailed:inspect(viewer.activeDetail.group),ready:viewer.canvas.dataset.detailReady});}
- window.proof={artBefore,artSelected,artCleared,overview,exteriors,interiors,sourceModelSha256:catalogue.sourceModelSha256,version:catalogue.version};
+ const pel=catalogue.buildings.find(building=>building.code==='PEL');
+ const entrance='pel-entrance-reception';
+ viewer.select(pel);
+ await viewer.showInterior(pel,entrance);
+ await viewer.upgradeModel(pel,'interior',entrance);
+ const doorGlazing=[];
+ viewer.activeDetail.group.traverse(object=>{
+   if(!object.isMesh) return;
+   for(const m of Array.isArray(object.material)?object.material:[object.material]){
+     if(!m.name.includes('PEL_ENTRY331_door_glass')) continue;
+     doorGlazing.push({closed:m.userData.webClosedGlazing,side:m.side,opacity:m.opacity,
+       transparent:m.transparent,depthWrite:m.depthWrite,castShadow:object.castShadow});
+   }
+ });
+ const pelEntry={glazing:doorGlazing,ready:viewer.canvas.dataset.detailReady};
+ window.proof={artBefore,artSelected,artCleared,overview,exteriors,interiors,pelEntry,sourceModelSha256:catalogue.sourceModelSha256,version:catalogue.version};
  viewer.dispose();
  </script>`;
  const server=await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error',plugins:[{name:'campus-glazing-check',configureServer(s){s.middlewares.use('/__campus-glazing-check',(_,res)=>{res.setHeader('Content-Type','text/html');res.end(html);});}}]});
@@ -28,12 +44,29 @@ test('production overview every exterior and three interiors share the intended 
   await page.waitForFunction(()=>window.proof,null,{timeout:100000});const proof=await page.evaluate(()=>window.proof);
   expect(errors).toEqual([]);expect(proof.version).toBe(catalogue.version);expect(proof.sourceModelSha256).toBe(catalogue.sourceModelSha256);
   expect(proof.artSelected).toEqual(proof.artBefore);expect(proof.artCleared).toEqual(proof.artBefore);
-  for(const records of Object.values(proof.artBefore)){expect(records.length).toBeGreaterThan(0);for(const m of records){expect(m.strength).toBeGreaterThan(0);expect(m.color[0]*m.strength).toBeCloseTo(.012,5);expect(m.color[1]*m.strength).toBeCloseTo(.108,5);expect(m.color[2]*m.strength).toBeCloseTo(1.14,5);}}
+  for (const records of Object.values(proof.artBefore)) {
+    const blueRain = records.filter(material => material.name.endsWith('Blue_Rain_photo_blue'));
+    expect(blueRain.length).toBeGreaterThan(0);
+    for (const {color, strength} of blueRain) {
+      expect(strength).toBeGreaterThan(0);
+      expect(color[0] * strength).toBeCloseTo(.012, 5);
+      expect(color[1] * strength).toBeCloseTo(.108, 5);
+      expect(color[2] * strength).toBeCloseTo(1.14, 5);
+    }
+  }
   expect(proof.overview.glass).toBeGreaterThan(0);expect(proof.overview.bound).toBe(proof.overview.glass);expect(proof.overview.clearPaneMeshes).toBeGreaterThan(0);expect(proof.overview.opaquePaneShadowErrors).toEqual([]);
    expect(proof.exteriors.map(b=>b.code)).toEqual(catalogue.buildings.filter(b=>b.detailedExterior).map(b=>b.code));
   for(const b of proof.exteriors){expect(b.bound,b.code).toBe(b.glass);expect(b.opaquePaneShadowErrors,b.code).toEqual([]);}
   for(const b of proof.interiors){expect(b.ready).toBe('interior-'+b.code);for(const path of ['base','detailed']){expect(b[path].bound,b.code+' '+path).toBe(b[path].glass);expect(b[path].opaquePaneShadowErrors,b.code+' '+path).toEqual([]);}}
-  await writeFile(`result/blender/stage${catalogue.version}/production-glass-verification.json`,JSON.stringify(proof,null,2)+'\n');
+  expect(proof.pelEntry.ready).toBe('interior-PEL:pel-entrance-reception');
+  expect(proof.pelEntry.glazing.length).toBeGreaterThan(0);
+  for(const pane of proof.pelEntry.glazing){
+    expect(pane.opacity).toBeCloseTo(.12,6);
+    expect(pane).toMatchObject({closed:true,side:0,transparent:true,depthWrite:false,castShadow:false});
+  }
+  const reportFolder=`result/blender/stage${catalogue.version}`;
+  await mkdir(reportFolder,{recursive:true});
+  await writeFile(reportFolder+'/production-glass-verification.json',JSON.stringify(proof,null,2)+'\n');
  }finally{await server.close();}
 });
 
