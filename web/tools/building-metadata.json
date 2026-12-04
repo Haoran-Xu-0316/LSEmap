@@ -6415,7 +6415,36 @@
         ],
         "fov": 63.0
       },
-      "gallery": "pel-entrance-reception"
+      "gallery": "pel-entrance-reception",
+      "closedGlazingMaterials": {
+        "PEL_ENTRY331_door_glass": 0.12
+      }
+    },
+    {
+      "code": "SAR",
+      "id": "sar-entrance-lifts",
+      "label": "入口台阶及首层客梯",
+      "collection": "SAR_ENTRY_LIFTS332_study",
+      "scope": "依据踏勘照片复原五级入门梯、右侧平台升降机和首层客梯。通道墙线与部分尺寸为照片估算，装修现状待核实。",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "入口台阶及首层客梯",
+        "scope": "依据踏勘照片复原五级入门梯、右侧平台升降机和首层客梯。通道墙线与部分尺寸为照片估算，装修现状待核实。"
+      },
+      "interiorView": {
+        "position": [
+          0.01,
+          1.65,
+          0.62
+        ],
+        "target": [
+          0.3,
+          0.88,
+          -1.25
+        ],
+        "fov": 67.0
+      },
+      "gallery": "sar-entrance-lifts"
     }
   ],
   "presentationReview": {
@@ -6717,7 +6746,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 331,
+  "sourceVersion": 332,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6864,8 +6893,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 331,
-    "folder": "v331-verified"
+    "version": 332,
+    "folder": "v332-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -8170,5 +8199,53 @@
       ]
     },
     "sourceModelSha256": "dd69c1944c63d05e1b025f5926c44fda635dae38afc9004f9768cb22ea8a2bf5"
+  },
+  "campusReview332": {
+    "version": 332,
+    "nativeProof": "result/blender/v332-verified/stage332/independent-verification.json",
+    "components": {
+      "FAW": [
+        "result/blender/fawcett-exterior332/audit.json"
+      ],
+      "SAR": [
+        "result/blender/lincoln-interior332/audit.json"
+      ],
+      "SITE": [
+        "result/blender/strand-public-realm332/audit.json"
+      ]
+    },
+    "references": {
+      "FAW": [
+        "https://www.lse.ac.uk/Global-assets/Stock-image-assets/Stock-images/1024-x-0576-pixels-16-9-ratio-horizontal/Aerial-Shot-2512-1024x576-16-9-sRGBe.jpg",
+        "https://info.lse.ac.uk/Global-assets/Stock-image-assets/Campus/0800-x-0450-pixels-16-9-ratio-horizontal/Aerial-Shot-2467-800x450-16-9-sRGBe.jpg",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/174323/261975",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/174323/261976",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/174324/261975",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/174324/261976",
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=-0.11540%2C51.51388&geometryType=esriGeometryPoint&sr=4326&layers=all&mapExtent=-0.1160%2C51.5135%2C-0.1147%2C51.5142&imageDisplay=700%2C700%2C96&tolerance=0&returnGeometry=false&f=pjson",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=22",
+        "https://www.lse.ac.uk/lse-information/Campus-Map"
+      ],
+      "SAR": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/sardinia-house",
+        "https://info.lse.ac.uk/current-students/estates-division/Assets/Documents/26-0096-Facilities-Guide-2026-27-high-res.PDF#page=15",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/lse-estate"
+      ],
+      "SITE": [
+        "https://www.westminster.gov.uk/place-shaping/strand-aldwych",
+        "https://www.westminster.gov.uk/news/strand-aldwych-wins-green-flag-award-transformation-vibrant-urban-green-space",
+        "https://www.civictrustawards.org.uk/winners/strand-aldwych",
+        "https://www.furnitubes.com/projects/strand-aldwych/",
+        "https://www.openstreetmap.org/way/25904232",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/174325/261977",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/174326/261977"
+      ]
+    },
+    "pelGlass": {
+      "spaceId": "pel-entrance-reception",
+      "closedPanes": 30,
+      "webOpacity": 0.12
+    },
+    "sourceModelSha256": "c285dd08dbf9612f04c809f88a6cd2bd9f279dfecc261d98890725b0c4544179"
   }
 }
