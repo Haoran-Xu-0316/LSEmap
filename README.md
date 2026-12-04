@@ -8,13 +8,17 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 331 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 60 selectable room studies. The combined editable
-model is kept locally at `result/blender/v331-verified/LSE_campus_detailed_v331.blend`. GitHub contains
+Edition 332 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 61 selectable room studies. The combined editable
+model is kept locally at `result/blender/v332-verified/LSE_campus_detailed_v332.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage331` acceptance records beside the native file accompany the model. Integration
+The `stage332` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 332 improves the Fawcett House exterior, adds the documented Sardinia House
+entrance and lift route, restores the St Clement Danes garden seating, and removes
+the redundant back faces from Pethick-Lawrence entrance glass blending.
 
 Edition 331 restores the Centre Building tower’s stepped glazing and red-orange shades,
 adds a documented Pethick-Lawrence House entrance and reception study, and refines
@@ -163,7 +167,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 317 gallery images use the
+finishes and public structural elements. All 324 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
