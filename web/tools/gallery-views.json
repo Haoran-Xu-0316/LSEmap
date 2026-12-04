@@ -4729,5 +4729,136 @@
       ],
       "fov": 52.0
     }
+  },
+  {
+    "code": "FAW",
+    "name": "fawcett-south-roof-and-ribbon",
+    "label": "南侧窗带与屋顶服务平台",
+    "view": {
+      "position": [
+        104,
+        69,
+        126
+      ],
+      "target": [
+        87.8,
+        35.5,
+        86.5
+      ],
+      "fov": 36
+    }
+  },
+  {
+    "code": "FAW",
+    "name": "fawcett-north-roof-line",
+    "label": "北侧屋脊与屋面机房",
+    "view": {
+      "position": [
+        99,
+        68,
+        48
+      ],
+      "target": [
+        88.8,
+        43.9,
+        86.1
+      ],
+      "fov": 38
+    }
+  },
+  {
+    "code": "SAR",
+    "spaceId": "sar-entrance-lifts",
+    "name": "sar-entrance-lifts",
+    "label": "五级石阶与平台升降机",
+    "view": {
+      "position": [
+        0.01,
+        1.65,
+        0.62
+      ],
+      "target": [
+        0.3,
+        0.88,
+        -1.25
+      ],
+      "fov": 67.0
+    }
+  },
+  {
+    "code": "SAR",
+    "spaceId": "sar-entrance-lifts",
+    "name": "sar-platform-landing",
+    "label": "平台升降机与入口门",
+    "view": {
+      "position": [
+        -0.42,
+        2.32,
+        -2.53
+      ],
+      "target": [
+        0.85,
+        0.94,
+        -0.56
+      ],
+      "fov": 55.0
+    }
+  },
+  {
+    "code": "SAR",
+    "spaceId": "sar-entrance-lifts",
+    "name": "sar-ground-floor-lift",
+    "label": "首层通道与红色客梯轿厢",
+    "view": {
+      "position": [
+        0.06,
+        2.2,
+        -10.22
+      ],
+      "target": [
+        -0.48,
+        1.71,
+        -12.66
+      ],
+      "fov": 48.0
+    }
+  },
+  {
+    "code": "CLM",
+    "name": "strand-st-clement-danes-garden",
+    "label": "Strand花园弧形石座与种植",
+    "context": true,
+    "view": {
+      "position": [
+        159.9,
+        2.55,
+        171.15
+      ],
+      "target": [
+        170.3,
+        0.6,
+        170.4
+      ],
+      "fov": 56
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "strand-st-clement-danes-approach",
+    "label": "St Clement Danes花园与保留步道",
+    "context": true,
+    "view": {
+      "position": [
+        145.5,
+        16.7,
+        191.75
+      ],
+      "target": [
+        168.7,
+        1.25,
+        171.15
+      ],
+      "fov": 50
+    }
   }
 ]
