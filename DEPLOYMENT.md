@@ -29,6 +29,9 @@ Keep the existing Worker name, URL and self-hosted runtime dependencies.
 The optional HDR sky, compact2048px sky backdrop, four512px ground colour/data textures and their source/license record belong to the verified release
 asset set. Gallery capture waits for optional sky and ground loading and records its renderer signature.
 After renderer changes, regenerate all current gallery views before building.
+Room glazing can opt into a single-sided export with an explicit material opacity.
+The exporter checks exclusive room membership, manifold winding and outward-facing
+closed panes before applying it. The browser uses the existing glazing path.
 A background worker indexes dense static meshes for pointer and zoom raycasts.
 The index has separate mobile and desktop limits. Loading, unsupported meshes and
 worker errors use the regular exact raycast against the original render buffers.
