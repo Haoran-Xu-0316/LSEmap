@@ -8,13 +8,25 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 332 contains 32 building records, 31 building exteriors, a construction-site
-exterior, 28 interior views and 61 selectable room studies. The combined editable
-model is kept locally at `result/blender/v332-verified/LSE_campus_detailed_v332.blend`. GitHub contains
+Edition 336 contains 32 building records, 31 building exteriors, a construction-site
+exterior, 28 interior views and 64 selectable room studies. The combined editable
+model is kept locally at `result/blender/v336-verified/LSE_campus_detailed_v336.blend`. GitHub contains
 the current browser models, presentation assets and authoring/export scripts.
-The `stage332` acceptance records beside the native file accompany the model. Integration
+The `stage336` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+Edition 336 restores the photographed St Clement’s Lane entrance, glazing and footway,
+adds the GenDen window-side work area, and assigns the Sardinia House gallery views to their building.
+
+Edition 335 reconstructs the Plaza Café entrance and window seating, adds the photographed
+café room, and removes coplanar paving overlaps at the Watkins Plaza approach.
+
+Edition 334 restores the Lakatos Building bowed frontage, plaza pediment and
+brick pavilion, and closes the gap in Portugal Street paving at the building line.
+
+Edition 333 restores the Cowdray House bowed frontage, the updated Vera Anstey Room,
+and the flush pedestrian connection from Lincoln’s Inn Fields to Portsmouth Street.
 
 Edition 332 improves the Fawcett House exterior, adds the documented Sardinia House
 entrance and lift route, restores the St Clement Danes garden seating, and removes
@@ -167,7 +179,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 324 gallery images use the
+finishes and public structural elements. All 339 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
