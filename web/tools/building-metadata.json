@@ -4746,20 +4746,20 @@
         0.3872324824333191,
         0.027498407289385796
       ],
-      "facadeScope": "Photo-informed Clare Market window reveals, recessed roof storey, red landing strip, corner panel and recessed entrance. Artwork represented by panel placement only; heights, exact entry bay and unseen surfaces estimated. No verified interior.",
+      "facadeScope": "October 2026 imagery informs the main entrance, paired sash rows, corner pier and narrow footway on St Clement’s Lane. Other elevations retain their documented studies.",
       "detailView": {
         "label": "入口细节",
         "position": [
-          -2.481489256186876,
-          3.3,
-          39.05230083951075
+          -8.393289566040039,
+          1.850000023841858,
+          8.510435104370117
         ],
         "target": [
-          1.9068203417821792,
-          2.25,
-          27.88347163685877
+          -6.1983819007873535,
+          1.9500000476837158,
+          12.53378963470459
         ],
-        "fov": 44
+        "fov": 52
       },
       "localRefinement": {
         "description": "folded jamb return; cap shadow joint; head flashing; flashing downstand; sill front fascia",
@@ -4767,18 +4767,20 @@
         "scope": "Construction interpretation anchored to existing photographed openings; dimensions estimated. No new opening locations or interior changes."
       },
       "latestReview": {
-        "version": 294,
-        "status": "surveyed-main-approach-and-glazed-door",
-        "scope": "Clare Market主入口恢复1.38米坡道和0.90米通行门洞，补齐玻璃门扇、金属框、拉手与后方可见门厅。",
+        "version": 336,
+        "status": "photographed-st-clements-lane-frontage",
+        "scope": "按2026年10月照片重建St Clement’s Lane主入口、窗列和狭窄步道。",
         "sourceUrls": [
-          "https://www.accessable.co.uk/london-school-of-economics/access-guides/st-clement-s"
+          "https://www.lse.ac.uk/all-images/gsos-st-clements-stc-building.x73413360.jpg",
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/f01611ec-c306-bb4e-b7d5-98841744f643",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/STC-web.jpg"
         ],
         "limitations": [
-          "通行净宽来自踏勘，框料、后壁距离及饰面依照片估算。"
+          "入口净宽来自踏勘。局部窗距、路缘高度及未见的侧门位置仍待现场核实。"
         ],
-        "audit": "result/blender/stc-exterior294/audit.json",
-        "addedObjects": 14,
-        "archivedObjects": 6
+        "audit": "result/blender/stc-lane336/audit.json",
+        "addedObjects": 74,
+        "archivedObjects": 53
       },
       "facadeFinishReview197": {
         "version": 197,
@@ -6445,6 +6447,93 @@
         "fov": 67.0
       },
       "gallery": "sar-entrance-lifts"
+    },
+    {
+      "code": "OLD",
+      "id": "old-vera-anstey",
+      "label": "Vera Anstey Room",
+      "scope": "按2025年完工照还原OLD.MG.01A的木饰窗墙、U形桌和110英寸屏幕。室内尺寸、部分座位与未见墙面按照片估算。",
+      "collection": "OLD_VERA_333_study",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Vera Anstey Room",
+        "scope": "按2025年完工照还原OLD.MG.01A的木饰窗墙、U形桌和110英寸屏幕。室内尺寸、部分座位与未见墙面按照片估算。"
+      },
+      "interiorView": {
+        "position": [
+          2.16,
+          1.62,
+          3.92
+        ],
+        "target": [
+          -0.53,
+          1.68,
+          -2.18
+        ],
+        "fov": 51.0
+      },
+      "gallery": "old-vera-anstey",
+      "closedGlazingMaterials": {
+        "OLD_VAR333_clear_window_glazing": 0.16
+      }
+    },
+    {
+      "code": "LRB",
+      "id": "lrb-plaza-cafe-seating",
+      "label": "Plaza Café吧台与窗边座席",
+      "scope": "图书馆外的独立咖啡亭。窗边木椅依据2024年实拍，吧台与铺面依据2016年记录。",
+      "collection": "LRB_PLAZA_CAFE_ROOM335",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Plaza Café吧台与窗边座席",
+        "scope": "图书馆外的独立咖啡亭。窗边木椅依据2024年实拍，吧台与铺面依据2016年记录。"
+      },
+      "interiorView": {
+        "position": [
+          10.25,
+          1.64,
+          0.87
+        ],
+        "target": [
+          3.93,
+          1.02,
+          0.92
+        ],
+        "fov": 44
+      },
+      "gallery": "plaza-cafe-window-seating-interior",
+      "closedGlazingMaterials": {
+        "CAF335_ROOM_neutral_glazing": 0.21
+      }
+    },
+    {
+      "code": "STC",
+      "id": "stc-genden",
+      "label": "GenDen共享工作区",
+      "scope": "依据LSE三张室内照重建沿窗协作区。长桌、木椅、窗边绿植与墙面图形可见，空间尺度及照片拍摄日期未获确认。",
+      "collection": "STC_GENDEN_ROOM336",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "GenDen共享工作区",
+        "scope": "依据LSE三张室内照重建沿窗协作区。长桌、木椅、窗边绿植与墙面图形可见，空间尺度及照片拍摄日期未获确认。"
+      },
+      "interiorView": {
+        "position": [
+          0.79,
+          1.63,
+          3.57
+        ],
+        "target": [
+          9.58,
+          1.44,
+          1.65
+        ],
+        "fov": 44
+      },
+      "gallery": "stc-genden-shared-tables-interior",
+      "closedGlazingMaterials": {
+        "GENDEN336_pane": 0.13
+      }
     }
   ],
   "presentationReview": {
@@ -6746,7 +6835,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 332,
+  "sourceVersion": 336,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6893,8 +6982,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 332,
-    "folder": "v332-verified"
+    "version": 336,
+    "folder": "v336-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -8247,5 +8336,121 @@
       "webOpacity": 0.12
     },
     "sourceModelSha256": "c285dd08dbf9612f04c809f88a6cd2bd9f279dfecc261d98890725b0c4544179"
+  },
+  "campusReview333": {
+    "version": 333,
+    "nativeProof": "result/blender/v333-verified/stage333/independent-verification.json",
+    "sourceModelSha256": "b2a96de569ce5d6c23312dbb5028761ce94493a3fdd55b675975cb71a4e85654",
+    "components": {
+      "COW": [
+        "result/blender/cowdray-shopfront333/audit.json"
+      ],
+      "OLD": [
+        "result/blender/old-vera-anstey333/audit.json"
+      ],
+      "SITE": [
+        "result/blender/portsmouth-crossing333/audit.json"
+      ]
+    },
+    "references": {
+      "COW": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=21",
+        "https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane,_December_2022_02.jpg",
+        "https://historicengland.org.uk/listing/the-list/list-entry/1263524"
+      ],
+      "OLD": [
+        "https://www.gvav.com/case-studies/higher-further-education/lse-vera-anstey-room",
+        "https://www.gvav.com/files/library/images/Case%20study/LSE%20VAR/IMG_1888.jpg",
+        "https://www.gvav.com/files/library/images/Case%20study/LSE%20VAR/IMG_1884.jpg",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/room-booking-venue-hire/Secure/hire-conference-facilities",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Cap-Dev/2025-06-23-CD-Newsletter.pdf#page=7",
+        "https://info.lse.ac.uk/staff/divisions/dts/services/av/teaching-room-equipment"
+      ],
+      "SITE": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
+        "https://www.openstreetmap.org/way/148386203"
+      ]
+    }
+  },
+  "campusReview334": {
+    "version": 334,
+    "nativeProof": "result/blender/v334-verified/stage334/independent-verification.json",
+    "sourceModelSha256": "b137e0d5c1f032403133a05e9d096d876acfcbecde9baad886e116204141c255",
+    "components": {
+      "LAK": [
+        "result/blender/lakatos-frontages334/audit.json"
+      ],
+      "SITE": [
+        "result/blender/lakatos-paving334/audit.json"
+      ]
+    },
+    "references": {
+      "LAK": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=26",
+        "https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane,_December_2022_02.jpg",
+        "https://historicengland.org.uk/listing/the-list/list-entry/1263524"
+      ],
+      "SITE": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=26",
+        "https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane,_December_2022_02.jpg"
+      ]
+    }
+  },
+  "campusReview335": {
+    "version": 335,
+    "nativeProof": "result/blender/v335-verified/stage335/independent-verification.json",
+    "sourceModelSha256": "1fb909d653c72ae2ae983be32af0358c45dcf6453d26930faa02f2d4fd8f4c69",
+    "components": {
+      "LRB": [
+        "result/blender/plaza-cafe335/audit.json"
+      ],
+      "CAFE": [
+        "result/blender/plaza-cafe-room335/audit.json"
+      ],
+      "SITE": [
+        "result/blender/watkins-join335/audit.json"
+      ]
+    },
+    "references": {
+      "LRB": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/plaza-cafe#outside-access",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/plaza-cafe#eating-and-drinking",
+        "https://food.lse.ac.uk/story/14301921/your-ps1-coffee-fix"
+      ],
+      "CAFE": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/plaza-cafe#outside-access",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/plaza-cafe#eating-and-drinking",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/plaza-cafe#eating-and-drinking",
+        "https://food.lse.ac.uk/story/14301921/your-ps1-coffee-fix"
+      ],
+      "SITE": [
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/plaza-cafe#john-watkins-plaza"
+      ]
+    }
+  },
+  "campusReview336": {
+    "version": 336,
+    "nativeProof": "result/blender/v336-verified/stage336/independent-verification.json",
+    "sourceModelSha256": "f35f6d6e1b56f0daa8c51a57c436f76f3857b3a7ce8bc5bdfc1aa182bb4de888",
+    "components": {
+      "STC": [
+        "result/blender/stc-lane336/audit.json"
+      ],
+      "GENDEN": [
+        "result/blender/stc-genden336/audit.json"
+      ]
+    },
+    "references": {
+      "STC": [
+        "https://www.lse.ac.uk/all-images/gsos-st-clements-stc-building.x73413360.jpg",
+        "https://phoenixstoragelive.blob.core.windows.net/sectionimages/f01611ec-c306-bb4e-b7d5-98841744f643",
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/STC-web.jpg"
+      ],
+      "GENDEN": [
+        "https://info.lse.ac.uk/staff/divisions/research-and-innovation/generate/assets/images/genden1.jpeg",
+        "https://info.lse.ac.uk/staff/divisions/research-and-innovation/generate/assets/images/genden2.jpeg",
+        "https://info.lse.ac.uk/staff/divisions/research-and-innovation/generate/assets/images/genden3.jpeg"
+      ]
+    }
   }
 }
