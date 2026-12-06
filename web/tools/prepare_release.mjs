@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { compressCampusBrotli, compressCampusSegment } from './campus_transport.mjs';
+import { detailFor } from '../src/content.js';
 import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from '../src/gallery-images.js';
 import { compressedDetailUrl } from '../src/model-loading.js';
 import { galleryRendererSignature, galleryModelSignature } from './gallery_signature.mjs';
@@ -11,6 +12,15 @@ const root = 'dist';
 const catalogue = JSON.parse(await readFile(join(root, 'models/catalogue.json'), 'utf8'));
 const gallery = JSON.parse(await readFile(join(root, 'gallery-manifest.json'), 'utf8'));
 if (gallery.sourceModelSha256 !== catalogue.sourceModelSha256) throw new Error('Gallery/model source mismatch');
+const galleryOwners = new Map(gallery.images.map(({ name, code }) => [name, code]));
+for (const building of catalogue.buildings) {
+  for (const [name] of detailFor(building).images) {
+    const owner = galleryOwners.get(name);
+    const sharedEntrance = building.code === 'FAW' && owner === 'PAN' && name === 'pan-faw-entrance';
+    if (owner !== building.code && owner !== 'CAMPUS' && !sharedEntrance)
+      throw new Error(`${building.code} gallery view ${name} belongs to ${owner ?? 'no rendered building'}`);
+  }
+}
 const rendererSha256 = await galleryRendererSignature();
 const modelAssetsSha256 = await galleryModelSignature(root);
 if (gallery.modelAssetsSha256 !== modelAssetsSha256) throw new Error("Gallery models are stale. Run npm run gallery.");
