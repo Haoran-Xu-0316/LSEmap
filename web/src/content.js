@@ -29,9 +29,11 @@ export const buildingDetails = {
     images: [["5lf-exterior", "5 Lincoln’s Inn Fields砖立面与入口"]],
   },
   "COW": {
-    description: "Cowdray House以红砖、浅色转角石带和斜折屋顶形成街道轮廓。上层木窗和屋顶窗采用中性反光玻璃，转角保留浅石窗套与齿饰檐口。",
+    description: "Cowdray House的Portugal Street首层有浅石门面、奶油色木窗框和中央凸窗。红砖上层、浅石角带和屋顶窗延续街角轮廓。",
     note: "沿街玻璃色和透光依据照片估算。室内可查看2019年项目照片支持的研讨厅局部。",
-    images: [["cow-exterior", "Cowdray House屋顶窗与砖石转角"], ["cow-entrance", "Cowdray House拱券、柱饰与入口细节"], ["cow-short-street", "短街面红砖与转角石饰"]],
+    images: [
+      ["cow-portugal-bowed-window", "Portugal Street凸窗与浅石门面"],
+      ["cow-portugal-shopfront", "Cowdray House沿街三分窗群"],["cow-exterior", "Cowdray House屋顶窗与砖石转角"], ["cow-entrance", "Cowdray House拱券、柱饰与入口细节"], ["cow-short-street", "短街面红砖与转角石饰"]],
   },
   GIV: {
     description: "George IV坐落在Portugal Street与Portsmouth Street转角。底层砖拱窗、斜角徽牌与上层成对窗列延续到斜折屋面和六座老虎窗。",
@@ -46,9 +48,11 @@ export const buildingDetails = {
     ],
   },
   LAK: {
-    description: "Lakatos Building的两侧街面分别采用大幅店面玻璃和拱形底层窗，上层保留细格推拉窗、石材窗楣、转角石带与齿饰檐口。",
-    note: "根据归档照片深化两侧立面。窗数、屋顶坡度、屋顶窗位置与未见背面仍为估计；历史山花的位置尚未确认，未纳入模型。",
-    images: [["lak-exterior", "Lakatos转角砖石立面与坡顶"], ["lak-windows", "广场侧拱窗、细窗格与石材窗饰"]],
+    description: "Lakatos Building的Portugal Street立面有两组木门和中央凸窗，广场侧红砖立面由石山花及拱窗砖塔收顶。",
+    note: "首层依据校方2026年物业手册，广场侧屋顶依据2022年实拍。局部尺寸、山花雕饰及未见构造按图估算。",
+    images: [
+      ["lakatos-portugal-office-front", "Lakatos首层木门及凸窗"],
+      ["lakatos-plaza-gable", "Lakatos广场侧石山花与砖塔"],["lak-exterior", "Lakatos转角砖石立面与坡顶"], ["lak-windows", "广场侧拱窗、细窗格与石材窗饰"]],
   },
   LCH: {
     description: "Lincoln Chambers中央拱窗与上层三联窗连接两侧石材凸窗，红棕砖墙与浅色窗框相间。首层宽店窗围合退入式三拱门廊，保留绿色铭牌、木门与棋盘地面。",
@@ -59,6 +63,8 @@ export const buildingDetails = {
     "description": "Portsmouth Street的50/50A连续门面以红砖、浅色窗框和石材拱形入口展开。50号双扇木门前有两级金属包边踏步和一块嵌入铺地的网格。",
     "note": "楼体位置依据2022年规划总图，外壳覆盖50/50A。木门及入口饰面参考2026年LSE物业手册，其他临街细节参考同址实拍。构件尺度按照片估算。",
     "images": [
+        ["portsmouth-flush-crossing", "Portsmouth Street无标线路缘接驳"],
+        ["portsmouth-lincoln-connection", "Lincoln’s Inn Fields至Portsmouth Street步道"],
         [
             "50l-exterior",
             "50 Lincoln’s Inn Fields沿街立面"
@@ -111,6 +117,9 @@ export const buildingDetails = {
     "description": "红砖立面有五组宽窗。中央木框玻璃双门前设带18枚采光块的短坡，门内可见五级台阶。",
     "note": "入口依据2016年踏勘及2022年街景。坡度与局部尺寸为估算，茶水间为历史样本。",
     "images": [
+        ["sar-entrance-lifts", "五级石阶与平台升降机"],
+        ["sar-platform-landing", "平台升降机与入口门"],
+        ["sar-ground-floor-lift", "首层通道与红色客梯轿厢"],
         [
             "sar-exterior",
             "Sardinia House红砖立面"
@@ -133,14 +142,13 @@ export const buildingDetails = {
     ]
 },
   STC: {
-    description: "Clare Market主入口沿1.38米坡道接入玻璃门，通行门洞净宽0.90米。Clare Market侧采用凹入的中性透光窗。转角Thames艺术板上方是退台单窗。",
-    note: "门框厚度、可见门厅进深及艺术面板局部细节依据照片估算。",
+    description: "St Clement’s Lane主入口有红色门侧、灰色招牌和1.38米宽的短坡。沿街的凹入窗列下方是窄石步道与地下窗护栏。",
+    note: "窗距与路面高程依据照片估算。",
     images: [
-      ["sar-entrance-lifts", "五级石阶与平台升降机"],
-      ["sar-platform-landing", "平台升降机与入口门"],
-      ["sar-ground-floor-lift", "首层通道与红色客梯轿厢"],
+      ["stc-lane-piers-and-footway", "St Clement’s Lane窗列、石路缘与地下窗护栏"],
+      ["stc-genden-window-bays-interior", "GenDen落地窗、木椅与沿窗绿植"],
       ["stc-exterior", "St Clement’s窗列与转角平台"],
-      ["stc-entrance", "红色门侧、招牌与凹入入口"],
+      ["stc-entrance", "St Clement’s Lane主入口与红色门侧"],
       ["stc-artwork", "Thames与银色艺术轮廓"],
       ["stc-attic-corner", "Thames艺术板与退台单窗"],
       ["stc-s08-teaching-wall-interior", "STC.S08教室的教学端与六组桌岛"],
@@ -238,7 +246,11 @@ export const buildingDetails = {
     description:
       "葡萄牙街侧设历史三联窗和阁楼窗，Carey Street侧为五组大拱窗、三层凸窗与圆角入口。北向采光圆顶下方是螺旋坡道和玻璃电梯。",
     note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
-    images: [["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["carey-telephone-kiosks", "Carey Street红色电话亭与石板人行道"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["lrb-blue-booth-detail-interior", "隔音卡座与转角书桌"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
+    images: [
+      ["plaza-cafe-watkins-entrance", "Plaza Café黑框玻璃和凹入门口"],
+      ["plaza-cafe-step-free-threshold", "Plaza Café门槛与广场石板"],
+      ["plaza-cafe-window-seating-interior", "Plaza Café木椅、窗边长凳和落地玻璃"],
+      ["plaza-cafe-service-counter-interior", "Plaza Café浅色吧台与陈列柜"],["lrb-exterior", "图书馆广场侧窗格与石带"], ["lrb-plaza-cafe", "Plaza Café玻璃亭"], ["lrb-portugal-street", "葡萄牙街三联窗与阁楼窗"], ["lrb-carey-street", "Carey Street拱窗与凸窗"], ["carey-telephone-kiosks", "Carey Street红色电话亭与石板人行道"], ["lrb-corner-entrance", "图书馆圆角入口"], ["lrb-roof", "分层屋顶与北向采光顶"], ["lrb-interior", "图书馆螺旋坡道与电梯"], ["lrb-services-interior", "图书馆G层公共服务区"], ["lrb-womens-reading-room-interior", "Carey Street拱窗与实木阅览桌"], ["lrb-womens-reading-entry-interior", "金字门楣与玻璃入口"], ["lrb-ramp-gallery-interior", "图书馆坡道与楼层连接"], ["lrb-blue-booth-detail-interior", "隔音卡座与转角书桌"], ["watkins-plaza", "John Watkins Plaza斜铺花岗岩、木桌与树池"],
       ["lrb-life-reception-workspace", "LSE LIFE弧形接待台与学习区"],
       ["lrb-watkins-entrance", "Watkins广场入口与台阶"],
       ["grange-court-library-walk", "Grange Court图书馆北侧步道"],
@@ -263,7 +275,9 @@ export const buildingDetails = {
     description:
       "Houghton Street一侧以暖灰石块、放射拱石和蓝色推拉窗为主。深凹主拱内是Recycle Group的Final Sale网格装置。",
     note: "两侧石材质感参考2026年9月街景和近照，石材色与细颗粒为照片估算。Clare Market侧为Student Services Centre。",
-    images: [["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
+    images: [
+      ["old-vera-anstey", "Vera Anstey Room与U形会议桌"],
+      ["old-vera-screen-wall", "窗边木墙及2025年更新的显示屏"],["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-ssc-glass-entry", "Student Services Centre磨砂标志与银色门杆"],
       ["old-clare-market-return", "Clare Market转角拱窗与石材"],
       ["old-ffr-servery-interior", "四层餐厅取餐区"],
