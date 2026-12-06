@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "332",
-  "sourceModelSha256": "c285dd08dbf9612f04c809f88a6cd2bd9f279dfecc261d98890725b0c4544179",
+  "version": "336",
+  "sourceModelSha256": "f35f6d6e1b56f0daa8c51a57c436f76f3857b3a7ce8bc5bdfc1aa182bb4de888",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -3119,7 +3119,7 @@
       "bounds": {
         "min": [
           -6.818561553955078,
-          -5.9604645663569045e-09,
+          -0.012000000104308128,
           -7.595107555389404
         ],
         "max": [
@@ -3131,12 +3131,12 @@
       "exteriorFramingCorners": [
         [
           32.60808736228675,
-          -5.9604645663569045e-09,
+          -0.012000000104308128,
           0.7572227086630887
         ],
         [
           28.249307110268884,
-          -5.9604645663569045e-09,
+          -0.012000000104308128,
           16.598452536439154
         ],
         [
@@ -3151,12 +3151,12 @@
         ],
         [
           -3.1966442958954504,
-          -5.9604645663569045e-09,
+          -0.012000000104308128,
           -9.094598076541276
         ],
         [
           -7.55542454791332,
-          -5.9604645663569045e-09,
+          -0.012000000104308128,
           6.746631751234789
         ],
         [
@@ -3183,14 +3183,14 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cow-exterior-fbb92f59a85a.glb",
-        "bytes": 3309908,
-        "triangles": 257276,
-        "sha256": "fbb92f59a85ad2c7a7326f1f3d286ef64b8aa062f964c65ca0ec5a7660734a2a",
+        "url": "/models/details/cow-exterior-f3346f2c2535.glb",
+        "bytes": 3211004,
+        "triangles": 249492,
+        "sha256": "f3346f2c253500f97d1fc8ba2e9eafa6fd7a1ab3568a2ae29b4b6d7651777b06",
         "bounds": {
           "min": [
             -6.818561553955078,
-            -5.9604645663569045e-09,
+            -0.012000000104308128,
             -7.590163707733154
           ],
           "max": [
@@ -4532,55 +4532,55 @@
       "bounds": {
         "min": [
           2.289186954498291,
-          0.0,
+          -0.00800000037997961,
           -14.035511016845703
         ],
         "max": [
           23.84626007080078,
-          17.549999237060547,
+          20.719999313354492,
           6.067502021789551
         ]
       },
       "exteriorFramingCorners": [
         [
-          25.25397827136443,
-          0.0,
-          -0.4258211429148506
+          2.1925400516021587,
+          -0.00800000037997961,
+          -7.393614087980303
         ],
         [
-          19.64469198856028,
-          0.0,
-          6.583280874205792
+          7.6142991760721905,
+          -0.00800000037997961,
+          -14.517742536307322
         ],
         [
-          25.25397827136443,
-          17.549999237060547,
-          -0.4258211429148506
+          2.1925400516021587,
+          20.719999313354492,
+          -7.393614087980303
         ],
         [
-          19.64469198856028,
-          17.549999237060547,
-          6.583280874205792
+          7.6142991760721905,
+          20.719999313354492,
+          -14.517742536307322
         ],
         [
-          7.793821128210048,
-          0.0,
-          -14.398940626619323
+          19.992557832647066,
+          -0.00800000037997961,
+          6.152942451545902
         ],
         [
-          2.1845348454058975,
-          0.0,
-          -7.389838609498679
+          25.4143169571171,
+          -0.00800000037997961,
+          -0.9711859967811165
         ],
         [
-          7.793821128210048,
-          17.549999237060547,
-          -14.398940626619323
+          19.992557832647066,
+          20.719999313354492,
+          6.152942451545902
         ],
         [
-          2.1845348454058975,
-          17.549999237060547,
-          -7.389838609498679
+          25.4143169571171,
+          20.719999313354492,
+          -0.9711859967811165
         ]
       ],
       "interiorBounds": {
@@ -4596,19 +4596,19 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/lak-exterior-55798d56d07a.glb",
-        "bytes": 1221536,
-        "triangles": 93556,
-        "sha256": "55798d56d07a720bb8090d30554abc4de9172199d4b74b63a04a50cd0c2e592c",
+        "url": "/models/details/lak-exterior-b7d9dcbcd3ed.glb",
+        "bytes": 1184548,
+        "triangles": 90788,
+        "sha256": "b7d9dcbcd3ed9466bfb48c52c430b885c1782c0db1a35106ace37c115acff899",
         "bounds": {
           "min": [
             2.2941360473632812,
-            0.0,
+            -0.00800000037997961,
             -14.030570983886719
           ],
           "max": [
             23.841318130493164,
-            17.549999237060547,
+            20.719999313354492,
             6.067502021789551
           ]
         }
@@ -6130,10 +6130,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/lrb-exterior-996bc697d3e4.glb",
-        "bytes": 6302984,
-        "triangles": 697891,
-        "sha256": "996bc697d3e4d1e2cdda79ada9e91651ca082c1fdd1deb0fe2b64429d3dd67c1",
+        "url": "/models/details/lrb-exterior-0596afdfa697.glb",
+        "bytes": 6301548,
+        "triangles": 697675,
+        "sha256": "0596afdfa697e7d466a36427d284d203f1b4561ee17a0b3a1ceaf54504496999",
         "bounds": {
           "min": [
             24.86898422241211,
@@ -6328,6 +6328,61 @@
               13.359999656677246,
               3.940000057220459,
               5.099999904632568
+            ]
+          }
+        },
+        {
+          "id": "lrb-plaza-cafe-seating",
+          "label": "Plaza Café吧台与窗边座席",
+          "scope": "图书馆外的独立咖啡亭。窗边木椅依据2024年实拍，吧台与铺面依据2016年记录。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Plaza Café吧台与窗边座席",
+            "scope": "图书馆外的独立咖啡亭。窗边木椅依据2024年实拍，吧台与铺面依据2016年记录。"
+          },
+          "interiorView": {
+            "position": [
+              10.25,
+              1.64,
+              0.87
+            ],
+            "target": [
+              3.93,
+              1.02,
+              0.92
+            ],
+            "fov": 44
+          },
+          "gallery": "plaza-cafe-window-seating-interior",
+          "interiorAsset": "/models/details/lrb-plaza-cafe-seating-interior-5e755354cedd.glb",
+          "detailedInterior": {
+            "url": "/models/details/lrb-plaza-cafe-seating-interior-5e755354cedd.glb",
+            "bytes": 83068,
+            "triangles": 6608,
+            "sha256": "5e755354ceddd03d45fa2b7aa3a2258f9d5d3c7bb8dbf6080052338a53763a82",
+            "bounds": {
+              "min": [
+                -0.17993967235088348,
+                -0.0949999988079071,
+                -1.3707607984542847
+              ],
+              "max": [
+                19.715604782104492,
+                3.120500087738037,
+                6.831587791442871
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -0.17993967235088348,
+              -0.0949999988079071,
+              -1.3707607984542847
+            ],
+            "max": [
+              19.715604782104492,
+              3.120500087738037,
+              6.831587791442871
             ]
           }
         }
@@ -8038,6 +8093,61 @@
               5.360000133514404,
               2.7269999980926514,
               3.9200000762939453
+            ]
+          }
+        },
+        {
+          "id": "old-vera-anstey",
+          "label": "Vera Anstey Room",
+          "scope": "按2025年完工照还原OLD.MG.01A的木饰窗墙、U形桌和110英寸屏幕。室内尺寸、部分座位与未见墙面按照片估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Vera Anstey Room",
+            "scope": "按2025年完工照还原OLD.MG.01A的木饰窗墙、U形桌和110英寸屏幕。室内尺寸、部分座位与未见墙面按照片估算。"
+          },
+          "interiorView": {
+            "position": [
+              2.16,
+              1.62,
+              3.92
+            ],
+            "target": [
+              -0.53,
+              1.68,
+              -2.18
+            ],
+            "fov": 51.0
+          },
+          "gallery": "old-vera-anstey",
+          "interiorAsset": "/models/details/old-vera-anstey-interior-cb4fb80432a1.glb",
+          "detailedInterior": {
+            "url": "/models/details/old-vera-anstey-interior-cb4fb80432a1.glb",
+            "bytes": 130268,
+            "triangles": 9012,
+            "sha256": "cb4fb80432a1d75e8535ca99e6908a9f5a62c19103c746fca601a8f341b32581",
+            "bounds": {
+              "min": [
+                -4.519999980926514,
+                -0.1599999964237213,
+                -4.599999904632568
+              ],
+              "max": [
+                4.519999980926514,
+                3.6600000858306885,
+                4.860000133514404
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -4.519999980926514,
+              -0.1599999964237213,
+              -4.599999904632568
+            ],
+            "max": [
+              4.519999980926514,
+              3.6600000858306885,
+              4.860000133514404
             ]
           }
         }
@@ -11143,20 +11253,20 @@
         0.3872324824333191,
         0.027498407289385796
       ],
-      "facadeScope": "Photo-informed Clare Market window reveals, recessed roof storey, red landing strip, corner panel and recessed entrance. Artwork represented by panel placement only; heights, exact entry bay and unseen surfaces estimated. No verified interior.",
+      "facadeScope": "October 2026 imagery informs the main entrance, paired sash rows, corner pier and narrow footway on St Clement’s Lane. Other elevations retain their documented studies.",
       "detailView": {
         "label": "入口细节",
         "position": [
-          -2.481489256186876,
-          3.3,
-          39.05230083951075
+          -8.393289566040039,
+          1.850000023841858,
+          8.510435104370117
         ],
         "target": [
-          1.9068203417821792,
-          2.25,
-          27.88347163685877
+          -6.1983819007873535,
+          1.9500000476837158,
+          12.53378963470459
         ],
-        "fov": 44
+        "fov": 52
       },
       "localRefinement": {
         "description": "folded jamb return; cap shadow joint; head flashing; flashing downstand; sill front fascia",
@@ -11164,18 +11274,20 @@
         "scope": "Construction interpretation anchored to existing photographed openings; dimensions estimated. No new opening locations or interior changes."
       },
       "latestReview": {
-        "version": 294,
-        "status": "surveyed-main-approach-and-glazed-door",
-        "scope": "Clare Market主入口恢复1.38米坡道和0.90米通行门洞，补齐玻璃门扇、金属框、拉手与后方可见门厅。",
+        "version": 336,
+        "status": "photographed-st-clements-lane-frontage",
+        "scope": "按2026年10月照片重建St Clement’s Lane主入口、窗列和狭窄步道。",
         "sourceUrls": [
-          "https://www.accessable.co.uk/london-school-of-economics/access-guides/st-clement-s"
+          "https://www.lse.ac.uk/all-images/gsos-st-clements-stc-building.x73413360.jpg",
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/f01611ec-c306-bb4e-b7d5-98841744f643",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/STC-web.jpg"
         ],
         "limitations": [
-          "通行净宽来自踏勘，框料、后壁距离及饰面依照片估算。"
+          "入口净宽来自踏勘。局部窗距、路缘高度及未见的侧门位置仍待现场核实。"
         ],
-        "audit": "result/blender/stc-exterior294/audit.json",
-        "addedObjects": 14,
-        "archivedObjects": 6
+        "audit": "result/blender/stc-lane336/audit.json",
+        "addedObjects": 74,
+        "archivedObjects": 53
       },
       "facadeFinishReview197": {
         "version": 197,
@@ -11229,7 +11341,7 @@
         "min": [
           -17.60181427001953,
           0.0,
-          10.732993125915527
+          10.035299301147461
         ],
         "max": [
           28.39092254638672,
@@ -11239,44 +11351,44 @@
       },
       "exteriorFramingCorners": [
         [
-          -18.76704784795595,
+          21.779563590197284,
           0.0,
-          20.395813181380795
+          35.95983285777656
         ],
         [
-          -12.238614858486997,
+          -18.684626672522768,
           0.0,
-          3.3863625393116346
+          20.127271258637663
         ],
         [
-          -18.76704784795595,
+          21.779563590197284,
           20.90999984741211,
-          20.395813181380795
+          35.95983285777656
         ],
         [
-          -12.238614858486997,
+          -18.684626672522768,
           20.90999984741211,
-          3.3863625393116346
+          20.127271258637663
         ],
         [
-          21.888961391941784,
+          28.418859489757715,
           0.0,
-          36.00008151003831
+          18.991401640371922
         ],
         [
-          28.417394381410737,
+          -12.045330772962336,
           0.0,
-          18.990630867969145
+          3.1588400412330255
         ],
         [
-          21.888961391941784,
+          28.418859489757715,
           20.90999984741211,
-          36.00008151003831
+          18.991401640371922
         ],
         [
-          28.417394381410737,
+          -12.045330772962336,
           20.90999984741211,
-          18.990630867969145
+          3.1588400412330255
         ]
       ],
       "interiorBounds": {
@@ -11292,15 +11404,15 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/stc-exterior-d46f7fa6155e.glb",
-        "bytes": 4282140,
-        "triangles": 352659,
-        "sha256": "d46f7fa6155e47c1ab6510a7b3d4b607af5e9e54638713bcae0e92e0cec269ad",
+        "url": "/models/details/stc-exterior-29e57e61963a.glb",
+        "bytes": 3206384,
+        "triangles": 261503,
+        "sha256": "29e57e61963a5115e80e21c4a1fd9afab3f79540314ed8b012167bf89358937d",
         "bounds": {
           "min": [
             -17.60181427001953,
             0.0,
-            10.732993125915527
+            10.035299301147461
           ],
           "max": [
             28.39092254638672,
@@ -11380,6 +11492,61 @@
               8.727676391601562,
               2.819999933242798,
               3.9317727088928223
+            ]
+          }
+        },
+        {
+          "id": "stc-genden",
+          "label": "GenDen共享工作区",
+          "scope": "依据LSE三张室内照重建沿窗协作区。长桌、木椅、窗边绿植与墙面图形可见，空间尺度及照片拍摄日期未获确认。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "GenDen共享工作区",
+            "scope": "依据LSE三张室内照重建沿窗协作区。长桌、木椅、窗边绿植与墙面图形可见，空间尺度及照片拍摄日期未获确认。"
+          },
+          "interiorView": {
+            "position": [
+              0.79,
+              1.63,
+              3.57
+            ],
+            "target": [
+              9.58,
+              1.44,
+              1.65
+            ],
+            "fov": 44
+          },
+          "gallery": "stc-genden-shared-tables-interior",
+          "interiorAsset": "/models/details/stc-genden-interior-9ed367742782.glb",
+          "detailedInterior": {
+            "url": "/models/details/stc-genden-interior-9ed367742782.glb",
+            "bytes": 84200,
+            "triangles": 5154,
+            "sha256": "9ed3677427824981878f62f558cc877764ce6b526f2eb63619b7791cc564ee8b",
+            "bounds": {
+              "min": [
+                -0.11999999731779099,
+                -0.12999999523162842,
+                -0.10000000149011612
+              ],
+              "max": [
+                12.529999732971191,
+                3.009999990463257,
+                5.400000095367432
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -0.11999999731779099,
+              -0.12999999523162842,
+              -0.10000000149011612
+            ],
+            "max": [
+              12.529999732971191,
+              3.009999990463257,
+              5.400000095367432
             ]
           }
         }
