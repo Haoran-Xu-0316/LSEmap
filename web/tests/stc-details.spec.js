@@ -9,22 +9,20 @@ for (const code of ['STC']) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
       await page.goto(`/#${code}`);
       await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', `exterior-${code}`, { timeout: 60000 });
+      if (!await page.locator('#detail-view').isVisible()) await page.locator('#detail-disclosure').click();
       await page.locator('#detail-view').click();
       await expect(page.locator('#view-mode')).toHaveText('入口细节');
       await expect(page.locator('#context-toggle')).toBeDisabled();
       await expect(page.locator('.map-label:visible')).toHaveCount(0);
-      await page.waitForTimeout(1100);
-      await page.screenshot({ path: `result/web/local11/${code.toLowerCase()}-entrance-${width}.png` });
-      await page.locator('.detail-photo').click();
-      await page.locator('#gallery-next').click();
-      await expect(page.locator('#gallery-position')).toHaveText('2 / 3');
-      await expect(page.locator('#gallery-image')).toHaveAttribute('src', new RegExp('^' + `/images/${code.toLowerCase()}-entrance.webp`.replace('.webp', '\\.webp') + '\\?v=[0-9]+-[a-f0-9]{12}$'));
+      const entranceImage = page.locator('.detail-gallery button').filter({
+        has: page.locator('img[src*="stc-entrance-strip.webp"]'),
+      });
+      await entranceImage.click();
+      await expect(page.locator('#gallery-image')).toHaveAttribute('src', /^\/images\/stc-entrance\.webp\?v=[0-9]+-[a-f0-9]{12}$/);
       await expect.poll(() => page.locator('#gallery-image').evaluate(image => image.complete && image.naturalWidth >= 1000)).toBe(true);
       await page.keyboard.press('Escape');
       await page.locator('#exterior-view').click();
       await expect(page.locator('#view-mode')).toHaveText('建筑外观');
-      await page.waitForTimeout(1100);
-      await page.screenshot({ path: `result/web/local11/${code.toLowerCase()}-exterior-${width}.png` });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect(errors).toEqual([]);
     });
