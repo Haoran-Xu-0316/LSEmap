@@ -17,6 +17,7 @@ for (const code of ['STC']) {
       const entranceImage = page.locator('.detail-gallery button').filter({
         has: page.locator('img[src*="stc-entrance-strip.webp"]'),
       });
+      if (!await entranceImage.isVisible()) await page.locator('#detail-disclosure').click();
       await entranceImage.click();
       await expect(page.locator('#gallery-image')).toHaveAttribute('src', /^\/images\/stc-entrance\.webp\?v=[0-9]+-[a-f0-9]{12}$/);
       await expect.poll(() => page.locator('#gallery-image').evaluate(image => image.complete && image.naturalWidth >= 1000)).toBe(true);
