@@ -1,5 +1,176 @@
 [
   {
+    "code": "STC",
+    "name": "stc-lane-piers-and-footway",
+    "label": "St Clement’s Lane窗列、石路缘与地下窗护栏",
+    "context": true,
+    "view": {
+      "position": [
+        -12.216174125671387,
+        2.6500000953674316,
+        6.750307083129883
+      ],
+      "target": [
+        -1.5609490871429443,
+        4.550000190734863,
+        13.69599437713623
+      ],
+      "fov": 54
+    }
+  },
+  {
+    "code": "STC",
+    "spaceId": "stc-genden",
+    "name": "stc-genden-shared-tables-interior",
+    "label": "GenDen木长桌、窗带与墙面图形",
+    "view": {
+      "position": [
+        0.79,
+        1.63,
+        3.57
+      ],
+      "target": [
+        9.58,
+        1.44,
+        1.65
+      ],
+      "fov": 44
+    }
+  },
+  {
+    "code": "STC",
+    "spaceId": "stc-genden",
+    "name": "stc-genden-window-bays-interior",
+    "label": "GenDen落地窗、木椅与沿窗绿植",
+    "view": {
+      "position": [
+        10.82,
+        1.67,
+        4.08
+      ],
+      "target": [
+        3.9,
+        1.36,
+        1.29
+      ],
+      "fov": 41
+    }
+  },
+  {
+    "code": "LRB",
+    "name": "plaza-cafe-watkins-entrance",
+    "label": "Plaza Café黑框玻璃和凹入门口",
+    "context": true,
+    "view": {
+      "position": [
+        56.666259765625,
+        2.2300000190734863,
+        11.43143081665039
+      ],
+      "target": [
+        55.87013244628906,
+        1.6299999952316284,
+        17.60316276550293
+      ],
+      "fov": 52
+    }
+  },
+  {
+    "code": "LRB",
+    "name": "plaza-cafe-step-free-threshold",
+    "label": "Plaza Café门槛与广场石板",
+    "context": true,
+    "view": {
+      "position": [
+        55.55997848510742,
+        1.309999942779541,
+        16.717981338500977
+      ],
+      "target": [
+        57.87844467163086,
+        0.7699999809265137,
+        17.107990264892578
+      ],
+      "fov": 52
+    }
+  },
+  {
+    "code": "LRB",
+    "spaceId": "lrb-plaza-cafe-seating",
+    "name": "plaza-cafe-window-seating-interior",
+    "label": "Plaza Café木椅、窗边长凳和落地玻璃",
+    "view": {
+      "position": [
+        10.25,
+        1.64,
+        0.87
+      ],
+      "target": [
+        3.93,
+        1.02,
+        0.92
+      ],
+      "fov": 44
+    }
+  },
+  {
+    "code": "LRB",
+    "spaceId": "lrb-plaza-cafe-seating",
+    "name": "plaza-cafe-service-counter-interior",
+    "label": "Plaza Café浅色吧台与陈列柜",
+    "view": {
+      "position": [
+        9.1,
+        1.61,
+        2.63
+      ],
+      "target": [
+        14.2,
+        1.04,
+        1.64
+      ],
+      "fov": 45
+    }
+  },
+  {
+    "code": "LAK",
+    "name": "lakatos-portugal-office-front",
+    "label": "Lakatos首层木门及凸窗",
+    "context": true,
+    "view": {
+      "position": [
+        -2.923062324523926,
+        3.380000114440918,
+        -19.58689308166504
+      ],
+      "target": [
+        5.286130905151367,
+        2.7799999713897705,
+        -10.452577590942383
+      ],
+      "fov": 32
+    }
+  },
+  {
+    "code": "LAK",
+    "name": "lakatos-plaza-gable",
+    "label": "Lakatos广场侧石山花与砖塔",
+    "context": true,
+    "view": {
+      "position": [
+        21.954258032703898,
+        19.8,
+        -16.918431144034038
+      ],
+      "target": [
+        15.721259971528795,
+        16.35,
+        -7.369492188873236
+      ],
+      "fov": 50
+    }
+  },
+  {
     "code": "61A",
     "name": "61a-entrance",
     "label": "转角石门套与玻璃入口",
@@ -759,7 +930,21 @@
   {
     "code": "STC",
     "name": "stc-entrance",
-    "label": "红色门侧、招牌与凹入入口"
+    "label": "St Clement’s Lane主入口与红色门侧",
+    "context": true,
+    "view": {
+      "position": [
+        -8.393289566040039,
+        1.850000023841858,
+        8.510435104370117
+      ],
+      "target": [
+        -6.1983819007873535,
+        1.9500000476837158,
+        12.53378963470459
+      ],
+      "fov": 52
+    }
   },
   {
     "code": "STC",
@@ -4859,6 +5044,118 @@
         171.15
       ],
       "fov": 50
+    }
+  },
+  {
+    "code": "COW",
+    "name": "cow-portugal-bowed-window",
+    "label": "Portugal Street凸窗与浅石门面",
+    "view": {
+      "position": [
+        -12.119352340698242,
+        4.400000095367432,
+        -10.810476303100586
+      ],
+      "target": [
+        -1.5392498970031738,
+        3.049999952316284,
+        -2.106372356414795
+      ],
+      "fov": 31.0
+    }
+  },
+  {
+    "code": "COW",
+    "name": "cow-portugal-shopfront",
+    "label": "Cowdray House沿街三分窗群",
+    "view": {
+      "position": [
+        -12.620203971862793,
+        2.5999999046325684,
+        -5.745730400085449
+      ],
+      "target": [
+        -1.5077667236328125,
+        2.799999952316284,
+        -2.1452155113220215
+      ],
+      "fov": 43.0
+    }
+  },
+  {
+    "code": "OLD",
+    "spaceId": "old-vera-anstey",
+    "name": "old-vera-anstey",
+    "label": "Vera Anstey Room与U形会议桌",
+    "view": {
+      "position": [
+        2.16,
+        1.62,
+        3.92
+      ],
+      "target": [
+        -0.53,
+        1.68,
+        -2.18
+      ],
+      "fov": 51.0
+    }
+  },
+  {
+    "code": "OLD",
+    "spaceId": "old-vera-anstey",
+    "name": "old-vera-screen-wall",
+    "label": "窗边木墙及2025年更新的显示屏",
+    "view": {
+      "position": [
+        -1.98,
+        1.68,
+        2.92
+      ],
+      "target": [
+        0.13,
+        1.99,
+        -4.28
+      ],
+      "fov": 47.0
+    }
+  },
+  {
+    "code": "50L",
+    "name": "portsmouth-flush-crossing",
+    "label": "Portsmouth Street无标线路缘接驳",
+    "context": true,
+    "view": {
+      "position": [
+        -66.21089935302734,
+        3.049999952316284,
+        -73.92865753173828
+      ],
+      "target": [
+        -60.239315032958984,
+        0.27000001072883606,
+        -65.94178771972656
+      ],
+      "fov": 46
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "portsmouth-lincoln-connection",
+    "label": "Lincoln’s Inn Fields至Portsmouth Street步道",
+    "context": true,
+    "view": {
+      "position": [
+        -66.43534851074219,
+        6.699999809265137,
+        -76.73572540283203
+      ],
+      "target": [
+        -59.6231803894043,
+        1.25,
+        -62.53548812866211
+      ],
+      "fov": 46
     }
   }
 ]
