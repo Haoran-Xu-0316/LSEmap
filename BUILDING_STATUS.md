@@ -1,14 +1,18 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v336-verified/LSE_campus_detailed_v336.blend。
+当前合并原生模型为result/blender/v338-verified/LSE_campus_detailed_v338.blend。
 
-原生SHA256为f35f6d6e1b56f0daa8c51a57c436f76f3857b3a7ce8bc5bdfc1aa182bb4de888。
+原生SHA256为6b83ad8e7889452b2464b1a29006fa3031013d38071104474bbbfe5e0aa342b9。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
-32个楼宇条目包含31栋独立建筑外观及35L施工地块，另有28个内部视图及64个可选空间研究。完整内部、其余房间及未见立面待核实资料。
+32个楼宇条目包含31栋独立建筑外观及35L施工地块，另有29个内部视图及65个可选空间研究。完整内部、其余房间及未见立面待核实资料。
 
 ## 本轮范围
+
+338版按实勘修复Portsmouth Street 1号的76厘米门洞、15厘米石踏步和入口红砖铺地。新增入口蓝色楼梯和Sheffield Street三楼连通坡道两处独立室内视图。未实测的楼梯转折、坡道尺寸和楼层标高按照片估算。
+
+337版按LSE物业手册及2026年6月踏勘恢复Sheffield Street两扇不等宽木门、奶白上亮窗、墙挂饮水器和接到红砖铺面的石门槛。门窗细部和门槛高程按照片估算。
 
 336版按2026年10月实拍将St Clement’s主入口移至St Clement’s Lane，重建灰招牌、红色门侧、凹入窗列、石路缘及地下窗护栏。保留踏勘记录的0.90米门洞和1.38米坡道。新增GenDen沿窗协作区。未量测的窗距和路面高程按照片估算，侧门具体位置待核。
 
@@ -353,6 +357,6 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 |POR|207入口/148玻璃|Twenty-three retained street and corner glass panels keep their original geometry, UVs and neutral color with explicit browser opacity0.82. Near-window backing checked before enabling transparency; no invented interior added. Undated handbook imagery supports the shopfront. Exact optical properties, roof registration and unseen sides remain estimated.|
 |SAR|298入口、坡道及挂招牌/186临街窗|1.20米木框玻璃双门前有1.40米短坡及18枚采光块，门内可见五级台阶。四组首层拱窗继续使用中性透光玻璃及浅色竖向百叶。坡度、局部尺寸和光学参数为估算，茶水间为历史样本。|
 |SAW|284折形屋顶、楼板与主梯|D-D剖面约束纵向屋面折线，协调相邻玻璃、露台、光伏板与公共主梯。144处可用踏面和平台通过几何检查。横向折线和部分梯段尺寸为估计，完整井壁、门、地下空间及当前房间仍待核验。|
-|SHF|255盲墙/179屋窗|入口右下两扇假窗移除，恢复实照白色盲墙及矩形框饰；保留其他窗、原玻璃与屋面。尺寸、墙框截面和未见立面仍为估计，内部未完成。|
+|SHF|338三楼坡道/337入口/255盲墙|复原三楼蓝门坡道、临街木门与室外饮水器。其余室内仍待资料。|
 |SAL|303本科生休息室/293玻璃入口|按同房号完工照片建立LG.05B沿窗座席、弧形沙发及茶水柜。公共内部、G.01和B.01继续可选，局部尺寸按照片估算。|
-|STC|294主入口/197外观/143艺术板|Clare Market主入口按踏勘恢复通行净宽、坡道和玻璃门，门厅进深和金属细部为照片估计。原有Thames曲线、银色轮廓和艺术板框保留。|
+|STC|336主入口/197外观/143艺术板|St Clement’s Lane主入口按照片和踏勘恢复门洞、坡道、石路缘及地下窗护栏。局部进深和饰件尺寸为估计。|
