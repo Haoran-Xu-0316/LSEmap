@@ -103,8 +103,12 @@ export const buildingDetails = {
 },
   "POR": {
     "description": "1 Portsmouth Street的The Gilded Acorn转角书店：斜切入口、外挑招牌、铅条橱窗、街名牌与上层木窗分别建模，配以暖色砖墙、灰白窗框和照片可见的屋顶烟囱。",
-    "note": "楼高、窗距和屋顶位置按照片估算。",
+    "note": "Sheffield Street入口按实勘复原石踏步、门洞与蓝色楼梯。",
     "images": [
+      ["por-sheffield-access-entrance", "Sheffield Street门牌、踏步与木门"],
+      ["por-entrance-stone-step", "Portsmouth Street 1号门槛与街面"],
+      ["por-sheffield-stair-interior", "入口蓝色楼梯与右侧木扶手"],
+      ["por-stair-landing-interior", "蓝色踏步转角和上平台"],
         [
             "por-exterior",
             "1 Portsmouth Street转角与店面"
@@ -129,9 +133,14 @@ export const buildingDetails = {
     ]
 },
   "SHF": {
-    "description": "Sheffield Street以白色多格窗、浅色基座与棕色砖墙组成四开间立面，入口右侧为带框饰的盲墙，屋顶设四个宽窗。",
-    "note": "沿街玻璃参考2026年实拍。窗后内收深度、层高和背面为估计，内部待补。",
+    primaryInteriorImage: "shf-portsmouth-link-interior",
+    "description": "Sheffield Street的奶白门框分隔两扇深色格窗木门，入口旁设室外饮水器，浅石门槛接到红砖铺地。",
+    "note": "入口参考LSE物业手册及2026年6月踏勘照片。三楼连通坡道按AccessAble实勘照片重建。",
     "images": [
+      ["shf-portsmouth-link-interior", "三楼蓝门与连通坡道"],
+      ["shf-portsmouth-landing-interior", "坡道至三楼转角"],
+      ["shf-street-entrance", "Sheffield Street木门、上亮窗及室外饮水器"],
+      ["shf-entry-and-clay-setts", "入口石门槛与红砖铺地"],
         [
             "shf-exterior",
             "Sheffield Street四开间立面"
@@ -355,7 +364,7 @@ export function detailFor(building) {
     // A camera shortcut and a room can refer to the same canonical image.
     exteriorImages = [...new Map(allImages.map(image => [image[0], image])).values()];
     if (!building.interiorStudy) return { ...existing, images: exteriorImages };
-    const imageName = `${building.code.toLowerCase()}-interior`;
+    const imageName = existing.primaryInteriorImage ?? `${building.code.toLowerCase()}-interior`;
     const images = exteriorImages.some(([name]) => name === imageName)
       ? exteriorImages : [...exteriorImages, [imageName, building.interiorStudy.label]];
     const note = existing.note.replace(/未建立内部|未建内部/g, "未建立完整内部");
