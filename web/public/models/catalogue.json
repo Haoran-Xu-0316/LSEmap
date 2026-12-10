@@ -28,8 +28,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "336",
-  "sourceModelSha256": "f35f6d6e1b56f0daa8c51a57c436f76f3857b3a7ce8bc5bdfc1aa182bb4de888",
+  "version": "338",
+  "sourceModelSha256": "6b83ad8e7889452b2464b1a29006fa3031013d38071104474bbbfe5e0aa342b9",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -9518,11 +9518,13 @@
         "scope": "Photo-guided corner bookshop with neutral pale joinery, warm mixed masonry and two photographed roof stacks. Undated image; window geometry retained, roof registration estimated, Current bookshop name confirmed by LSE facilities guide; exact lettering and unseen interior unverified."
       },
       "latestReview": {
-        "version": 207,
-        "status": "photo-supported-corner-corbel-and-door-pull",
-        "scope": "Narrow lower corbel neck to40percentof top width and move dark door pull to photographed left stile. Fascia shell, panes, optics, original UVs and all other exterior parts retained.",
-        "audit": "result/blender/por-exterior207/audit.json",
-        "limitations": "Relative photographed proportions, not measured joinery. Glassopacity.82retained; no fullinterior invented."
+        "version": 338,
+        "scope": "Measured 0.76m Sheffield Street door opening, 0.15m step and 1.30m card-reader height.",
+        "audit": "result/blender/portsmouth-entrance338/audit.json",
+        "sourceUrls": [
+          "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/1-portsmouth-street"
+        ],
+        "limits": "The pavement patch boundary and individual details follow visible photographic proportions."
       },
       "previousReviews": [
         {
@@ -9542,6 +9544,15 @@
         "batchCount": 2,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
       },
+      "reviewHistory": [
+        {
+          "version": 207,
+          "status": "photo-supported-corner-corbel-and-door-pull",
+          "scope": "Narrow lower corbel neck to40percentof top width and move dark door pull to photographed left stile. Fascia shell, panes, optics, original UVs and all other exterior parts retained.",
+          "audit": "result/blender/por-exterior207/audit.json",
+          "limitations": "Relative photographed proportions, not measured joinery. Glassopacity.82retained; no fullinterior invented."
+        }
+      ],
       "bounds": {
         "min": [
           -39.28082275390625,
@@ -9609,10 +9620,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/por-exterior-f5573281e334.glb",
-        "bytes": 1088376,
-        "triangles": 81919,
-        "sha256": "f5573281e334e147ac68cdd5097178d9714932cefd4a0007389bda0f8c536fd1",
+        "url": "/models/details/por-exterior-6522affa934f.glb",
+        "bytes": 1093572,
+        "triangles": 81775,
+        "sha256": "6522affa934f6a69acdf36632533886e72626b5bdfeb53eb22ea720bfcd1bf11",
         "bounds": {
           "min": [
             -39.27674865722656,
@@ -9643,7 +9654,64 @@
             -0.0
           ]
         }
-      }
+      },
+      "interiorSpaces": [
+        {
+          "id": "por-sheffield-stair",
+          "label": "Sheffield Street入口楼梯",
+          "scope": "按踏勘照片复原入口内的蓝色踏步、金属梯鼻、木扶手和可见转折。踏步沿用踏勘区间，梯宽和转折尺寸按照片估算。",
+          "interiorStudy": {
+            "kind": "room-sample",
+            "label": "Sheffield Street入口楼梯",
+            "scope": "按踏勘照片复原入口内的蓝色踏步、金属梯鼻、木扶手和可见转折。踏步沿用踏勘区间，梯宽和转折尺寸按照片估算。"
+          },
+          "interiorView": {
+            "position": [
+              0.49,
+              1.49,
+              -0.27
+            ],
+            "target": [
+              0.52,
+              2.28,
+              -3.57
+            ],
+            "fov": 56
+          },
+          "gallery": "por-sheffield-stair-interior",
+          "interiorAsset": "/models/details/por-sheffield-stair-interior-152d457ea881.glb",
+          "detailedInterior": {
+            "url": "/models/details/por-sheffield-stair-interior-152d457ea881.glb",
+            "bytes": 27860,
+            "triangles": 1312,
+            "sha256": "152d457ea881696d2507b181c61c6ba0d822824a8a51f59aa41909be123c9c8f",
+            "bounds": {
+              "min": [
+                -1.2510000467300415,
+                -0.14000000059604645,
+                -5.640999794006348
+              ],
+              "max": [
+                1.1649999618530273,
+                4.619999885559082,
+                0.18000000715255737
+              ]
+            }
+          },
+          "interiorBounds": {
+            "min": [
+              -1.2510000467300415,
+              -0.14000000059604645,
+              -5.640999794006348
+            ],
+            "max": [
+              1.1649999618530273,
+              4.619999885559082,
+              0.18000000715255737
+            ]
+          }
+        }
+      ]
     },
     {
       "code": "SAR",
@@ -10596,24 +10664,31 @@
       "name": "Sheffield Street",
       "address": "9-10 Sheffield Street",
       "status": "facade",
-      "interior": false,
+      "interior": true,
       "exteriorDirection": [
         -0.7961925268173218,
         0.5449883341789246,
         -0.26280227303504944
       ],
-      "facadeScope": "Four-bay Sheffield Street elevation from official photographs; dimensions and roof depth estimated; no interior claimed",
+      "facadeScope": "Four-bay street elevation with its photographed paired timber entry, cream joinery, external bottle filler and stone threshold.",
       "localRefinement": {
         "description": "Four-bay stock-brick facade, pale base, white joinery and four roof dormers",
         "newComponents": 658,
         "scope": "Four-bay Sheffield Street elevation from official photographs; dimensions and roof depth estimated; no interior claimed"
       },
       "latestReview": {
-        "version": 255,
-        "status": "photo-supported-local-facade-correction",
-        "scope": "Remove two unsupported right-hand lower windows and restore the photographed blind white panel with rectangular frame. Preserve other window geometry, UVs, normals, glazing optics, roof and interiors. Wall and decorative-frame dimensions remain inherited/photo-proportioned estimates; photograph capture dates unknown.",
-        "audit": "result/blender/shf255/audit.json",
-        "photographDate": "unknown; handbook edition and contractor project year do not establish capture date"
+        "version": 337,
+        "status": "photo-supported-sheffield-entry",
+        "scope": "Street-facing entrance, wall-mounted bottle filler and paving threshold at 9–10 Sheffield Street.",
+        "limitations": "The existing mapped frontage and native door hole register the assembly. Joinery, hardware, optical and paving dimensions are photographic estimates. The room beyond is unrecorded.",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=40",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
+          "https://info.lse.ac.uk/current-students/estates-Division/Facilities-Guide/Water-fountains"
+        ],
+        "audit": "result/blender/sheffield-entry337/audit.json",
+        "addedObjects": 23,
+        "archivedObjects": 13
       },
       "previousReviews": [
         {
@@ -10632,6 +10707,13 @@
           "scope": "Three photographed right dormers use single outward panes; opaque obscured left dormer and all other windows unchanged. Original UVs, tint and opacity retained; dimensions inherited photographic estimates.",
           "reviewOnly": false,
           "audit": "result/blender/shf_exterior179/"
+        },
+        {
+          "version": 255,
+          "status": "photo-supported-local-facade-correction",
+          "scope": "Remove two unsupported right-hand lower windows and restore the photographed blind white panel with rectangular frame. Preserve other window geometry, UVs, normals, glazing optics, roof and interiors. Wall and decorative-frame dimensions remain inherited/photo-proportioned estimates; photograph capture dates unknown.",
+          "audit": "result/blender/shf255/audit.json",
+          "photographDate": "unknown; handbook edition and contractor project year do not establish capture date"
         }
       ],
       "glazingReview": {
@@ -10640,6 +10722,39 @@
         "reversedShells": 33,
         "batchCount": 5,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
+      },
+      "detailView": {
+        "label": "入口细节",
+        "position": [
+          -46.97015380859375,
+          2.0999999046325684,
+          -7.9890217781066895
+        ],
+        "target": [
+          -41.88601303100586,
+          1.690000057220459,
+          -8.269583702087402
+        ],
+        "fov": 41
+      },
+      "interiorCollection": "SHF338_SHF_PORTSMOUTH_LINK",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "三楼Portsmouth Street连通坡道",
+        "scope": "按踏勘照片还原三楼蓝门、短坡和转角。坡道斜率、走廊长度及绝对楼层标高按照片估算。"
+      },
+      "interiorView": {
+        "position": [
+          0.52,
+          1.53,
+          1.55
+        ],
+        "target": [
+          0.63,
+          0.85,
+          -0.86
+        ],
+        "fov": 50
       },
       "bounds": {
         "min": [
@@ -10695,11 +10810,23 @@
           -0.9724943387136005
         ]
       ],
+      "interiorBounds": {
+        "min": [
+          -1.0440000295639038,
+          -0.10000000149011612,
+          -2.5899999141693115
+        ],
+        "max": [
+          1.409999966621399,
+          2.75,
+          3.5
+        ]
+      },
       "detailedExterior": {
-        "url": "/models/details/shf-exterior-6e4f97e25afb.glb",
-        "bytes": 901516,
-        "triangles": 68186,
-        "sha256": "6e4f97e25afbd7317131ccd6038127fe09c7e1e1df123dfc7d27d0cc857f276d",
+        "url": "/models/details/shf-exterior-4503e22ba8f1.glb",
+        "bytes": 868248,
+        "triangles": 65202,
+        "sha256": "4503e22ba8f1b40e0203963d146f869afa1b12dbba515336c0cbcdf918dc1c1a",
         "bounds": {
           "min": [
             -44.019718170166016,
@@ -10710,6 +10837,24 @@
             -34.47998046875,
             18.600000381469727,
             -1.1065255403518677
+          ]
+        }
+      },
+      "detailedInterior": {
+        "url": "/models/details/shf-interior-a231e3ed430c.glb",
+        "bytes": 25696,
+        "triangles": 759,
+        "sha256": "a231e3ed430c65ae4bad5890e95edfcf892fcaaf32f88647791e41c254dea6e4",
+        "bounds": {
+          "min": [
+            -1.0440000295639038,
+            -0.10000000149011612,
+            -2.5899999141693115
+          ],
+          "max": [
+            1.409999966621399,
+            2.75,
+            3.5
           ]
         }
       }
