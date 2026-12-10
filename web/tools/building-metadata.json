@@ -3882,11 +3882,13 @@
         "scope": "Photo-guided corner bookshop with neutral pale joinery, warm mixed masonry and two photographed roof stacks. Undated image; window geometry retained, roof registration estimated, Current bookshop name confirmed by LSE facilities guide; exact lettering and unseen interior unverified."
       },
       "latestReview": {
-        "version": 207,
-        "status": "photo-supported-corner-corbel-and-door-pull",
-        "scope": "Narrow lower corbel neck to40percentof top width and move dark door pull to photographed left stile. Fascia shell, panes, optics, original UVs and all other exterior parts retained.",
-        "audit": "result/blender/por-exterior207/audit.json",
-        "limitations": "Relative photographed proportions, not measured joinery. Glassopacity.82retained; no fullinterior invented."
+        "version": 338,
+        "scope": "Measured 0.76m Sheffield Street door opening, 0.15m step and 1.30m card-reader height.",
+        "audit": "result/blender/portsmouth-entrance338/audit.json",
+        "sourceUrls": [
+          "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/1-portsmouth-street"
+        ],
+        "limits": "The pavement patch boundary and individual details follow visible photographic proportions."
       },
       "exportExterior": true,
       "previousReviews": [
@@ -3906,7 +3908,16 @@
         "reversedShells": 23,
         "batchCount": 2,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
-      }
+      },
+      "reviewHistory": [
+        {
+          "version": 207,
+          "status": "photo-supported-corner-corbel-and-door-pull",
+          "scope": "Narrow lower corbel neck to40percentof top width and move dark door pull to photographed left stile. Fascia shell, panes, optics, original UVs and all other exterior parts retained.",
+          "audit": "result/blender/por-exterior207/audit.json",
+          "limitations": "Relative photographed proportions, not measured joinery. Glassopacity.82retained; no fullinterior invented."
+        }
+      ]
     },
     {
       "code": "SAR",
@@ -4433,24 +4444,31 @@
       "name": "Sheffield Street",
       "address": "9-10 Sheffield Street",
       "status": "facade",
-      "interior": false,
+      "interior": true,
       "exteriorDirection": [
         -0.7961925268173218,
         0.5449883341789246,
         -0.26280227303504944
       ],
-      "facadeScope": "Four-bay Sheffield Street elevation from official photographs; dimensions and roof depth estimated; no interior claimed",
+      "facadeScope": "Four-bay street elevation with its photographed paired timber entry, cream joinery, external bottle filler and stone threshold.",
       "localRefinement": {
         "description": "Four-bay stock-brick facade, pale base, white joinery and four roof dormers",
         "newComponents": 658,
         "scope": "Four-bay Sheffield Street elevation from official photographs; dimensions and roof depth estimated; no interior claimed"
       },
       "latestReview": {
-        "version": 255,
-        "status": "photo-supported-local-facade-correction",
-        "scope": "Remove two unsupported right-hand lower windows and restore the photographed blind white panel with rectangular frame. Preserve other window geometry, UVs, normals, glazing optics, roof and interiors. Wall and decorative-frame dimensions remain inherited/photo-proportioned estimates; photograph capture dates unknown.",
-        "audit": "result/blender/shf255/audit.json",
-        "photographDate": "unknown; handbook edition and contractor project year do not establish capture date"
+        "version": 337,
+        "status": "photo-supported-sheffield-entry",
+        "scope": "Street-facing entrance, wall-mounted bottle filler and paving threshold at 9–10 Sheffield Street.",
+        "limitations": "The existing mapped frontage and native door hole register the assembly. Joinery, hardware, optical and paving dimensions are photographic estimates. The room beyond is unrecorded.",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=40",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
+          "https://info.lse.ac.uk/current-students/estates-Division/Facilities-Guide/Water-fountains"
+        ],
+        "audit": "result/blender/sheffield-entry337/audit.json",
+        "addedObjects": 23,
+        "archivedObjects": 13
       },
       "exportExterior": true,
       "previousReviews": [
@@ -4470,6 +4488,13 @@
           "scope": "Three photographed right dormers use single outward panes; opaque obscured left dormer and all other windows unchanged. Original UVs, tint and opacity retained; dimensions inherited photographic estimates.",
           "reviewOnly": false,
           "audit": "result/blender/shf_exterior179/"
+        },
+        {
+          "version": 255,
+          "status": "photo-supported-local-facade-correction",
+          "scope": "Remove two unsupported right-hand lower windows and restore the photographed blind white panel with rectangular frame. Preserve other window geometry, UVs, normals, glazing optics, roof and interiors. Wall and decorative-frame dimensions remain inherited/photo-proportioned estimates; photograph capture dates unknown.",
+          "audit": "result/blender/shf255/audit.json",
+          "photographDate": "unknown; handbook edition and contractor project year do not establish capture date"
         }
       ],
       "glazingReview": {
@@ -4478,6 +4503,39 @@
         "reversedShells": 33,
         "batchCount": 5,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
+      },
+      "detailView": {
+        "label": "入口细节",
+        "position": [
+          -46.97015380859375,
+          2.0999999046325684,
+          -7.9890217781066895
+        ],
+        "target": [
+          -41.88601303100586,
+          1.690000057220459,
+          -8.269583702087402
+        ],
+        "fov": 41
+      },
+      "interiorCollection": "SHF338_SHF_PORTSMOUTH_LINK",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "三楼Portsmouth Street连通坡道",
+        "scope": "按踏勘照片还原三楼蓝门、短坡和转角。坡道斜率、走廊长度及绝对楼层标高按照片估算。"
+      },
+      "interiorView": {
+        "position": [
+          0.52,
+          1.53,
+          1.55
+        ],
+        "target": [
+          0.63,
+          0.85,
+          -0.86
+        ],
+        "fov": 50
       }
     },
     {
@@ -6534,6 +6592,32 @@
       "closedGlazingMaterials": {
         "GENDEN336_pane": 0.13
       }
+    },
+    {
+      "code": "POR",
+      "id": "por-sheffield-stair",
+      "label": "Sheffield Street入口楼梯",
+      "scope": "按踏勘照片复原入口内的蓝色踏步、金属梯鼻、木扶手和可见转折。踏步沿用踏勘区间，梯宽和转折尺寸按照片估算。",
+      "collection": "POR338_POR_SHEFFIELD_STAIR",
+      "interiorStudy": {
+        "kind": "room-sample",
+        "label": "Sheffield Street入口楼梯",
+        "scope": "按踏勘照片复原入口内的蓝色踏步、金属梯鼻、木扶手和可见转折。踏步沿用踏勘区间，梯宽和转折尺寸按照片估算。"
+      },
+      "interiorView": {
+        "position": [
+          0.49,
+          1.49,
+          -0.27
+        ],
+        "target": [
+          0.52,
+          2.28,
+          -3.57
+        ],
+        "fov": 56
+      },
+      "gallery": "por-sheffield-stair-interior"
     }
   ],
   "presentationReview": {
@@ -6835,7 +6919,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 336,
+  "sourceVersion": 338,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -6982,8 +7066,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 336,
-    "folder": "v336-verified"
+    "version": 338,
+    "folder": "v338-verified"
   },
   "roomReview295": {
     "id": "mar-204",
@@ -8450,6 +8534,56 @@
         "https://info.lse.ac.uk/staff/divisions/research-and-innovation/generate/assets/images/genden1.jpeg",
         "https://info.lse.ac.uk/staff/divisions/research-and-innovation/generate/assets/images/genden2.jpeg",
         "https://info.lse.ac.uk/staff/divisions/research-and-innovation/generate/assets/images/genden3.jpeg"
+      ]
+    }
+  },
+  "campusReview337": {
+    "version": 337,
+    "nativeProof": "result/blender/v337-verified/stage337/independent-verification.json",
+    "sourceModelSha256": "bf15d30a827f8542af7adeee46525204455e631373d9a79a80c9eecc06d62341",
+    "components": {
+      "SHF": [
+        "result/blender/sheffield-entry337/audit.json"
+      ]
+    },
+    "references": {
+      "SHF": [
+        "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=40",
+        "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
+        "https://info.lse.ac.uk/current-students/estates-Division/Facilities-Guide/Water-fountains"
+      ]
+    }
+  },
+  "campusReview338": {
+    "version": 338,
+    "nativeProof": "result/blender/v338-verified/stage338/independent-verification.json",
+    "sourceModelSha256": "6b83ad8e7889452b2464b1a29006fa3031013d38071104474bbbfe5e0aa342b9",
+    "components": {
+      "POR": [
+        "result/blender/portsmouth-entrance338/audit.json"
+      ],
+      "POR_STAIR": [
+        "result/blender/por-sheffield-stair338/audit.json"
+      ],
+      "SHF": [
+        "result/blender/shf-portsmouth-link338/audit.json"
+      ],
+      "SITE": [
+        "result/blender/portsmouth-setts338/audit.json"
+      ]
+    },
+    "references": {
+      "POR": [
+        "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/1-portsmouth-street"
+      ],
+      "POR_STAIR": [
+        "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/1-portsmouth-street"
+      ],
+      "SHF": [
+        "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/1-portsmouth-street"
+      ],
+      "SITE": [
+        "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/1-portsmouth-street"
       ]
     }
   }
