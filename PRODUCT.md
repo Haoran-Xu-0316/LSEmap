@@ -24,8 +24,8 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 336 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 28 interior views and 64 named room studies. St Clement’s gains its documented
+Edition 338 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 29 interior views and 65 named room studies. St Clement’s gains its documented
 Lane entrance, footway and GenDen work area.
 Panel previews are sized for their display slots. The gallery retains full-resolution stills.
 Campus downloads prefer browser-native Brotli with lossless gzip and verified raw fallback.
@@ -69,7 +69,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 339 website gallery views use the production CampusViewer and exported GLBs.
+All 347 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
