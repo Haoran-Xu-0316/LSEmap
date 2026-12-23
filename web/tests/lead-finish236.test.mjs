@@ -9,7 +9,8 @@ async function glb(url){const bytes=await readFile('web/public'+url);return JSON
 test('all production lead finishes retain their authored roughness and metalness at both scales',async()=>{
  const catalogue=JSON.parse(await readFile('web/public/models/catalogue.json','utf8'));
  const exterior=catalogue.buildings.filter(row=>row.detailedExterior);
- const variants=[['CAMPUS','/models/campus.glb'],...exterior.map(row=>[row.code,row.detailedExterior.url])];
+ const mobile=JSON.parse(await readFile('web/public/models/mobile-campus.json','utf8'));
+ const variants=[['CAMPUS','/models/campus.glb'],['MOBILE',mobile.url],...exterior.map(row=>[row.code,row.detailedExterior.url])];
  const covered=new Set();let checked=0;
  for(const [code,url]of variants){
   const document=await glb(url);
@@ -19,10 +20,14 @@ test('all production lead finishes retain their authored roughness and metalness
    const before={roughness:material.roughness,metalness:material.metalness};
    refineMaterialFinish(material);refineMaterialFinish(material);
    assert.deepEqual({roughness:material.roughness,metalness:material.metalness},before,code+':'+source.name);
-   if(code!=='CAMPUS')covered.add(code);checked++;material.dispose();
+   if(code!=='CAMPUS' && code!=='MOBILE')covered.add(code);checked++;material.dispose();
   }
  }
- assert.equal(exterior.length,30);assert.deepEqual([...covered].sort(),['CKK','CON','COW','KGS','OCS','PAR']);assert.equal(checked,15);
+ assert.equal(exterior.length,32);
+ assert.deepEqual([...covered].sort(),['CKK','CON','COW','KGS','OCS','PAR','SAL']);
+ // Both overviews include the nearby church, and nine lead finishes
+ // are also present in the detailed buildings, including the SAL roof.
+ assert.equal(checked,29);
 });
 
 test('zinc and aluminium retain their separate finish while non-lead words are not matched',()=>{
