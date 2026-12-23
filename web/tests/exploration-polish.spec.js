@@ -12,7 +12,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await page.locator('#detail-view').click();
     await expect(page.locator('#detail-view')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#view-mode')).toHaveText('入口细节');
-    await expect(page.locator('#context-toggle')).toBeDisabled();
+    await expect(page.locator('#context-toggle')).toBeEnabled();
+    await expect(page.locator('#context-toggle')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('.map-label:visible')).toHaveCount(0);
     await page.waitForTimeout(1100);
     await page.screenshot({ path: `result/web/entrance-${code.toLowerCase()}-${viewport.width}.png` });
