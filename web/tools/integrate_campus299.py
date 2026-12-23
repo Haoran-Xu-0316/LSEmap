@@ -98,8 +98,24 @@ def verify_model_integration(base, baseline_sha, destination, output, components
     after = cowdray.snapshot(rooms)
 
     assert set(after["objects"]) == set(before["objects"]) | added
+    # Only the links explicitly approved by each source audit may change.
+    reused = {}
+    for code, audit in audits.items():
+        names = audit.get("existingExteriorObjects", [])
+        if names:
+            building = next(b for b in authoring["buildings"] if b["code"] == code)
+            for name in names:
+                assert name not in reused and name in before["objects"] and name not in archived
+                assert code + "_EXTERIOR" in before["objects"][name]["owners"]
+                reused[name] = building["interiorCollection"]
+    recorded = {name: link["collection"] for link in record.get("existingPublicLinks", [])
+                for name in link.get("existingExteriorObjects", [])}
+    assert recorded == reused
     for name, state in before["objects"].items():
         expected = state | {"hidden": True} if name in archived else state
+        if name in reused:
+            assert reused[name] not in state["owners"] and not state["hidden"]
+            expected = state | {"owners": sorted(state["owners"] + [reused[name]])}
         assert after["objects"][name] == expected, name
         if name not in archived:
             obj = bpy.data.objects[name]
@@ -130,7 +146,9 @@ def verify_model_integration(base, baseline_sha, destination, output, components
         building = next(item for item in authoring["buildings"] if item.get("interiorCollection") == collection)
         selected = {obj.name for obj in public_interior_objects(building) if not obj.hide_render}
         assert set(link["objects"]) <= selected & added, collection
-        linked_public_interiors[collection] = len(link["objects"])
+        original = link.get("existingExteriorObjects", [])
+        assert set(original) <= selected & set(reused), collection
+        linked_public_interiors[collection] = len(link["objects"]) + len(original)
     expected_images = {image["name"]: image for image in expected_images}
     assert images.isdisjoint(expected_images)
     assert set(bpy.data.images.keys()) == images | expected_images.keys()
