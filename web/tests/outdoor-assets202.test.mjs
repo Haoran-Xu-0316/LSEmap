@@ -13,8 +13,17 @@ test('sharp static sky and metre-scale asphalt stay within the optional asset bu
  assert.equal(bytes.length,sky.bytes);assert(bytes.length<100_000);
  assert.deepEqual(sky.dimensions,[2048,1024]);assert.equal(sky.license,'CC0-1.0');
  const asphalt = GROUND_FINISHES.find(item => item.kind === 'asphalt');
- assert.equal(asphalt.metres,3);assert(asphalt.height<=.002);
+ const finish = manifest.assets.find(item => item.path === asphalt.url);
+ assert.equal(asphalt.metres,2.1);assert(asphalt.height<=.002);
+ assert.equal(finish.repeatMetres,asphalt.metres);
  const relief = manifest.assets.find(item => item.path === asphalt.reliefUrl);
  assert.equal(relief.precisionBits,5);
- assert.equal(relief.source,'https://polyhaven.com/a/asphalt_02');
+ assert.equal(relief.repeatMetres,asphalt.metres);
+ for (const layer of [finish, relief]) {
+   assert.equal(layer.source,'https://polyhaven.com/a/clean_asphalt');
+   const file = await readFile('web/public'+layer.path);
+   assert.equal(createHash('sha256').update(file).digest('hex'),layer.sha256);
+   assert.equal(file.length,layer.bytes);
+   assert.deepEqual(layer.dimensions,[512,512]);
+ }
 });
