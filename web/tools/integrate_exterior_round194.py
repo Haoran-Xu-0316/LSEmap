@@ -160,7 +160,8 @@ def verify_saved_model(destination=DESTINATION, proof=PROOF):
         assert all(name in bpy.data.collections[public['exteriorCollection']].objects for name in public['exteriorObjects'])
     for study in record.get('existingPublicLinks', []):
         collection = bpy.data.collections[study['collection']]
-        assert all(name in collection.all_objects for name in study['objects']), study['collection']
+        shared = study['objects'] + study.get('existingExteriorObjects', [])
+        assert all(name in collection.all_objects for name in shared), study['collection']
     if record.get('namedExteriors'):
         verify_named_exteriors(record['namedExteriors'])
     digest = hashlib.sha256(destination.read_bytes()).hexdigest()
@@ -250,6 +251,8 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
         spec = report.get('collectionSpec')
         is_public = bool(spec and spec['kind'] == 'public-interior')
         existing_study = None
+        reuse = report.get('existingExteriorObjects', [])
+        assert not reuse or code in study_links, 'Existing exterior links require a declared public study'
         if code in study_links:
             authored = next(record for record in metadata['buildings'] if record['code'] == code)
             assert not spec and authored['interior'] and not authored.get('interiorStudy'), code
@@ -257,7 +260,16 @@ def integrate(base=BASE, destination=DESTINATION, proof=PROOF, reports=REPORTS,
             existing_study = bpy.data.collections[study_links[code]]
             assert existing_study != destination_collection, code
             assert any(name in existing_study.all_objects for name in report['archivedObjects']), code
-            existing_public_links.append(dict(collection=existing_study.name, objects=list(names)))
+            # Reuse verified shell objects in the study without duplicating their mesh.
+            assert len(reuse) == len(set(reuse)) and set(reuse).isdisjoint(report['archivedObjects'])
+            if reuse:
+                assert destination_collection.name == code + '_EXTERIOR'
+                for name in reuse:
+                    assert name in before and name not in room_owners and not visibility[name], name
+                    assert name in destination_collection.objects and name not in existing_study.all_objects, name
+                    existing_study.objects.link(bpy.data.objects[name])
+            existing_public_links.append(dict(collection=existing_study.name, objects=list(names),
+                                              existingExteriorObjects=list(reuse)))
         shared = report.get('sharedObjects', [])
         exterior_names = report.get('exteriorObjects', [])
         public_names = report.get('publicObjects', names if is_public else [])
