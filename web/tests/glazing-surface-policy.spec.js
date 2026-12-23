@@ -1,9 +1,9 @@
 import {test,expect} from '@playwright/test';
 import {createServer} from 'vite';
-import {writeFile} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 
 test('closed glazing has one optical layer; flat panes retain reverse visibility without additional draws',async({page})=>{
- const html=`<script type="module">
+ const html=`<!doctype html><link rel="icon" href="/favicon.svg"><script type="module">
  import * as THREE from '/@fs/${process.cwd()}/node_modules/three/build/three.module.js';
  import {prepareGlazingSides} from '/src/surface-materials.js';
  const renderer=new THREE.WebGLRenderer();renderer.setSize(256,128);renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
@@ -27,6 +27,7 @@ test('closed glazing has one optical layer; flat panes retain reverse visibility
   expect(proof.after.calls).toBeLessThanOrEqual(proof.before.calls);
   expect(proof.shellOpacity).toBe(.4);expect(proof.sheetOpacity).toBe(.4);
   expect(proof.shellSide).toBe(0);expect(proof.sheetSide).toBe(2);
+  await mkdir('result/blender/stage181', {recursive:true});
   await writeFile('result/blender/stage181/glazing-render-proof.json',JSON.stringify(proof,null,2)+'\n');
  }finally{await server.close();}
 });
