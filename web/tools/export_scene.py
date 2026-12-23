@@ -210,7 +210,11 @@ def web_material(source):
     if name in room_glazing:
         assert transmission > 0.1, name
         material.use_backface_culling = True
-    physical_glazing = transmission > 0.1 or closed_glazing
+    # A False marker identifies a two-sided sheet. Only a True marker
+    # enables the closed-shell policy, but both surfaces are glass.
+    physical_glazing = transmission > 0.1 or name in room_glazing or (
+        source is not None and 'webClosedGlazing' in source
+    )
     named_glazing = bool(re.search(r'(?:^|_)glass(?:_|\.|$)', name, re.I) or
                          re.search(r'(?:^|_)glazing(?:\.\d+)?$', name, re.I) or
                          re.search(r'(?:^|_)glazing_(?:clear|optical|neutral|reflective|tinted)(?:_|$)', name, re.I) or
