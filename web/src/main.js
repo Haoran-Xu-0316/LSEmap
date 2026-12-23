@@ -4,7 +4,7 @@ import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
 import {startCampusDownload} from "./model-loading.js";
 import { startReleaseSync } from "./release-sync.js";
 import { detailFor } from "./content.js";
-import { galleryCoverIndex, galleryPreviewPath } from "./gallery-images.js";
+import { galleryCaptureFor, galleryCoverIndex, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
 
 const $ = (selector) => document.querySelector(selector);
 const sidebar = $("#sidebar");
@@ -20,7 +20,7 @@ const startupTransport = readStartupTransport(document);
 let buildings = [];
 let modelRevision = "";
 let modelEdition = "";
-let galleryDigests = new Map();
+let galleryRecords = new Map();
 let viewer;
 let current = null;
 let gallery = [];
@@ -95,7 +95,7 @@ function showGallery(images, index) {
 }
 
 function galleryImageUrl(name, variant) {
-  const revision = galleryDigests.get(name) ?? modelRevision;
+  const revision = galleryRecords.get(name)?.sha256 ?? modelRevision;
   const path = variant ? galleryPreviewPath(name, variant) : `/images/${name}.webp`;
   return `${path}?v=${modelEdition}-${revision.slice(0, 12)}`;
 }
@@ -110,7 +110,17 @@ function setGalleryPreview(image, name, variant) {
   }
 }
 
+function galleryCapture() {
+  const record = galleryRecords.get(gallery[galleryIndex]?.[0]);
+  return viewer?.ready ? galleryCaptureFor(current, record) : null;
+}
+
+function syncGalleryAction() {
+  $("#gallery-explore").hidden = !galleryCapture();
+}
+
 function renderGallery() {
+  syncGalleryAction();
   const [name, caption] = gallery[galleryIndex];
   $("#gallery-image").src = galleryImageUrl(name);
   $("#gallery-image").alt = caption;
@@ -174,43 +184,57 @@ function renderDetail(building) {
   }
   const actions = element("div", "detail-actions");
   let openInterior;
-  let requestedInteriorSpace = null;
+  let requestedInterior = null;
   if (building.bounds) {
     const exterior = element("button", "", "建筑外观");
     exterior.id = "exterior-view";
     exterior.setAttribute("aria-pressed", "true");
-    exterior.disabled = !viewer?.ready;
-    exterior.addEventListener("click", () => {
-      requestedInteriorSpace = null;
-      viewer.select(building);
+    function openExterior(capture, closeup = false) {
+      requestedInterior = null;
+      if (closeup && !capture) viewer.showDetail(building);
+      else viewer.select(building, capture);
       setSceneCopy(building);
-      $("#exterior-view")?.setAttribute("aria-pressed", "true");
+      if (closeup) {
+        $("#scene-subtitle").textContent = "拖动旋转，右键或Shift拖动平移";
+        $("#view-mode").textContent = building.detailView.label;
+      }
+      exterior.setAttribute("aria-pressed", String(!closeup));
       $("#interior-view")?.setAttribute("aria-pressed", "false");
-      $("#detail-view")?.setAttribute("aria-pressed", "false");
+      $("#detail-view")?.setAttribute("aria-pressed", String(closeup));
       $("#context-toggle").disabled = false;
-      $("#context-toggle").setAttribute("aria-pressed", "false");
+      $("#context-toggle").setAttribute("aria-pressed", String(viewer.contextVisible));
       stage.classList.remove("interior-view");
       if ($("#interior-sections")) $("#interior-sections").hidden = true;
       if ($("#interior-spaces")) $("#interior-spaces").hidden = true;
-    });
+    }
+    exterior.addEventListener("click", () => openExterior(null));
+    $("#gallery-explore").onclick = async () => {
+      const capture = galleryCapture();
+      if (!capture || building !== current) return;
+      if (capture.mode === "campus") {
+        overview(false, true, capture);
+        $("#overview").focus({ preventScroll: true });
+        return;
+      }
+      clearGallery();
+      if (mobile.matches && detailPanel.dataset.expanded === "true") disclosure.click();
+      if (capture.mode === "interior") {
+        await openInterior(capture.spaceId, capture);
+        if (building !== current || requestedInterior?.capture !== capture || $("#gallery-dialog").open) return;
+      } else {
+        openExterior(capture, isEntranceView(building, capture));
+      }
+      const focus = mobile.matches ? disclosure : actions.querySelector('[aria-pressed="true"]') ?? exterior;
+      focus.focus({ preventScroll: true });
+    };
     actions.append(exterior);
     if (building.detailView) {
       const closeup = element("button", "", building.detailView.label);
       closeup.id = "detail-view";
       closeup.setAttribute("aria-pressed", "false");
-      closeup.disabled = !viewer?.ready;
       closeup.addEventListener("click", () => {
-        viewer.showDetail(building);
-        closeup.setAttribute("aria-pressed", "true");
-        exterior.setAttribute("aria-pressed", "false");
-        $("#interior-view")?.setAttribute("aria-pressed", "false");
-        $("#scene-subtitle").textContent = "拖动旋转，右键或Shift拖动平移";
-        $("#view-mode").textContent = building.detailView.label;
-        $("#context-toggle").disabled = true;
-        $("#context-toggle").setAttribute("aria-pressed", "false");
-        stage.classList.remove("interior-view");
-      if ($("#interior-sections")) $("#interior-sections").hidden = true;
-      if ($("#interior-spaces")) $("#interior-spaces").hidden = true;
+        if (mobile.matches && detailPanel.dataset.expanded === "true") disclosure.click();
+        openExterior(null, true);
       });
       actions.append(closeup);
     }
@@ -219,9 +243,9 @@ function renderDetail(building) {
       const interior = element("button", "", interiorLabel);
       interior.id = "interior-view";
       interior.setAttribute("aria-pressed", "false");
-      interior.disabled = !viewer?.ready;
-      openInterior = async (spaceId = null) => {
-        requestedInteriorSpace = spaceId;
+      openInterior = async (spaceId = null, capture = null) => {
+        const request = { spaceId, capture };
+        requestedInterior = request;
         const space = building.interiorSpaces?.find(item => item.id === spaceId);
         const study = space?.interiorStudy || building.interiorStudy;
         const spaceControl = $("#interior-space");
@@ -230,7 +254,7 @@ function renderDetail(building) {
         delete interior.dataset.failed;
         interior.textContent = "正在加载…";
         try {
-          const activated = await viewer.showInterior(building, spaceId);
+          const activated = await viewer.showInterior(building, spaceId, capture);
           if (!activated || current?.code !== building.code) return;
           interior.setAttribute("aria-pressed", "true");
           exterior.setAttribute("aria-pressed", "false");
@@ -251,20 +275,28 @@ function renderDetail(building) {
           }
           if ($("#interior-sections")) {
             $("#interior-sections").hidden = spaceId !== null;
-            $("#interior-level").value = "all";
-            $("#interior-section-scope").textContent = building.interiorSectionScope;
+            const section = building.interiorSections.find(item => item.id === capture?.sectionId);
+            $("#interior-level").value = section?.id ?? "all";
+            $("#interior-section-scope").textContent = section?.scope ?? building.interiorSectionScope;
           }
         } catch {
+          if (request !== requestedInterior || current !== building) return;
           if (spaceControl) spaceControl.value = viewer.canvas.dataset.interiorSpace || "default";
           interior.textContent = "加载失败，重试";
           interior.dataset.failed = "true";
         } finally {
-          interior.disabled = false;
-          if (spaceControl) spaceControl.disabled = false;
-          if (!interior.dataset.failed) interior.textContent = interiorLabel;
+          if (!requestedInterior || request === requestedInterior) {
+            interior.disabled = false;
+            if (spaceControl) spaceControl.disabled = false;
+            if (!interior.dataset.failed) interior.textContent = interiorLabel;
+          }
         }
       };
-      interior.addEventListener("click", () => openInterior(interior.dataset.failed ? requestedInteriorSpace : building.defaultInteriorSpace ?? null));
+      interior.addEventListener("click", () => {
+        const retry = interior.dataset.failed && requestedInterior;
+        if (retry) void openInterior(retry.spaceId, retry.capture);
+        else void openInterior(building.defaultInteriorSpace ?? null);
+      });
       actions.append(interior);
     }
   }
@@ -364,8 +396,21 @@ function renderDetail(building) {
   detailPanel.scrollTop = 0;
 }
 
+// A facade can be navigated while its streets are still in transit. Keep
+// campus-only actions disabled until the full scene is available.
+function syncStartupControls() {
+  const failed = !$("#fallback").hidden;
+  const ready = !failed && Boolean(viewer?.ready);
+  const canNavigate = !failed && Boolean(viewer?.canNavigate);
+  $("#loading").hidden = failed || canNavigate;
+  for (const id of ["zoom-in", "zoom-out", "north"]) $(`#${id}`).disabled = !canNavigate;
+  for (const id of ["labels-toggle", "context-toggle"]) $(`#${id}`).disabled = !ready;
+  for (const action of detailPanel.querySelectorAll(".detail-actions button")) action.disabled = !ready;
+}
+
 function updateDetailQuality({ code, kind, state }) {
   if (current?.code !== code) return;
+  if (!viewer?.ready) syncStartupControls();
   const status = $("#detail-quality-status");
   if (!status) return;
   const subject = kind === "interior" ? "内部细节" : "外观细节";
@@ -409,7 +454,6 @@ function selectBuilding(code, updateHash = true) {
   sidebar.classList.add("show-detail");
   stage.classList.add("detail-open");
   stage.classList.remove("interior-view");
-  $("#context-toggle").disabled = false;
   $("#context-toggle").setAttribute("aria-pressed", "false");
   renderDetail(building);
   syncMobileDetailLayout();
@@ -419,11 +463,12 @@ function selectBuilding(code, updateHash = true) {
     viewer?.home();
     $("#context-toggle").setAttribute("aria-pressed", "true");
   }
+  syncStartupControls();
   document.title = `${building.code} ${building.name} — LSEmap`;
   if (updateHash) history.pushState(null, "", `#${building.code}`);
 }
 
-function overview(keepIndex = false, updateHash = true) {
+function overview(keepIndex = false, updateHash = true, capture = null) {
   clearGallery();
   current = null;
   $("#index-panel").hidden = false;
@@ -432,10 +477,10 @@ function overview(keepIndex = false, updateHash = true) {
   stage.classList.remove("detail-open", "interior-view");
   setSidebar(!mobile.matches || keepIndex);
   syncMobileDetailLayout();
-  $("#context-toggle").disabled = false;
   $("#context-toggle").setAttribute("aria-pressed", "true");
   setSceneCopy(null);
-  viewer?.home();
+  viewer?.home(!capture, capture);
+  syncStartupControls();
   document.title = "LSEmap — LSE校园地图";
   if (updateHash)
     history.pushState(null, "", location.pathname + location.search);
@@ -443,20 +488,13 @@ function overview(keepIndex = false, updateHash = true) {
 
 function showFailure(message) {
   // Fetch the fallback only when needed; metadata failure can still show it.
-  $("#fallback img").src = galleryDigests.has("campus")
+  $("#fallback img").src = galleryRecords.has("campus")
     ? galleryImageUrl("campus") : "/images/campus.webp";
-  $("#loading").hidden = true;
   $("#fallback").hidden = false;
   $("#fallback-message").textContent = message;
-  for (const id of [
-    "zoom-in",
-    "zoom-out",
-    "north",
-    "labels-toggle",
-    "context-toggle",
-  ])
-    $(`#${id}`).disabled = true;
   if (current) renderDetail(current);
+  syncStartupControls();
+  syncGalleryAction();
 }
 
 async function start() {
@@ -465,11 +503,14 @@ async function start() {
   startupController = new AbortController();
   const startupSignal = startupController.signal;
   const {mobile, decoderWorkers} = deviceBudget();
-  $("#loading").hidden = false;
+  const retrying = !$("#fallback").hidden;
   $("#loading-copy").textContent = "正在准备校园模型…";
   $("#fallback").hidden = true;
   viewer?.dispose();
   viewer = null;
+  if (current && retrying) renderDetail(current);
+  syncStartupControls();
+  syncGalleryAction();
   let candidate, startupDownload;
   const onProgress = event => {
     if (attempt !== loadAttempt) return;
@@ -494,9 +535,13 @@ async function start() {
     const viewerModule = import("./viewer.js");
     // Observe an early module failure while the metadata requests are pending.
     viewerModule.catch(() => {});
-    if (!buildings.length) {
-      if (earlyRevision) startupDownload = beginDownload(earlyRevision);
-      const {catalogue, gallery} = loadStartupMetadata({signal:startupSignal});
+    if (!buildings.length && earlyRevision) startupDownload = beginDownload(earlyRevision);
+    const {catalogue, gallery} = loadStartupMetadata({
+      signal: startupSignal,
+      needCatalogue: !buildings.length,
+      needGallery: !galleryRecords.size,
+    });
+    if (catalogue) {
       const data = await catalogue;
       if (attempt !== loadAttempt) return;
       modelRevision = data.sourceModelSha256;
@@ -508,13 +553,6 @@ async function start() {
       }
       startupDownload ??= beginDownload(modelRevision);
       document.documentElement.dataset.modelRevision = modelRevision;
-      void gallery.then(manifest => {
-        if (attempt !== loadAttempt || manifest?.sourceModelSha256 !== modelRevision ||
-            manifest?.version !== modelEdition) return;
-        galleryDigests = new Map((manifest.images ?? []).map(image => [image.name, image.sha256]));
-        if (manifest.modelAssetsSha256)
-          document.documentElement.dataset.modelAssetRevision = manifest.modelAssetsSha256;
-      });
       buildings = [...data.buildings].sort(
         (a, b) =>
           Number(b.status === "detailed") - Number(a.status === "detailed") ||
@@ -527,6 +565,16 @@ async function start() {
       const code = decodeURIComponent(location.hash.slice(1));
       if (code) selectBuilding(code, false);
     }
+    void gallery?.then(manifest => {
+      if (attempt !== loadAttempt || manifest?.sourceModelSha256 !== modelRevision ||
+          manifest?.version !== modelEdition) return;
+      galleryRecords = new Map((manifest.images ?? []).filter(image =>
+        image.sourceModelSha256 === modelRevision && image.modelAssetsSha256 === manifest.modelAssetsSha256 &&
+        image.rendererSha256 === manifest.rendererSha256).map(image => [image.name, image]));
+      syncGalleryAction();
+      if (manifest.modelAssetsSha256)
+        document.documentElement.dataset.modelAssetRevision = manifest.modelAssetsSha256;
+    });
     startupDownload ??= beginDownload(modelRevision);
     const [{CampusViewer}, decoder] = await Promise.all([viewerModule, decoderReady]);
     if (attempt !== loadAttempt) return;
@@ -545,24 +593,17 @@ async function start() {
       decoder?.loader,
     );
     viewer = candidate;
+    if (current?.bounds) {
+      syncMobileDetailLayout();
+      candidate.select(current);
+    }
     await candidate.load(onProgress, {sourceModelSha256:modelRevision, startupDownload});
     if (attempt !== loadAttempt) return;
-    $("#loading").hidden = true;
-    for (const id of [
-      "zoom-in",
-      "zoom-out",
-      "north",
-      "labels-toggle",
-      "context-toggle",
-    ])
-      $(`#${id}`).disabled = false;
-    viewer.toggleLabels(
-      $("#labels-toggle").getAttribute("aria-pressed") === "true",
-    );
-    viewer.toggleContext(
-      $("#context-toggle").getAttribute("aria-pressed") === "true",
-    );
-    if (current) selectBuilding(current.code, false);
+    // Keep the open sheet, keyboard focus and already loaded previews intact.
+    syncStartupControls();
+    viewer.toggleLabels($("#labels-toggle").getAttribute("aria-pressed") === "true");
+    if (!current) viewer.toggleContext($("#context-toggle").getAttribute("aria-pressed") === "true");
+    syncGalleryAction();
   } catch (error) {
     // An abandoned attempt must never overwrite a successful retry.
     if (attempt !== loadAttempt || startupSignal.aborted || candidate?.disposed) return;
