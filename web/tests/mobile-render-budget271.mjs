@@ -81,10 +81,16 @@ async function installHarness() {
       buffers.push({width, height, samples, format, bytesPerPixel, bytes: width * height * Math.max(1, samples) * bytesPerPixel});
     }
     gl.bindRenderbuffer(gl.RENDERBUFFER, previousBinding);
+    // A sampled depth attachment replaces the old resolved renderbuffer.
+    // Count it once, alongside any separate multisampled renderbuffers.
+    const depthTextureBytes = target.depthTexture ? target.width * target.height * 4 : 0;
+    if (target.depthTexture && (target.depthTexture.type !== THREE.UnsignedIntType ||
+        target.depthTexture.image.width !== target.width || target.depthTexture.image.height !== target.height))
+      throw new Error('Unexpected resolved depth format or dimensions');
     const textureBytes = target.width * target.height * (target.texture.type === THREE.HalfFloatType ? 8 : 4);
     return {width: target.width, height: target.height, type: target.texture.type,
       depthBuffer: target.depthBuffer, requestedSamples: target.samples, renderbuffers: buffers,
-      textureBytes, allocationBytes: textureBytes + buffers.reduce((sum, buffer) => sum + buffer.bytes, 0)};
+      textureBytes, depthTextureBytes, allocationBytes: textureBytes + depthTextureBytes + buffers.reduce((sum, buffer) => sum + buffer.bytes, 0)};
   }
   function targetProof() {
     const targets = new Set(), original = renderer.setRenderTarget.bind(renderer);
@@ -212,6 +218,9 @@ try {
     assert.equal(r.antialiasMode,'mobile-fxaa');assert.equal(r.sceneSubmissions,1);assert.equal(r.targetCount,2);
     assert.equal(r.hasHistory,false);assert.equal(r.hasComposer,false);assert.equal(r.contextLost,false);
     assert(r.actualBufferBytes<=24*1024*1024);
+    assert.equal(r.targets[0].depthTextureBytes, 4*r.targets[0].width*r.targets[0].height);
+    assert.equal(r.targets[1].depthTextureBytes, 0);
+    assert(r.actualBufferBytes<=r.bufferBytes);
     const samples=r.rgba16fSupportedSamples.includes(2)&&r.depth24SupportedSamples.includes(2)?2:0;
     assert.equal(r.targets[0].requestedSamples,samples);assert.equal(r.targets[1].requestedSamples,0);
     for(const buffer of r.targets[0].renderbuffers)assert([0,samples].includes(buffer.samples));
