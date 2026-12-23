@@ -1,4 +1,49 @@
 import {throwIfAborted} from "./abort-utils.js";
+
+const geometrySizes = new WeakMap();
+
+// Static GLBs can share attributes and interleaved views within the same scene.
+// Count their backing buffers once, after decoding, outside the render loop.
+function geometryBytes(group) {
+  if (geometrySizes.has(group)) return geometrySizes.get(group);
+  const buffers = new Set();
+  group.traverse(({geometry}) => {
+    if (!geometry) return;
+    if (geometry.index) buffers.add(geometry.index.array.buffer);
+    for (const attribute of Object.values(geometry.attributes))
+      buffers.add(attribute.array.buffer);
+  });
+  let bytes = 0;
+  for (const buffer of buffers) bytes += buffer.byteLength;
+  geometrySizes.set(group, bytes);
+  return bytes;
+}
+
+export function recentModel(models, key) {
+  const group = models.get(key);
+  if (group) {
+    models.delete(key);
+    models.set(key, group);
+  }
+  return group;
+}
+
+// A visible working set can exceed the budget. Release it only after the view changes.
+export function trimModels(models, retained, dispose, limit, byteLimit = Infinity) {
+  let bytes = 0;
+  if (Number.isFinite(byteLimit))
+    for (const group of models.values()) bytes += geometryBytes(group);
+  const previousSize = models.size;
+  for (const [key, group] of models) {
+    if (models.size <= limit && bytes <= byteLimit) break;
+    if (retained.has(key)) continue;
+    if (Number.isFinite(byteLimit)) bytes -= geometryBytes(group);
+    models.delete(key);
+    dispose(group);
+  }
+  return models.size !== previousSize;
+}
+
 /** Cancel obsolete transfers, share current requests and retain a bounded cache. */
 export class ModelCache {
   constructor(load, prepare, dispose, limit = 3) {
@@ -28,12 +73,8 @@ export class ModelCache {
   request(key, url) {
     if (this.closed) return Promise.reject(new Error('Model cache disposed'));
     this.activate(key);
-    if (this.models.has(key)) {
-      const model = this.models.get(key);
-      this.models.delete(key);
-      this.models.set(key, model);
-      return Promise.resolve(model);
-    }
+    const cached = recentModel(this.models, key);
+    if (cached) return Promise.resolve(cached);
     if (this.pending.has(key)) return this.pending.get(key).promise;
     let resolve, reject;
     const promise = new Promise((done, fail) => { resolve = done; reject = fail; });
@@ -73,12 +114,7 @@ export class ModelCache {
   }
 
   trim() {
-    for (const [key, model] of this.models) {
-      if (this.models.size <= this.limit) break;
-      if (key === this.activeKey) continue;
-      this.models.delete(key);
-      this.disposeModel(model);
-    }
+    trimModels(this.models, new Set([this.activeKey]), this.disposeModel, this.limit);
   }
 
   hideAll() {
