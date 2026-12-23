@@ -8,13 +8,129 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
-Edition 338 contains 32 building records, 31 building exteriors, a construction-site
+Open Old Building at `/#OLD` and choose a Houghton Street view. The blue steel windows follow
+the divisions on the [south elevation](https://idoxpa.westminster.gov.uk/online-applications/files/97633D2FC04D7E918333D7F9B365101F/pdf/22_08664_FULL-EXISTING___STRIP_OUT_SOUTH_ELEVATION-7612991.pdf). The two planted rows continue beyond the arch.
+Three views show the upper windows, a single sill and the glass cases along the ramp.
+The blinds and planting are estimates. The case designs preserve the welcome message
+and use abstract shapes where the [street photograph](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537) is unclear.
+
+A direct building link such as `/#SAR` loads its exterior alongside the campus. As soon as the facade appears, you can orbit and zoom. Streets and labels join the view without resetting the camera. The campus overview requests no individual exterior at startup.
+
+The [Centre Building](https://rshp.com/projects/education/lse-centre-building/) opens at an oblique angle to show the glazing and red and orange fins across both wings. Select the square view in its gallery to see the approach from LSE Square.
+
+Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes a campus overview, 184 exterior views, 44 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level. The campus globe opens in the full street scene.
+
+Use 周边 to include or hide the surrounding street in an entrance close-up. At 49L, 50L, CBG, COW, GIV, KGS, LAK, LCH, LRB, OCS, PEL, POR, SAL, SAR, SHF and STC it starts on. At narrower entrances it starts off to keep the view clear. The same setting carries over from the corresponding gallery image.
+
+At the Saw Swee Hock Student Centre, open Sheffield Street入口 to see one door open between the Jatoba fins. The two pairs of red steel tubes meet the sloping glass canopy. The [AccessAble route survey](https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre) and [LSE property handbook](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=39) show the entrance. The jambs, opening angle, support positions and the short view into the lobby are estimates. The gallery, desktop campus and phone models use the same entrance.
+
+Clear exterior panes now shade their surface tint separately from the reflection of the opposite building. This keeps the lobby and its furnishings visible through pale glass, including the [Marshall Building](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=31). The shader reuses the existing street atlas. The glass response is an estimate.
+
+At Connaught House, the Aldwych entrance now opens at pavement height.
+The [LSE Property Handbook 2026/27](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=20)
+and [estate photographs](https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate)
+show open timber leaves, a notice on the granite pier and a glazed inner door.
+The finishes and depth of the recess beyond the glass are estimates.
+On phones the lens adapts to the visible area without moving the camera into the trees.
+
+Pankhurst House and Fawcett House share an entrance. Open the entrance from
+either building to see both façades on the same pavement. Switching towers
+keeps the street in memory and preserves the selected building's room list.
+The [entrance photograph](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=22) and [return elevation](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=33)
+show the silver fascia, yellow reveal and glazed entrance. The [campus tour](https://info.lse.ac.uk/current-students/your-first-weeks/assets/documents/Self-Guided-Campus-Tour.pdf#page=16)
+and a [May 2026 photograph](https://www.shutterstock.com/image-photo/london-uk-may-05-2026-entrance-2816957697) guide the lettering,
+revolving doors and view into reception. The visible lobby is a shallow study.
+Its depth, furniture dimensions and the position of the removable banner are estimates.
+
+At [Pankhurst House](https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate), look up from the two revolving doors to the five windows above the sign.
+At Fawcett House, follow the continuous strip of glazing around the corner.
+Both models keep the original openings. Recessed sills and staggered blinds behind the glass
+give the windows depth as you move. The positions of the blinds and lights are estimates.
+The existing classroom studies remain separate.
+
+Edition 371 contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v338-verified/LSE_campus_detailed_v338.blend`. GitHub contains
-the current browser models, presentation assets and authoring/export scripts.
-The `stage338` acceptance records beside the native file accompany the model. Integration
+model is kept locally at `result/blender/v371-verified/LSE_campus_detailed_v371.blend`. GitHub contains
+the most recently published browser models, presentation assets and authoring/export scripts.
+The `stage371` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
+
+At [Sardinia House](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=38), the stone frieze runs above five bays of white sashes. The projecting sign marks the glazed timber doors. A [street photograph](https://commons.wikimedia.org/wiki/File:Sardinia_House,_London,_March_2022.jpg) shows the window heads, tree line and entrance in context. The office fittings behind the glass and the positions of the cycle stands are estimates.
+
+Follow the pavement from St Clement’s Lane around [Cowdray House](https://www.accessable.co.uk/london-school-of-economics/access-guides/cowdray-house). The three steps lead to a timber door below a fanlight. The red brick arch at the corner gives way to the bowed windows of [6 and 7 Portugal Street](https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane,_December_2022_02.jpg). The view through each window suggests the street-facing office. Furniture positions and room depths are estimates.
+
+At the [George IV](https://commons.wikimedia.org/wiki/File:George_IV,_28_Portugal_Street_2025-09-11.jpg), follow the kerb around the corner to see the seating and bar through the arched windows. At [Lincoln Chambers](https://www.accessable.co.uk/london-school-of-economics/access-guides/lincoln-chambers-london), the central doorway gives a view of the stairs between the [Volunteer Centre](https://blogs.lse.ac.uk/vcb/2025/05/08/introducing-the-new-lse-volunteer-centre-home/) and the LSE Shop. The window displays and furniture positions are approximate.
+
+At [1 Portsmouth Street](https://info.lse.ac.uk/current-students/estates-division/facilities-guide/shops-banks-and-post-offices), look through the corner entrance to the shelves or move along the [window display](https://www.palmtreesandpellegrino.com/6-must-visit-bookstores-in-london/) past the two book carts. At [The Old Curiosity Shop](https://blogs.lse.ac.uk/lsehistory/2026/06/03/in-the-footsteps-of-little-nell-part-1/), eight exhibition panels sit behind the street glass. Both displays use small original graphics. The book spines and print are illustrative. The depth of the shops and the positions of movable items are estimates.
+
+At [Pethick-Lawrence House](https://www.accessable.co.uk/london-school-of-economics/access-guides/pethick-lawrence-house-tower-3), look past the revolving door to the reception counter and lift. The [St Clement’s Lane entrance](https://www.lse.ac.uk/global-school-of-sustainability/news-and-commentaries/gsos-marks-move-to-new-office-with-community-mural) retains a clear ramp beside the planter. At [Sir Arthur Lewis](https://www.accessable.co.uk/london-school-of-economics/access-guides/sir-arthur-lewis-building), the exterior and lobby share the gates and reception counter. The glass curvature, lobby depths and paving are approximate.
+
+At [20 Kingsway](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=25), the blue lamp and red badge sit to the left of the stone portal. Two steps lead to a panelled door. Along Aldwych, the corner views look through the original glazing divisions into the reception bay at No. 61 and the Garrick café at Columbia House. The fit-outs show only the visible parts of those rooms. Their dimensions are estimates.
+
+From Watkins Plaza, a shallow slope leads to the library doors. The [entrance survey](https://www.accessable.co.uk/london-school-of-economics/access-guides/lionel-robbins-building) describes the second set of doors and its 1.8 m clear opening. The model estimates the slope and lobby depth. Across Lincoln’s Inn Fields, the Cheng Kin Ku entrance has raised blinds and recessed bronze frames based on a [September photograph](https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239). The [view from Sheffield Street](https://www.lse.ac.uk/alumni-friends-and-partners/news/global-alumni-board-on-campus-for-memorable-final-meeting) shows the student centre mezzanine behind the glass. The rail and lighting are approximate.
+
+On LSE Square, the Centre Building now has two revolving doors and a separate leaf on each side beneath a red canopy. The opening follows the [architect’s plan](https://oss.gooood.cn/uploads/2021/11/023-LSE-Centre-Building-by-RSHP.jpg) and [entrance photographs](https://desktop.sociability.app/venuedetails/lse-beveridge-cafe-houghton-street-london). The dimensions and the visible stretch of the commons are estimates. The library and Sir Arthur Lewis Building have their own entrance views. Pankhurst and Fawcett use one shared view.
+
+At King’s Chambers, the two street views show the gold lettering on the green
+mosaic vault and the curved glass on either side of the doors. The [LSE photograph](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=24),
+[listed building description](https://historicengland.org.uk/listing/the-list/list-entry/1235528) and [entrance survey](https://www.accessable.co.uk/london-school-of-economics/access-guides/king-s-chambers) guide the shape and finishes.
+The recess depth, glazing radius and step dimensions are estimates.
+
+At 49 Lincoln’s Inn Fields, the [LSE photograph](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/Coopers-49L.jpg) on [page 48 of the 2026/27 Property Handbook](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=48) shows a paired top-floor window, shutters, a round window and the curved, lamp-lined entrance canopy. The corner and north elevation share the same model in the overview and close-ups. The curve, recess depths, lamp positions and footway dimensions are estimates.
+
+The web renderer uses the [Old Building entrance photograph](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=32) as a reference for the contrast between the stone arch and the recessed lobby. Street views of OLD and CKK now shade the foyer behind the glass while retaining lit fixtures. The interior cameras keep their own lighting. Glazing uses 72 directional views across 31 buildings, baked from the same campus model. Contact shading uses nearby depth samples and fades with distance. Lighting, depth cues and reflections are visual approximations.
+
+Edition 356 places the freestanding LSE letters on the Portsmouth Street side of the Marshall Building. The [LSE photograph](https://www.lse.ac.uk/all-images/lse-logo-outside-marshall.x8e6fc201.jpg) shows the red faces, white returns, pale wall and the seat beneath the windows. Their dimensions are estimates. The Great Hall and the exterior share the revised wall. Open an exterior image and choose 进入3D to explore the same view in the live model. This reuses its saved camera and the existing scene.
+
+Edition 355 updates three Lincoln’s Inn Fields frontages. The [LSE Property Handbook](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=52) shows the gate, five steps and window boxes at No. 5. [Pages 28–29](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=28) guide the threshold at No. 50 and two sash windows on the Sardinia Street return of No. 51. Dimensions and seasonal planting are estimates. The source does not establish new room layouts.
+
+Building close-ups show the campus slab and asphalt as soon as they are clipped, then reuse those exact meshes when the remaining street is ready. At 61 Aldwych, the road down to the Strand Underpass, its lane markings and the two retaining walls appear together in the first street view. They use the same geometry as the campus overview. Kerbs stop at the edge of the local crop. Raised stonework, furniture and tree crowns keep their original connected geometry. The viewer cancels unfinished crops on navigation and retains up to three complete streets. The mobile build preserves the slim railings and window frames and rejects empty geometry after compression.
+
+Edition 354 adds two lift-lobby views at 61 Aldwych and reconnects the Kingsway frontage to the interior model. The 2021 letting plans locate the lifts on floors 4 and 6. Finishes are estimated from a photograph with no floor attribution. The [LSE Property Handbook](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=5) describes the redevelopment separately. The same release restores the reflection treatment on CKK’s two-sided panes and the shared stone finish on Lincoln Square and Remnant Street.
+
+The 31 glazed buildings reflect surrounding streets and trees on 72 elevations. There are 25 second and 16 third orientations. For example, Old Building faces St Clement’s on Clare Market and Centre Building on Houghton Street. The [2026/27 LSE Property Handbook](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=15) provides photographic references. Bearings and distances are estimated from the campus model. The 35L construction site has no glazed frontage.
+
+A single 1280×1200 WebP holds 16 full and 56 compact projections. The compact projections cover a 48 m stretch of street up to 24 m above the ground. They share the same texel density. The viewer loads the image after the first frame and keeps the daylight environment when a projection is out of range or unavailable. The projection preserves the authored glass transparency. Houghton Street steps and the Centre Building terrace reuse the existing stone finish.
+
+Edition 353 replaces the single Space House mass on Kingsway with the fluted concrete tower, lower granite block, two-storey glazed bridge and stone forecourt. The December 2026 floor diagram sets the levels. Heights and recesses are estimates from photographs.
+
+Edition 352 completes the Peacock Theatre’s corner louvres, modelled concrete panels and recessed glazing. The Portugal Street threshold is continuous with the retained footway. Panel divisions and depth follow photographic estimates.
+
+Edition 351 rebuilds the Old Building’s stone coat of arms with its shaped shield, books, beaver and motto scroll. The stone backing connects to the existing entrance arch. Relief depths are photographic estimates.
+
+Edition 350 restores the eighth-floor CKK terrace with jointed stone, paneled parapet, pale café seating and planted containers. Positions and sizes follow visual estimates fitted to the existing deck.
+
+Edition 349 rebuilds the Marshall Building’s roof garden with its photographed gray planters, planted trees and green metal seating. Placement and dimensions are visual estimates.
+
+The paving renderer uses the modelled joints on the Marshall roof. Continuous paving still gains joints on walkable surfaces, with plain stone on its vertical edges.
+
+Edition 348 adds the Centre Building’s second-floor terrace finishes and the red ceiling trays visible through the square-facing stair glazing.
+
+Edition 347 reconstructs the street elevations of York House, Imperial House, Awdry House and Ingersoll House. The four façades follow the existing west Kingsway frontage and their photographed bay patterns.
+
+Edition 346 rebuilds the 1 Kingsway corner opposite Bush House. Recessed windows, pilasters, stone cornices and a stepped slate roof follow the photographed exterior. Dimensions are estimates.
+
+Edition 345 models the visible northbound Strand Underpass exit cutting and
+reconstructs the west Kingsway footway and ten mapped plane tree pits. The exit
+profile and stonework are visual estimates registered to the existing-condition
+plan and mapped road alignment.
+
+Edition 344 restores the Kingsway flagstone footway, kerb and four plane tree pits
+beside 61 Aldwych using the September 2025 existing-condition drawing and the
+November 2025 London tree inventory. Local grades and tree pit positions are estimated.
+
+Edition 343 closes two verified asphalt gaps on Kingsway outside 61 Aldwych. The existing kerbs, footway and road level are retained.
+
+Edition 342 fits three grouped shopfronts and two narrow entrances to the existing
+Kingsway elevation of 61 Aldwych. The glazing is set back from bronze frames and
+the gallery includes two street-level views.
+
+Edition 341 fits the stepped limestone reveal around the protective fanlight at the Old Building entrance. The radial joints and original glazing remain visible in a new close view.
+
+Edition 340 re-registers the shuttered window and brickwork where Coopers meets No. 50, fits the left rainwater pipe, and joins the stone threshold to the door.
+
+Edition 339 profiles six timber door panels and fits the right rainwater pipe at No. 50. Two shaded window reveals at No. 51 preserve the original glass and fanlight grids.
 
 Edition 338 restores the surveyed Portsmouth Street door and stone step, the red-clay approach, the photographed entrance stair and the third-floor Sheffield Street link.
 
@@ -183,7 +299,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 347 gallery images use the
+finishes and public structural elements. All 390 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
@@ -201,6 +317,9 @@ Background exterior refinements pause inside a room.
 The desktop segment index retries temporary gateway failures. Draco decoding
 starts as individual verified buffer ranges arrive. The complete campus digest
 must pass before the first scene is displayed.
+Brotli requests carry the compressed segment's checksum so that browser caches
+can distinguish two packages of the same model. Local HTTP previews use gzip
+directly. Roboto is served as WOFF2.
 Labels pass drag gestures to the map while stationary taps and keyboard activation
 still select the building. Wheel zoom and the start of a touch pinch use the actual
 surface distance, so a nearby facade can be approached without crossing it or
@@ -211,8 +330,9 @@ facade views; interior cameras keep their full range. Below the true horizon,
 neutral atmospheric distance blends with the district edge.
 
 Touch devices use a derived mobile overview and load the full exterior
-when a building is selected. The current overview is 15.35 MB on disk with 67.82 MB of
-decoded geometry, compared with 292.51 MB for the desktop campus. Public ground and
+when a building is selected. The build records the mobile geometry budget in `models/mobile-campus.json`
+and the compressed overview sizes in `release.json`.
+Public ground and
 landscape primitives retain their visible surfaces; the encoder removes
 zero-area faces. At most two full exterior models and two public interiors are
 retained on mobile. A single decoder and1024px shadows keep the resource budget
@@ -870,7 +990,19 @@ self-hosted font licences are included with the release.
 Mobile loading uses lossless gzip with validation against the original GLB checksum.
 The loader retries the original verified file if the compressed request fails.
 
-One content-checked model cache retains the current overview for repeat visits.
+The browser verifies the saved overview against the current model hash before
+reuse. Verified bytes are saved in the first idle window. Mobile uses binary
+records and desktop stores a file-backed Blob. The database has 250 ms to open,
+or 750 ms if this tab previously saved the same model. Reading the record has
+its own 400 ms deadline. Desktop file reads get a further 1.2 seconds.
+When storage is unavailable, the viewer downloads and verifies the model.
+
+Interactive desktop views retain up to six detailed exteriors and four interior
+scenes. A 144 MiB soft limit on exterior geometry buffers releases older models
+first. Selected buildings, paired entrances and nearby facades stay available
+while visible. Touch devices keep two exteriors and two interior scenes. The
+gallery renderer explicitly preloads all exteriors for consistent stills.
+
 The built page embeds both verified transport descriptors. Model downloads can
 begin before the catalogue response, with the standalone descriptors available when
 the packaged revision differs. The optional gallery index cannot
