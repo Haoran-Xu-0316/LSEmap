@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {createServer} from 'vite';
 import * as THREE from 'three';
-import {refineMaterialFinish} from '../src/surface-materials.js';
+import {prepareGlazingSides, refineMaterialFinish} from '../src/surface-materials.js';
 
 test('transparent glazing retains recorded alpha and avoids a second face pass',()=>{
  const pane=new THREE.MeshStandardMaterial({color:0x728a8b,opacity:.3,transparent:true,side:THREE.DoubleSide});
@@ -14,8 +14,65 @@ test('transparent glazing retains recorded alpha and avoids a second face pass',
  expect(opaque.transparent).toBe(false);expect(opaque.onBeforeCompile).toBe(originalHook);
 });
 
+test('Pankhurst fixed glass and revolving leaves preserve the combined entrance tint', () => {
+  for (const kind of ['', 'DETAIL_']) {
+    const panes = ['', 'GLASS181_shell_'].map(shell => {
+      const name = `WEB_${kind}${shell}PAN166_entry_reflective_clear_glass`;
+      const pane = new THREE.MeshStandardMaterial({ name, transparent: true, opacity: .32 });
+      pane.userData.webSurfaceRole = 'glazing';
+      pane.userData.webClosedGlazing = Boolean(shell);
+      prepareGlazingSides(pane);
+      refineMaterialFinish(pane);
+      const opacity = pane.opacity;
+      refineMaterialFinish(pane);
+      expect(pane.opacity).toBe(opacity);
+      expect(pane.side).toBe(shell ? THREE.FrontSide : THREE.DoubleSide);
+      expect(pane.forceSinglePass).toBe(true);
+      return pane;
+    });
+    const transmission = panes.reduce((light, pane) => light * (1 - pane.opacity), 1);
+    expect(1 - transmission).toBeCloseTo(.32, 6);
+    panes.forEach(pane => pane.dispose());
+  }
+});
+
+test('Pankhurst foyer shading stays out of teaching rooms and lit fixtures', () => {
+  for (const [front, lit, shaded] of [[null, false, false], [{}, true, false], [{}, false, true]]) {
+    const wall = new THREE.MeshStandardMaterial({ name: 'WEB_DETAIL_PAN201_R226_cabinet' });
+    wall.userData.webEmission = lit;
+    refineMaterialFinish(wall, null, front);
+    const shader = { uniforms: {}, fragmentShader: '#include <opaque_fragment>' };
+    wall.onBeforeCompile(shader);
+    expect(Boolean(shader.uniforms.doorPlane)).toBe(shaded);
+    if (shaded) {
+      // The glass is at local depth -0.125m. The reception is 4.2m behind it.
+      const { x, y, z } = shader.uniforms.doorPlane.value;
+      const depth = d => z - (x * (69.5857544 + .98533 * d) + y * (60.0455246 - .17066 * d));
+      expect(depth(-.125)).toBeCloseTo(0, 2);
+      expect(depth(-4.32)).toBeCloseTo(4.195, 2);
+    }
+    wall.dispose();
+  }
+});
+
+test('Connaught lobby shares finishes but uses its own daylight opening', () => {
+  for (const prefix of ['WEB_', 'WEB_DETAIL_']) {
+    for (const finish of ['CON_NEXT_CON_V68_wall', 'CON_V68_floor', 'PAN201_R226_cushion', 'OLD174_foyer_red']) {
+      const surface = new THREE.MeshStandardMaterial({ name: prefix + finish });
+      refineMaterialFinish(surface, null, { code: 'CON' });
+      const shader = { uniforms: {}, fragmentShader: '#include <opaque_fragment>' };
+      surface.onBeforeCompile(shader);
+      const { x, y, z } = shader.uniforms.doorPlane.value;
+      const depth = d => z - (x * (-16.178358 + .16681 * d) + y * (130.222015 + .985989 * d));
+      expect(depth(0)).toBeCloseTo(0, 2);
+      expect(depth(-5.204)).toBeCloseTo(5.204, 2);
+      surface.dispose();
+    }
+  }
+});
+
 test('production glass shader stays clear face-on and reflects more at grazing angles',async({page})=>{
- const html=`<script type="module">
+ const html=`<link rel="icon" type="image/svg+xml" href="/favicon.svg"><script type="module">
  import * as THREE from '/@fs/${process.cwd()}/node_modules/three/build/three.module.js';
  import {refineMaterialFinish} from '/src/surface-materials.js';
  const renderer=new THREE.WebGLRenderer({alpha:true});renderer.setSize(128,128);renderer.setClearColor(0,0);
