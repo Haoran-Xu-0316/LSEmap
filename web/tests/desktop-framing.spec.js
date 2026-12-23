@@ -7,13 +7,13 @@ test('a narrow desktop canvas frames the building centre without a phantom botto
   const bounds={min:[-20,0,-10],max:[20,50,10]};
   const camera=new THREE.PerspectiveCamera(38,476/630,0.02,6000);
   let target;
-  const viewer={camera,container:{clientWidth:476,clientHeight:630},activeCode:'CBG',
-    moveCamera(position, centre){target=centre.clone();camera.position.copy(position);camera.lookAt(centre);camera.updateMatrixWorld();}};
-  CampusViewer.prototype.fit.call(viewer,bounds,false,new THREE.Vector3(-.7,.9,1).normalize());
+  const viewer=Object.assign(Object.create(CampusViewer.prototype), {camera,viewportWidth:476,viewportHeight:630,activeCode:'CBG',
+    moveCamera(position, centre){target=centre.clone();camera.position.copy(position);camera.lookAt(centre);camera.updateMatrixWorld();}});
+  viewer.fit(bounds,false,new THREE.Vector3(-.7,.9,1).normalize());
   expect(target.toArray()).toEqual([0,25,0]);
   expect(new THREE.Vector3(0,25,0).project(camera).y).toBeCloseTo(0,8);
   viewer.mode='detail';
-  CampusViewer.prototype.updateCameraProjection.call(viewer);
+  viewer.updateCameraProjection();
   expect(camera.view?.enabled ?? false).toBe(false);
 });
 
@@ -22,7 +22,9 @@ for(const width of [724,1000,390]) {
     await page.setViewportSize({width,height:844});
     await page.goto('/#CBG');
     await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-CBG',{timeout:60000});
-    await page.waitForTimeout(1000);
+    await expect(page.locator('canvas')).toHaveAttribute('data-local-street','CBG');
+    const heading = await page.locator('#north svg').evaluate(svg => parseFloat(svg.style.transform.slice(7)));
+    expect((heading + 360) % 360).toBeCloseTo(199, 0);
     await page.screenshot({path:`result/web/framing-cbg-${width}.png`});
     await page.goto('/#CKK');
     // Reload also exercises direct-link selection, not only in-page navigation.
