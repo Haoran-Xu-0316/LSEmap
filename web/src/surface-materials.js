@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { applyGlassOptics } from "./street-reflections.js";
 import {deviceBudget} from "./device-budget.js";
 import { GROUND_FINISHES } from "./ground-textures.js";
 import { applyFoliageDetail } from "./foliage-materials.js";
@@ -43,8 +44,12 @@ export function outdoorSurfaceKind(name) {
   if (/asphalt|tarmac/i.test(name)) return 'asphalt';
   if (/Lincoln Inn Fields grass/i.test(name)) return 'grass';
   if (/PARK233_estimated_gravel/i.test(name)) return 'gravel';
-  if (/Pale campus paving|MAR25_paving|CKK_V80_paving/i.test(name)) return 'paving-grid';
-  if (/SITE_V47_(?:slab|yorkstone|edge)|PORTSMOUTH_estimated_yorkstone|(?:^|_)pale_gray_stone_\d+(?:\.|$)|CBG(?:203_ROOF|205_PODIUM)_paving|LRB_NEXT_PLAZA155_stone/i.test(name)) return 'stone';
+  // MAR25 terrace slabs already have joints modelled in their geometry.
+  if (/Pale campus paving|CKK_V80_paving|COW368_pavement$|SAR369_flags$/i.test(name)) return 'paving-grid';
+  // These paths already have modelled joints. Reuse the stone finish without a second grid.
+  if (/(?:^|_)(?:OLD293_HOUGHTON_gray_stone|CBG348_paving(?:_lighter|_warmer|_shaded)?)(?:\.\d+)?$/i.test(name)) return 'stone';
+  if (/(?:^|_)(?:LincolnSquare324_Yorkstone_paving|SITE321_Remnant_(?:paving_[012]|granite_kerb))(?:\.\d+)?$/i.test(name)) return 'stone';
+  if (/(?:^|_)MAR25_paving(?:\.\d+)?$|SITE_V47_(?:slab|yorkstone|edge)|PORTSMOUTH_estimated_yorkstone|(?:^|_)pale_gray_stone_\d+(?:\.|$)|CBG(?:203_ROOF|205_PODIUM)_paving|LRB_NEXT_PLAZA155_stone|GIV367_(stone|edge|step)|COW368_(kerb|stone)|COW217_COW_V118_stone$|SAR_V119_stone$|SAR369_(kerb|bathstone|honey)$/i.test(name)) return 'stone';
   if (/SITE_V47_wood/i.test(name)) return 'timber';
   if (/(?:^|_)soil$/i.test(name)) return 'soil';
   if (/(?:^|_)bark$/i.test(name)) return 'bark';
@@ -52,12 +57,99 @@ export function outdoorSurfaceKind(name) {
   return null;
 }
 
+// The street model includes real lobby surfaces behind the front glazing.
+// Approximate the loss of sky light with distance from each opening. The
+// plane coordinates are measured in the campus GLB, the falloff is estimated.
+function shadeEntrance(material, name, code) {
+  if (material.userData.webEmission || material.transparent) return;
+  // The threshold mat and rear wall reuse finishes from two other buildings.
+  // Choose the opening in world space from the owner before the material.
+  let plane, indirect;
+  if (code === "CON") {
+    if (!/_(con_next_con_v68_wall|con_v68_floor|pan201_r226_cushion|old174_foyer_red)$/.test(name)) return;
+    plane = new THREE.Vector4(.166810, .985989, 125.699, 1.95);
+  } else if (/_old(?:174_foyer_|196_foyer_|_public212_historical_corridor_)/.test(name)) {
+    plane = new THREE.Vector4(.891007, .453990, 33.32, 1.2);
+  } else if (/_pan201_r226_(carpeta|cabinet|cushion)$/.test(name)) {
+    plane = new THREE.Vector4(.985330, -.170660, 58.19, 1.55);
+  } else if (code === "KSW" && /_ksw364_(oak|field|bead|reveal|shadow|blind)$/.test(name)) {
+    plane = new THREE.Vector4(-.912527, .409016, 94.5366, 1.23);
+    indirect = new THREE.Vector3(.48, .392, .282);
+  } else if (code === "61A" && /_61a364_(walnut|travertine|upholstery|joints)$/.test(name)) {
+    plane = new THREE.Vector4(-.394482, .918904, 134.9156, 2.42);
+    indirect = new THREE.Vector3(.425, .37, .289);
+  } else if (code === "COL" && /_col364_(soffit|floor|stone|brick|oak|steel)$/.test(name)) {
+    plane = new THREE.Vector4(-.640484, .767972, 92.5681, 1.88);
+    indirect = new THREE.Vector3(.52, .393, .251);
+  } else if (code === "PEL" && /_pel365_(red|seat|oak|lining|mat|limestone)$/.test(name)) {
+    plane = new THREE.Vector4(.574295, -.818649, -10.068436, 2.16);
+    indirect = new THREE.Vector3(.59, .476, .336);
+  } else if (code === "STC" && /_stc365_(lining|recess|mat|limestone|notice)$/.test(name)) {
+    plane = new THREE.Vector4(.261313, -.965254, -13.65801, .94);
+    indirect = new THREE.Vector3(.49, .419, .324);
+  } else if (code === "SAL" && /_sal365_(lining|oak|counter|reveal|mat)$/.test(name)) {
+    // Roof glazing keeps the daylight contribution well into the hall.
+    plane = new THREE.Vector4(-.412310, -.911044, 63.825354, 5.3);
+    indirect = new THREE.Vector3(.68, .615, .51);
+  } else if (code === "POR" && /_por366_(oak|lining|bindings|floor|mat)$/.test(name)) {
+    // The window runs face Portsmouth Street. The same bindings also appear
+    // on the carts, where they receive daylight without the interior falloff.
+    plane = new THREE.Vector4(.433149, -.901322, 10.298267, 2.56);
+    indirect = new THREE.Vector3(.63, .548, .443);
+  } else if (code === "GIV" && /_giv367_(oak|panel|gantry|ceiling|mustard|welt|sage|brass)$/.test(name)) {
+    // Use the corner bisector for the light shared by the two window runs.
+    plane = new THREE.Vector4(.978374, -.206843, -4.339128, 3.02);
+    indirect = new THREE.Vector3(.72, .505, .315);
+  } else if (code === "LCH" && /_lch367_(oak|lining|tile|landing|mint|sienna|tread|rail|scarlet|ivory|navy|cove|displays)$/.test(name)) {
+    plane = new THREE.Vector4(.439220, -.898380, 10.041461, 2.4);
+    indirect = new THREE.Vector3(.72, .645, .533);
+  } else if (code === "COW" && /_cow368_(oak|felt|plaster)$/.test(name)) {
+    plane = new THREE.Vector4(-.776866, -.629665, 2.522101, 2.1);
+    indirect = new THREE.Vector3(.36, .321, .262);
+  } else if (code === "LAK" && /_lak368_(oak|felt|plaster|teal)$/.test(name)) {
+    plane = new THREE.Vector4(-.769706, -.638399, 2.604144, 2.28);
+    indirect = new THREE.Vector3(.27, .297, .281);
+  } else if (code === "SAR" && /_sar369_(oak|plaster|felt)$/.test(name)) {
+    plane = new THREE.Vector4(-.397754, -.917492, 79.778101, 1.42);
+    indirect = new THREE.Vector3(.39, .348, .274);
+  } else if (name.endsWith("_ckk291_muted_entrance_reveal")) {
+    plane = new THREE.Vector4(.927184, -.374607, -50.59, .56);
+  } else return;
+  const previous = material.onBeforeCompile;
+  const key = material.customProgramCacheKey();
+  material.customProgramCacheKey = () => key + "-entrance-light";
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
+    shader.uniforms.doorPlane = { value: plane };
+    // Red wall is five metres behind the Houghton doors. Its interior lights
+    // are visible from the street, unlike the same paint in Connaught House.
+    shader.uniforms.foyerBounce = { value: code === "OLD" && name.endsWith("_old174_foyer_red")
+      ? new THREE.Vector3(.72, .38, .27) : new THREE.Vector3(.105, .074, .052) };
+    // Downlights and their warm bounce are confined to the modelled bay.
+    // The entrances share the same program, with no added light passes.
+    shader.uniforms.entryIrradiance = { value: indirect ?? new THREE.Vector3() };
+    shader.fragmentShader = "uniform vec4 doorPlane; uniform vec3 foyerBounce, entryIrradiance;\n" + shader.fragmentShader.replace(
+      "#include <opaque_fragment>", `
+      vec3 point = cameraPosition - vViewPosition * mat3(viewMatrix);
+      float depthInside = max(0., doorPlane.z - dot(point.xz, doorPlane.xy));
+      float aperture = doorPlane.w * doorPlane.w;
+      float daylight = aperture / (aperture + depthInside * depthInside);
+      // Retain a warm contribution from the foyer lights in the deep reveal.
+      outgoingLight *= mix(foyerBounce, vec3(.78), daylight);
+      float skyLoss = 1. - daylight;
+      float litWall = smoothstep(.02, .65, point.y) * (1. - .38 * smoothstep(2.85, 3.65, point.y));
+      outgoingLight += diffuseColor.rgb * entryIrradiance * mix(.08, .45 + .55 * litWall, skyLoss);
+      #include <opaque_fragment>
+    `);
+  };
+}
+
 const preparedMaterials = new WeakSet();
 const detailedMaterials = new WeakSet();
 
 // Presentation refinements are deliberately separate from source-model parameters.
 // They describe a material finish, not measured ageing or photographic textures.
-export function refineMaterialFinish(material, environmentMap = null) {
+export function refineMaterialFinish(material, environmentMap = null, streetFront = null) {
   const name = material.name.toLowerCase();
   const outdoorKind = outdoorSurfaceKind(name);
   const matches = (pattern) => pattern.test(name);
@@ -72,35 +164,112 @@ export function refineMaterialFinish(material, environmentMap = null) {
   if (preparedMaterials.has(material)) return;
   preparedMaterials.add(material);
   if (prepareWireGrid(material)) return;
+  if (streetFront) shadeEntrance(material, name, streetFront.code);
+  // The two adjoining frontages reuse the same painted timber and stone.
+  if ((streetFront?.code === "COW" || streetFront?.code === "LAK") &&
+      /_(cow333_(cream_painted_timber|portland_stone)|(cow|lak)368_(frame|stone))$/.test(name)) {
+    const painted = name.endsWith("_cream_painted_timber") || name.endsWith("_frame");
+    if (painted) material.emissive.setRGB(.158, .155, .14);
+    else material.emissive.setRGB(.075, .071, .059);
+  }
+  if (streetFront?.code === "COW") {
+    if (/_cow217_cow_v118_(stone|trim)$/.test(name)) {
+      // Warm bounce from the stone steps reaches the underside of the surround.
+      material.emissive.setRGB(.077, .059, .035);
+    }
+    if (/_cow299_door_dark_warm_timber$/.test(name)) {
+      material.color.setRGB(.214, .112, .068);
+      material.roughness = .44;
+      material.emissive.setRGB(.015, .008, .004);
+    }
+  }
+  if (streetFront?.code === "SAR") {
+    // Oiled timber and cream limestone frame the original deep-set sash openings.
+    if (name.endsWith("_sar_v119_brick")) {
+      material.emissive.setRGB(.048, .016, .009);
+    }
+    if (/_sar_v119_frame$/.test(name)) material.emissive.setRGB(.147, .144, .129);
+    if (/_(sar_v119_stone|sar369_bathstone)$/.test(name)) {
+      material.color.setRGB(.687, .605, .491);
+      material.emissive.setRGB(.063, .054, .042);
+    }
+    if (name.endsWith("_sar298_warm_stained_timber")) {
+      material.color.setRGB(.227, .093, .037);
+      material.roughness = .43;
+    }
+  }
+  // Closed CKK sash proxies have no room behind them. Preserve their depth
+  // and the real reflection, reducing the luminous substrate under both.
+  if (streetFront?.code === "CKK") {
+    if (name.endsWith("_ckk_v33_muted_glass")) material.color.setRGB(.051, .067, .064);
+    if (name.endsWith("_ckk_v32_dormer_glass")) material.color.setRGB(.036, .049, .052);
+    if (name.endsWith("_ckk_v80_glass")) material.color.setRGB(.101, .143, .134);
+    if (/ckk_v33_pale_portland_stone(?:\.\d+)?$/.test(name)) material.color.setRGB(.777, .751, .682);
+    if (name.endsWith("_ckk_v33_entry_bronze")) {
+      material.color.setRGB(.345, .30, .211);
+      material.envMap = material.envMap || environmentMap;
+    }
+  }
+  // Retain the graphite on the modern plaza entrance. The historic Portugal
+  // Street frames and their less saturated window infills have separate names.
+  if (streetFront?.code === "LRB") {
+    if (name.endsWith("_lrb_v110_frame")) material.color.setRGB(.43, .427, .38);
+    if (name.endsWith("_lrb_v110_glass")) material.color.setRGB(.067, .081, .079);
+  }
+  if (streetFront?.code === "SAW" && name.endsWith("_saw_next_d2_steel_red")) {
+    material.color.setRGB(.263, .044, .033);
+    material.roughness = .53;
+  }
+  // Clare Market has painted blue steel with two distinct satin metal legends.
+  // Keep the silver service sign above the darker Old Building lettering.
+  if (streetFront?.code === "OLD") {
+    if (name.endsWith("_old321_clare_cobalt_steel")) material.color.setRGB(.020, .086, .315);
+    if (name.endsWith("_old297_ssc_satin_gunmetal")) material.color.setRGB(.38, .405, .425);
+    if (name.endsWith("_old297_ssc_satin_silver")) material.color.setRGB(.73, .75, .76);
+  }
+  if (streetFront?.code === "CBG" && name.endsWith("_cbg362_opal")) {
+    // Restore the authored warm downlights without additional point lights.
+    material.emissive.setRGB(1, .91, .70);
+    material.emissiveIntensity = 1.65;
+    material.userData.webEmission = true;
+  } else if (streetFront?.code === "CBG" && name.endsWith("_cbg362_red_soffit")) {
+    // The soffit faces the pale square. Retain the red finish in reflected daylight.
+    material.color.multiplyScalar(1.5);
+  }
   if (isGlazingMaterial(material)) {
     // Preserve tinted glazing while reducing the exaggerated cyan in older assets.
     const luminance = material.color.r * .2126 + material.color.g * .7152 + material.color.b * .0722;
     material.color.lerp(new THREE.Color(luminance, luminance, luminance), .28);
+    // A blended GLB uses its transmission tint as a surface colour too.
+    // Keep dark tints and diffusing finishes intact. Compress only the excess
+    // diffuse return from clear exterior sheets in linear light, once at load.
+    if (streetFront && material.transparent && !material.transmission && luminance > .10 &&
+        !/(?:frosted|opal|manifestation|translucent|film)/.test(name)) {
+      const excess = luminance - .10;
+      const diffuse = .10 + .06 * excess / (.06 + excess);
+      material.color.multiplyScalar(diffuse / luminance);
+    }
     material.roughness = THREE.MathUtils.clamp(material.roughness, .12, .22);
     material.metalness = 0;
-    material.envMapIntensity = 1.65;
+    // Houghton’s red inner screen faces a lit lobby, behind the clear doors.
+    const innerScreen = streetFront?.code === "OLD" && name.endsWith("_old174_foyer_glass");
+    material.envMapIntensity = innerScreen ? .32 : 1.65;
     if (material.isMeshPhysicalMaterial) {
       material.ior = 1.5;
       material.specularIntensity = 1;
     }
-    // Keep the recorded tint and face-on transparency. At grazing angles the
-    // pane reflects more and reveals less behind it, without a refraction pass.
+    // The street is viewed through both the fixed entrance and revolving
+    // leaves. Share the head-on tint across the two panes, retaining Fresnel
+    // reflections at an angle. Closed shells already render one face.
+    if (material.transparent && name.endsWith("_pan166_entry_reflective_clear_glass")) {
+      material.opacity = 1 - Math.sqrt(1 - material.opacity);
+    }
+    // At grazing angles the pane reflects more without a refraction pass.
     if (material.transparent) {
       material.depthWrite = false;
       material.forceSinglePass = true;
-      const previousCompile = material.onBeforeCompile;
-      const previousKey = material.customProgramCacheKey();
-      material.customProgramCacheKey = () => `${previousKey}-lse-glazing-fresnel1`;
-      material.onBeforeCompile = (shader, renderer) => {
-        previousCompile.call(material, shader, renderer);
-        shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `
-          float glazingFacing = clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);
-          float glazingGrazing = pow(1.0 - glazingFacing, 5.0);
-          diffuseColor.a += (1.0 - diffuseColor.a) * glazingGrazing;
-          #include <opaque_fragment>
-        `);
-      };
     }
+    applyGlassOptics(material, innerScreen ? null : streetFront);
   } else if (matches(/SITE_V47_iron$/i)) {
     // Bollards, bench supports and tree grates are painted iron: the coating
     // reflects as a dielectric, rather than dark polished bare metal.
@@ -155,13 +324,152 @@ export function refineMaterialFinish(material, environmentMap = null) {
   material.needsUpdate = true;
 }
 
-export function applySurfaceDetail(material, groundTextures = null) {
+// A single close-range PBR program shares the metric UVs of stone panels,
+// timber slats and brushed lift doors. No extra texture or lighting pass.
+function applyLobbyFinish(material, finish) {
+  detailedMaterials.add(material);
+  const previous = material.onBeforeCompile;
+  const key = previous === THREE.Material.prototype.onBeforeCompile ? "" : material.customProgramCacheKey();
+  material.customProgramCacheKey = () => key + "lse-lobby-finish2";
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
+    shader.uniforms.lobbyFinish = { value: ["steel", "walnut", "travertine", "limestone"].indexOf(finish) };
+    shader.vertexShader = "varying vec2 vPanel;\n" + shader.vertexShader.replace(
+      "#include <uv_vertex>", "#include <uv_vertex>\nvPanel = uv;"
+    );
+    shader.fragmentShader = `varying vec2 vPanel;
+      uniform int lobbyFinish;
+      ${noiseGLSL}
+    ` + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>", `
+      #include <roughnessmap_fragment>
+      float clarity = 1.0 - smoothstep(7., 18., length(vViewPosition));
+      vec2 footprint = fwidth(vPanel);
+      if (clarity > 0.) {
+        float tonal = 0.;
+        if (lobbyFinish == 0) {
+          // Brush across the panel. Fade subpixel striations before they alias.
+          float brushed = surfaceNoise(vec3(vPanel * vec2(1.8, 96.), 0.)) - .5;
+          tonal = .17 * brushed * (1. - smoothstep(.25, 1., footprint.y * 96.));
+          roughnessFactor += tonal * .43;
+        } else if (lobbyFinish == 1) {
+          float growth = surfaceNoise(vec3(vPanel * vec2(1.45, 64.), .8)) - .5;
+          tonal = .46 * growth * (1. - smoothstep(.25, .95, footprint.y * 64.));
+        } else {
+          float stone = surfaceNoise(vec3(vPanel * vec2(2.6, 3.4), 1.3)) - .5;
+          float vein = dot(vPanel, vec2(3.5, 2.6)) + stone * .64;
+          float band = abs(fract(vein) - .5);
+          float marble = 1. - smoothstep(.0, .058 + 4. * length(footprint), band);
+          tonal = .19 * stone - .15 * marble * (1. - smoothstep(.004, .025, length(footprint)));
+          if (lobbyFinish == 2) tonal *= .53;
+        }
+        diffuseColor.rgb *= 1. + clarity * tonal;
+      }
+    `).replace("#include <lights_fragment_end>", `
+      #include <lights_fragment_end>
+      if (lobbyFinish == 0 && clarity > 0.) {
+        // Broad floor and ceiling reflections in a vertical brushed door.
+        vec3 ray = inverseTransformDirection(reflect(-normalize(vViewPosition), normal), viewMatrix);
+        float belt = exp(-pow2((ray.y - .09) * 7.5));
+        vec3 reflectedRoom = mix(vec3(.21,.133,.075), vec3(.054,.064,.076),
+                                 smoothstep(-.45, .22, ray.y));
+        reflectedLight.indirectSpecular += clarity * (reflectedRoom + vec3(.18,.21,.24) * belt);
+      }
+    `);
+  };
+  material.needsUpdate = true;
+}
+
+
+// Approximate the daylight admitted by the modelled openings. Entrance positions
+// use the same metre coordinates as the exported doors in both campus meshes.
+function lightEntranceFloor(material, entrance) {
+  const previous = material.onBeforeCompile;
+  const key = material.customProgramCacheKey();
+  material.customProgramCacheKey = () => key + "-" + entrance;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
+    const lighting = entrance === "SAW" ? `
+      // The Sheffield curtain is folded. Restrict the shadow to the two
+      // occupied levels behind this bay, including the mezzanine underside.
+      vec2 local = entryPoint.xz - vec2(-59.969971, -9.372615);
+      float depth = dot(local, vec2(-.689230, -.724543));
+      float along = dot(local, vec2(-.724543, .689230));
+      float bay = smoothstep(-14., -8., along) * (1. - smoothstep(-.6, 2., along));
+      float floorMask = 1. - smoothstep(.04, .22, min(abs(entryPoint.y), abs(entryPoint.y - 3.45)));
+      float shade = smoothstep(-.05, 2.6, depth) * (1. - smoothstep(8., 17., depth));
+      outgoingLight *= mix(vec3(1.), vec3(.135, .123, .11), shade * floorMask * bay);
+    ` : entrance === "MAR" ? `
+      // The floor recedes behind the two sloping door planes. The V apex is
+      // 4.36 m behind the main facade. Leave the other entrances unaffected.
+      vec2 portal = entryPoint.xz - vec2(-18.77, -61.05);
+      float depth = dot(portal, vec2(.374607, .927184));
+      float lateral = abs(dot(portal, vec2(.927184, -.374607)));
+      float indoor = smoothstep(-.25, 4.8, depth + .79 * min(lateral, 5.5));
+      float falloff = (1. - smoothstep(9., 16., lateral)) * (1. - smoothstep(14., 22., depth));
+      float groundLevel = 1. - smoothstep(.5, 1., abs(entryPoint.y));
+      outgoingLight *= mix(vec3(1.), vec3(.34, .35, .36), indoor * falloff * groundLevel);
+    ` : entrance === "LRB" ? `
+      vec2 portal = entryPoint.xz - vec2(33.91, -8.89);
+      float depth = dot(portal, vec2(.648, -.762));
+      float lateral = dot(portal, vec2(.762, .648));
+      // The same carpet is used on other levels. Limit fill to the threshold.
+      float floorMask = 1. - smoothstep(.07, .18, abs(entryPoint.y - .332));
+      float aperture = 1. - smoothstep(2.1, 2.9 + .25 * max(0., depth), abs(lateral));
+      float wash = floorMask * aperture * smoothstep(-.24, .08, depth) * (1. - smoothstep(.2, 7., depth));
+      // The inner pair shades the foyer. Avoid washing out the carpet seen
+      // through both doors while leaving the upper galleries alone.
+      float room = (1. - smoothstep(5., 13., abs(lateral))) * (1. - smoothstep(15., 25., depth));
+      outgoingLight *= 1. - .73 * floorMask * room * smoothstep(.6, 4.4, depth);
+      outgoingLight += diffuseColor.rgb * vec3(1., .96, .89) * (.39 * wash);
+    ` : `
+      vec2 portal = entryPoint.xz - vec2(30.289, 51.969);
+      float depth = dot(portal, vec2(-.438768, .898601));
+      float across = abs(dot(portal, vec2(.898601, .438768)));
+      // Window light falls off behind the door. Keep a soft shadow under
+      // the two drums and a warm fill in the common room.
+      float radial = length(vec2(across - 1.09, depth));
+      float shade = 1. - smoothstep(.88, 1.42, radial);
+      float daylight = 1. - smoothstep(-3.7, 6., depth);
+      float floorMask = 1. - smoothstep(.10, .18, entryPoint.y);
+      float room = 1. - .48 * smoothstep(-.7, 5.5, depth);
+      outgoingLight *= mix(.84, room - .30 * shade, floorMask);
+      outgoingLight += diffuseColor.rgb * (vec3(.105, .089, .068) + vec3(.19) * daylight * floorMask);
+    `;
+    shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `
+      vec3 entryPoint = cameraPosition - vViewPosition * mat3(viewMatrix);
+      ${lighting}
+      #include <opaque_fragment>
+    `);
+  };
+  material.needsUpdate = true;
+}
+
+// Apply after the surface finish so a textured floor retains its grain.
+export function applySurfaceDetail(material, groundTextures = null, streetFront = null) {
   if (detailedMaterials.has(material)) return;
+  prepareSurfaceFinish(material, groundTextures, streetFront?.code);
+  if (!streetFront || material.transparent || material.userData.webEmission) return;
+  const name = material.name;
+  const library = streetFront.code === "LRB" && name.endsWith("_ATRIA_blue_carpet");
+  const square = streetFront.code === "CBG" && /_CBG362_(hall_floor|stone_pavers|ribbed_mat)$/.test(name);
+  const marshall = streetFront.code === "MAR" && /_D2_terrazzo[012](?:\.\d+)?$/.test(name);
+  const sheffield = streetFront.code === "SAW" && name.endsWith("_D2_concrete");
+  if (library || square || marshall || sheffield) {
+    detailedMaterials.add(material);
+    lightEntranceFloor(material, streetFront.code);
+  }
+}
+
+function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   const kind = outdoorSurfaceKind(material.name);
   const asphalt = kind === 'asphalt', bark = kind === 'bark';
   const outdoor = Boolean(kind), timber = kind === 'timber';
   const slateRoof = kind === 'roof-slate', roof = slateRoof || kind === 'roof-flat';
-  const pavingGrid = kind === 'paving-grid';
+  // The plaza already has physical joints. Only the continuous grade in
+  // the library mesh needs the adjoining paving courses projected onto it.
+  const watkinsApproach = buildingCode === 'LRB' && /_SITE_V47_slab_2_Watkins(?:\.\d+)?$/i.test(material.name);
+  const pavingGrid = kind === 'paving-grid' || watkinsApproach;
   const edgeCourse = /SITE213_SITE_V47_slab_flush_edge_courses/i.test(material.name);
   const houghtonPaving = /SITE(?:172_SITE_V47_slab_\d+_Houghton|173_SITE_V47_slab_Houghton_paving_continuation)/i.test(material.name);
   const paving = pavingGrid || kind === 'stone' || asphalt;
@@ -170,6 +478,23 @@ export function applySurfaceDetail(material, groundTextures = null) {
   // An approved authored map already supplies the visible finish. Do not
   // overwrite its sampled colour with the procedural approximation below.
   if (material.map) return;
+  // Only detailed meshes carry the panel UVs. Reuse the interior shader
+  // with the exterior light falloff when looking in from the street.
+  const lobby = /^WEB_DETAIL_(?:ALD354|61A364)_(steel|walnut|travertine|limestone)$/.exec(material.name);
+  if (lobby) return applyLobbyFinish(material, lobby[1]);
+  if (/^WEB_DETAIL_(KSW364_(oak|field|bead)|COL364_oak|POR366_(oak|floor)|GIV367_(oak|panel)|LCH367_(oak|mahogany)|(?:COW|LAK)368_oak|SAR369_oak)$/.test(material.name)) {
+    return applyLobbyFinish(material, "walnut");
+  }
+  const trim = /^WEB_DETAIL_(?:PEL|STC|SAL)365_(alloy|oak|limestone)$/.exec(material.name);
+  if (trim) return applyLobbyFinish(material, { alloy: "steel", oak: "walnut", limestone: "limestone" }[trim[1]]);
+  const cornerBrick = /^WEB_DETAIL_(?:COL364|SAL365|COW368)_brick$/.test(material.name);
+  if (cornerBrick) {
+    detail = {
+      kind: "brick", scale: 1, brickWidth: .215, rowHeight: .075, mortarSize: .007, bump: .0012,
+      colorA: material.color.clone().multiplyScalar(.84).toArray(),
+      colorB: material.color.clone().multiplyScalar(1.16).toArray(), mortarColor: [.239, .18, .134],
+    };
+  }
   if (!detail && roof) {
     detail = {
       kind: "noise", scale: slateRoof ? 7 : 12, bump: 0.00024,
@@ -185,6 +510,17 @@ export function applySurfaceDetail(material, groundTextures = null) {
       bump: /foliage|grass/.test(material.name) ? 0 : bark ? 0.0012 : gravel ? .001 : /asphalt|soil/.test(material.name) ? 0.0008 : 0.00035,
       colorA: material.color.clone().multiplyScalar(0.82).toArray(),
       colorB: material.color.clone().multiplyScalar(1.10).toArray(),
+    };
+  }
+  // Marshall: fine-grained Portland stone at the base and smoother, matching
+  // precast panels above. Filter both finishes in world space before minifying.
+  if (!detail && /_MAR314_(?:portland_stone|precast_panels|precast_fins)$/.test(material.name)) {
+    const stone = material.name.endsWith("_portland_stone");
+    const variation = stone ? .24 : .10;
+    detail = {
+      kind: "noise", scale: stone ? 88 : 53, bump: stone ? .00043 : .00016,
+      colorA: material.color.clone().multiplyScalar(1 - variation).toArray(),
+      colorB: material.color.clone().multiplyScalar(1 + variation).toArray(),
     };
   }
   if (!detail && /stone|concrete|limestone|sandstone|render|stucco/i.test(material.name)) {
@@ -225,13 +561,20 @@ export function applySurfaceDetail(material, groundTextures = null) {
     // Measured channel mean keeps wear variation centred on the authored dry finish.
     uniforms.groundRoughnessMean = {value:groundAsset.roughnessMean ?? .5};
   }
-  material.customProgramCacheKey = () => `lse-surface-finish16-${groundAsset ? "captured" : "procedural"}-${roof ? kind : edgeCourse ? "edge-course" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : brick ? "brick" : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
-  material.onBeforeCompile = (shader) => {
+  // Keep the entrance light falloff when a stone or mat finish also supplies
+  // a shader. Otherwise the textured foyer is lit as an outdoor pavement.
+  const previous = material.onBeforeCompile;
+  const previousKey = previous === THREE.Material.prototype.onBeforeCompile ? "" : material.customProgramCacheKey();
+  material.customProgramCacheKey = () => previousKey + `lse-surface-finish17-${groundAsset ? "captured" : "procedural"}-${roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? "brick" : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = `varying vec3 vSurfacePosition;\nvarying vec2 vSurfaceUv;\n` + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace("#include <project_vertex>", `
       vSurfacePosition = (modelMatrix * vec4(transformed, 1.0)).xyz;
-      vSurfaceUv = uv;
+      // The café panels start on different edges. Project the two local
+      // wall directions together so brick courses stay level round the corner.
+      vSurfaceUv = ${cornerBrick ? 'vec2(dot(vSurfacePosition.xz, vec2(1.408456, -.127488)), vSurfacePosition.y)' : 'uv'};
       #include <project_vertex>
     `);
     shader.fragmentShader = `
@@ -302,13 +645,20 @@ export function applySurfaceDetail(material, groundTextures = null) {
       surfaceColor *= mix(1.0, mix(.68, .97 + courseTone * .06, courseFace), courseVisibility);
       surfaceHeight += courseFace * .0006 * courseVisibility;
       ` : pavingGrid ? `
-      // Metre-scale staggered slabs on otherwise plain approach surfaces only.
-      // Existing modelled setts retain their own borders and grout geometry.
+      // Some continuous paving also supplies the material for vertical edges.
+      // Project the seams onto walking surfaces and leave the stone sides clear.
+      ${watkinsApproach ? `
+      // Follow the existing 600 mm courses, rotated 5.22 degrees in plan.
+      vec2 slabPoint = mat2(.995853, .090981, -.090981, .995853) * vSurfacePosition.xz;
+      vec2 slabSize = vec2(.86, .60);
+      ` : `
       vec2 slabPoint = mat2(.52992, .84805, -.84805, .52992) * vSurfacePosition.xz;
       vec2 slabSize = vec2(.60, .40);
+      `}
       vec2 slabFootprint = fwidth(slabPoint);
-      float slabVisibility = 1.0 - smoothstep(.32, .85,
-        max(slabFootprint.x / slabSize.x, slabFootprint.y / slabSize.y));
+      vec3 pavingNormal = normalize(cross(dFdx(vSurfacePosition), dFdy(vSurfacePosition)));
+      float slabVisibility = smoothstep(.65, .95, abs(pavingNormal.y)) * (1.0 - smoothstep(.32, .85,
+        max(slabFootprint.x / slabSize.x, slabFootprint.y / slabSize.y)));
       slabPoint.x += mod(floor(slabPoint.y / slabSize.y), 2.0) * slabSize.x * .5;
       vec2 inSlab = mod(slabPoint, slabSize);
       vec2 seamDistance = min(inSlab, slabSize - inSlab);
@@ -443,15 +793,15 @@ export function prepareStaticModel(group) {
   });
 }
 
-export function prepareDetailedModel(group, environmentMap = null, groundTextures = null) {
+export function prepareDetailedModel(group, environmentMap = null, groundTextures = null, streetFront = null) {
   group.visible = false;
   group.traverse((object) => {
     if (!object.isMesh) return;
     prepareMeshShadows(object);
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
       prepareGlazingSides(material);
-      refineMaterialFinish(material, environmentMap);
-      applySurfaceDetail(material, groundTextures);
+      refineMaterialFinish(material, environmentMap, streetFront);
+      applySurfaceDetail(material, groundTextures, streetFront);
     }
   });
   prepareStaticModel(group);
@@ -469,7 +819,7 @@ export function disposeModel(group, releaseOwnedMaps = false) {
     const textures = new Set(), images = new Set();
     for (const material of materials) for (const [key, value] of Object.entries(material)) {
       // The viewer owns the shared environment and shader-uniform ground maps.
-      // GLTF surface maps belong to this model and leave with its mobile cache entry.
+      // GLTF surface maps belong to this model and leave with its cache entry.
       if (key !== "envMap" && value?.isTexture) textures.add(value);
     }
     for (const texture of textures) { texture.dispose(); if (texture.image) images.add(texture.image); }
