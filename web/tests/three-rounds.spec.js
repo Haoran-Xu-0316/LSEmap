@@ -16,7 +16,8 @@ for (const study of studies) {
       await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', `exterior-${study.code}`, { timeout: 60000 });
       await page.locator('#detail-view').click();
       await expect(page.locator('#view-mode')).toHaveText(study.label);
-      await expect(page.locator('#context-toggle')).toBeDisabled();
+      await expect(page.locator('#context-toggle')).toBeEnabled();
+      await expect(page.locator('#context-toggle')).toHaveAttribute('aria-pressed', 'false');
       await expect(page.locator('.map-label:visible')).toHaveCount(0);
       await page.waitForTimeout(1100);
       await page.screenshot({ path: `result/web/three-rounds/${study.code.toLowerCase()}-closeup-${width}.png` });
