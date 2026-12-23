@@ -24,3 +24,21 @@ test('aborted transfer never retries and failed HTTP is not retried',async()=>{
  await assert.rejects(downloadVerifiedModel('/model',{signal:c.signal,fetchModel:async()=>{count++;}}),{name:'AbortError'});assert.equal(count,0);
  await assert.rejects(downloadVerifiedModel('/model',{fetchModel:async()=>{count++;return new Response('',{status:404});}}),/HTTP404/);assert.equal(count,1);
 });
+
+test('a silent direct transfer releases its socket and reloads once', async () => {
+  const requests = [], good = glb();
+  const result = await downloadVerifiedModel('/model', {
+    fallbackIdleTimeout: 10, expectedSha256: sha(good),
+    fetchModel: async (_, request) => {
+      requests.push(request);
+      if (requests.length === 1) {
+        return new Promise((_, reject) => request.signal.addEventListener('abort',
+          () => reject(new DOMException('Socket closed', 'AbortError')), {once: true}));
+      }
+      assert.equal(requests[0].signal.aborted, true);
+      return new Response(good);
+    },
+  });
+  assert.deepEqual(requests.map(r => r.cache), ['default', 'reload']);
+  assert.deepEqual(new Uint8Array(result), good);
+});
