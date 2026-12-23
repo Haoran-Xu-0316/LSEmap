@@ -8,9 +8,25 @@ import bpy
 from mathutils import Vector
 
 
+def verify_shared_replacements(record, study):
+    """An exterior edit must not open a hole in a shared public structure."""
+    exterior = bpy.data.collections.get(record['code'] + '_EXTERIOR')
+    if not exterior or exterior == study or record.get('interiorStudy'):
+        return
+    archived = {obj.name for obj in study.all_objects if obj.hide_render}
+    if not archived:
+        return
+    missing = [obj.name for obj in exterior.all_objects
+               if not obj.hide_render and obj.get('originalObject') in archived
+               and obj.name not in study.all_objects]
+    if missing:
+        raise ValueError(f"{study.name} is missing shared exterior replacements: {sorted(missing)}")
+
+
 def public_interior_objects(record):
     code = record['code']
     collection = bpy.data.collections[record.get('interiorCollection', code + '_PUBLIC_INTERIOR_study')]
+    verify_shared_replacements(record, collection)
     objects = list(collection.all_objects)
     # A source-verified upper component can be added without reopening every
     # inherited detached floor above the public study's authored ceiling.
