@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {SurfaceRaycasts} from '../src/surface-raycasts.js';
 import {loadModelInStages} from '../src/model-loading.js';
 
 const flush = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
@@ -51,3 +52,36 @@ test('a failed scheduling gate rejects the load and cancels its transfer', async
   }), /Scheduler stopped/);
   assert.equal(decoded, false); assert.equal(cancelled, 1);
 });
+
+for (const idle of [true, false]) {
+  test('disposing a queued surface index cancels its ' + (idle ? 'idle callback' : 'timer') + ' once', t => {
+    const index = new SurfaceRaycasts(false);
+    index.disabled = false;
+    const schedule = idle ? 'requestIdleCallback' : 'setTimeout';
+    const cancel = idle ? 'cancelIdleCallback' : 'clearTimeout';
+    const previous = new Map();
+    function mock(key, value) {
+      previous.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
+      Object.defineProperty(globalThis, key, {value, configurable: true});
+    }
+    t.after(() => {
+      for (const [key, descriptor] of previous) {
+        if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+        else delete globalThis[key];
+      }
+    });
+    if (!idle) mock('requestIdleCallback', undefined);
+    const removed = [];
+    mock(schedule, () => 0);
+    mock(cancel, function (id) {
+      assert.notEqual(this, index, 'browser cancellation methods require the window receiver');
+      removed.push(id);
+    });
+    const geometry = {addEventListener() {}, removeEventListener() {}};
+    index.enqueue({geometry});
+    index.dispose();
+    index.dispose();
+    assert.deepEqual(removed, [0]);
+    assert.equal(index.waiting.size, 0);
+  });
+}
