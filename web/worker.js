@@ -12,6 +12,9 @@ function acceptsBrotli(request) {
 async function serveBrotli(request, env, url) {
   const selection = url.searchParams.get('br');
   const revision = url.searchParams.get('v');
+  const assetHash = url.searchParams.get('h');
+  // Compression settings and segment boundaries can change between web
+  // builds of the same native model. A pinned URL identifies its wire bytes.
   if (!/^[a-f0-9]{64}$/.test(revision ?? '') || !/^(?:(?:mobile-)?[0-3]|mobile)$/.test(selection))
     return new Response(null,{status:404});
   if (!acceptsBrotli(request))
@@ -30,6 +33,8 @@ async function serveBrotli(request, env, url) {
     new RegExp(`^/models/campus-${selection}-[a-f0-9]{12}\\.bin\\.br$`);
   if (!transport || transport.encoding !== 'br' || !pattern.test(transport.path))
     return new Response(null,{status:404});
+  if (assetHash !== null && assetHash !== transport.sha256)
+    return new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
 
   const headers = {
     'Content-Type': wholeMobile ? 'model/gltf-binary' : 'application/octet-stream',
