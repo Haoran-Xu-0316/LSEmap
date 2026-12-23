@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {downloadVerifiedModel} from '../src/model-loading.js';
-import {campusByteCache} from '../src/model-byte-cache.js';
+import {campusByteCache, persistCampusBytes} from '../src/model-byte-cache.js';
 const good=new Uint8Array(80);const header=new DataView(good.buffer);
 header.setUint32(0,0x46546c67,true);header.setUint32(4,2,true);header.setUint32(8,good.length,true);good.fill(19,20);
 const sha=createHash('sha256').update(good).digest('hex');
@@ -16,21 +16,148 @@ test('verified mobile bytes reopen without another model transfer',async()=>{
  const result=await downloadVerifiedModel(url,{...options,byteCache:{read:async()=>good.buffer},fetchModel:async()=>{transfers++;return new Response(packed);}});
  assert.deepEqual(new Uint8Array(result),good);assert.equal(transfers,0);
 });
-test('a stalled IndexedDB open yields to the overview transfer', async t => {
-  const original = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
-  Object.defineProperty(globalThis, 'indexedDB', {
-    configurable: true,
-    value: {open: () => ({})},
-  });
+function replaceGlobal(t, name, value) {
+  const original = Object.getOwnPropertyDescriptor(globalThis, name);
+  Object.defineProperty(globalThis, name, {configurable: true, value});
   t.after(() => {
-    if (original) Object.defineProperty(globalThis, 'indexedDB', original);
-    else delete globalThis.indexedDB;
+    if (original) Object.defineProperty(globalThis, name, original);
+    else delete globalThis[name];
+  });
+}
+
+function storage(t) {
+  const tab = new Map();
+  const store = {
+    get() { return {result: store.record}; },
+    put(record, key) { store.record = record; return {result: key}; },
+  };
+  const requests = [];
+  replaceGlobal(t, 'sessionStorage', {
+    getItem: key => tab.get(key), setItem: (key, value) => tab.set(key, value),
+  });
+  replaceGlobal(t, 'indexedDB', {
+    open() {
+      const transaction = {objectStore: () => ({
+        get: () => transaction.entry = store.get(),
+        put: (...args) => transaction.entry = store.put(...args),
+      })};
+      const request = {
+        result: {transaction: () => transaction, close() { request.closed = true; }},
+        commit() { transaction.entry.onsuccess(); transaction.oncomplete(); },
+      };
+      requests.push(request);
+      return request;
+    },
   });
   t.mock.timers.enable({apis: ['setTimeout']});
+  return {store, requests, tab};
+}
+
+test('a stalled IndexedDB open yields to the overview transfer and closes a late handle', async t => {
+  const {requests} = storage(t);
   const lookup = campusByteCache.read(sha);
   t.mock.timers.tick(300);
   assert.equal(await lookup, null);
+  requests[0].onsuccess();
+  assert.equal(requests[0].closed, true);
 });
+
+test('an open taking 240 ms still allows the next 12 ms record read', async t => {
+  const {store, requests} = storage(t);
+  store.record = {sha256: sha, buffer: good.buffer};
+  const pending = campusByteCache.read(sha);
+  t.mock.timers.tick(240);
+  requests[0].onsuccess();
+  t.mock.timers.tick(12);
+  requests[0].commit();
+  assert.equal(await pending, good.buffer);
+  const stalled = campusByteCache.read(sha);
+  requests[1].onsuccess();
+  t.mock.timers.tick(450);
+  assert.equal(await stalled, null);
+  assert.equal(requests[1].closed, true);
+});
+
+test('only a committed matching model gets extra open time and it stays bounded', async t => {
+  const {store, requests, tab} = storage(t);
+  const write = campusByteCache.write(sha, good.buffer, {mobile: true});
+  requests[0].onsuccess();
+  assert.equal(tab.size, 0);
+  requests[0].commit();
+  await write;
+  assert.equal(store.record.buffer, good.buffer);
+  const next = campusByteCache.read(sha);
+  t.mock.timers.tick(340);
+  requests[1].onsuccess();
+  requests[1].commit();
+  assert.equal(await next, good.buffer);
+  const other = campusByteCache.read('0'.repeat(64));
+  t.mock.timers.tick(300);
+  assert.equal(await other, null);
+  const stalled = campusByteCache.read(sha);
+  t.mock.timers.tick(800);
+  assert.equal(await stalled, null);
+});
+
+test('a cached desktop file has time to finish but cannot stall startup', async t => {
+  const {store, requests} = storage(t);
+  const write = campusByteCache.write(sha, good.buffer, {mobile: false});
+  requests[0].onsuccess();
+  requests[0].commit();
+  await write;
+  const file = store.record.blob;
+  assert(file instanceof Blob);
+  function lookup() {
+    const pending = campusByteCache.read(sha);
+    const request = requests.at(-1);
+    t.mock.timers.tick(180);
+    request.onsuccess();
+    request.commit();
+    return pending;
+  }
+  let finish;
+  file.arrayBuffer = () => new Promise(resolve => { finish = resolve; });
+  const reading = lookup();
+  await Promise.resolve();
+  t.mock.timers.tick(500);
+  finish(good.buffer);
+  assert.equal(await reading, good.buffer);
+
+  const stalled = lookup();
+  await Promise.resolve();
+  t.mock.timers.tick(1500);
+  assert.equal(await stalled, null);
+  finish(good.buffer);
+});
+
+test('mobile cache format follows the overview transport even above 16 MiB', async t => {
+  const {store, requests} = storage(t);
+  const bytes = new ArrayBuffer(17 * 1024 * 1024);
+  const pending = campusByteCache.write(sha, bytes, {mobile: true});
+  requests[0].onsuccess();
+  requests[0].commit();
+  await pending;
+  assert.equal(store.record.buffer, bytes);
+  assert.equal(store.record.blob, undefined);
+});
+
+test('the first idle window stores verified bytes and skips cancelled writes', async t => {
+  const callbacks = [], writes = [];
+  replaceGlobal(t, 'requestIdleCallback', (callback, options) => {
+    assert(options.timeout > 0 && options.timeout <= 400);
+    callbacks.push(callback);
+  });
+  const cache = {write: (...args) => writes.push(args)};
+  const controller = new AbortController();
+  persistCampusBytes(cache, sha, good.buffer, controller.signal, {mobile: true});
+  assert.equal(writes.length, 0);
+  await callbacks.shift()();
+  persistCampusBytes(cache, sha, good.buffer, controller.signal);
+  controller.abort();
+  await callbacks.shift()();
+  assert.deepEqual(writes, [[sha, good.buffer, {mobile: true}]]);
+});
+
 test('corrupt cached bytes fall back to the unchanged verified network payload',async()=>{
  const bad=good.slice();bad[40]^=1;let transfers=0;
  const result=await downloadVerifiedModel(url,{...options,byteCache:{read:async()=>bad.buffer,write:async()=>{}},fetchModel:async()=>{transfers++;return new Response(packed);}});
