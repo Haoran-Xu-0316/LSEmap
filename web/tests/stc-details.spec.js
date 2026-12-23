@@ -12,7 +12,8 @@ for (const code of ['STC']) {
       if (!await page.locator('#detail-view').isVisible()) await page.locator('#detail-disclosure').click();
       await page.locator('#detail-view').click();
       await expect(page.locator('#view-mode')).toHaveText('入口细节');
-      await expect(page.locator('#context-toggle')).toBeDisabled();
+      await expect(page.locator('#context-toggle')).toBeEnabled();
+      await expect(page.locator('#context-toggle')).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.map-label:visible')).toHaveCount(0);
       const entranceImage = page.locator('.detail-gallery button').filter({
         has: page.locator('img[src*="stc-entrance-strip.webp"]'),
