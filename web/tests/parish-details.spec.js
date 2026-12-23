@@ -11,7 +11,8 @@ for (const code of ['PAR']) {
       await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', `exterior-${code}`, { timeout: 60000 });
       await page.locator('#detail-view').click();
       await expect(page.locator('#view-mode')).toHaveText('入口细节');
-      await expect(page.locator('#context-toggle')).toBeDisabled();
+      await expect(page.locator('#context-toggle')).toBeEnabled();
+      await expect(page.locator('#context-toggle')).toHaveAttribute('aria-pressed', 'false');
       await expect(page.locator('.map-label:visible')).toHaveCount(0);
       await page.waitForTimeout(1100);
       await page.screenshot({ path: `result/web/local10/${code.toLowerCase()}-entrance-${width}.png` });
