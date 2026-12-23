@@ -1,14 +1,114 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v338-verified/LSE_campus_detailed_v338.blend。
+当前合并原生模型为result/blender/v371-verified/LSE_campus_detailed_v371.blend。
 
-原生SHA256为6b83ad8e7889452b2464b1a29006fa3031013d38071104474bbbfe5e0aa342b9。
+原生SHA256为015ae13b69bb4f64ca59e09fe16c3cee8e775fad21c08452c154959088b1eb26。
+
+v371更新Old Building的Houghton Street立面。参照[2022年南立面图](https://idoxpa.westminster.gov.uk/online-applications/files/97633D2FC04D7E918333D7F9B365101F/pdf/22_08664_FULL-EXISTING___STRIP_OUT_SOUTH_ELEVATION-7612991.pdf)、[LSE 2026–27物业手册第32页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=32)和[2026年9月街景](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537)，保留84处玻璃和窗洞，重做其中68组深蓝钢窗。长墙下两排标准窗横向4格、纵向5格，转角高窗纵向8格。窗后加深遮挡和百叶帘，两层各保留5个有照片依据的花箱。沿街10块石板增加竖槽，坡道旁的4个展框保留玻璃与迎新字样。
+
+窗框截面、绿植和窗后陈设按照片估计，其余展板采用抽象图案。新增3个近景机位，模型净减3418个三角面。拱门、街道通行面和65个独立室内空间未改动。
+
+## 历次更新
+
+v370参照[LSE楼宇照片](https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate)和2026–27物业手册中的[Fawcett House](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=22)及[Pankhurst House](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=33)，调整Clement’s Inn两栋楼的上层窗带。主入口上方保留五联窗，折面保留原有开口和银灰窗框。PAN的108段窗带与FAW的144段窗带增加窗台、侧边和百叶帘。两栋楼共用一张512×256的窗后贴图。窗后进深、百叶开合和灯具位置按照片估计。
+
+底层共用门厅和65个独立空间保持原状。新模型减少1,008个三角面。新增两个可从图库进入的近景机位。
+
+v369依据[LSE 2026–27物业手册第38页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=38)、[2022年Sardinia Street街景](https://commons.wikimedia.org/wiki/File:Sardinia_House,_London,_March_2022.jpg)和[入口踏勘](https://www.accessable.co.uk/london-school-of-economics/access-guides/sardinia-house)调整Sardinia House。手册未注明照片拍摄日期。
+
+保留30处玻璃原有位置、木框双门、挂招牌、坡道及18块采光玻璃。恢复上排五组三角窗楣，调整校名与石檐间距，按原字形生成内嵌贴图。沿街增设树池盖板、车架和石板路面。窗后工位、遮光帘和街具位置为估计。模型净减28,672个三角面，保留65个独立空间。
+
+v369网页更新保留原生模型和全部GLB。CBG默认视角调整至方位角199°、仰角20.5°，同时展示两翼玻璃和红橙遮阳板。保留原广场取景。参考[LSE物业手册第16页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=16)和[RSHP项目照片](https://rshp.com/projects/education/lse-centre-building/)。角度为展示取景。
+
+通过楼宇链接打开网页时，独立外观与校园分块同时加载。建筑先到时可立即旋转和缩放，路面到达后替换接影面，保留相机位置。校园先到时可直接操作基础模型。浏览总览时仍按需加载独立外观。
+
+v368依据LSE 2026–27物业手册中的[Cowdray House](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=21)与[Lakatos Building](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=26)立面照、[2022年转角实拍](https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane%2C_December_2022_01.jpg)及[相邻立面照片](https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane,_December_2022_02.jpg)调整Portugal Street两栋楼的沿街外观。手册未标注照片拍摄日期。
+
+Cowdray House保留中央弧形凸窗，将靠近入口的窗格改为红砖墙内的拱窗，调整扇形气窗、门扇玻璃和门牌。按手册照片撤下门上方的立体字，保留侧面标识。按[AccessAble记录](https://www.accessable.co.uk/london-school-of-economics/access-guides/cowdray-house)保留入口三阶，外门单扇净宽参考值73厘米，内门成对开启参考值140厘米。从St Clement’s Lane沿转角铺设人行道、路缘和双黄线。Lakatos按手册照片保留素面门楣，补齐门牌、门后空间、弧窗下挡板、车架、路灯和广场侧山花盾徽。窗后陈设、内门进深、雕饰、路缘宽度和自行车位置按照片估计。两栋合计净减54个三角面，保留原有65个独立空间。
+
+v367依据[2025年街角照片](https://commons.wikimedia.org/wiki/File:George_IV,_28_Portugal_Street_2025-09-11.jpg)、[LSESU 2026年9月街景](https://www.flickr.com/photos/199177136@N04/55587234571/)和[LSE餐饮年报](https://info.lse.ac.uk/staff/divisions/residential-and-catering-services/assets/documents/residential-and-catering-services-annual-report-2025.pdf#page=11)调整George IV的8处临街拱窗与入口。移除窗后遮挡，增加吊灯、卡座、桶桌、吧台和两面街角招牌。22块石板连接原有人行道，沿路缘补齐防撞柱与双黄线。
+
+Lincoln Chambers参考[AccessAble入口调查](https://www.accessable.co.uk/london-school-of-economics/access-guides/lincoln-chambers-london)、[志愿者中心开幕照片](https://blogs.lse.ac.uk/vcb/2025/05/08/introducing-the-new-lse-volunteer-centre-home/)与[2026年校方指南](https://info.lse.ac.uk/current-students/estates-division/Assets/Documents/26-0096-Facilities-Guide-2026-27-high-res.PDF#page=69)。中央门宽99厘米，从门外可见棋盘格地面和楼梯。左右两侧分别补上志愿者中心接待区和LSE Shop橱窗。公告栏与宣传册采用自绘贴图。橱窗进深、陈设位置、图案、货品与铺装尺寸为估计值。两栋合计净增2784个三角面，保留原有65个独立空间。
+
+v366依据[LSE商铺目录](https://info.lse.ac.uk/current-students/estates-division/facilities-guide/shops-banks-and-post-offices)、[物业手册第37页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=37)和[2026年5月书店照片](https://www.palmtreesandpellegrino.com/6-must-visit-bookstores-in-london/)调整POR街角入口和双面橱窗。沿街设两辆书车和展示桌，透过门洞可见书架。保留[Sheffield Street侧门](https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/1-portsmouth-street)。OCS按[校方2026年6月发布的照片](https://blogs.lse.ac.uk/lsehistory/2026/06/03/in-the-footsteps-of-little-nell-part-1/)调整橱窗后的八块展板，补齐墙脚、石板和排水箅。书脊与展板文字用色块示意，店内进深、活动陈设和铺装尺寸为估计值。两栋合计净增2040个三角面，65个独立空间沿用上一版。
+
+v365按[PEL入口调查](https://www.accessable.co.uk/london-school-of-economics/access-guides/pethick-lawrence-house-tower-3)和校方照片调整左侧旋转门及侧门至电梯的视线。STC依据[校方外观照片](https://www.lse.ac.uk/global-school-of-sustainability/news-and-commentaries/gsos-marks-move-to-new-office-with-community-mural)和入口近照补齐花槽、门槛和门厅。[SAL入口调查](https://www.accessable.co.uk/london-school-of-economics/access-guides/sir-arthur-lewis-building)用于核对接待台高度与旁通道。SAL室内外共用13个构件。65个独立空间保持原样。
+
+v364参照[LSE物业手册第25页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=25)和入口照片，校正20 Kingsway校徽和蓝色灯架的位置，补齐门柱基座、双扇木门和首层窗洞。61A保留七块玻璃的分格，门后陈设参考[2021年招租资料](https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/ae303325518c4f9634961cdca4a7cfdc-61%20Aldwych_A4%20Brochure_2021_.pdf#page=2)。Garrick街角入口按[餐饮目录照片](https://food.lse.ac.uk/outlets)补了首层木桌椅、吊灯和砖墙。门厅进深与家具位置为估算，65个独立房间保持不变。
+
+v363根据[图书馆入口调查](https://www.accessable.co.uk/london-school-of-economics/access-guides/lionel-robbins-building)把Watkins Plaza门前的三级台阶改为缓坡，补上第二道玻璃门和地垫，内门净宽1.8米。根据[CKK九月街景](https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239)调整侧窗卷帘、铜色窗框和门洞进深。参照[校方照片](https://www.lse.ac.uk/alumni-friends-and-partners/news/global-alumni-board-on-campus-for-memorable-final-meeting)补充SAW临Sheffield Street一侧玻璃后的夹层边缘、栏杆和灯带。坡度、门厅进深、卷帘高度及灯具间距为估算，65个独立房间的归属未变。
+
+v362按[首层平面图](https://oss.gooood.cn/uploads/2021/11/023-LSE-Centre-Building-by-RSHP.jpg)和[入口实拍](https://desktop.sociability.app/venuedetails/lse-beveridge-cafe-houghton-street-london)调整Centre Building朝LSE Square的首层入口。保留上层窗和白色交叉支撑，增加两组曲面玻璃旋转门、两侧平开门及按钮柱，重接雨棚下的石材铺装。门洞进深、旋转门半径和玻璃后的局部陈设为估算。图书馆和SAL新增入口快捷视角，PAN和FAW共用同一门厅视角。本次未新增独立房间。
+
+v361重建King’s Chambers临Portugal Street的门廊。[LSE 2026/27物业手册第24页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=24)用于对照入口比例与配色，[Historic England登记说明](https://historicengland.org.uk/listing/the-list/list-entry/1235528)用于核对绿色马赛克穹顶、金字、弧形侧窗和门楣气窗，[AccessAble入口记录](https://www.accessable.co.uk/london-school-of-economics/access-guides/king-s-chambers)用于核对门外两级踏步、双侧扶手和门内两级台阶。金字随拱面弯曲。门洞深度、玻璃曲率和踏步尺寸为估算，照片拍摄日期未确认。正面和斜面共用总览模型的入口几何。原有室内房间保持不变。
+
+v360网页更新沿用同一原生模型。49L、50L、COW、KGS、POR、SHF、STC的入口与对应图库默认保留周边，其余入口可手动开启。13处外观取景补入临街环境，COW短街相机移到两栋楼之间。31栋楼的72个反射方向共用一张贴图，对街窗洞明暗由几何深度与日照方向估算。现场光照未实测。网页验收记录见result/web/verified-streets360。
+
+v360依据[LSE物业手册第48页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=48)和[同一张校方照片](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/Coopers-49L.jpg)调整49L北立面和转角。顶层靠街角的双扇窗、百叶、圆窗、拱篷灯列和凹入门扇采用同一套外观模型，修补临街铺装并补路灯。手册为2026/27版，照片拍摄日期未标明。弧度、进深和街道尺寸按图估算。31栋建筑的街景倒影从64个方向扩至72个，室内范围不变。
+
+v359细化SAW的Sheffield Street入口。依据[AccessAble的2026年6月路线调查](https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre)和[LSE物业手册](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=39)，保留木格栅及斜雨棚，在格栅间补入双扇玻璃门和两组V形支撑。门框、开启角度、柱脚位置和门内可见范围为估计值。未推断其余室内平面。
+
+入口玻璃在正面保留透明度，斜看时街景倒影随视角移动。照片只作建模参考。桌面总览、手机总览和单楼模型分别检查门洞、玻璃、门槛和雨棚支撑。
 
 历史渲染审查235在当时保留234完整原生与全部浏览器模型字节。室内复用3灯，补光方向随空间边界平移，退出恢复原光照；不改曝光或材质。树冠增加按像素尺度渐隐的估计叶簇色差和浅法线，不改树位、冠形、道路或基础色。四个室内资产与近中远植被完成桌面、窄屏和旋转对比，不作真手机性能承诺。193张图库与交互共用更新渲染。LRB蓝点已核验为历史Blue Rain装置，墙距约25毫米、法线和重复面正常，未作为错误删除。几何及全校内部完成度仍按234记录。
 
 32个楼宇条目包含31栋独立建筑外观及35L施工地块，另有29个内部视图及65个可选空间研究。完整内部、其余房间及未见立面待核实资料。
 
-## 本轮范围
+357版按[校方物业手册第22页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=22)和[第33页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=33)调整PAN与FAW的共用入口。按[校园导览](https://info.lse.ac.uk/current-students/your-first-weeks/assets/documents/Self-Guided-Campus-Tour.pdf#page=16)和[2026年5月5日入口照片](https://www.shutterstock.com/image-photo/london-uk-may-05-2026-entrance-2816957697)保留左侧亮黄色门洞与银色菱孔，楼名向左靠近红色校标。两扇旋转门增加连续金属门楣和上方横窗，保留右侧辅助入口。门内补齐顶面、地面、灯带与接待台，门外保留原有座凳和花池位置。门厅深度、布置及活动旗位置均为照片估计，未作为独立室内或新房间。
+
+356版相册可直接进入161个外观、44个街景和163个室内视角。室内包含108个房间机位、20个楼层切片和35个公共空间或室内样本机位。房间对应65个独立空间。PAN和FAW共用同一张入口图。两侧入口按两楼联合边界保留四周各12米的路面，共用阴影和路面缓存，楼内房间仍按所选楼栋显示。相邻楼的精细外墙在后台加载。依据2026/27校方物业手册，[50L](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=28)为承包商及物业预留，[51L](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=29)在翻修，未按外观推测室内。SHF仅有三楼连通坡道。
+
+356版网页依据[LSE物业手册入口实拍](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=32)调整OLD拱门后的明暗层次，并调整CKK入口玻璃后的门厅亮度。保留灯具发光和独立室内视图照明。31栋建筑共用64个朝向的街景倒影，窗框、踏步和立面凹角按深度生成接触阴影，远景逐渐淡出。光照和倒影为视觉估算，Blender母本和浏览器模型未变。
+
+356版根据[LSE校方照片](https://www.lse.ac.uk/all-images/lse-logo-outside-marshall.x8e6fc201.jpg)及用户提供的两个角度，把MAR红白立体校标从北面移到Portsmouth Street浅色墙前。原来误画的6块玻璃改为实墙，窗下分6段设置坐台，邻接深色树池。Great Hall沿用同一面墙。北门石刻保留。照片拍摄日期未标明，尺寸、板缝和绿植形态按图估计。外观相册可按原机位进入实时3D。
+
+355版网页为31栋建筑的48处临街玻璃添加对街倒影，其中17栋覆盖两个朝向。沿用原生模型和157个网页模型。35L保留施工状态。参考[LSE物业手册实拍](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=15)区分树冠、门厅和街侧玻璃。5LF、SAL面向公园，49L、50L与51L隔街相望。朝向与距离取自模型估算，倒影只覆盖选定立面，不代表整栋楼的每一面窗。
+
+OLD朝Clare Market的窗映出St Clement’s，朝Houghton Street的窗映出Centre Building。MAR和George IV隔街相对的位置参考[2026年9月LSE学生会迎新照片](https://www.flickr.com/photos/199177136@N04/55587234571/)。画廊新增OLD立体校标与蓝窗、MAR大厅落地窗和George IV拱窗三个街景机位。
+
+16处大立面和32处小立面共用一张1280×960贴图。新增侧面覆盖街道上方24米以内的对街景物，按玻璃朝向选取，每个像素最多采样一处倒影。首帧可独立加载，贴图缺失或尺寸不符时保留天空反射。室内玻璃不采样这张贴图。
+
+355版按LSE《2026/27物业手册》[第52页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=52)和[第28至29页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=28)核对5LF、50L及51L临街外观。照片拍摄日期、具体尺寸与季节性花木仍有不确定性。保留65个独立空间，50L、51L未据外景推断室内。网页图库共369张。
+
+选楼后按连通部分裁切公共铺地，保留共用材质的台座。手机总览收紧栏杆、窗格、拱砖与石楔的简化误差。若压缩会清空整组构件，则保留该组原有几何，避免PAN窗框消失。
+
+354版渲染更新覆盖OLD、CBG、STC、COW、CKK、SAR、SAW、MAR、LRB、61A、COL和CON各一处临街立面。对街建筑与树木取自同版校园模型，反射距离按正交投影近似。共用一张可选图，保留原玻璃底色与透明度。OLD正门台阶和CBG露台沿用原石材纹理和实体分缝。楼层及房间范围不变。
+
+354版将61A的Kingsway沿街门窗与室内模型重新关联，补齐门把手、腰线及门槛。4层和6层电梯厅位置取自2021年5月租赁册平面图。实拍没有注明楼层，两层共用实拍推定的木条吊顶、石材、金属门和玻璃隔断。新增两个楼层视角，独立房间仍为65个。LSE的[2026/27物业手册](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=5)另述改建计划，历史样本不代表改建成果。
+
+同版修正CKK双面玻璃的反射分类，保留原有颜色和不透明度。Lincoln Square约克石步道、Remnant Street过街铺石及花岗岩路缘复用现有石材纹理，保留原铺装接缝。
+
+353版对照Space House官网2026年12月楼层图与翻新实拍，分开圆塔与Kingsway沿街楼，恢复折面遮阳板、内收玻璃、Y形支柱、楼梯窗、屋顶退台和双层连桥。地块沿用原坐标，层高与细部尺寸为估算。该组建筑归入周边环境，不计入LSE楼宇和室内空间数量。
+
+352版按剧院实拍连贯Peacock Theatre的四道转角百叶及石压顶，复原Sheffield Street混凝土分板和侧墙。11片玻璃改为单层透视并恢复窗后进深，入口补齐约24.7平方米石铺路面。细部尺寸与透光参数按照片估算。
+
+351版按校方近照和2026年入口实拍重建Old Building主入口石雕校徽。新石背板接入原拱面，恢复波形盾边、两册书、海狸、浅刻纹与校训卷带。同步校准上方五扇蓝框窗和窗下石材，通过15条视线检查石徽遮挡。420个原拱面逐项保留，浮雕厚度和窗台净距为照片估算。
+
+350版按校方实拍在CKK八楼恢复带分缝的石板、内侧栏墙饰面、浅色圆桌和白色条板座椅。现行校方设施指南确认露台种植。花槽、家具位置和石板尺寸为照片估算，沿玻璃保留约1.17米通道。
+
+349版网页铺装修订去掉MAR八楼实建石板上的第二层程序缝。连续铺装的接缝按表面角度淡出，避免延伸到CKK等处的竖向石边。总览、独立外观与室内仍使用同一份349原生导出。
+
+349版按2026年LSE发布的八楼露台照片和建成实拍，重建Marshall Building北侧屋顶的灰色花槽、分枝小树和绿漆座席。家具位置、种植密度与尺寸按照片和原露台铺面估算。
+
+348版按实拍重建Centre Building二层露台的分缝石板、种植槽和两组木座席，并在广场侧七组双层楼梯窗后恢复红色吊顶。家具位置、绿植和罩板尺寸按照片估算。
+
+347版重建西Kingsway约86.5米连续立面。York House恢复成对圆窗，Imperial House恢复浅色窗格，Awdry House恢复双凸窗与尖山墙，Ingersoll House恢复五跨柱列和独立入口。楼层高度、屋顶进深及背街面按资料估算。
+
+346版依据1 Kingsway租赁资料及2026年7月航拍重建转角立面。新增内收玻璃、连续壁柱、石质檐口和退台屋顶。高度及退台深度按照片估算。
+
+345版依据现场图与道路数据重建Strand Underpass约35米的可见出口坡道、挡墙及黑色护栏，并恢复Kingsway西侧约642平方米步道和10处悬铃木树池。坡度、净高和铺装尺寸为估算。
+
+344版按2025年9月的场地现状图恢复61 Aldwych一侧约296平方米石板步道和路缘。以2025年11月伦敦街树清单为依据，补齐四处悬铃木树池，并裁去约157平方米误铺的沥青。步道标高和树池位置为估算。
+
+343版在61 Aldwych对面的Kingsway车行道补齐两处沥青缺口，合计约4.15平方米。延续原路面标高、材质和边界，保留原路缘、步道和1451个沥青面。105处原生网格射线通过校验。
+
+342版依据2025年Kingsway现况立面图及街景，重建61 Aldwych的三组三联橱窗、两道窄门、铜色框架和窗后进深。74处玻璃视线通过检测，立面净减少2508个网格面。分格按图拟合，尺寸及进深为估算。
+
+341版依据2026年3月5日与9月21日实拍，对Old Building的Houghton Street拱窗重新配准石材收口、两道台阶和放射灰缝。480处石面及灰缝和201处玻璃视线通过检测，三角面数量保持一致。收口截面和厚度按照片估算。
+
+340版按规划现状照片重新配准Coopers末端窗洞、百叶及与50号的砖墙交界，补新见的弯折落水管。50号石门槛接到门底。构件进深和管线未入镜部分为估算。
+
+339版复原50号的六块凹入木门板和右侧落水管，调整入口镜头避开树冠。51号两扇拱窗补窗洞内衬与进深阴影，保留玻璃和窗格。构件尺寸按照片估算，50号左侧管线与相邻窗位、门底与踏步的接合仍待复核。
 
 338版按实勘修复Portsmouth Street 1号的76厘米门洞、15厘米石踏步和入口红砖铺地。新增入口蓝色楼梯和Sheffield Street三楼连通坡道两处独立室内视图。未实测的楼梯转折、坡道尺寸和楼层标高按照片估算。
 
@@ -328,35 +428,35 @@ CBG主立面按建成照片的8条柱轴、7个开间重建，办公室恢复2�
 
 |楼号|最近核验版|最近范围|
 |---|---|---|
-|61A|222四、六层结构与玻璃/177屋面|四、六层双中庭、楼板、柱网支撑48片有限透明窗；旧历史接待厅独立保留。61A/CON共同边界仍未测绘，层高估算，不代表完整当前内部。|
+|61A|364转角入口和354电梯厅|保留七块玻璃与深铜色框架，接待台和等候区依历史照片示意。4层、6层电梯厅和历史接待厅可单独查看，61A与CON边界待测。|
 |CBG|323六层开放屋顶花园/288庭院下部遮阳/284教学翼玻璃/223公共主梯与廊板|庭院恢复65片连续跨层遮阳叶片，400块闭合玻璃使用近侧表面渲染，保留红橙配色。LG-G-1-2学术主梯、挑空、廊板和连接桥已协调。塔楼上部及第三层部分廊带仍待核验。|
-|CKK|291东侧入口与中庭电梯/219玻璃与窗框/209中庭|东侧入口补透明玻璃、暗部和LSE牌。四部玻璃主电梯对应两层八个净宽1.18米厅门，160处门槛探点通过。门头高度、轿厢停靠位置和入口进深为照片估计。|
+|CKK|350八楼露台/291东侧入口与中庭电梯/219玻璃与窗框|八楼露台补石板、饰面、种植与座椅。东侧入口补透明玻璃、暗部和LSE牌。四部玻璃主电梯对应两层八个净宽1.18米厅门，160处门槛探点通过。门头高度、轿厢停靠位置和入口进深为照片估计。|
 |CLM|296双层入口/241校名题字/220剧院样本|Aldwych双木门通过短坡接内侧自动玻璃门。中层窗列、柱廊和弧形校名题字均有照片依据。上层照片受树遮挡，背立面数据待补。|
-|COL|251源Houghton立面/195街角饰面|72模块Houghton窗列、檐线与闭合屋顶协调，保留已知Aldwych/Garrick；64窗有限透明，8处未明底层不透明。后部屋顶进深、饰面及未见面为估计，完整内部未建。|
-|CON|246侧立面及屋顶封闭/210会议室|Houghton89组开口及连续石材框带依据2020现状图配准；保留Aldwych入口。地图宽度拟合、侧门下缘与未见屋顶进深仍为估计，全部室内保留历史样本，不推断全层。|
-|COW|255短街面/217材质/177屋面|短街面删除误用贯通石腰线，内部砖墙接缝取消32条倒角边；原砖石、玻璃、UV和其他立面保留。217饰面与177屋顶修正保留，整楼内部未建立。|
-|FAW|229独立FAW.1.02/197只读复核|核对FAW整栋模型、曲折窗带和PAN共用入口归属；未发现照片可证的整片修正，本轮无模型改动。|
-|GIV|304沿街外观与Beaver’s Retreat|两侧红砖与浅石立面、拱窗、转角徽牌和六组屋顶窗按实拍建立。楼上活动室按校方完工照片建模，窗帘、家具、壁炉尺寸及房间与整层的关系为估计。|
+|COL|364街角入口和251沿街立面|Garrick街角补了首层座席和顶灯，Houghton Street银框双门、72个立面模块及地下层SKVP保留。后部屋顶和不可见区域缺少实测。|
+|CON|358正门/246侧立面及屋顶/210会议室|按校方2026/27物业手册第18页及校产目录补建Aldwych门扇、门槛和玻璃内门后的可见部分，保留盾徽和花岗岩门框。门厅进深、饰面及屋顶进深为估计。Houghton侧89组开口沿用2020年图纸，室内仅保留有依据的样本。|
+|COW|368入口与红砖拱窗/333中央凸窗/255短街面|保留扇形气窗铅条、三阶石阶与弧形窗框。沿街增加内门、工位、窗帘、车架和转角铺装。研讨厅有局部模型，整层布局尚未核实。|
+|FAW|370转角窗带/357共用入口/332屋顶/229独立FAW.1.02|从FAW进入共用门厅时可见PAN和FAW两栋楼。入口几何仅归PAN持有。未按门厅照片推断其余楼层。|
+|GIV|367街角拱窗与吧台/304楼上活动室|8处拱口透出卡座、吊灯和吧台，修整路缘与铺装。两侧红砖与浅石立面、拱窗、转角徽牌和六组屋顶窗按实拍建立。楼上活动室按校方完工照片建模，窗帘、家具、壁炉尺寸及房间与整层的关系为估计。|
 |KGS|324临街入口/256题字/237铅屋面/176上层|题字浅弧与照片比例修正，题字及门牌贴回原绿底，原生产字形、金色材质及屋顶保留；比例、弧度和间隙仍为估计，历史字体并未精确复刻。|
-|KSW|225独立KSW.2.12/219玻璃/195饰面|玻璃保亮度减蓝，原暗衬及不透明参数保持，不新增几何。整段砖、石、窗框、店面、木门及玻璃颜色修正，补12根上层侧窗中梃；屋顶及后立面仍缺完整证据。|
-|LAK|303四层哲学休息室/179外观|按两期校方实拍建立拱凹口、绿卡座、木格栅和借光窗后的茶水台。原历史入口楼梯可选。房间尺寸及楼层位置尚无实测。|
-|LCH|303入口与主楼梯/301屋面|中央入口净宽99厘米，恢复门后小厅和可见上、下行梯段。沿Portsmouth Street的砖山墙和老虎窗按原实拍模型显示。|
-|5LF|147|11 existing panes retain mesh, UV and original neutral color; finite transmission with explicit browser opacity0.78. Right chimney now carries photograph-supported twin pots across frontage.44 front and44 two-metre behind-glass checks plus two pot first hits passed after reopening. Pot offsets and optical parameters estimated; unseen roof and complete interiors unverified.|
+|KSW|364门廊与首层窗洞|校徽、灯架、台阶与木门按实拍定位，玻璃后可见窗台与卷帘。上层窗面保持原状，屋顶和后立面仍缺资料。|
+|LAK|368两侧门厅与山花/334沿街凸窗/303四层哲学休息室|素面门楣、门牌和读卡器按物业手册调整，增加凸窗后陈设、门厅、广场侧盾徽与自行车架。保留早期入口楼梯和四层休息室，房间尺寸及楼层位置尚无实测。|
+|LCH|367门廊与橱窗/303主楼梯/301屋面|两个临街橱窗分别展示接待区和服装陈列。中央入口净宽99厘米，恢复门后小厅和可见上、下行梯段。沿Portsmouth Street的砖山墙和老虎窗按原实拍模型显示。|
+|5LF|355入口与窗箱/147玻璃|补齐连续五级台阶、黑铁门、栏杆、白色石基及5只窗箱。11 existing panes retain mesh, UV and original neutral color; finite transmission with explicit browser opacity0.78. Right chimney now carries photograph-supported twin pots across frontage.44 front and44 two-metre behind-glass checks plus two pot first hits passed after reopening. Pot offsets and optical parameters estimated; unseen roof and complete interiors unverified.|
 |35L|322施工木构/294保留立面|保留两面砖石立面及63处窗洞。按2026年封顶资料复原两层胶合木构、楼板边和中庭。围挡为示意。|
-|49L|147|Retained street and corner glazing keeps original mesh, UV and color with explicit browser opacity0.84. Corner round window backing43mm behind glass is locally opened. Latest published2025/26 LSE handbook shows the fire-exit round feature as an opaque horizontal ventilation louvre, replacing its historical glass interpretation. A separate shared upper-wall component trims only proven interference with the widened No50 window; other upper areas retained. Dimensions and optics estimated; capture dates unknown.|
-|50L|147|50A entry and opaque external round lamp are located between upper window axes using the2022 planning photograph; frame and lower panel adopt deep blue shown in latest published2025/26 LSE handbook. No50 tripartite upper window widened with true wall clearance, while its inherited4.30–6.32m vertical datum remains estimated because photo top is cropped and reference door height is not surveyed. Other upper windows and original wooden No50 portal retained. Glass browser opacity0.82; no invented complete interior. Shared49L interference is archived and replaced in49L own exterior collection.|
-|51L|295街角门头/204玻璃|按LSE实拍补分层拱石、成对卷饰、中央楔石和深色基脚。原木门、玻璃及窗列保留，石材细部为照片估算。|
+|49L|360|Coopers. The north elevation has a paired upper window, offset sash panes and individual shutter slats. The corner has a stone surround, round window, recessed doors and a lamp-lined canopy. The side vent remains opaque. Street dimensions are estimated.|
+|50L|355门槛/339落水管/315门面|补齐木槛与阴缝。按2026年LSE物业手册复原六块门板的斜边与凹芯，右侧落水管按现状照片配准至石檐和砖墙。50A蓝色门框、两级包边踏步及透光三联窗保留。左侧落水管与相邻窗位待重配。|
+|51L|355侧窗/339拱窗窗洞/320拱形窗格/311转角檐带|Sardinia Street转角近侧两扇提拉窗改为三列四行，补砖平拱与浅色石楔。两扇临公园拱窗增设内衬与进深阴影，保留透光玻璃和原窗格。实拍约束洞口形态，内衬与进深为展示估算。|
 |LRB|291Watkins广场入口/284低屋面栏杆/221坡道接桥|新雨棚与五门扇、三格上窗及砖石分带对齐现状立面。东南低屋面有约42.03米栏杆与24根立柱。第二机房和屋顶后续设备变化仍待核验。|
-|MAR|297北入口/295阶梯教室/291Portsmouth街侧玻璃|北入口V形斜玻璃上缘、旋转门和独立玻璃门可从室外及Great Hall查看。MAR.2.04按同房号资料建90席。21.9米处四井上方结构待四层竣工图核验。|
-|OLD|297SSC门楣/295Clare Market石材与玻璃/293Houghton石阶|SSC两行门楣字分别采用缎银和深枪灰，银色包边接入蓝门洞。Clare Market的灰缝、玻璃与入口铭牌和Houghton四级石阶可在近景查看。|
-|OCS|288门槛与铺装/257上层横栏/208色彩|两处门槛与路面接实，补齐东侧Yorkstone收边。三处上层窗恢复3列4行，原厚会合横栏归中。现有店面与旧鞋店内部使用历史修缮资料。|
-|PAN|256外门楣与前庭/166玻璃|910水平菱孔与连续网面、3组灰石种植池和低座凳；24叶簇刚性移动，错侧自行车代理归档。三门外侧通行体核对，原门、玻璃及FAW立面保留，历史图不能证明当前测绘条件。|
+|MAR|356街角校标/349八楼露台/330北侧折角窗/325体育馆/297北入口|Portsmouth Street立体校标靠浅色墙，六段窗下坐台与深色树池紧邻大厅。八楼露台增加实拍对应的灰色花槽和绿漆座椅。北入口V形斜玻璃上缘、旋转门和独立玻璃门可从室外及Great Hall查看。MAR.2.04按同房号资料建90席。21.9米处四井上方结构待四层竣工图核验。|
+|OLD|351主入口石雕校徽/341Houghton拱窗石材/333Vera Anstey Room|主入口石雕校徽按照片重建，校准上方蓝框窗与石拱位置。Houghton入口的内圈石材收口接合保护玻璃边框。Clare Market蓝窗、石材及SSC入口和2025年翻修后的Vera Anstey Room可独立查看。|
+|OCS|366展窗与街沿/288门槛/257上层窗|首层橱窗后设八块展板，修整墙脚、石板接缝和排水箅。上层窗保留3列4行分格。既有鞋店内部依据历史修缮资料。|
+|PAN|370五联窗和百叶/357共用门厅/256门楣与前庭/166玻璃|保留910个菱孔、双旋转门和三组石座。补齐门上横窗与接待台，楼名移至校标旁，补植三处花池。|
 |PAR|296南侧入口/180玻璃|深绿木门旁的单扇玻璃门净宽0.76米。可透见地垫、短梯与连续石带，门槛高和墙后尺度依据照片估算。|
-|PEA|225入口与格架/207内部/146外观|Two retained podium walls receive real openings matching original entrance and ticket glazing.11 glass elements retain geometry, UV and neutral colour; explicit webOpacity0.82. Original upper3x3 windows, brick side and low wing retained. Unseen roof frame, rear and complete rooms remain unverified.|
-|PEL|257雨棚底面/238入口与饰面|仅雨棚物理底面复用原暖黄色，其他5面及几何、UV不变。238旋转门左置与银灰入口包板、22窄窗及原室内样本保留；44米高度、屋顶和当前整楼内部仍未核实。|
-|POR|207入口/148玻璃|Twenty-three retained street and corner glass panels keep their original geometry, UVs and neutral color with explicit browser opacity0.82. Near-window backing checked before enabling transparency; no invented interior added. Undated handbook imagery supports the shopfront. Exact optical properties, roof registration and unseen sides remain estimated.|
-|SAR|298入口、坡道及挂招牌/186临街窗|1.20米木框玻璃双门前有1.40米短坡及18枚采光块，门内可见五级台阶。四组首层拱窗继续使用中性透光玻璃及浅色竖向百叶。坡度、局部尺寸和光学参数为估算，茶水间为历史样本。|
+|PEA|352转角百叶与前庭/329观众厅通道|校准临Sheffield Street的百叶、混凝土墙及窗后进深。Portugal Street入口接回原石铺人行道。保留独立票厅及观众厅通道。|
+|PEL|365旋转门及门厅|左侧旋转门和侧门后可见接待台与电梯。外观照片日期未注明，门弧、墙深、灯光及路桩间距为估计。保留原接待室样本。|
+|POR|366书店转角与橱窗/207侧门|The Gilded Acorn转角门打开，双面橱窗后可见书架。保留侧门与后侧原玻璃。仅展示从街上可见的店内区域。|
+|SAR|369石檐、提拉窗及路面/306红砖平拱/298木门和短坡|保留1.20米木框玻璃双门和18块采光玻璃。四组临街拱窗后增加遮挡屏和桌面。茶水间为历史样本，窗后进深、街具位置和短坡坡度为估计。|
 |SAW|284折形屋顶、楼板与主梯|D-D剖面约束纵向屋面折线，协调相邻玻璃、露台、光伏板与公共主梯。144处可用踏面和平台通过几何检查。横向折线和部分梯段尺寸为估计，完整井壁、门、地下空间及当前房间仍待核验。|
 |SHF|338三楼坡道/337入口/255盲墙|复原三楼蓝门坡道、临街木门与室外饮水器。其余室内仍待资料。|
-|SAL|303本科生休息室/293玻璃入口|按同房号完工照片建立LG.05B沿窗座席、弧形沙发及茶水柜。公共内部、G.01和B.01继续可选，局部尺寸按照片估算。|
-|STC|336主入口/197外观/143艺术板|St Clement’s Lane主入口按照片和踏勘恢复门洞、坡道、石路缘及地下窗护栏。局部进深和饰件尺寸为估计。|
+|SAL|365公共入口及303本科生休息室|入口及公共内部共用接待台、闸机与砖墙。闸机位置、内衬及铺地为估计。保留LG.05B、G.01和B.01。|
+|STC|365主入口及花槽|主立面依据2026年10月校方照片，花槽和门扇分格参考较早近照。保留坡道及路缘，门厅进深与布置为估计。|
