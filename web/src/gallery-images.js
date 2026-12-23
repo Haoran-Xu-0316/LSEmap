@@ -11,6 +11,49 @@ export function galleryCoverIndex(code, images) {
   return Math.max(0, images.findIndex(([name]) => name === exterior));
 }
 
+// A still can be viewed even if its 3D target is unavailable or invalid.
+export function galleryCaptureFor(building, record) {
+  if (!building?.bounds || !record) return null;
+  const { position, target, fov } = record.view ?? {};
+  const point = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
+  if (!point(position) || !point(target) || position.every((v, i) => v === target[i]) ||
+      !Number.isFinite(fov) || fov <= 0 || fov >= 120) return null;
+
+  const { mode, code, spaceId, sectionId, detail } = record;
+  if (mode === "campus") {
+    return code === "CAMPUS" && detail === null && spaceId == null && sectionId == null ? record : null;
+  }
+  // The two towers share one doorway. Its single photo is filed under PAN.
+  const sharedEntrance = mode === "exterior" && record.name === "pan-faw-entrance" &&
+    code === "PAN" && building.code === "FAW";
+  if (code !== building.code && !sharedEntrance) return null;
+  if (mode === "exterior") {
+    return detail === "exterior-" + code && spaceId == null && sectionId == null ? record : null;
+  }
+  if (mode !== "interior" || !building.interior) return null;
+  const room = spaceId == null ? building : building.interiorSpaces?.find(item => item.id === spaceId);
+  if (!room?.interiorBounds || detail !== "interior-" + code + (spaceId == null ? "" : ":" + spaceId)) return null;
+  if (sectionId != null) {
+    const section = room.interiorSections?.find(item => item.id === sectionId);
+    if (!section || spaceId != null || !Number.isFinite(section.minHeight) ||
+        !Number.isFinite(section.maxHeight) || section.minHeight >= section.maxHeight) return null;
+  }
+  return record;
+}
+
+// Camera coordinates round-trip through the renderer. Compare the actual
+// framing so that a second view of the same doorway keeps its own pose.
+export function isEntranceView(building, capture) {
+  const entrance = building?.detailView;
+  const view = capture?.view;
+  if (!entrance || !view || capture.mode !== "exterior" ||
+      Boolean(capture.context) !== Boolean(entrance.context)) return false;
+  const near = (a, b) => Math.abs(a - b) < 0.0001;
+  return near(view.fov, entrance.fov) &&
+    entrance.position.every((v, i) => near(v, view.position?.[i])) &&
+    entrance.target.every((v, i) => near(v, view.target?.[i]));
+}
+
 /** Every displayed still and the smaller versions the building panel can use. */
 export function galleryImagesForRelease(buildings) {
   const images = new Map([["campus", new Set()]]);
