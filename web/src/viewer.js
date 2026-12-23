@@ -1,3 +1,4 @@
+import { createStreetReflections, loadStreetReflections, disposeStreetReflections } from "./street-reflections.js";
 import * as THREE from "three";
 import {deviceBudget} from "./device-budget.js";
 import {combineAbortSignals} from "./abort-utils.js";
@@ -5,7 +6,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { useTimeBasedDamping, stopControlInertia } from "./control-timing.js";
 import { createBuildingPicker } from "./building-picking.js";
 import { SurfaceRaycasts } from "./surface-raycasts.js";
-import { LocalSceneContext } from "./scene-context.js";
+import { LocalSceneContext, createStartupGround, installStreetCulling } from "./scene-context.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createCampusDecoder, disposeCampusDecoder } from "./campus-decoder.js";
 
@@ -15,7 +16,7 @@ import { applyInteriorLighting, disposeInteriorLighting, interiorDaylight } from
 import { loadOutdoorEnvironment, installOutdoorBackdrop, DAYLIGHT_DIRECTION } from "./outdoor-environment.js";
 import {loadDistrictContext} from "./district-context.js";
 import { createGroundTextureState, loadGroundTextures, disposeGroundTextures } from "./ground-textures.js";
-import { ModelCache } from "./model-cache.js";
+import { ModelCache, recentModel, trimModels } from "./model-cache.js";
 import { compressedDetailUrl, loadModelInStages, downloadVerifiedModel, downloadCampusModel, startCampusDownload } from "./model-loading.js";
 import {parseSegmentedCampus} from "./segmented-campus.js";
 import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDetail, refineMaterialFinish, prepareMeshShadows, prepareGlazingSides, isGlazingMaterial } from "./surface-materials.js";
@@ -23,11 +24,34 @@ import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDet
 const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
 const COMPANION_CODES = {PAN: "FAW", FAW: "PAN"};
 const PUBLIC_INTERIOR_CONTEXT = {
+  SAL: new Set(["SITE", "LANDSCAPE", "CKK", "MAR", "LAK", "LRB"]),
   MAR: new Set(["SITE", "LANDSCAPE", "LCH", "POR", "KGS", "COW", "GIV"]),
 };
 const NEARBY_EXTERIOR_LIMIT = 4;
 const EXTERIOR_DETAIL_SCALE_METRES = 0.06;
 const STREET_CAMERA_CLEARANCE_METRES = 0.25;
+const disposeDetailedModel = group => disposeModel(group, true);
+
+// The two towers share a forecourt. Keep individual bounds for picking and
+// streaming, but fit the camera, shadows and clipped paving to both shells.
+function exteriorFrames(buildings) {
+  const frames = new Map();
+  for (const building of buildings) {
+    if (!building.bounds || frames.has(building.code)) continue;
+    const { code, exteriorFramingCorners } = building;
+    const frame = { key: code, bounds: boxFromData(building.bounds), corners: exteriorFramingCorners };
+    const companion = buildings.find(item => item.code === COMPANION_CODES[code]);
+    if (companion?.bounds) {
+      frame.key = [code, companion.code].sort().join("+");
+      frame.bounds.union(boxFromData(companion.bounds));
+      frame.corners = exteriorFramingCorners && companion.exteriorFramingCorners
+        ? [...exteriorFramingCorners, ...companion.exteriorFramingCorners] : null;
+      frames.set(companion.code, frame);
+    }
+    frames.set(code, frame);
+  }
+  return frames;
+}
 
 // Static outdoor radiance for glazing: a pale sky, a neutral horizon and stone
 // ground. Generate once; no downloaded panorama or per-frame reflection capture.
@@ -88,6 +112,9 @@ export class CampusViewer {
     this.activeInterior = null;
     this.exteriors = new Map();
     this.exteriorLoads = new Map();
+    this.nearbyExteriors = new Set();
+    this.preloadedExteriors = new Set();
+    this.exteriorFrames = exteriorFrames(buildings);
     this.exteriorBounds = buildings.filter(building => building.bounds && building.detailedExterior)
       .map(building => ({ building, bounds: boxFromData(building.bounds) }));
     this.exteriorViewChanged = true;
@@ -115,6 +142,7 @@ export class CampusViewer {
     this.renderer.toneMappingExposure = 0.9;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.canvas = this.renderer.domElement;
+    this.canvas.dataset.resourceProfile = this.budget.mobile ? "mobile" : "desktop";
     this.canvas.tabIndex = 0;
     this.canvas.setAttribute(
       "aria-label",
@@ -191,6 +219,8 @@ export class CampusViewer {
     this.controls.screenSpacePanning = true;
     this.controls.target.set(10, 0, -10);
     this.skySurround = installOutdoorBackdrop(this);
+    this.streetReflections = createStreetReflections(this.skySurround.material.uniforms);
+    this.restoreStreetMeshes = installStreetCulling(this);
     this.controls.addEventListener("change", () => {
       // Inertia and keyboard/tween motion also reserve the navigation frame.
       this.lastNavigationAt = performance.now();
@@ -249,7 +279,7 @@ export class CampusViewer {
     this.detailCache = new ModelCache(
       async (url, signal) => (await this.loadAsset(url, undefined, undefined, {signal})).scene,
       (group) => { prepareDetailedModel(group, this.environmentTarget.texture, this.groundTextures); this.applyEnvironmentRotation(group); this.scene.add(group); },
-      disposeModel,
+      disposeDetailedModel,
       this.budget.mobile ? 1 : (matchMedia("(max-width: 720px)").matches ? 2 : 3),
     );
     this.raycaster = new THREE.Raycaster();
@@ -364,7 +394,7 @@ export class CampusViewer {
         beforeDecode,
         idleTimeout: Infinity,
         cancelDownload: () => transferController.abort(),
-        discardModel: model => disposeModel(model.scene),
+        discardModel: model => disposeDetailedModel(model.scene),
       },
     ).finally(cancellation.dispose);
   }
@@ -393,7 +423,6 @@ export class CampusViewer {
       if (!decodeOwnsModel) void parsed?.then(model => { if (model) disposeModel(model.scene); });
       throw error;
     }
-    this.canvas.dataset.resourceProfile=this.budget.mobile?'mobile':'desktop';
     this.campus = gltf.scene;
     this.scene.add(this.campus);
     const codes = new Set(this.buildings.map((b) => b.code));
@@ -411,10 +440,13 @@ export class CampusViewer {
         const materials = Array.isArray(object.material)
           ? object.material
           : [object.material];
+        let owner = object;
+        while (owner && !owner.userData.buildingCode) owner = owner.parent;
+        const front = this.streetReflections.fronts.get(owner?.userData.buildingCode);
         object.material = materials.map((material) => {
           const copy = material.clone();
           prepareGlazingSides(copy);
-          refineMaterialFinish(copy, this.environmentTarget.texture);
+          refineMaterialFinish(copy, this.environmentTarget.texture, front);
           if (contextMeshes.has(object) && !isGlazingMaterial(copy)) {
             // Calm opaque surroundings without overwriting the same glass
             // reflection finish used by selected campus buildings.
@@ -425,7 +457,7 @@ export class CampusViewer {
             copy.roughness = roof ? .82 : .94;
             copy.metalness = roof ? .2 : 0;
           }
-          applySurfaceDetail(copy, this.groundTextures);
+          applySurfaceDetail(copy, this.groundTextures, front);
           return copy;
         });
         if (object.material.length === 1) object.material = object.material[0];
@@ -438,6 +470,10 @@ export class CampusViewer {
     prepareStaticModel(this.campus);
     this.campus.updateMatrixWorld(true);
     this.localContext = new LocalSceneContext([this.groups.get("SITE"), this.groups.get("LANDSCAPE")]);
+    this.localContext.onPavingReady = () => {
+      this.clearStartupGround();
+      this.needsRender = true;
+    };
     this.scene.add(this.localContext.root);
     this.pickable = [...this.groups]
       .filter(([code]) => codes.has(code))
@@ -454,53 +490,86 @@ export class CampusViewer {
     }
     this.ready = true;
     this.renderer.shadowMap.needsUpdate = true;
-    this.home(false);
+    if (this.activeCode) {
+      // A directly opened facade may already be on screen. Attach streets and
+      // labels to its current pose without interrupting a drag or refitting it.
+      this.highlight(this.activeCode);
+      this.toggleContext(this.contextVisible);
+      this.loadCompanion(this.activeCode);
+    } else {
+      this.home(false);
+    }
     this.needsRender = true;
     this.canvas.dataset.ready = "true";
     if (!this.budget.mobile) void this.waitForBackgroundFrame().then(ready => {
       if (ready) this.surfaceRaycasts.prepare(this.campus);
     });
     this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this),
-      loadDistrictContext(this)]);
+      loadDistrictContext(this), loadStreetReflections(this)]);
   }
 
-  // Exterior geometry belongs to the campus, not to a temporary selection.
-  async loadExterior(building, background = false) {
-    if (this.exteriors.has(building.code)) return this.exteriors.get(building.code);
-    if (this.exteriorLoads.has(building.code)) return this.exteriorLoads.get(building.code);
-    const pending = (async () => {
+  // Explicit desktop preloads belong to the caller (e.g. the full gallery renderer).
+  // Interactive browsing uses the same requests with a bounded working set.
+  loadExterior(building, background = false) {
+    if (!background && !this.budget.mobile) this.preloadedExteriors.add(building.code);
+    return this.requestExterior(building, background);
+  }
+
+  trimExteriors() {
+    const retained = new Set([
+      this.activeCode, COMPANION_CODES[this.activeCode],
+      ...this.preloadedExteriors, ...this.nearbyExteriors,
+    ]);
+    return trimModels(this.exteriors, retained, disposeDetailedModel,
+      this.budget.exteriorLimit, this.budget.exteriorBytes);
+  }
+
+  cancelExteriorLoads(selected) {
+    for (const [code, request] of this.exteriorLoads) {
+      if (!this.disposed && (code === selected || code === COMPANION_CODES[selected] ||
+          this.preloadedExteriors.has(code))) continue;
+      this.exteriorLoads.delete(code);
+      request.controller.abort(new DOMException("Exterior changed", "AbortError"));
+    }
+  }
+
+  async requestExterior(building, background = false) {
+    const {code} = building;
+    const cached = recentModel(this.exteriors, code);
+    if (cached) return cached;
+    if (this.exteriorLoads.has(code)) return this.exteriorLoads.get(code).promise;
+    const request = {controller: new AbortController(), promise: null};
+    const {signal} = request.controller;
+    const wait = () => this.waitForBackgroundFrame(
+      () => this.activeCode === code && this.mode !== "interior", signal,
+    );
+    request.promise = (async () => {
       const { scene: group } = await this.loadAsset(
         building.detailedExterior.url, undefined,
-        background ? () => this.waitForBackgroundFrame(() => this.activeCode === building.code && this.mode !== "interior") : undefined,
-        {priority: background ? "low" : "high"},
+        background ? wait : undefined,
+        {priority: background ? "low" : "high", signal},
       );
-      if (this.disposed) {
-        disposeModel(group);
-        throw new Error("Viewer disposed");
+      if (background) await wait();
+      if (this.disposed || signal.aborted) {
+        disposeDetailedModel(group);
+        throw new DOMException("Exterior changed", "AbortError");
       }
-      if (background && !await this.waitForBackgroundFrame(() => this.activeCode === building.code && this.mode !== "interior")) {
-        disposeModel(group);
-        throw new Error("Viewer disposed");
-      }
-      prepareDetailedModel(group, this.environmentTarget.texture, this.groundTextures);
+      prepareDetailedModel(group, this.environmentTarget.texture, this.groundTextures, this.streetReflections.fronts.get(code));
       this.applyEnvironmentRotation(group);
-      group.userData.buildingCode = building.code;
+      group.userData.buildingCode = code;
       this.scene.add(group);
-      this.exteriors.set(building.code, group);
-      if(this.budget.mobile) {
-        const retained=new Set([this.activeCode,COMPANION_CODES[this.activeCode]]);
-        for(const [code,oldGroup] of this.exteriors) {
-          if(this.exteriors.size<=this.budget.exteriorLimit)break;
-          if(retained.has(code))continue;
-          oldGroup.removeFromParent();disposeModel(oldGroup, true);this.exteriors.delete(code);
-        }
-      }
-      this.toggleContext(this.contextVisible);
+      this.exteriors.set(code, group);
+      this.trimExteriors();
+      // The first selection may precede the campus. load() reconciles all
+      // prepared groups with the current selection when the base arrives.
+      if (this.ready) this.toggleContext(this.contextVisible);
       return group;
     })();
-    this.exteriorLoads.set(building.code, pending);
-    try { return await pending; }
-    finally { this.exteriorLoads.delete(building.code); }
+    this.exteriorLoads.set(code, request);
+    try { return await request.promise; }
+    finally {
+      if (this.exteriorLoads.get(code) === request) this.exteriorLoads.delete(code);
+    }
   }
 
   navigationIsBusy() {
@@ -510,9 +579,8 @@ export class CampusViewer {
 
   // Download/decode off the navigation path; attach only after inertia settles.
   // An explicitly selected building keeps priority over background decoration.
-  waitForBackgroundFrame(isPriority = () => false) {
+  waitForBackgroundFrame(isPriority = () => false, signal = this.loadController.signal) {
     return new Promise((resolve) => {
-      const signal = this.loadController.signal;
       let timer = null, idle = null;
       const finish = (ready) => {
         clearTimeout(timer);
@@ -561,11 +629,14 @@ export class CampusViewer {
         building, bounds, distance: bounds.distanceToPoint(this.camera.position),
       })).filter(({bounds, distance}) => distance <= detailDistance && frustum.intersectsBox(bounds))
         .sort((a, b) => a.distance - b.distance).slice(0, NEARBY_EXTERIOR_LIMIT);
+      this.nearbyExteriors = new Set(nearby.map(({building}) => building.code));
+      if (this.trimExteriors()) this.toggleContext(this.contextVisible);
       for (const {building} of nearby) {
-        if (this.exteriors.has(building.code)) continue;
+        if (recentModel(this.exteriors, building.code)) continue;
         if (!await this.waitForBackgroundFrame() || this.exteriorViewChanged || this.activeCode) return;
-        try { await this.loadExterior(building, true); }
+        try { await this.requestExterior(building, true); }
         catch (error) {
+          if (error.name === "AbortError") return;
           if (!this.disposed) console.warn(`Exterior unavailable: ${building.code}`, error);
         }
       }
@@ -631,6 +702,13 @@ export class CampusViewer {
     const width = this.viewportWidth;
     const height = this.viewportHeight;
     const fraction = this.mobileDetailFraction();
+    if (this.galleryFov && width > 0 && height > 0) {
+      // Keep the sightline clear of nearby trees. Adapt the 5:4 capture to
+      // the visible canvas by opening the lens instead of backing into a wall.
+      const scale = Math.max(1 / fraction, 1.25 * height / width);
+      const tangent = Math.tan(THREE.MathUtils.degToRad(this.galleryFov / 2));
+      this.camera.fov = Math.min(110, 2 * THREE.MathUtils.radToDeg(Math.atan(tangent * scale)));
+    }
     if (width > 0 && height > 0 && fraction < 1) {
       // Shift the framing above the sheet while keeping the orbit pivot fixed.
       this.camera.setViewOffset(width, height, 0, height * (1 - fraction) / 2, width, height);
@@ -648,7 +726,12 @@ export class CampusViewer {
     const center = framingCorners
       ? corners.reduce((sum, point) => sum.add(point), new THREE.Vector3()).divideScalar(corners.length)
       : box.getCenter(new THREE.Vector3());
-    const verticalFrame = 0.8 * this.mobileDetailFraction();
+    // Fit the visible canvas once. The map has additional toolbar clearance,
+    // while cutaways and facades can use most of the vertical field.
+    const subject = this.activeCode || this.mode === "interior";
+    const verticalFrame = (subject ? .80 : 2 / 3) * this.mobileDetailFraction();
+    const horizontalFrame = subject ? .86 : 1 / 1.2;
+    direction = direction.clone().normalize();
     const up = new THREE.Vector3(0, 1, 0);
     const right = new THREE.Vector3().crossVectors(up, direction);
     // An exactly vertical view still needs a horizontal frame for fitting bounds.
@@ -656,12 +739,12 @@ export class CampusViewer {
     else right.normalize();
     const cameraUp = new THREE.Vector3().crossVectors(direction, right).normalize();
     const tangent = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    let distance = 14;
+    let distance = subject ? .5 : 14;
     for (const point of corners) {
       const corner = point.clone().sub(center);
-      const horizontal = Math.abs(corner.dot(right)) / (tangent * this.camera.aspect);
+      const horizontal = Math.abs(corner.dot(right)) / (tangent * this.camera.aspect * horizontalFrame);
       const vertical = Math.abs(corner.dot(cameraUp)) / (tangent * verticalFrame);
-      distance = Math.max(distance, corner.dot(direction) + Math.max(horizontal, vertical) * 1.2);
+      distance = Math.max(distance, corner.dot(direction) + Math.max(horizontal, vertical));
     }
     const position = center.clone().addScaledVector(direction, distance);
     this.moveCamera(position, center, animate);
@@ -698,13 +781,34 @@ export class CampusViewer {
     this.needsRender = true;
   }
 
-  home(animate = true) {
-    if (!this.ready) return;
+  applyGalleryCamera({ position, target, fov }) {
+    // Different rooms and streets can lie behind walls. Cut directly to the
+    // recorded sightline and let the lens adapt to the current visible area.
+    this.galleryFov = fov;
+    this.controls.minDistance = 0.15;
+    this.updateCameraProjection();
+    this.moveCamera(new THREE.Vector3(...position), new THREE.Vector3(...target), false);
+  }
+
+  home(animate = true, capture = null) {
+    if (this.disposed) return;
     this.showCampus();
     this.highlight(null);
+    this.cancelExteriorLoads(null);
+    if (!this.ready) {
+      this.contextVisible = true;
+      for (const group of this.exteriors.values()) group.visible = false;
+      this.transition = null;
+      return;
+    }
     this.toggleContext(true);
     this.mode = "campus";
-    this.fit(this.campusBounds, animate);
+    if (capture) {
+      this.resize();
+      this.applyGalleryCamera(capture.view);
+    } else {
+      this.fit(this.campusBounds, animate);
+    }
     this.exteriorViewChanged = true;
     this.fitSunShadow(this.campusBounds);
   }
@@ -715,7 +819,15 @@ export class CampusViewer {
     return daylight;
   }
 
+  clearStartupGround() {
+    if (!this.startupGround) return;
+    disposeModel(this.startupGround);
+    this.startupGround = null;
+    this.renderPipeline.resetHistory();
+  }
+
   showCampus() {
+    this.clearStartupGround();
     this.cancelInteriorLoads();
     this.clearInteriorSection();
     this.viewRequest += 1;
@@ -726,9 +838,10 @@ export class CampusViewer {
     this.activeInterior = null;
     delete this.canvas.dataset.interiorSpace;
     delete this.canvas.dataset.detailReady;
-    this.campus.visible = true;
+    if (this.campus) this.campus.visible = true;
     this.controls.maxPolarAngle = Math.PI;
     this.controls.minDistance = 0.25;
+    this.galleryFov = null;
     this.camera.fov = 38;
     this.mode = "campus";
     this.setInteriorLighting(false);
@@ -738,29 +851,46 @@ export class CampusViewer {
     this.needsRender = true;
   }
 
-  select(building) {
-    if (!this.ready) return;
+  select(building, capture = null) {
+    // A self-contained exterior needs only the catalogue and the shared
+    // decoder. Use the same request, cache and cancellation path during boot.
+    if (this.disposed || (!this.ready && (capture || !building.detailedExterior))) return;
     this.showCampus();
     this.highlight(building.code);
-    this.toggleContext(false);
+    this.cancelExteriorLoads(building.code);
+    this.nearbyExteriors.clear();
+    this.trimExteriors();
+    this.toggleContext(capture?.context === true);
     // Sidebar changes can precede ResizeObserver; fit using the current canvas size.
     this.resize();
-    // Fit the actual shell orientation, including the visible adjoining tower.
-    const companion = this.buildings.find(b => b.code === COMPANION_CODES[building.code]);
-    const framingCorners = building.exteriorFramingCorners
-      ? [...building.exteriorFramingCorners, ...(companion?.exteriorFramingCorners ?? [])]
-      : null;
-    if (building.bounds)
+    const frame = this.exteriorFrames.get(building.code);
+    if (capture) {
+      this.mode = "detail";
+      this.applyGalleryCamera(capture.view);
+    } else if (frame)
       this.fit(
-        building.bounds,
-        true,
+        frame.bounds,
+        this.ready,
         building.exteriorDirection
           ? new THREE.Vector3(...building.exteriorDirection)
           : HOME_DIRECTION,
-        framingCorners,
+        frame.corners,
       );
-    if (building.bounds) this.fitSunShadow(boxFromData(building.bounds));
+    if (frame) this.fitSunShadow(frame.bounds);
     this.upgradeModel(building, "exterior");
+    if (this.ready) this.loadCompanion(building.code);
+  }
+
+  loadCompanion(code) {
+    // Keep the neighbour's base mesh until its low-priority detail is ready.
+    // Never delay the selected building or a subsequent navigation.
+    const other = COMPANION_CODES[code];
+    if (other && !this.exteriors.has(other) && !this.exteriorLoads.has(other)) {
+      const companion = this.buildings.find(item => item.code === other);
+      if (companion?.detailedExterior) this.requestExterior(companion, true).catch(error => {
+        if (!this.disposed && error.name !== "AbortError") console.warn("Exterior unavailable: " + other, error);
+      });
+    }
   }
 
   interiorSpace(building, spaceId = null) {
@@ -771,7 +901,7 @@ export class CampusViewer {
   async upgradeModel(building, kind, spaceId = null) {
     const interior = kind === "interior" ? this.interiorSpace(building, spaceId) : null;
     const asset = kind === "interior" ? interior?.detailedInterior : building.detailedExterior;
-    if (!asset || !this.ready) return;
+    if (!asset || (!this.ready && (kind !== "exterior" || this.activeCode !== building.code))) return;
     const interiorKey = `${building.code}:${spaceId ?? "default"}`;
     const detailKey = `${kind}-${building.code}${spaceId === null ? "" : `:${spaceId}`}`;
     const isCurrent = () => !this.disposed && request === this.detailRequest &&
@@ -787,7 +917,7 @@ export class CampusViewer {
       const sharedInterior = kind === "interior" && interiorUrl === asset.url
         ? this.interiors.get(interiorKey) : null;
       const group = kind === "exterior"
-        ? await this.loadExterior(building)
+        ? await this.requestExterior(building)
         : sharedInterior ?? await this.detailCache.request(detailKey, asset.url);
       if (!isCurrent()) return;
       this.detailCache.hideAll();
@@ -796,6 +926,13 @@ export class CampusViewer {
       if (base) base.visible = false;
       group.visible = true;
       this.surfaceRaycasts.prepare(group);
+      if (!this.ready && kind === "exterior") {
+        const frame = this.exteriorFrames.get(building.code);
+        if (frame && !this.startupGround) {
+          this.startupGround = createStartupGround(frame.bounds);
+          this.scene.add(this.startupGround);
+        }
+      }
       if (kind === "interior") {
         const section = interior?.interiorSections?.find(item => item.id === this.canvas.dataset.interiorSection);
         this.applyInteriorDisplayGroups(section?.displayGroups);
@@ -812,7 +949,8 @@ export class CampusViewer {
 
   retryDetails(building) {
     if (this.activeInterior?.code === building.code) {
-      return this.showInterior(building, this.activeInterior.spaceId);
+      // Only the detail layer failed. Keep the selected floor and camera.
+      return this.upgradeModel(building, "interior", this.activeInterior.spaceId);
     }
     return this.upgradeModel(building, "exterior");
   }
@@ -835,7 +973,7 @@ export class CampusViewer {
         }
       });
     }
-    if (code && !this.labels.some((label) => label.code === code)) {
+    if (this.ready && code && !this.labels.some((label) => label.code === code)) {
       const building = this.buildings.find((b) => b.code === code);
       if (building?.bounds) this.addLabel(building);
     }
@@ -846,19 +984,9 @@ export class CampusViewer {
 
   showDetail(building) {
     if (!this.ready || !building.detailView) return;
-    this.select(building);
-    this.mode = "detail";
-    const view = building.detailView;
-    const target = new THREE.Vector3(...view.target);
-    const position = new THREE.Vector3(...view.position);
-    this.camera.fov = view.fov;
-    this.updateCameraProjection();
-    this.controls.minDistance = 0.15;
-    const fraction = this.mobileDetailFraction();
-    if (fraction < 1) {
-      position.sub(target).divideScalar(fraction).add(target);
-    }
-    this.moveCamera(position, target);
+    // Keep the lens at the surveyed sightline on portrait screens too.
+    // Backing away to clear the bottom sheet can put it inside a tree.
+    this.select(building, { view: building.detailView, context: building.detailView.context === true });
   }
 
   cancelInteriorLoads(exceptKey = null) {
@@ -871,7 +999,8 @@ export class CampusViewer {
 
   async loadInterior(building, spaceId, interior) {
     const key = `${building.code}:${spaceId ?? "default"}`;
-    if (this.interiors.has(key)) return this.interiors.get(key);
+    const cached = recentModel(this.interiors, key);
+    if (cached) return cached;
     if (this.interiorLoads.has(key)) return this.interiorLoads.get(key).promise;
     const asset = interior.interiorAsset;
     const url = typeof asset === "string" ? asset : asset?.url;
@@ -881,18 +1010,15 @@ export class CampusViewer {
     request.promise = (async () => {
       const gltf = await this.loadAsset(source, undefined, undefined, {signal: request.controller.signal});
       if (this.disposed || request.controller.signal.aborted) {
-        disposeModel(gltf.scene);
+        disposeDetailedModel(gltf.scene);
         throw new DOMException("Interior changed", "AbortError");
       }
       prepareDetailedModel(gltf.scene, this.environmentTarget.texture, this.groundTextures);
       this.applyEnvironmentRotation(gltf.scene);
       this.scene.add(gltf.scene);
       this.interiors.set(key, gltf.scene);
-      if(this.budget.mobile)for(const [oldKey,oldGroup] of this.interiors){
-        if(this.interiors.size<=2)break;
-        if(oldKey===this.activeInterior?.key||oldKey===key)continue;
-        oldGroup.removeFromParent();disposeModel(oldGroup, true);this.interiors.delete(oldKey);
-      }
+      trimModels(this.interiors, new Set([key, this.activeInterior?.key]),
+        disposeDetailedModel, this.budget.interiorLimit);
       return gltf.scene;
     })();
     this.interiorLoads.set(key, request);
@@ -902,7 +1028,7 @@ export class CampusViewer {
     }
   }
 
-  async showInterior(building, spaceId = null) {
+  async showInterior(building, spaceId = null, capture = null) {
     const interior = this.interiorSpace(building, spaceId);
     if (!this.ready || !interior || this.activeCode !== building.code) return false;
     this.detailRequest += 1;
@@ -926,8 +1052,10 @@ export class CampusViewer {
     this.detailCache.hideAll();
     this.activeDetail = null;
     this.canvas.dataset.interiorSpace = spaceId ?? "default";
+    this.cancelExteriorLoads(null);
     for (const [name, group] of this.interiors) group.visible = name === key;
     this.clearInteriorSection();
+    this.galleryFov = null;
     this.mode = "interior";
     const daylight = this.setInteriorLighting(true, interior);
     this.fitSunShadow(boxFromData(interior.interiorBounds), daylight);
@@ -966,6 +1094,13 @@ export class CampusViewer {
       target: (this.transition?.target ?? this.controls.target).toArray(),
       fov: this.camera.fov,
     };
+    // Save the normal entry above so “all floors” still restores the full room.
+    // Installing the section first keeps its clipping and display groups through
+    // the asynchronous switch from preview geometry to the detailed model.
+    if (capture) {
+      if (capture.sectionId) this.setInteriorSection(building, capture.sectionId);
+      this.applyGalleryCamera(capture.view);
+    }
     this.needsRender = true;
     void this.upgradeModel(building, "interior", spaceId);
     return true;
@@ -1004,6 +1139,7 @@ export class CampusViewer {
       if (bounds.max.y <= bounds.min.y) return false;
     }
     // Validate the new slice before changing the current visible slice.
+    this.galleryFov = null;
     this.clearInteriorSection();
     if (section) {
       this.renderer.clippingPlanes = [
@@ -1013,8 +1149,19 @@ export class CampusViewer {
       // Hidden upper floors must not cast shadows onto the selected floor.
       this.renderer.shadowMap.enabled = false;
     }
+    // A room beside an atrium can face away from the main street windows.
+    // Switching back to a plan restores the building's normal daylight.
+    if (interior.interiorSections?.some(level => interiorDaylight(level))) {
+      const daylight = this.setInteriorLighting(true, interiorDaylight(section) ? section : interior);
+      this.fitSunShadow(bounds, daylight);
+    }
     this.applyInteriorDisplayGroups(section?.displayGroups);
     this.canvas.dataset.interiorSection = id;
+    // A section cuts every visible mesh. Keep exterior trees and paving
+    // out of the cut, then restore them when returning to the whole hall.
+    if (this.activeCode === "SAL" && this.activeInterior?.spaceId === null) {
+      this.toggleContext(this.contextVisible);
+    }
     const view = section?.view ?? (id === "all"
       ? interior.interiorView ?? this.activeInterior.defaultView : null);
     // A section preset is an authored interior view even when the building's
@@ -1043,14 +1190,16 @@ export class CampusViewer {
   }
 
   toggleContext(visible) {
+    if (visible || this.mode === "interior") this.clearStartupGround();
     this.contextVisible = visible;
     const interior = this.mode === "interior";
     if (this.districtContext) this.districtContext.visible = visible && !interior;
-    // Keep the street visible through the Great Hall glazing using the campus
-    // already in memory. Independent classroom models keep their own context.
-    const street = interior && this.activeInterior?.spaceId === null
+    // Through the glazed public entrances reuse only the campus already in
+    // memory. The room studies use independent, local coordinates.
+    const cut = interior && this.activeCode === "SAL" && this.renderer.clippingPlanes.length > 0;
+    const street = interior && !cut && this.activeInterior?.spaceId === null
       ? PUBLIC_INTERIOR_CONTEXT[this.activeCode] : undefined;
-    this.campus.visible = !interior || Boolean(street);
+    if (this.campus) this.campus.visible = !interior || Boolean(street);
     const companion = COMPANION_CODES[this.activeCode] ?? null;
     for (const [name, group] of this.groups) {
       if (interior) {
@@ -1080,10 +1229,17 @@ export class CampusViewer {
       }
     }
     this.canvas.dataset.campusDetails = visibleExteriors.sort().join(",");
-    const localBuilding = this.buildings.find(building => building.code === this.activeCode);
-    if (this.mode !== "interior" && !visible && localBuilding?.bounds)
-      this.localContext?.activate(this.activeCode, boxFromData(localBuilding.bounds)).then(group => {
-        if (!group || this.disposed || this.activeCode !== group.userData.streetContext.code || this.contextVisible || this.mode === "interior") return;
+    // Exterior geometry can be ready several frames before its clipped street.
+    // Invalidate the previous street on every selection and context change.
+    delete this.canvas.dataset.localStreet;
+    const selected = this.activeCode;
+    const frame = this.exteriorFrames.get(selected);
+    if (!interior && !visible && frame)
+      this.localContext?.activate(frame.key, frame.bounds).then(group => {
+        if (!group || this.disposed || this.localContext.activeGroup !== group ||
+            this.activeCode !== selected || this.contextVisible || this.mode === "interior") return;
+        this.clearStartupGround();
+        this.canvas.dataset.localStreet = selected;
         this.renderer.shadowMap.needsUpdate = true;
         this.renderPipeline.resetHistory();
         this.needsRender = true;
@@ -1187,7 +1343,7 @@ export class CampusViewer {
     const roots = campusVisible ? [...this.groups.values(), ...this.exteriors.values()] : [];
     if (root && !roots.includes(root)) roots.push(root);
     if (!campusVisible && this.mode !== "interior" && this.localContext?.root.visible) {
-      roots.push(this.localContext.activeGroup);
+      roots.push(this.localContext.activeGroup ?? this.localContext.preview);
     }
     const rect = this.canvas.getBoundingClientRect();
     this.pointer.set((event.clientX - rect.left) / rect.width * 2 - 1,
@@ -1198,8 +1354,12 @@ export class CampusViewer {
       this.renderer.clippingPlanes.every(plane => plane.distanceToPoint(hit.point) >= 0));
   }
 
+  get canNavigate() {
+    return !this.disposed && (this.ready || Boolean(this.activeDetail));
+  }
+
   handleWheel(event) {
-    if (!this.ready || !this.controls.enabled) return;
+    if (!this.canNavigate || !this.controls.enabled) return;
     const now = performance.now();
     const continuing = this.wheelGesture && now - this.wheelGesture.time < 180;
     // Trackpads send two axes. OrbitControls consumes only deltaY, losing
@@ -1229,7 +1389,7 @@ export class CampusViewer {
   }
 
   prepareSurfaceZoom(event) {
-    if (!this.ready || !this.controls.enabled || !this.controls.enableZoom) return;
+    if (!this.canNavigate || !this.controls.enabled || !this.controls.enableZoom) return;
     const now = performance.now();
     const previous = this.surfaceZoom;
     const fresh = !previous || now - previous.time > 180 ||
@@ -1252,7 +1412,7 @@ export class CampusViewer {
 
   focusSurface(event) {
     clearTimeout(this.pickTimer);
-    if (!this.ready || event.button !== 0) return;
+    if (!this.canNavigate || event.button !== 0) return;
     const hit = this.surfaceAt(event);
     if (!hit || hit.distance <= this.controls.minDistance) return;
     this.transition = null;
@@ -1457,7 +1617,12 @@ export class CampusViewer {
     const changed = this.needsRender;
     if (changed || finalStill) {
       this.needsRender = false;
-      this.renderPipeline.render({ moving, time, progressive: true, restart: changed });
+      try {
+        this.renderPipeline.render({ moving, time, progressive: true, restart: changed });
+      } finally {
+        // A WebGL failure can bypass the scene's normal after-render hook.
+        this.restoreStreetMeshes();
+      }
       // Refining the same still changes samples, not HTML label positions.
       if (changed) this.updateLabels();
       if (this.onBearingChange) {
@@ -1476,13 +1641,17 @@ export class CampusViewer {
     clearTimeout(this.pickTimer);
     disposeInteriorLighting(this);
     this.disposed = true;
+    this.cancelExteriorLoads(null);
     this.cancelInteriorLoads();
     this.loadController.abort();
+    this.clearStartupGround();
     this.detailRequest += 1;
     this.detailCache.dispose();
     this.localContext?.dispose();
-    for (const group of this.exteriors.values()) disposeModel(group);
+    for (const group of this.exteriors.values()) disposeDetailedModel(group);
     this.exteriors.clear();
+    for (const group of this.interiors.values()) disposeDetailedModel(group);
+    this.interiors.clear();
     this.cancelFrame();
     this.resizeObserver.disconnect();
     this.controls.dispose();
@@ -1493,6 +1662,7 @@ export class CampusViewer {
     this.skyTexture?.dispose();
     this.skyBackdrop?.dispose();
     this.skyBackdrop?.image.close();
+    disposeStreetReflections(this.streetReflections);
     disposeGroundTextures(this.groundTextures);
     this.scene.traverse((object) => {
       object.geometry?.dispose();
