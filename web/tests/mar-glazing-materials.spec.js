@@ -9,18 +9,27 @@ async function modelDocument(url) {
 }
 
 // Exercise the actual released names and optical values in both rendering paths.
-test('MAR legacy pane families receive identical glazing treatment in overview and detail', async () => {
+test('MAR exterior pane families receive identical glazing treatment in overview and detail', async () => {
   const catalogue = JSON.parse(await readFile('web/public/models/catalogue.json'));
   const mar = catalogue.buildings.find(building => building.code === 'MAR');
   const environment = new THREE.Texture();
   const outcomes = [];
   for (const [index, url] of ['/models/campus.glb', mar.detailedExterior.url].entries()) {
     const document = await modelDocument(url);
-    const panes = document.materials.filter(material => /MAR168_\d\d_\d\d_dielectric$|MAR188_(middle_)?retained_dielectric_glass$/.test(material.name));
-    expect(panes.map(p=>p.name.replace(/^WEB_(DETAIL_)?/, '')).sort()).toEqual([
-      'MAR168_01_00_dielectric','MAR168_02_00_dielectric','MAR168_02_01_dielectric','MAR168_03_00_dielectric',
-      'MAR188_middle_retained_dielectric_glass','MAR188_retained_dielectric_glass',
-    ].sort());
+    const node = document.nodes.find(node => node.extras?.buildingCode === 'MAR' && node.mesh !== undefined);
+    const surfaces = new Set(document.meshes[node.mesh].primitives.map(p => p.material));
+    const panes = [...surfaces].map(i => document.materials[i]).filter(m => /glass|MAR168_.*_dielectric$/i.test(m.name));
+    const neutral = [
+      'MAR168_01_00_dielectric', 'MAR168_02_00_dielectric', 'MAR168_02_01_dielectric',
+      'MAR187_podium_window_glass', 'MAR188_middle_retained_dielectric_glass', 'MAR188_retained_dielectric_glass',
+    ];
+    const clear = [
+      'MAR177_ground_glass_panes_dielectric', 'MAR177_mezzanine_guard_glass_dielectric',
+      'MAR314_fixed_clear_glass', 'MAR314_upper_clear_glass', 'MAR314_door_clear_glass',
+    ];
+    const names = panes.map(p => p.name.replace(/^WEB_(DETAIL_)?/, ''));
+    expect(names.sort()).toEqual([...neutral.map(n => 'MAR209_neutral_glass_' + n), ...clear].sort());
+    expect(panes.filter(m => m.alphaMode === 'BLEND')).toHaveLength(clear.length);
     const results = [];
     for (const descriptor of panes) {
       const pbr = descriptor.pbrMetallicRoughness;
@@ -55,6 +64,14 @@ test('MAR legacy pane families receive identical glazing treatment in overview a
   }
   expect(outcomes[0]).toEqual(outcomes[1]);
   environment.dispose();
+});
+
+test('older unprefixed MAR panes still use glass optics', () => {
+  for (const prefix of ['WEB_', 'WEB_DETAIL_']) {
+    for (const bay of ['01_00', '02_00', '02_01', '03_00']) {
+      expect(isGlazingMaterial({ name: prefix + 'MAR168_' + bay + '_dielectric' })).toBe(true);
+    }
+  }
 });
 
 test('ordinary dielectric walls and mixed frame meshes remain opaque shadow casters', () => {
