@@ -4,12 +4,16 @@
  */
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { prepareStreetReflections } from './bake-street-reflections.mjs';
 import { galleryRendererSignature, galleryModelSignature } from './gallery_signature.mjs';
 
 const catalogue = JSON.parse(await readFile('web/public/models/catalogue.json', 'utf8'));
 const jobs = JSON.parse(await readFile('web/tools/gallery-views.json', 'utf8'));
+await prepareStreetReflections({ rebuild: true });
 const rendererSha256 = await galleryRendererSignature();
 const modelAssetsSha256 = await galleryModelSignature();
 const html = `<!doctype html><link rel="icon" href="data:,"><style>html,body{margin:0}#canvas{width:1400px;height:1120px}#labels{display:none}</style>
@@ -19,6 +23,7 @@ const catalogue=await (await fetch('/models/catalogue.json')).json();
 const viewer=new CampusViewer(document.querySelector('#canvas'),document.querySelector('#labels'),catalogue.buildings,()=>{},()=>{throw Error('WebGL context lost')},()=>{},catalogue.sourceModelSha256);
 await viewer.load();
 await viewer.environmentReady;
+if (viewer.canvas.dataset.streetReflections !== 'ready') throw new Error('Street reflection capture unavailable');
 await Promise.all(catalogue.buildings.filter(b=>b.detailedExterior).map(b=>viewer.loadExterior(b)));
 viewer.toggleLabels(false);
 window.renderGalleryView=async(job)=>{
@@ -26,12 +31,15 @@ window.renderGalleryView=async(job)=>{
  const interior=Boolean(job.spaceId)||job.name.endsWith('-interior')||['mar-hall','mar-stair'].includes(job.name);
  if(job.code==='CAMPUS') viewer.home(false);
  else {
-  viewer.select(building);
+  // A framed exterior must use the live camera mode as well as its pose.
+  // Merely moving the default isolated camera would suppress the sky.
+  viewer.select(building, !interior && job.view ? job : null);
   await viewer.upgradeModel(building,'exterior');
   if(interior){
    await viewer.showInterior(building,job.spaceId??null);
    await viewer.upgradeModel(building,'interior',job.spaceId??null);
-  }else if(/-(entrance|windows)$/.test(job.name)&&building.detailView) {
+  }else if(!job.view && /-(entrance|windows)$/.test(job.name) && building.detailView) {
+   // A dedicated gallery lens takes precedence over the building's default entrance.
    viewer.showDetail(building); await viewer.upgradeModel(building,'exterior');
   }
   if(job.sectionId && !viewer.setInteriorSection(building,job.sectionId)) throw Error('Interior section unavailable: '+job.name);
@@ -69,7 +77,7 @@ const server = await createServer({
     });
   } }],
 });
-let browser;
+let browser, output;
 try {
   await server.listen();
   const { port } = server.httpServer.address();
@@ -81,8 +89,9 @@ try {
   await page.goto(`http://127.0.0.1:${port}/__gallery-render`);
   await page.waitForFunction(() => window.galleryReady, null, { timeout: 120000 });
   const records = [];
-  const output = `result/web/release${catalogue.version}/web-gallery`;
-  await mkdir(output, { recursive: true });
+  // Capture into a unique scratch directory. A failed run must not leave a
+  // second gallery alongside the published images.
+  output = await mkdtemp(join(tmpdir(), 'lsemap-gallery-'));
   for (const job of jobs) {
     const capture = await page.evaluate(job => window.renderGalleryView(job), job);
     if (errors.length) throw Error(errors.join('\n'));
@@ -92,7 +101,8 @@ try {
     records.push({ name: job.name, code: job.code, sourceModelSha256: catalogue.sourceModelSha256,
       renderer: 'campus-viewer', rendererSha256, modelAssetsSha256, bytes: bytes.length,
       sha256: createHash('sha256').update(bytes).digest('hex'),
-      sceneSamples: capture.sceneSamples, view: capture.view, mode: capture.mode, spaceId: job.spaceId ?? null, sectionId: job.sectionId ?? null, detail: capture.detail });
+      sceneSamples: capture.sceneSamples, view: capture.view, mode: capture.mode,
+      ...(job.context && capture.mode === 'exterior' ? {context:true} : {}), spaceId: job.spaceId ?? null, sectionId: job.sectionId ?? null, detail: capture.detail });
     console.log(`WEB_GALLERY ${records.length}/${jobs.length} ${job.name}`);
   }
   // Publish only after every view has rendered successfully.
@@ -100,6 +110,9 @@ try {
   await writeFile('web/public/gallery-manifest.json', JSON.stringify({ version: catalogue.version,
     sourceModelSha256: catalogue.sourceModelSha256, renderer: 'campus-viewer', rendererSha256, modelAssetsSha256, images: records }, null, 2)+'\n');
 } finally {
-  await browser?.close();
-  await server.close();
+  try {
+    await Promise.all([browser?.close(), server.close()]);
+  } finally {
+    if (output) await rm(output, { recursive: true, force: true });
+  }
 }
