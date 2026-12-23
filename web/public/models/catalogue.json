@@ -10,6 +10,69 @@
       "nativeImage": "COL195_Portland_stone_original_tone_study.001"
     },
     {
+      "name": "COW368_print",
+      "sha256": "75a81deab4ee276af2e27c04622348c23df82a8b408f6e1594c6a04cad12984f",
+      "bytes": 2479,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Curtains, door and street plates",
+      "nativeImage": "COW368_print.png"
+    },
+    {
+      "name": "FAW370_lining",
+      "sha256": "e3aa116229e6359acc9193c25a22a484bcb82c0b637b1f287cc874456bfddce7",
+      "bytes": 7004,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Clement’s Inn, estimated view through office glazing",
+      "nativeImage": "FAW370_lining.png"
+    },
+    {
+      "name": "GIV367_gantry",
+      "sha256": "936bf2085fefc58bded5fbeeebd44499d5a56982cafd6a3a755759d748ce4f3c",
+      "bytes": 4394,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Indicative back-bar and twin hanging panels",
+      "nativeImage": "GIV367_gantry.png"
+    },
+    {
+      "name": "LAK368_print",
+      "sha256": "5fb720a174c7b733d6fc2367840153d658ba1db9c787f04c7dfbaa7028a01f9c",
+      "bytes": 2211,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Curtains, door and street plates",
+      "nativeImage": "LAK368_print.png"
+    },
+    {
+      "name": "LCH367_displays",
+      "sha256": "f0a1886e0571d049ed33e92d3b70ebbdd1f579e8fad7fbfdf32229e795fb7af8",
+      "bytes": 2528,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Volunteer notices, pamphlets and folded clothing",
+      "nativeImage": "LCH367_displays.png"
+    },
+    {
+      "name": "OCS366_interpretation",
+      "sha256": "5590d146bbf0aeedbc398fce444601875e94b8fdaa417c8cd286df5fafe5ab86",
+      "bytes": 1490,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Estimated layout of the LSE street exhibition panels",
+      "nativeImage": "OCS366_interpretation.png"
+    },
+    {
+      "name": "OLD371_lining",
+      "sha256": "45f1d4178a3bbffc18e95a4c6c6a0e87f571f3d6f69986000f4b8e067b524e04",
+      "bytes": 13223,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Estimated views through the Houghton Street sash windows",
+      "nativeImage": "OLD371_lining.png"
+    },
+    {
       "name": "PAN308_expanded_silver_tile",
       "sha256": "4aa69e1b9af4a36af54fdcd4b3d42c270273fd9e179f097898e5ae59e4714ca3",
       "bytes": 491,
@@ -17,6 +80,24 @@
       "source": "Original generated material finish",
       "scope": "Original periodic tone study of the photographed expanded silver fascia over its retained solid backing",
       "nativeImage": "PAN308_expanded_silver_tile"
+    },
+    {
+      "name": "POR366_bindings",
+      "sha256": "0f6c8a43554f6ae371b1db8ae36080956925204239ed3054acdcb0fe5fb19b8a",
+      "bytes": 11717,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "Original illustrated book spines and face-out covers",
+      "nativeImage": "POR366_bindings.png"
+    },
+    {
+      "name": "SAR369_print",
+      "sha256": "9ce2fdec9b9980966224b5cb3cd67fcad64f8bd2e77bcdf6a37e825619358c60",
+      "bytes": 6950,
+      "kind": "material-finish",
+      "source": "Original generated material finish",
+      "scope": "School name, street plates, blinds, flags and grate",
+      "nativeImage": "SAR369_print.png"
     },
     {
       "name": "globe-map-India-green",
@@ -28,8 +109,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "338",
-  "sourceModelSha256": "6b83ad8e7889452b2464b1a29006fa3031013d38071104474bbbfe5e0aa342b9",
+  "version": "371",
+  "sourceModelSha256": "015ae13b69bb4f64ca59e09fe16c3cee8e775fad21c08452c154959088b1eb26",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -43,16 +124,16 @@
       "detailView": {
         "label": "转角入口",
         "position": [
-          -43.12835,
-          4.25,
-          146.80775
+          -46.050723,
+          1.74,
+          137.391291
         ],
         "target": [
-          -40.77373,
-          3.2,
-          129.15504
+          -40.722443,
+          2.18,
+          129.035581
         ],
-        "fov": 34.45
+        "fov": 33
       },
       "address": "61 Aldwych",
       "status": "provisional",
@@ -69,133 +150,17 @@
         "scope": "Undated built photography guides middle-storey window belts and roof pavilion; bay counts, dimensions and pavilion position remain estimates. Corner portal, dormers, unseen elevations and current LSE interior conversion remain unresolved."
       },
       "latestReview": {
-        "version": 177,
-        "status": "registered-kingsway-street-roof-strip",
-        "scope": "Replace the inward-facing uncut slate apron behind ten retained near-corner Kingsway dormers; remove overlapping original roof surfaces locally. Preserve original dormers and unregistered roof areas. Photographic dimensions are estimates; full current roof and interiors remain unverified.",
-        "addedObjects": 3,
-        "archivedObjects": 2,
+        "version": 364,
+        "scope": "保留转角门套及七块玻璃，在门后补接待台、木饰面和等候座椅。",
+        "audit": "result/blender/v364-verified/stage364/61a/audit.json",
         "sourceUrls": [
-          "https://www.walshandassociates.co.uk/projects"
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/61Aldwych-1.jpg",
+          "https://idoxpa.westminster.gov.uk/online-applications/files/965F73D68C9A10DD01975C41CA49872D/pdf/25_06721_ADV-EXISTING_ALDWYCH_ELEVATION-8778916.pdf",
+          "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/ae303325518c4f9634961cdca4a7cfdc-61%20Aldwych_A4%20Brochure_2021_.pdf"
         ],
-        "registration": {
-          "origin": [
-            -50.75784683227539,
-            -119.07737731933594,
-            30.700002670288086
-          ],
-          "axis": [
-            -0.37494388222694397,
-            0.9270475506782532,
-            0.0
-          ],
-          "outward": [
-            -0.9270475506782532,
-            -0.37494388222694397,
-            0.0
-          ],
-          "stripBounds": [
-            -1.25,
-            31.424776077270508,
-            -1.05,
-            1.35
-          ],
-          "dormerIndices": [
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15
-          ],
-          "dormerStations": [
-            0.0,
-            3.3527527153491974,
-            6.705506861209869,
-            10.05825388431549,
-            13.411007523536682,
-            16.763753175735474,
-            20.11650776863098,
-            23.469260931015015,
-            26.822030305862427,
-            30.174776077270508
-          ],
-          "holeBounds": [
-            [
-              -0.977,
-              0.977,
-              -0.677,
-              0.81
-            ],
-            [
-              2.3757527153491975,
-              4.329752715349198,
-              -0.677,
-              0.81
-            ],
-            [
-              5.728506861209869,
-              7.68250686120987,
-              -0.677,
-              0.81
-            ],
-            [
-              9.08125388431549,
-              11.035253884315491,
-              -0.677,
-              0.81
-            ],
-            [
-              12.434007523536682,
-              14.388007523536682,
-              -0.677,
-              0.81
-            ],
-            [
-              15.786753175735473,
-              17.740753175735474,
-              -0.677,
-              0.81
-            ],
-            [
-              19.13950776863098,
-              21.09350776863098,
-              -0.677,
-              0.81
-            ],
-            [
-              22.492260931015014,
-              24.446260931015015,
-              -0.677,
-              0.81
-            ],
-            [
-              25.845030305862426,
-              27.799030305862427,
-              -0.677,
-              0.81
-            ],
-            [
-              29.197776077270507,
-              31.151776077270508,
-              -0.677,
-              0.81
-            ]
-          ],
-          "eaveZ": 29.55,
-          "innerRidgeZ": 32.1,
-          "method": "Retained native wall/dormer coordinates; Retained legacy photograph-estimated2.4m slope depth and2.55m rise; replace backwards uncropped apron with outward closed roof and true dormer openings",
-          "photographDate": "unknown"
-        },
         "limitations": [
-          "Historical pre-redevelopment photograph, not2026survey",
-          "Rear roof and far street continuation retained provisional",
-          "Portal and all26dormer shapes/UV/materials untouched; only10near-corner dormers register this slope"
-        ],
-        "audit": "result/blender/61a_exterior177/audit.json"
+          "The 2025 existing elevation fixes the glazing pattern. The 2021 brochure supports a walnut seating bay, a pale reception counter and stone panels. Visible placement is compressed into the existing recess. The separate historic reception study and the provisional 61A to Connaught boundary are unchanged."
+        ]
       },
       "interiorView": {
         "position": [
@@ -228,6 +193,135 @@
           "scope": "24 street-wing dormers use dark open cheeks and shallow pitched caps. Two stone corner dormers retained. Main roof massing and unseen elevations remain unresolved.",
           "source": "Archived whole-building street photograph and retained source slate material",
           "photographDate": "unknown"
+        },
+        {
+          "version": 177,
+          "status": "registered-kingsway-street-roof-strip",
+          "scope": "Replace the inward-facing uncut slate apron behind ten retained near-corner Kingsway dormers; remove overlapping original roof surfaces locally. Preserve original dormers and unregistered roof areas. Photographic dimensions are estimates; full current roof and interiors remain unverified.",
+          "addedObjects": 3,
+          "archivedObjects": 2,
+          "sourceUrls": [
+            "https://www.walshandassociates.co.uk/projects"
+          ],
+          "registration": {
+            "origin": [
+              -50.75784683227539,
+              -119.07737731933594,
+              30.700002670288086
+            ],
+            "axis": [
+              -0.37494388222694397,
+              0.9270475506782532,
+              0.0
+            ],
+            "outward": [
+              -0.9270475506782532,
+              -0.37494388222694397,
+              0.0
+            ],
+            "stripBounds": [
+              -1.25,
+              31.424776077270508,
+              -1.05,
+              1.35
+            ],
+            "dormerIndices": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "dormerStations": [
+              0.0,
+              3.3527527153491974,
+              6.705506861209869,
+              10.05825388431549,
+              13.411007523536682,
+              16.763753175735474,
+              20.11650776863098,
+              23.469260931015015,
+              26.822030305862427,
+              30.174776077270508
+            ],
+            "holeBounds": [
+              [
+                -0.977,
+                0.977,
+                -0.677,
+                0.81
+              ],
+              [
+                2.3757527153491975,
+                4.329752715349198,
+                -0.677,
+                0.81
+              ],
+              [
+                5.728506861209869,
+                7.68250686120987,
+                -0.677,
+                0.81
+              ],
+              [
+                9.08125388431549,
+                11.035253884315491,
+                -0.677,
+                0.81
+              ],
+              [
+                12.434007523536682,
+                14.388007523536682,
+                -0.677,
+                0.81
+              ],
+              [
+                15.786753175735473,
+                17.740753175735474,
+                -0.677,
+                0.81
+              ],
+              [
+                19.13950776863098,
+                21.09350776863098,
+                -0.677,
+                0.81
+              ],
+              [
+                22.492260931015014,
+                24.446260931015015,
+                -0.677,
+                0.81
+              ],
+              [
+                25.845030305862426,
+                27.799030305862427,
+                -0.677,
+                0.81
+              ],
+              [
+                29.197776077270507,
+                31.151776077270508,
+                -0.677,
+                0.81
+              ]
+            ],
+            "eaveZ": 29.55,
+            "innerRidgeZ": 32.1,
+            "method": "Retained native wall/dormer coordinates; Retained legacy photograph-estimated2.4m slope depth and2.55m rise; replace backwards uncropped apron with outward closed roof and true dormer openings",
+            "photographDate": "unknown"
+          },
+          "limitations": [
+            "Historical pre-redevelopment photograph, not2026survey",
+            "Rear roof and far street continuation retained provisional",
+            "Portal and all26dormer shapes/UV/materials untouched; only10near-corner dormers register this slope"
+          ],
+          "audit": "result/blender/61a_exterior177/audit.json"
         }
       ],
       "glazingReview": {
@@ -267,9 +361,9 @@
       "interiorSections": [
         {
           "id": "4",
-          "label": "4层：2021楼板与双中庭",
+          "label": "4层双中庭",
           "minHeight": 14.7,
-          "maxHeight": 18.3,
+          "maxHeight": 18.19,
           "scope": "2021示意平面，标高及构造估算；非完整当前楼层。",
           "view": {
             "position": [
@@ -286,10 +380,35 @@
           }
         },
         {
+          "id": "lobby-4",
+          "label": "4层电梯厅",
+          "minHeight": 14.8,
+          "maxHeight": 18.5,
+          "scope": "按2021年平面与历史照片复原，材质和层高为估算。",
+          "view": {
+            "position": [
+              -33.16345,
+              16.566,
+              110.44122
+            ],
+            "target": [
+              -35.91326,
+              16.476,
+              116.07607
+            ],
+            "fov": 69
+          },
+          "interiorDaylight": [
+            -0.899,
+            0.54,
+            -0.438
+          ]
+        },
+        {
           "id": "6",
-          "label": "6层：2021楼板与双中庭",
+          "label": "6层双中庭",
           "minHeight": 21.9,
-          "maxHeight": 25.5,
+          "maxHeight": 25.39,
           "scope": "2021示意平面，标高及构造估算；非完整当前楼层。",
           "view": {
             "position": [
@@ -304,10 +423,35 @@
             ],
             "fov": 48
           }
+        },
+        {
+          "id": "lobby-6",
+          "label": "6层电梯厅",
+          "minHeight": 22.0,
+          "maxHeight": 25.7,
+          "scope": "按2021年平面与历史照片复原，材质和层高为估算。",
+          "view": {
+            "position": [
+              -34.51983,
+              23.766,
+              111.47131
+            ],
+            "target": [
+              -34.94763,
+              23.746,
+              115.82302
+            ],
+            "fov": 69
+          },
+          "interiorDaylight": [
+            -0.899,
+            0.54,
+            -0.438
+          ]
         }
       ],
       "interiorDisplayMaxZ": 25.5,
-      "interiorSectionScope": "历史平面与实拍支持的公共结构；标高及构造尺寸估算，未完成整栋当前内部。",
+      "interiorSectionScope": "2021年4层和6层的空间研究，未覆盖现行改造方案。",
       "publicStructureReview222": {
         "version": 222,
         "audit": "result/blender/aldwych-registration222/audit.json",
@@ -322,6 +466,23 @@
           "Physical ray/volume checks concern modeled connections and enclosure only,not structure,fire,accessibility or current fitout certification.",
           "Historical property-manager and2021/LSE corner-roof photographs differ;capture dates and end views are unresolved,so the accepted roof is retained."
         ]
+      },
+      "kingswayFrontageReview": {
+        "version": 342,
+        "audit": "result/blender/v342-verified/stage342/kingsway/audit.json",
+        "scope": "Three groups of triple shop windows and two narrow doorways on the existing Kingsway frontage.",
+        "sourceUrls": [
+          "https://idoxpa.westminster.gov.uk/online-applications/files/A77BA0F369B960118FACB10016AF8B1D/pdf/25_06721_ADV-EXISTING_KINGSWAY_ELEVATION-8778915.pdf",
+          "https://idoxpa.westminster.gov.uk/online-applications/files/D447D86F3539139E47E0DA6FCFB76040/25_06721_ADV-PHOTO_1-8778922.jpg",
+          "https://idoxpa.westminster.gov.uk/online-applications/files/0F799600BB7A99066158DB4FA5E5283A/25_06721_ADV-PHOTO_2-8778921.jpg"
+        ]
+      },
+      "lobbyReview354": {
+        "version": 354,
+        "scope": "沿用Kingsway店面与双中庭楼板。电梯位置分别依据2021年4层和6层平面，饰面取自同册未标楼层的实拍。层高、间距和材质为估算。",
+        "audit": "result/blender/v354-verified/stage354/aldwych/audit.json",
+        "source": "61 Aldwych, May 2021 brochure, PDF pp. 8–9",
+        "handbook": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=15"
       },
       "bounds": {
         "min": [
@@ -390,10 +551,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/61a-exterior-bc2c0f7952a5.glb",
-        "bytes": 1111616,
-        "triangles": 98603,
-        "sha256": "bc2c0f7952a55773b785b754817a64472d9314ad2abbb0a7646bdf65e28907ca",
+        "url": "/models/details/61a-exterior-4f03fd415254.glb",
+        "bytes": 1158824,
+        "triangles": 99991,
+        "sha256": "4f03fd415254d9dbd735a66a012345bfb4871f1871a18e34b21800c6f1916fd6",
         "bounds": {
           "min": [
             -77.12799072265625,
@@ -408,10 +569,10 @@
         }
       },
       "detailedInterior": {
-        "url": "/models/details/61a-interior-ba50fddf6962.glb",
-        "bytes": 940764,
-        "triangles": 83756,
-        "sha256": "ba50fddf696270494ceb08515131d4c4b7ee78e873959f4440714e11a5dcfee6",
+        "url": "/models/details/61a-interior-6d2f579c87f9.glb",
+        "bytes": 987928,
+        "triangles": 85144,
+        "sha256": "6d2f579c87f9421005039dbe3bd82a7438c91fd171759d514f947fcd4146f059",
         "bounds": {
           "min": [
             -77.03865051269531,
@@ -490,9 +651,9 @@
       "status": "detailed",
       "interior": true,
       "exteriorDirection": [
-        -0.7268347144,
-        0.3318593502,
-        -0.6013157368
+        -0.304950636,
+        0.3502073813,
+        -0.8856409542
       ],
       "localRefinement": {
         "description": "folded jamb return; cap shadow joint; head flashing; flashing downstand; sill front fascia; sill expansion joint",
@@ -500,14 +661,18 @@
         "scope": "Construction interpretation anchored to existing photographed openings; dimensions estimated. No new opening locations or interior changes. Shade assembly registration remains unresolved: inherited approximately0.933333m rhythm and3m office modules are not jointly calibrated. Available oblique built photographs and official2m glass plus1m solid-bay description do not establish the complete shade phase, handedness or circulation-void terminations; no speculative259rearrangement was made."
       },
       "latestReview": {
-        "version": 288,
-        "scope": "Restore 65 continuous two-storey courtyard shade blades through the lower L2 line, with the existing red, warm copper and pale finishes.",
-        "audit": "result/blender/cbg-courtyard-louvres287/audit.json",
+        "version": 362,
+        "scope": "LSE Square一侧白色交叉支撑后的双旋转门、两侧平开门、红色顶板和通向公共学习空间的前厅。",
+        "audit": "result/blender/v362-verified/stage362/cbg/audit.json",
         "sourceUrls": [
-          "https://rshp.com/projects/education/lse-centre-building/"
+          "https://rshp.com/projects/education/lse-centre-building/",
+          "https://oss.gooood.cn/uploads/2021/11/023-LSE-Centre-Building-by-RSHP.jpg",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/centre-building-london",
+          "https://desktop.sociability.app/venuedetails/lse-beveridge-cafe-houghton-street-london",
+          "https://www.joasphotographer.com/lse"
         ],
         "limitations": [
-          "The built photo confirms the blade continuity. The photographed viewpoint and fitted dimensions remain estimates."
+          "根据建筑师底层平面和现场照片估算门廊、玻璃和家具的尺寸，非实测。"
         ]
       },
       "interiorView": {
@@ -589,6 +754,17 @@
           ],
           "limitations": [
             "Photographic axes and dimensions remain estimates. Whole-facade fin spacing and unseen elevations are not fully verified."
+          ]
+        },
+        {
+          "version": 288,
+          "scope": "Restore 65 continuous two-storey courtyard shade blades through the lower L2 line, with the existing red, warm copper and pale finishes.",
+          "audit": "result/blender/cbg-courtyard-louvres287/audit.json",
+          "sourceUrls": [
+            "https://rshp.com/projects/education/lse-centre-building/"
+          ],
+          "limitations": [
+            "The built photo confirms the blade continuity. The photographed viewpoint and fitted dimensions remain estimates."
           ]
         }
       ],
@@ -740,6 +916,22 @@
           "https://rshp.com/projects/education/lse-centre-building/"
         ]
       },
+      "closeupImage": "cbg-square-entrance",
+      "detailView": {
+        "label": "广场入口",
+        "position": [
+          34.126099,
+          1.78,
+          44.383877
+        ],
+        "target": [
+          30.345776,
+          1.97,
+          51.852509
+        ],
+        "fov": 51.6,
+        "context": true
+      },
       "bounds": {
         "min": [
           3.49135684967041,
@@ -749,7 +941,7 @@
         "max": [
           72.62397766113281,
           53.279998779296875,
-          104.0209732055664
+          104.02098083496094
         ]
       },
       "exteriorFramingCorners": [
@@ -807,10 +999,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cbg-exterior-8a02243131d5.glb",
-        "bytes": 4693396,
-        "triangles": 401651,
-        "sha256": "8a02243131d574092c89312714fec568c8c5c7c6a02e108964ea0b3671b84134",
+        "url": "/models/details/cbg-exterior-e7e0beeaa758.glb",
+        "bytes": 4893092,
+        "triangles": 414473,
+        "sha256": "e7e0beeaa75810523f98d2ed3348776de5ef19b00fc5b549c071fb043bcdcbb5",
         "bounds": {
           "min": [
             3.49135684967041,
@@ -820,7 +1012,7 @@
           "max": [
             72.62397766113281,
             53.279998779296875,
-            104.0209732055664
+            104.02098083496094
           ]
         }
       },
@@ -1151,20 +1343,15 @@
         "scope": "Fixed roof architecture guided by Grimshaw and Jens Willebrand project photographs. Precise capture date and 2026 furniture arrangement unverified. Pavilion footprint, placement and height retained as estimates; terrace depth photo-estimated. Historic frontage, mansard, atrium and all other buildings retained. Full meeting-room interiors and remaining elevations require review."
       },
       "latestReview": {
-        "version": 291,
-        "scope": "Fit the east entrance's clear glazing, recessed reveals and the two wall plaques to the September 18 photographs. Restore two rows of glazed landings for the four main atrium lifts and frame both levels in the interior view.",
-        "audits": [
-          "result/blender/ckk-entrance291/audit.json",
-          "result/blender/ckk-main-lifts291/audit.json"
-        ],
+        "version": 363,
+        "scope": "Lincoln’s Inn Fields门厅内侧的木饰面和灯光、两侧窗洞与上层卷帘。",
+        "audit": "result/blender/v363-verified/stage363/ckk/audit.json",
         "sourceUrls": [
-          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239",
-          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-260nw-2846553105.jpg",
-          "https://grimshaw.global/projects/education-and-science/london-school-of-economics-new-academic-building/",
-          "https://www.accessable.co.uk/london-school-of-economics/access-guides/cheng-kin-ku-building"
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239"
         ],
         "limitations": [
-          "Entrance reveal depth and plate registration are photographic estimates. The field survey measures the lift doors and cars. Doorhead heights and car stop positions remain estimates."
+          "The September photograph shows the side lights with their blinds raised. Roll positions, bronze returns and the depth of the inner door surround are illustrative."
         ]
       },
       "interiorView": {
@@ -1237,6 +1424,23 @@
           "audit": "result/blender/ckk_exterior178/audit.json",
           "addedObjects": 0,
           "archivedObjects": 0
+        },
+        {
+          "version": 291,
+          "scope": "Fit the east entrance's clear glazing, recessed reveals and the two wall plaques to the September 18 photographs. Restore two rows of glazed landings for the four main atrium lifts and frame both levels in the interior view.",
+          "audits": [
+            "result/blender/ckk-entrance291/audit.json",
+            "result/blender/ckk-main-lifts291/audit.json"
+          ],
+          "sourceUrls": [
+            "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239",
+            "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-260nw-2846553105.jpg",
+            "https://grimshaw.global/projects/education-and-science/london-school-of-economics-new-academic-building/",
+            "https://www.accessable.co.uk/london-school-of-economics/access-guides/cheng-kin-ku-building"
+          ],
+          "limitations": [
+            "Entrance reveal depth and plate registration are photographic estimates. The field survey measures the lift doors and cars. Doorhead heights and car stop positions remain estimates."
+          ]
         }
       ],
       "glazingReview": {
@@ -1347,10 +1551,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/ckk-exterior-b17f80dbd2d4.glb",
-        "bytes": 3041204,
-        "triangles": 258773,
-        "sha256": "b17f80dbd2d4f8586d522702a51a23157a5169ad37b6e841694b5fed96f1067a",
+        "url": "/models/details/ckk-exterior-548b88f405d5.glb",
+        "bytes": 3152600,
+        "triangles": 265893,
+        "sha256": "548b88f405d55a69970cc6fa04bef12a9d4187ccef10bc8858d7c0a8f8848434",
         "bounds": {
           "min": [
             -138.37171936035156,
@@ -2289,13 +2493,16 @@
         "scope": "Entrance joinery guided by the 2025/26 LSE property handbook photograph. Exact capture date, dimensions and ornamental profiles unverified; upper elevations, roof, unseen sides and complete interior remain unresolved. Garrick corner character guided by undated official LSE Estate photograph, currently attributed to Columbia House in the official campus directory. Original aperture vertices and every other window preserved through owned component copies. Existing native LSE lettering reused. Dimensions, handle form and optical finish estimated; no photo textures or reconstructed cafe interior published. Project logo SVG contours used for three closed extruded letters on retained supports, with original emblem padding. Plaque dimensions and locations remain photo estimates; facade geometry and interiors unchanged."
       },
       "latestReview": {
-        "version": 175,
-        "scope": "下部两条临街立面的普通石柱移除217组错误横缝，保留街角块石，主入口旁3根一层石柱建立浅竖槽。照片拍摄日期未知，浅槽尺度估算；上层窗列和屋顶仍未完整证实。",
-        "source": [
-          {
-            "url": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf",
-            "supports": "Ordinary smooth street piers and incised Aldwych pier bands;2025/26publication, capture date unknown"
-          }
+        "version": 364,
+        "scope": "Garrick转角入口内侧的砖墙、木地板和临窗两组桌椅。",
+        "audit": "result/blender/v364-verified/stage364/col/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate",
+          "https://campuslife-browzer-platform.s3.eu-west-2.amazonaws.com/images/690adc6e830f75a004b39ad1f4f19679",
+          "https://food.lse.ac.uk/outlets"
+        ],
+        "limitations": [
+          "The estate photograph locates the dark framed corner entrance. The ground-floor food directory photograph supports the timber seating, brick, ceiling services and lights. Their position in the view is estimated. No link to the lower-ground restaurant or surveyed ground-floor layout is implied."
         ]
       },
       "detailView": {
@@ -2367,6 +2574,16 @@
           "photographDate": "unknown",
           "limitations": "April2020 application; PDF created2022. Spacing and aperture dimensions estimated. No current full-facade or roof survey.",
           "audit": "result/blender/col_detail167/audit.json"
+        },
+        {
+          "version": 175,
+          "scope": "下部两条临街立面的普通石柱移除217组错误横缝，保留街角块石，主入口旁3根一层石柱建立浅竖槽。照片拍摄日期未知，浅槽尺度估算；上层窗列和屋顶仍未完整证实。",
+          "source": [
+            {
+              "url": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf",
+              "supports": "Ordinary smooth street piers and incised Aldwych pier bands;2025/26publication, capture date unknown"
+            }
+          ]
         }
       ],
       "wholeFacadeReview": {
@@ -2500,10 +2717,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/col-exterior-5f74bcfb3065.glb",
-        "bytes": 774152,
-        "triangles": 58264,
-        "sha256": "5f74bcfb30652205565b3e6a2602d60c881755c77a6a012aaacecb3ad289b35e",
+        "url": "/models/details/col-exterior-63d3d7557fbd.glb",
+        "bytes": 791744,
+        "triangles": 59040,
+        "sha256": "63d3d7557fbdb8ef30d1cb435b258a3dbeafa86415606f6a0dca68b1b7948a78",
         "bounds": {
           "min": [
             2.9004480838775635,
@@ -2605,9 +2822,9 @@
         "scope": "依据LSE同房号历史平面与照片建立CON.7.04独立8人会议室。固定平面8椅位置，保留左侧入口、上下外开门、右端斜窗、木饰面、弧边木桌、黑色扶手会议椅和连续完整天花；比例、竖向尺寸、设备精确位置及来源同期性未核实。"
       },
       "exteriorDirection": [
-        0.8,
-        0.55,
-        0.45
+        0.8177651019389456,
+        0.5299192642332049,
+        0.22460145022978972
       ],
       "localRefinement": {
         "description": "Open street portal with warm recessed vestibule, inner glazed doors and split granite-limestone casing",
@@ -2615,25 +2832,27 @@
         "scope": "Entrance guided by an undated LSE estate photograph; hallway depth, heights, materials and lighting estimated. Crest remains a simplified reserve. Upper elevations, roof and complete interior remain unresolved."
       },
       "latestReview": {
-        "version": 246,
-        "scope": "依据2020现状立面图重建Houghton侧89组开口、连续石材框带与凹入玻璃；总览和单楼共用完整外观。保留Aldwych入口及全部室内样本。",
-        "source": "https://idoxpa.westminster.gov.uk/online-applications/applicationDetails.do?activeTab=documents&keyVal=QDZG8ARPJFB00",
-        "sourceDate": "2020-08-28",
-        "sourcePdfSha256": "f49c9ee992fcf28615002474d79733c0035ef29e9021a1e130d96c10e96222f6",
-        "limitations": "按现有地图轮廓水平拟合3.3604%；道路保持平整，两处侧门下缘作展示适配。屋顶进深、背面封闭、材质和光学参数为估计，非2026实测完整建筑。",
-        "glazing": "80处明确窗洞采用有限透明，9处门或材质未明开口保持不透明；均有0.60米后挡板，网页透明度0.44为展示估值，旧材质保持。"
+        "version": 358,
+        "scope": "按校方物业手册和校产目录照片细化Aldwych正门，补齐敞开的木质门扇、门槛、内门后的可见空间。保留既有金色盾徽、花岗岩、玻璃与内门，修正树冠内的入口机位。",
+        "sources": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=20",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate"
+        ],
+        "limitations": [
+          "门厅尺寸和内门后饰面按照片估计，未推断其余楼层。"
+        ]
       },
       "detailView": {
         "label": "入口细节",
         "position": [
-          -15.132238388061523,
-          5.0,
-          141.20135498046875
+          -16.34,
+          1.76,
+          137.147
         ],
         "target": [
-          -16.17835807800293,
-          3.0000014305114746,
-          130.22201538085938
+          -16.17836,
+          2.53,
+          130.22202
         ],
         "fov": 46
       },
@@ -2703,6 +2922,15 @@
           "status": "reviewed-no-exterior-change",
           "scope": "Entrance source remains supported. Architect nine-storey text and official eighth-floor rooftop reference flag a storey-count question but do not resolve facade rows or setbacks; no unsupported new floors added.",
           "audit": "result/blender/con-exterior210/audit.json"
+        },
+        {
+          "version": 246,
+          "scope": "依据2020现状立面图重建Houghton侧89组开口、连续石材框带与凹入玻璃；总览和单楼共用完整外观。保留Aldwych入口及全部室内样本。",
+          "source": "https://idoxpa.westminster.gov.uk/online-applications/applicationDetails.do?activeTab=documents&keyVal=QDZG8ARPJFB00",
+          "sourceDate": "2020-08-28",
+          "sourcePdfSha256": "f49c9ee992fcf28615002474d79733c0035ef29e9021a1e130d96c10e96222f6",
+          "limitations": "按现有地图轮廓水平拟合3.3604%；道路保持平整，两处侧门下缘作展示适配。屋顶进深、背面封闭、材质和光学参数为估计，非2026实测完整建筑。",
+          "glazing": "80处明确窗洞采用有限透明，9处门或材质未明开口保持不透明；均有0.60米后挡板，网页透明度0.44为展示估值，旧材质保持。"
         }
       ],
       "glazingReview": {
@@ -2800,10 +3028,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/con-exterior-57fbd4ccbc98.glb",
-        "bytes": 920172,
-        "triangles": 73788,
-        "sha256": "57fbd4ccbc98c8f44b794de63861561e29efa5557703bcdc0e9b089d59ce4cb2",
+        "url": "/models/details/con-exterior-ec2a57e6d3b6.glb",
+        "bytes": 939248,
+        "triangles": 74664,
+        "sha256": "ec2a57e6d3b6d2745e2cc8246328af00c085e8344a1d9aed98e6e62cc92feb2e",
         "bounds": {
           "min": [
             -34.34856414794922,
@@ -3021,18 +3249,19 @@
       ],
       "facadeScope": "Photographed heritage facade details; footprint retained. Heights, ornamental profiles, roof depth and unseen elevations remain estimates. No surveyed interior claim.",
       "detailView": {
-        "label": "入口细节",
+        "label": "街角入口",
         "position": [
-          -14.94118948727846,
-          4.0,
-          6.738566194474697
+          -13.083473,
+          1.708,
+          5.737984
         ],
         "target": [
-          -5.39033842086792,
-          2.55,
-          5.017737865447998
+          -5.250035,
+          2.727,
+          5.023733
         ],
-        "fov": 45
+        "fov": 43.18,
+        "context": true
       },
       "localRefinement": {
         "description": "Three-column six-row upper sashes, layered projecting corner-window casing and sill consoles, dark slate roof finish and finer six-row attic sash subdivisions on the photographed street sides; reconstructed corner portal with three steps, glazed paired timber doors, arched transom, reeded pilasters and layered stone frieze",
@@ -3040,11 +3269,18 @@
         "scope": "Cowdray contractor project photograph guides upper window subdivisions and first upper corner stone profiles. 2019 project, exact capture date unknown; dimensions and profiles estimated. Eleven street-side attic windows retain their vertical muntins and central meeting rails; two quarter rails replaced by four fine subdivisions. Original mesh archived, other sash vertices unchanged. Window centres, floor heights, roof geometry and interiors retained. Unseen elevations, roof arrangement and complete interior remain under review. Entrance guide confirms three external steps and a 73cm active opening; total paired width, 15cm risers, treads and ornamental profiles are photo-guided estimates. New entry has genuine glazing apertures. The guide survey and photo capture dates are unverified. Carved mask and scrolls are authored approximations, not scans."
       },
       "latestReview": {
-        "version": 255,
-        "status": "photo-supported-local-facade-correction",
-        "scope": "Remove the unsupported continuous4.9mstone belt on the short street facade and cancel only32bevel edges at four internal brick-head joints to close exposed corner slots. Keep continuous red brick, corner portal, long street stone base, upper cornices and all other geometry/UV/normals/finishes. Archived photographs do not establish2026conditions.",
-        "audit": "result/blender/cow255/audit.json",
-        "photographDate": "unknown; handbook edition and contractor project year do not establish capture date"
+        "version": 368,
+        "scope": "修正门侧标识、拱窗、门厅、竖帘和转角人行道，保留石阶、弧形凸窗和扇形气窗铅条。",
+        "audit": "result/blender/v368-verified/stage368/cow/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=21",
+          "https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane,_December_2022_02.jpg",
+          "https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane%2C_December_2022_01.jpg",
+          "https://www.russellcawberry.com/projects/cowdray-house",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/cowdray-house",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1263524"
+        ],
+        "limitations": "入口尺寸参考AccessAble记录。窗后工位、内门距离和路缘位置依照片估计。"
       },
       "interiorView": {
         "position": [
@@ -3118,56 +3354,56 @@
       },
       "bounds": {
         "min": [
-          -6.818561553955078,
-          -0.012000000104308128,
-          -7.595107555389404
+          -8.489328384399414,
+          -0.061000000685453415,
+          -8.670985221862793
         ],
         "max": [
           31.551820755004883,
           22.479999542236328,
-          14.707598686218262
+          15.483675956726074
         ]
       },
       "exteriorFramingCorners": [
         [
-          32.60808736228675,
-          -0.012000000104308128,
-          0.7572227086630887
+          32.64056249867812,
+          -0.061000000685453415,
+          1.029272831551351
         ],
         [
-          28.249307110268884,
-          -0.012000000104308128,
-          16.598452536439154
+          27.254782027263303,
+          -0.061000000685453415,
+          18.673334349269037
         ],
         [
-          32.60808736228675,
+          32.64056249867812,
           22.479999542236328,
-          0.7572227086630887
+          1.029272831551351
         ],
         [
-          28.249307110268884,
+          27.254782027263303,
           22.479999542236328,
-          16.598452536439154
+          18.673334349269037
         ],
         [
-          -3.1966442958954504,
-          -0.012000000104308128,
-          -9.094598076541276
+          -4.337332885487026,
+          -0.061000000685453415,
+          -10.258084483206991
         ],
         [
-          -7.55542454791332,
-          -0.012000000104308128,
-          6.746631751234789
+          -9.723113356901846,
+          -0.061000000685453415,
+          7.385977034510695
         ],
         [
-          -3.1966442958954504,
+          -4.337332885487026,
           22.479999542236328,
-          -9.094598076541276
+          -10.258084483206991
         ],
         [
-          -7.55542454791332,
+          -9.723113356901846,
           22.479999542236328,
-          6.746631751234789
+          7.385977034510695
         ]
       ],
       "interiorBounds": {
@@ -3183,20 +3419,20 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/cow-exterior-f3346f2c2535.glb",
-        "bytes": 3211004,
-        "triangles": 249492,
-        "sha256": "f3346f2c253500f97d1fc8ba2e9eafa6fd7a1ab3568a2ae29b4b6d7651777b06",
+        "url": "/models/details/cow-exterior-35b25dc5f269.glb",
+        "bytes": 3196068,
+        "triangles": 248222,
+        "sha256": "35b25dc5f269de2ea8fbbdcb5280b48ea72604f2557514d08ce82a555356bc81",
         "bounds": {
           "min": [
-            -6.818561553955078,
-            -0.012000000104308128,
-            -7.590163707733154
+            -8.489328384399414,
+            -0.061000000685453415,
+            -8.670985221862793
           ],
           "max": [
             31.549266815185547,
             22.479999542236328,
-            14.704972267150879
+            15.483675956726074
           ]
         }
       },
@@ -3241,22 +3477,18 @@
         "scope": "Shared facade finish guided by an undated PAN entrance photograph; color is estimated, not calibrated. Independent FAW elevations, upper massing, roof and full interiors remain unverified."
       },
       "latestReview": {
-        "version": 176,
-        "status": "reviewed-retained-independent-full-elevation-unverified",
-        "scope": "核对FAW整栋模型、曲折窗带和PAN共用入口归属；未发现照片可证的整片修正，本轮无模型改动。",
-        "limitations": [
-          "ArchitecturePLB照片覆盖共用入口及室内，不能注册FAW独立全高立面或屋顶。",
-          "2018年8月是项目完成时间，照片拍摄日期未知；当前尺寸、窗列及色值仍为估算，非2026现状测绘。",
-          "FAW与PAN无完全相同世界顶点网格，不代表所有相邻面布局已验证。"
-        ],
+        "version": 357,
+        "scope": "Shared entrance to Pankhurst and Fawcett Houses, fascia, transoms, two revolving drums and visible foyer. The geometry is owned by PAN and displayed from both building entries.",
+        "audit": "result/blender/v357-verified/stage357/pan/audit.json",
         "sourceUrls": [
-          "https://www.architectureplb.com/sectors/universities-and-colleges/lse-towers"
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=22",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=33",
+          "https://info.lse.ac.uk/current-students/your-first-weeks/assets/documents/Self-Guided-Campus-Tour.pdf#page=16",
+          "https://www.shutterstock.com/image-photo/london-uk-may-05-2026-entrance-2816957697"
         ],
-        "photographDate": "unknown",
-        "addedObjects": 0,
-        "archivedObjects": 0,
-        "changedObjects": 0,
-        "audit": "result/blender/faw_exterior176/audit.json"
+        "limitations": [
+          "Depth, dimensions, shading and planting are estimated. The entrance banner is movable. A public-facing recess does not establish the full ground-floor layout."
+        ]
       },
       "interiorView": {
         "position": [
@@ -3283,6 +3515,24 @@
           "scope": "Checked current native24visible exterior meshes and144window-band cells. ArchitecturePLB completed2018Towers images show shared entrance or reception, not independent upper Fawcett facades or roof. Full tower height, colours, per-face rhythms and roof remain unverified; no geometry, material or interior change.",
           "source": "https://www.architectureplb.com/sectors/universities-and-colleges/lse-towers",
           "photographDate": "unknown"
+        },
+        {
+          "version": 176,
+          "status": "reviewed-retained-independent-full-elevation-unverified",
+          "scope": "核对FAW整栋模型、曲折窗带和PAN共用入口归属；未发现照片可证的整片修正，本轮无模型改动。",
+          "limitations": [
+            "ArchitecturePLB照片覆盖共用入口及室内，不能注册FAW独立全高立面或屋顶。",
+            "2018年8月是项目完成时间，照片拍摄日期未知；当前尺寸、窗列及色值仍为估算，非2026现状测绘。",
+            "FAW与PAN无完全相同世界顶点网格，不代表所有相邻面布局已验证。"
+          ],
+          "sourceUrls": [
+            "https://www.architectureplb.com/sectors/universities-and-colleges/lse-towers"
+          ],
+          "photographDate": "unknown",
+          "addedObjects": 0,
+          "archivedObjects": 0,
+          "changedObjects": 0,
+          "audit": "result/blender/faw_exterior176/audit.json"
         }
       ],
       "glazingReview": {
@@ -3299,6 +3549,21 @@
         "independentRoom": "faw-102",
         "sourceDimensionsEstimated": true,
         "wholeCurrentInteriorClaimed": false
+      },
+      "closeupImage": "pan-faw-entrance",
+      "detailView": {
+        "label": "共用入口",
+        "position": [
+          85.899847,
+          1.73,
+          63.999358
+        ],
+        "target": [
+          70.245726,
+          2.64,
+          64.559108
+        ],
+        "fov": 46.4
       },
       "bounds": {
         "min": [
@@ -3367,10 +3632,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/faw-exterior-3f69a531aa3a.glb",
-        "bytes": 1226464,
-        "triangles": 100261,
-        "sha256": "3f69a531aa3a12555ad77c5f4a5210ccb534213b38be0af5b35a3998a783cb2a",
+        "url": "/models/details/faw-exterior-a8b0e06dd686.glb",
+        "bytes": 1238668,
+        "triangles": 99925,
+        "sha256": "a8b0e06dd6866dd76e4e06cd0b4f80a359938b5215fbb569f8512bd86e4fc533",
         "bounds": {
           "min": [
             72.36564636230469,
@@ -3582,18 +3847,19 @@
         -0.17246197831003082
       ],
       "detailView": {
-        "label": "入口细节",
+        "label": "酒吧街角",
         "position": [
-          2.0887794494628906,
-          3.8499999046325684,
-          -2.5072059631347656
+          4.442573,
+          1.79,
+          -15.346771
         ],
         "target": [
-          -9.726334571838379,
-          4.380000114440918,
-          -9.475818634033203
+          -7.717768,
+          4.371,
+          -13.593574
         ],
-        "fov": 49
+        "fov": 46.8,
+        "context": true
       },
       "closeupImage": "giv-entrance",
       "interiorCollection": "GIV_BEAVERS_RETREAT304_study",
@@ -3631,58 +3897,71 @@
         "estateHandbook": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf#page=50",
         "scope": "物业手册与食品标准局地址点将街角轮廓归属GIV。归档OSM将该轮廓标作Lincoln Chambers，LCH相邻主楼另有独立轮廓。"
       },
+      "latestReview": {
+        "version": 367,
+        "scope": "沿8处拱口接入街角卡座、吊灯、木桶桌和吧台，补两面挂招牌及Portugal Street门外人行道。",
+        "audit": "result/blender/v367-verified/stage367/giv/audit.json",
+        "sourceUrls": [
+          "https://commons.wikimedia.org/wiki/File:George_IV,_28_Portugal_Street_2025-09-11.jpg",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Property-and-Space/LSE-Property-Handbook.pdf#page=50",
+          "https://info.lse.ac.uk/staff/divisions/residential-and-catering-services/assets/documents/residential-and-catering-services-annual-report-2025.pdf#page=11",
+          "https://www.flickr.com/photos/199177136@N04/55587234571/",
+          "https://blogs.lse.ac.uk/lsehistory/2025/05/13/tariff-reform-and-cocktails-george-iv-pubs-archive-inspired-artwork/"
+        ],
+        "limitations": "室内可见部分依据翻修后的照片估计。挂招牌图案、路桩位置及照明为示意。"
+      },
       "bounds": {
         "min": [
           -19.712722778320312,
           -0.054999999701976776,
-          -18.80046272277832
+          -19.46885108947754
         ],
         "max": [
-          -6.9405741691589355,
+          -4.962615966796875,
           17.09000015258789,
-          -5.349575519561768
+          -4.139154434204102
         ]
       },
       "exteriorFramingCorners": [
         [
-          -19.957138829511045,
+          -4.119220171444467,
           -0.054999999701976776,
-          -8.670329401878103
+          -13.256492515823574
         ],
         [
-          -15.181535008532478,
+          -10.315603844937074,
           -0.054999999701976776,
-          -19.176350152446723
+          -2.923861986105613
         ],
         [
-          -19.957138829511045,
+          -4.119220171444467,
           17.09000015258789,
-          -8.670329401878103
+          -13.256492515823574
         ],
         [
-          -15.181535008532478,
+          -10.315603844937074,
           17.09000015258789,
-          -19.176350152446723
+          -2.923861986105613
         ],
         [
-          -10.549000696656782,
+          -15.037324562806631,
           -0.054999999701976776,
-          -4.393777748092223
+          -19.80397948940174
         ],
         [
-          -5.773396875678212,
+          -21.233708236299236,
           -0.054999999701976776,
-          -14.899798498660843
+          -9.471348959683782
         ],
         [
-          -10.549000696656782,
+          -15.037324562806631,
           17.09000015258789,
-          -4.393777748092223
+          -19.80397948940174
         ],
         [
-          -5.773396875678212,
+          -21.233708236299236,
           17.09000015258789,
-          -14.899798498660843
+          -9.471348959683782
         ]
       ],
       "interiorBounds": {
@@ -3698,20 +3977,20 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/giv-exterior-0b2493299ff9.glb",
-        "bytes": 266032,
-        "triangles": 19926,
-        "sha256": "0b2493299ff96de131bafb40b2ec72fdd44c4acfb54563656fa9d4e90b63247a",
+        "url": "/models/details/giv-exterior-a13fe92da1a7.glb",
+        "bytes": 311108,
+        "triangles": 21614,
+        "sha256": "a13fe92da1a78f363281202a3d8bb0a6755b3cff078c40ee28ce1442988b8889",
         "bounds": {
           "min": [
             -19.712722778320312,
             -0.054999999701976776,
-            -18.80046272277832
+            -19.46885108947754
           ],
           "max": [
-            -6.9405741691589355,
+            -4.962615966796875,
             17.09000015258789,
-            -5.349575519561768
+            -4.139154434204102
           ]
         }
       },
@@ -3811,16 +4090,17 @@
       "detailView": {
         "label": "入口细节",
         "position": [
-          -6.04868076177555,
-          4.4,
-          8.450577616500295
+          -8.49774,
+          2.05,
+          5.814386
         ],
         "target": [
-          -16.785353392828412,
-          3.7,
-          -0.5340682203482792
+          -16.877382,
+          2.75,
+          -0.611079
         ],
-        "fov": 46
+        "fov": 36.6,
+        "context": true
       },
       "localRefinement": {
         "description": "Green ceramic attic and lead-coloured cupola seams; original apertures and geometry retained",
@@ -3828,11 +4108,18 @@
         "scope": "Photo-supported exterior correction; exact colours and unlabelled dimensions estimated. Original geometry, unverified roof forms and historical interior samples retained; not a 2026 measured survey."
       },
       "latestReview": {
-        "version": 256,
-        "status": "photo-guided-portal-lettering-and-seating",
-        "scope": "Retain original production glyph contours and gold finish. Enlarge the title1.45times and arrange a shallow photographed arc; seat title and unchanged-size29/31numbers1mmfrom the opaque green mosaic instead of the inherited144mmgap. No triangle increase. The2011photo is historical; scale, arc and clearance are bounded estimates, and the historic typeface is still approximate.",
-        "audit": "result/blender/kgs256/audit.json",
-        "photographDate": "2011-12-10; not a current survey"
+        "version": 361,
+        "scope": "依照校方照片重建深绿色半穹顶、贴合拱面的金字和日芒纹、双扇木门、弧形侧窗、两侧扶手及弧阶。",
+        "audit": "result/blender/v361-verified/stage361/kgs/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=24",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/Kings-Chambers-300x376.jpg",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1235528",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/king-s-chambers"
+        ],
+        "limitations": [
+          "尺寸、门洞进深、门后短段台阶和表面颜色按照片估计。未实测。"
+        ]
       },
       "interiorView": {
         "position": [
@@ -3857,6 +4144,13 @@
             "https://historicengland.org.uk/listing/the-list/list-entry/1235528",
             "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/Kings-Chambers-300x376.jpg"
           ]
+        },
+        {
+          "version": 256,
+          "status": "photo-guided-portal-lettering-and-seating",
+          "scope": "Retain original production glyph contours and gold finish. Enlarge the title1.45times and arrange a shallow photographed arc; seat title and unchanged-size29/31numbers1mmfrom the opaque green mosaic instead of the inherited144mmgap. No triangle increase. The2011photo is historical; scale, arc and clearance are bounded estimates, and the historic typeface is still approximate.",
+          "audit": "result/blender/kgs256/audit.json",
+          "photographDate": "2011-12-10; not a current survey"
         }
       ],
       "glazingReview": {
@@ -3980,10 +4274,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/kgs-exterior-414334de021c.glb",
-        "bytes": 1838780,
-        "triangles": 127843,
-        "sha256": "414334de021c972017f3057acf76f2de932739f6cc1ef90551f3efcc42a5d84e",
+        "url": "/models/details/kgs-exterior-416e8fc0d21c.glb",
+        "bytes": 1889680,
+        "triangles": 129718,
+        "sha256": "416e8fc0d21c0889bb91bdd336680dacfa667308a1c2e993c1c7002d731d29e9",
         "bounds": {
           "min": [
             -33.59806823730469,
@@ -4085,9 +4379,9 @@
         "scope": "历史资料支持的局部室内样本，非整栋完整内部。历史平面为5组桌；每组6席按图建立，尺寸、颜色具体分布为照片近似。"
       },
       "exteriorDirection": [
-        -0.8248389959335327,
-        0.035504549741744995,
-        0.564251720905304
+        -0.8618088063210134,
+        0.4067366430758002,
+        0.3030691084999904
       ],
       "localRefinement": {
         "description": "Lower red block faces with seven true shallow horizontal recesses; retained curved central oriel, upper fine brick and pale surrounds; two recessed stone treads between the retained entrance piers",
@@ -4095,27 +4389,31 @@
         "scope": "LSE Estate exterior photograph and 2025/26 property handbook guide the block finish; capture dates unknown, colors and groove dimensions estimated. Occluded flat joint strips replaced by shallow grooves in owned copies of four lower red mesh families. Original objects preserved, other buildings and interior references unchanged. Roof and unseen elevations remain unverified. AccessAble entrance photographs and its two-step description guide the recessed approach. The original doorway threshold top0.245m and actual native site support-0.05m give two estimated147.5mm rises. Original doors,portal,glass,stone colour and roof retained. Tread run and retained registration remain estimates; source/survey dates unknown. Native contact is verified,not current accessibility certification."
       },
       "latestReview": {
-        "version": 166,
-        "scope": "Correct explicitly identified legacy exterior glass metallic response to dielectric0. Geometry, UVs, colour, roughness, opacity, transmission, frames and interior studies retained.",
-        "evidence": [
-          "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+        "version": 364,
+        "scope": "20 Kingsway主入口的双级踏步、门扇、左侧灯架与首层窗台、卷帘。上层原窗面保持不变。",
+        "audit": "result/blender/v364-verified/stage364/ksw/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=25",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/20-kingsway"
         ],
-        "limitations": "PBR parameter correction, not a measured glazing specification or stronger transparency claim. Existing facade evidence and dimensional limitations still apply.",
-        "audit": "result/blender/stage166/dielectric-audit.json"
+        "limitations": [
+          "The estate and approach photographs show the left bracket and an open door. The two steps retain their existing registration. Panel proportions, leaf angle, blinds, lighting and the extent of the shallow entrance bay are estimates. No access or routing claim."
+        ]
       },
       "detailView": {
         "label": "入口细节",
         "position": [
-          -87.02011211284176,
-          3.6,
-          58.99127611885645
+          -85.715215,
+          1.81,
+          58.724185
         ],
         "target": [
-          -78.58240896084087,
-          2.6,
-          55.81202139328099
+          -78.536787,
+          2.47,
+          55.791568
         ],
-        "fov": 50
+        "fov": 41.4
       },
       "closeupImage": "ksw-entrance",
       "interiorView": {
@@ -4150,6 +4448,15 @@
           },
           "limitations": "Photo dates unknown. Band limits estimated at70–82% of inherited opening height; column count retained. Whole upper facade, oriel and roof still unverified.",
           "audit": "result/blender/ksw_envelope_next/audit.json"
+        },
+        {
+          "version": 166,
+          "scope": "Correct explicitly identified legacy exterior glass metallic response to dielectric0. Geometry, UVs, colour, roughness, opacity, transmission, frames and interior studies retained.",
+          "evidence": [
+            "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+          ],
+          "limitations": "PBR parameter correction, not a measured glazing specification or stronger transparency claim. Existing facade evidence and dimensional limitations still apply.",
+          "audit": "result/blender/stage166/dielectric-audit.json"
         }
       ],
       "glazingReview": {
@@ -4193,7 +4500,7 @@
       "bounds": {
         "min": [
           -81.10916900634766,
-          -0.04999995231628418,
+          -0.05000000074505806,
           36.45901870727539
         ],
         "max": [
@@ -4205,12 +4512,12 @@
       "exteriorFramingCorners": [
         [
           -51.6491761158475,
-          -0.04999995231628418,
+          -0.05000000074505806,
           36.455276669630024
         ],
         [
           -46.88669017447573,
-          -0.04999995231628418,
+          -0.05000000074505806,
           47.804898610912666
         ],
         [
@@ -4225,12 +4532,12 @@
         ],
         [
           -82.62715831756385,
-          -0.04999995231628418,
+          -0.05000000074505806,
           49.45414178522578
         ],
         [
           -77.86467237619208,
-          -0.04999995231628418,
+          -0.05000000074505806,
           60.80376372650842
         ],
         [
@@ -4257,14 +4564,14 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/ksw-exterior-bbdb97f59bc1.glb",
-        "bytes": 912292,
-        "triangles": 79740,
-        "sha256": "bbdb97f59bc1a07b4cdf25862e8fd97849cb71a1c3484e988bad0ced470c4ca0",
+        "url": "/models/details/ksw-exterior-e9b7c64f0330.glb",
+        "bytes": 932068,
+        "triangles": 80352,
+        "sha256": "e9b7c64f0330103a05ef4bd0e1c409c70ec9a143a73c8e4f9651bae64a4bbbbc",
         "bounds": {
           "min": [
             -81.10916900634766,
-            -0.04999995231628418,
+            -0.05000000074505806,
             36.45901870727539
           ],
           "max": [
@@ -4479,18 +4786,19 @@
       ],
       "facadeScope": "Photograph-informed Portugal Street shopfront and John Watkins Plaza arched windows, sash divisions, quoins, cornice and roof study. Heights, bay counts, dormer positions and roof depth estimated. Historical pediment not assigned without firmer location evidence. No verified interior.",
       "detailView": {
-        "label": "窗饰细节",
+        "label": "沿街木门",
         "position": [
-          22.02361314676945,
-          5.0,
-          -15.261922606988971
+          -2.31355,
+          1.824,
+          -16.310172
         ],
         "target": [
-          15.775301150309488,
-          3.4,
-          -7.454323896928851
+          5.220049,
+          2.291,
+          -10.513882
         ],
-        "fov": 45
+        "fov": 41.1,
+        "context": true
       },
       "localRefinement": {
         "description": "Three-column sashes with six-row first-storey and four-row upper windows, pale joinery and warm red brick",
@@ -4498,10 +4806,16 @@
         "scope": "Window subdivisions and palette guided by undated estate photographs. Existing bay positions, roof, dormers and historical pediment assignment remain estimates; complete interiors unverified."
       },
       "latestReview": {
-        "version": 179,
-        "scope": "Read-only review retains photo-supported sash windows and dormer apertures; no evidence-supported new geometry correction. Undated official imagery is not a current measured survey.",
-        "reviewOnly": true,
-        "audit": "result/blender/lak_exterior179/"
+        "version": 368,
+        "scope": "调整门侧标识、素面门楣、门后空间、窗帘与广场侧盾徽。",
+        "audit": "result/blender/v368-verified/stage368/lak/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=26",
+          "https://commons.wikimedia.org/wiki/File:6_and_7_Portugal_Street_and_5_St_Clement%27s_Lane,_December_2022_02.jpg",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1263524"
+        ],
+        "limitations": "室内陈设、窗帘、雕饰、路灯和自行车位置按照片估计。"
       },
       "interiorView": {
         "position": [
@@ -4533,7 +4847,7 @@
         "min": [
           2.289186954498291,
           -0.00800000037997961,
-          -14.035511016845703
+          -15.119502067565918
         ],
         "max": [
           23.84626007080078,
@@ -4543,24 +4857,24 @@
       },
       "exteriorFramingCorners": [
         [
-          2.1925400516021587,
+          0.9074297963751152,
           -0.00800000037997961,
-          -7.393614087980303
+          -8.371636635266555
         ],
         [
-          7.6142991760721905,
+          7.1703122586230315,
           -0.00800000037997961,
-          -14.517742536307322
+          -16.60099136931517
         ],
         [
-          2.1925400516021587,
+          0.9074297963751152,
           20.719999313354492,
-          -7.393614087980303
+          -8.371636635266555
         ],
         [
-          7.6142991760721905,
+          7.1703122586230315,
           20.719999313354492,
-          -14.517742536307322
+          -16.60099136931517
         ],
         [
           19.992557832647066,
@@ -4568,9 +4882,9 @@
           6.152942451545902
         ],
         [
-          25.4143169571171,
+          26.25544029489498,
           -0.00800000037997961,
-          -0.9711859967811165
+          -2.076412282502714
         ],
         [
           19.992557832647066,
@@ -4578,9 +4892,9 @@
           6.152942451545902
         ],
         [
-          25.4143169571171,
+          26.25544029489498,
           20.719999313354492,
-          -0.9711859967811165
+          -2.076412282502714
         ]
       ],
       "interiorBounds": {
@@ -4596,15 +4910,15 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/lak-exterior-b7d9dcbcd3ed.glb",
-        "bytes": 1184548,
-        "triangles": 90788,
-        "sha256": "b7d9dcbcd3ed9466bfb48c52c430b885c1782c0db1a35106ace37c115acff899",
+        "url": "/models/details/lak-exterior-30111a2a4c7b.glb",
+        "bytes": 1219576,
+        "triangles": 92004,
+        "sha256": "30111a2a4c7b322f1e29d5f0d451263c89a0d405752750a624ddf6d947e07e54",
         "bounds": {
           "min": [
             2.2941360473632812,
             -0.00800000037997961,
-            -14.030570983886719
+            -15.119502067565918
           ],
           "max": [
             23.841318130493164,
@@ -4721,18 +5035,19 @@
       ],
       "facadeScope": "Photographed recessed entrance with splayed side arches, timber doors, green name panel and checker floor. Upper envelope retained from the prior approximate study. Dimensions, ornamental profiles and unseen elevations estimated.",
       "detailView": {
-        "label": "入口细节",
+        "label": "三面门廊",
         "position": [
-          -17.7,
-          3.9,
-          -31.7
+          -19.301205,
+          1.69,
+          -28.077138
         ],
         "target": [
-          -22.4,
-          2.1,
-          -22.1
+          -22.574685,
+          2.282,
+          -21.779998
         ],
-        "fov": 42
+        "fov": 42.7,
+        "context": true
       },
       "localRefinement": {
         "description": "sash box lining; parting groove; inner sash stop; head lining; sill apron; sill undercut",
@@ -4740,13 +5055,24 @@
         "scope": "Construction interpretation anchored to existing photographed openings; dimensions estimated. No new opening locations or interior changes."
       },
       "latestReview": {
-        "version": 257,
-        "scope": "Correct the fanlight identity order: original15letter contours follow the arch above the centered number3. Title and unchanged number curve seat close to the actual retained glass. The other three original signs, joinery, glazing and upper windows are retained.",
-        "audit": "result/blender/lch257/audit.json",
-        "limitations": [
-          "Historical official photo and2011-12-10Geograph image support arrangement.",
-          "Arc, scale and gap are estimated; no invented lower address line or verified full interior."
-        ]
+        "version": 367,
+        "scope": "根据实拍区分中央入口、志愿者中心和LSE Shop，保留三面拱口、棋盘地面和楼上原窗。",
+        "audit": "result/blender/v367-verified/stage367/lch/audit.json",
+        "sourceUrls": [
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/e5cca4c4-ed8f-4bca-be5f-8ecf182c06c3",
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/ca131b21-14ce-439f-957c-9419f85ee8eb",
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/6680041b-b454-4074-a88d-4586bd347cc5",
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/b411cd46-c343-4476-8af8-4fecee7dcd4b",
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/e9599f69-1aaa-405c-a298-d1babd7f6333",
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/3c9c5ea7-5733-4c5f-b451-7244e1a8889f",
+          "https://phoenixstoragelive.blob.core.windows.net/sectionimages/7ddf8e69-9f6d-4c8c-b129-c973ee58ae76",
+          "https://blogs.lse.ac.uk/vcb/2025/06/05/2338/",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/lincoln-chambers-london",
+          "https://info.lse.ac.uk/current-students/estates-division/Assets/Documents/26-0096-Facilities-Guide-2026-27-high-res.PDF#page=69",
+          "https://blogs.lse.ac.uk/vcb/2026/09/17/welcome-to-lse-start-your-volunteering-journey-with-us/",
+          "https://blogs.lse.ac.uk/vcb/2025/05/08/introducing-the-new-lse-volunteer-centre-home/"
+        ],
+        "limitations": "中央门净宽按踏勘记录。室内进深、窗后陈设和商品款式为估计。"
       },
       "closeupImage": "lch-entrance",
       "previousReviews": [
@@ -4838,10 +5164,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/lch-exterior-e16cfa4ef2db.glb",
-        "bytes": 1104932,
-        "triangles": 82100,
-        "sha256": "e16cfa4ef2dbc6ea63de79491e8e97891ecfc5ca34aab0edc86c39843b0c99cd",
+        "url": "/models/details/lch-exterior-5f691f93a744.glb",
+        "bytes": 1074028,
+        "triangles": 78780,
+        "sha256": "5f691f93a744773765b10b2b0743708c9df4ab1d44299f4ad6a14a0388202be2",
         "bounds": {
           "min": [
             -34.67495346069336,
@@ -4963,11 +5289,13 @@
         "scope": "Undated LSE Estate photo guides contrasting dark chimney brick and two edge rainwater pipes. Color, pipe diameter and offsets estimated; original main wall, glazing, openings, terracotta pots, roof and interiors preserved. Source photograph is not proof of 2026 condition. Unseen elevations and roof layout remain unverified."
       },
       "latestReview": {
-        "version": 147,
-        "status": "retained-window-glazing-and-right-double-pots",
-        "scope": "11 existing panes retain mesh, UV and original neutral color; finite transmission with explicit browser opacity0.78. Right chimney now carries photograph-supported twin pots across frontage.44 front and44 two-metre behind-glass checks plus two pot first hits passed after reopening. Pot offsets and optical parameters estimated; unseen roof and complete interiors unverified.",
-        "source": "LSE Estates archived exterior012 photograph",
-        "photographDate": "unknown"
+        "version": 355,
+        "status": "photographed-frontage",
+        "scope": "门前五级台阶、黑铁门、石基和上下两排五只窗箱。花木按照片季节估算。",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=52"
+        ],
+        "audit": "result/blender/v355-verified/stage355/5lf/audit.json"
       },
       "interiorView": {
         "position": [
@@ -4994,6 +5322,13 @@
           "scope": "Official exterior012 supports existing3x3 upper sash grid, left entrance, two shallow arched ground windows and pale-ground/yellow-brick split.44 glass first hits and44 two-metre behind-glass checks passed. Right chimney photo has two pots versus one modeled; rear roof unverified. No material or mesh change.",
           "source": "LSE Estates archived exterior012 photograph",
           "photographDate": "unknown"
+        },
+        {
+          "version": 147,
+          "status": "retained-window-glazing-and-right-double-pots",
+          "scope": "11 existing panes retain mesh, UV and original neutral color; finite transmission with explicit browser opacity0.78. Right chimney now carries photograph-supported twin pots across frontage.44 front and44 two-metre behind-glass checks plus two pot first hits passed after reopening. Pot offsets and optical parameters estimated; unseen roof and complete interiors unverified.",
+          "source": "LSE Estates archived exterior012 photograph",
+          "photographDate": "unknown"
         }
       ],
       "glazingReview": {
@@ -5003,6 +5338,21 @@
         "batchCount": 2,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
       },
+      "detailView": {
+        "label": "临街入口",
+        "position": [
+          -100.176553,
+          2.36,
+          -236.032465
+        ],
+        "target": [
+          -102.139956,
+          3.6,
+          -244.169655
+        ],
+        "fov": 56
+      },
+      "closeupImage": "5lf-entrance",
       "bounds": {
         "min": [
           -112.59539794921875,
@@ -5012,49 +5362,49 @@
         "max": [
           -98.30729675292969,
           16.240999221801758,
-          -241.37252807617188
+          -241.32667541503906
         ]
       },
       "exteriorFramingCorners": [
         [
-          -112.60019245986915,
+          -112.59978724373673,
           0.0,
-          -262.1383057128622
+          -262.13847307572286
         ],
         [
-          -106.12978797067028,
+          -106.09235756045113,
           0.0,
-          -264.57229061535446
+          -264.573367452455
         ],
         [
-          -112.60019245986915,
+          -112.59978724373673,
           16.240999221801758,
-          -262.1383057128622
+          -262.13847307572286
         ],
         [
-          -106.12978797067028,
+          -106.09235756045113,
           16.240999221801758,
-          -264.57229061535446
+          -264.573367452455
         ],
         [
-          -104.75737436274343,
+          -104.79778615252587,
           0.0,
-          -241.2892834483235
+          -241.28706614196005
         ],
         [
-          -98.28696987354456,
+          -98.29035646924028,
           0.0,
-          -243.72326835081574
+          -243.72196051869216
         ],
         [
-          -104.75737436274343,
+          -104.79778615252587,
           16.240999221801758,
-          -241.2892834483235
+          -241.28706614196005
         ],
         [
-          -98.28696987354456,
+          -98.29035646924028,
           16.240999221801758,
-          -243.72326835081574
+          -243.72196051869216
         ]
       ],
       "interiorBounds": {
@@ -5070,10 +5420,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/5lf-exterior-9f6b8c567c0b.glb",
-        "bytes": 121412,
-        "triangles": 7956,
-        "sha256": "9f6b8c567c0b3236f6daa574c4e73dc484a09c864ed543873bb9da369731e26b",
+        "url": "/models/details/5lf-exterior-28343c16754c.glb",
+        "bytes": 122328,
+        "triangles": 6942,
+        "sha256": "28343c16754c9e154858ed39604344eaf147e4a8c8a860533787a6d29c693574",
         "bounds": {
           "min": [
             -112.59539794921875,
@@ -5083,7 +5433,7 @@
           "max": [
             -98.3113784790039,
             16.240999221801758,
-            -241.37660217285156
+            -241.32667541503906
           ]
         }
       },
@@ -5299,9 +5649,9 @@
         "scope": "历史室内局部样本；非整栋内部，未确认现时布局。尺寸和未显示部分均为估算。"
       },
       "exteriorDirection": [
-        -0.5681107640266418,
-        0.411933571100235,
-        -0.7124330997467041
+        -0.6734290913628771,
+        0.5299192642332049,
+        -0.5154404255592575
       ],
       "facadeScope": "Block-plan-derived exterior envelope. The 50/50A frontage is a shared physical building, not an assertion of exclusive 50L tenancy. Vertical dimensions and unseen details are estimates.",
       "footprintSource": {
@@ -5313,13 +5663,6 @@
         "description": "sash box lining; parting groove; inner sash stop; head lining; sill apron; sill undercut",
         "newComponents": 135,
         "scope": "Construction interpretation anchored to existing photographed openings; dimensions estimated. No new opening locations or interior changes."
-      },
-      "latestReview": {
-        "version": 147,
-        "status": "retained-glazing-corner-aperture-and-published-fireexit-louvre",
-        "scope": "Retained street and corner glazing keeps original mesh, UV and color with explicit browser opacity0.84. Corner round window backing43mm behind glass is locally opened. Latest published2025/26 LSE handbook shows the fire-exit round feature as an opaque horizontal ventilation louvre, replacing its historical glass interpretation. A separate shared upper-wall component trims only proven interference with the widened No50 window; other upper areas retained. Dimensions and optics estimated; capture dates unknown.",
-        "source": "2022 planning existing-condition frontage photographs and LSE property handbook",
-        "photographDate": "capture dates unknown"
       },
       "interiorView": {
         "position": [
@@ -5346,6 +5689,26 @@
           "scope": "Replace nearest50 Portsmouth ground window bay with photograph-supported black fire exit, round glazing and narrow pale portal strip. Other two ground windows, main street, upper windows, corner round light and50L retained. Dimensions estimated.2022 planning existing-condition photos; proposed louvre not adopted. Roof and upper ownership boundaries remain unverified.",
           "source": "2022 Westminster planning existing-condition block plan and frontage photographs",
           "photographDate": "2022 planning attachment; capture date unknown"
+        },
+        {
+          "version": 147,
+          "status": "retained-glazing-corner-aperture-and-published-fireexit-louvre",
+          "scope": "Retained street and corner glazing keeps original mesh, UV and color with explicit browser opacity0.84. Corner round window backing43mm behind glass is locally opened. Latest published2025/26 LSE handbook shows the fire-exit round feature as an opaque horizontal ventilation louvre, replacing its historical glass interpretation. A separate shared upper-wall component trims only proven interference with the widened No50 window; other upper areas retained. Dimensions and optics estimated; capture dates unknown.",
+          "source": "2022 planning existing-condition frontage photographs and LSE property handbook",
+          "photographDate": "capture dates unknown"
+        },
+        {
+          "version": 340,
+          "status": "photo-registered-coopers-and-no50-junction",
+          "scope": "按规划现状照片复原临街末端窗洞、宽百叶和披水，补浅色石柱至红砖墙的过渡及弯折落水管。位置与尺寸按照片和现有门洞估算。",
+          "sourceUrls": [
+            "https://docs.planning.org.uk/20220826/115/RELXRTRPFZ800/0pnwogrxo2kei759.pdf#page=1",
+            "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=48",
+            "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/lse-estate"
+          ],
+          "addedObjects": 27,
+          "archivedObjects": 16,
+          "audit": "result/blender/v340-verified/stage340/49l/audit.json"
         }
       ],
       "glazingReview": {
@@ -5355,10 +5718,35 @@
         "batchCount": 1,
         "scope": "Outward nonmetal closed glass uses front faces; open sheets retain both directions. Colour, opacity and original geometry retained."
       },
+      "latestReview": {
+        "version": 360,
+        "status": "photographic-north-sashes-corner-and-footway",
+        "scope": "校方照片中朝向Lincoln’s Inn Fields的窗扇、百叶、蓝色墙裙、弧形石墙和黑色雨篷。入口退深、弧度和路灯位置为估计。沿用Portsmouth Street与50号交界、用餐区及未见立面。",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/Coopers-49L.jpg",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=48"
+        ],
+        "photoCaptureDate": null
+      },
+      "detailView": {
+        "label": "转角入口",
+        "position": [
+          -60.14147,
+          1.66,
+          -68.09036
+        ],
+        "target": [
+          -54.91551,
+          2.33,
+          -62.16666
+        ],
+        "fov": 44,
+        "context": true
+      },
       "bounds": {
         "min": [
-          -56.261409759521484,
-          0.0,
+          -56.367977142333984,
+          -2.3841858265427618e-08,
           -65.79364776611328
         ],
         "max": [
@@ -5370,13 +5758,13 @@
       "exteriorFramingCorners": [
         [
           -43.36270032943989,
-          0.0,
+          -2.3841858265427618e-08,
           -54.25408419781756
         ],
         [
-          -52.21530961098746,
-          0.0,
-          -50.82052527888274
+          -52.23605951180391,
+          -2.3841858265427618e-08,
+          -50.81247725544136
         ],
         [
           -43.36270032943989,
@@ -5384,29 +5772,29 @@
           -54.25408419781756
         ],
         [
-          -52.21530961098746,
+          -52.23605951180391,
           13.118000030517578,
-          -50.82052527888274
+          -50.81247725544136
         ],
         [
-          -47.97766173042602,
-          0.0,
-          -66.1526568150097
+          -48.011438511306054,
+          -2.3841858265427618e-08,
+          -66.23974215444292
         ],
         [
-          -56.83027101197359,
-          0.0,
-          -62.719097896074885
+          -56.88479769367008,
+          -2.3841858265427618e-08,
+          -62.79813521206672
         ],
         [
-          -47.97766173042602,
+          -48.011438511306054,
           13.118000030517578,
-          -66.1526568150097
+          -66.23974215444292
         ],
         [
-          -56.83027101197359,
+          -56.88479769367008,
           13.118000030517578,
-          -62.719097896074885
+          -62.79813521206672
         ]
       ],
       "interiorBounds": {
@@ -5422,14 +5810,14 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/49l-exterior-10ca3dc371d3.glb",
-        "bytes": 270276,
-        "triangles": 17921,
-        "sha256": "10ca3dc371d3b8cabc15774c9849be61723f2291d788dadc614b89e4ca59c904",
+        "url": "/models/details/49l-exterior-508ad2c830cd.glb",
+        "bytes": 277324,
+        "triangles": 18109,
+        "sha256": "508ad2c830cdb6260e2e332f72e380adafaf3db213c9ab717c7c0ce79beeee67",
         "bounds": {
           "min": [
-            -56.261409759521484,
-            0.0,
+            -56.367977142333984,
+            -2.3841858265427618e-08,
             -65.79364776611328
           ],
           "max": [
@@ -5522,9 +5910,9 @@
       "status": "facade",
       "interior": false,
       "exteriorDirection": [
-        -0.8848124742507935,
-        0.3618395924568176,
-        0.29356247186660767
+        -0.7163891303687361,
+        0.5299192642332049,
+        0.4538415883147608
       ],
       "facadeScope": "Block-plan-derived exterior envelope. The 50/50A frontage is a shared physical building, not an assertion of exclusive 50L tenancy. Vertical dimensions and unseen details are estimates.",
       "footprintSource": {
@@ -5538,31 +5926,65 @@
         "scope": "No.50 entrance guided by the LSE 2025/26 property handbook photograph. Neighboring round windows excluded; dimensions and carved profiles estimated, capture date unknown. Upper elevations, roof and complete interior still require review."
       },
       "latestReview": {
-        "version": 147,
-        "status": "published-blue-50A-entry-and-no50-upper-window-width",
-        "scope": "50A entry and opaque external round lamp are located between upper window axes using the2022 planning photograph; frame and lower panel adopt deep blue shown in latest published2025/26 LSE handbook. No50 tripartite upper window widened with true wall clearance, while its inherited4.30–6.32m vertical datum remains estimated because photo top is cropped and reference door height is not surveyed. Other upper windows and original wooden No50 portal retained. Glass browser opacity0.82; no invented complete interior. Shared49L interference is archived and replaced in49L own exterior collection.",
-        "source": "2022 planning existing-condition frontage photograph and2025/26 LSE property handbook",
-        "photographDate": "capture dates unknown"
+        "version": 355,
+        "status": "photographed-frontage",
+        "scope": "50号双扇木门下方的深色木槛与收口，保留原六块凹板和两级石阶。",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=28"
+        ],
+        "audit": "result/blender/v355-verified/stage355/50l/audit.json"
       },
       "detailView": {
         "label": "入口细节",
         "position": [
-          -57.17638778890998,
-          3.0,
-          -47.71152807880601
+          -54.577789,
+          2.25,
+          -47.968018
         ],
         "target": [
-          -50.666497499305315,
-          2.0,
-          -50.3428458194848
+          -50.679958,
+          1.95,
+          -50.302612
         ],
-        "fov": 50
+        "fov": 54,
+        "context": true
       },
       "closeupImage": "50l-entrance",
       "reviewHistory": [
         {
           "version": 122,
           "scope": "Photographed entrance sash corrected to three columns and two rows; curved stone arch returns added, with ten glass-first probes. Overall bay count and unseen elevations remain unresolved."
+        },
+        {
+          "version": 147,
+          "status": "published-blue-50A-entry-and-no50-upper-window-width",
+          "scope": "50A entry and opaque external round lamp are located between upper window axes using the2022 planning photograph; frame and lower panel adopt deep blue shown in latest published2025/26 LSE handbook. No50 tripartite upper window widened with true wall clearance, while its inherited4.30–6.32m vertical datum remains estimated because photo top is cropped and reference door height is not surveyed. Other upper windows and original wooden No50 portal retained. Glass browser opacity0.82; no invented complete interior. Shared49L interference is archived and replaced in49L own exterior collection.",
+          "source": "2022 planning existing-condition frontage photograph and2025/26 LSE property handbook",
+          "photographDate": "capture dates unknown"
+        },
+        {
+          "version": 339,
+          "status": "profiled-timber-door-and-supported-rainwater-pipe",
+          "scope": "按2026年LSE物业手册复原六块凹入木门芯板与斜边，参照现状照片配准右侧落水管。门板进深为估算，左侧落水管与相邻窗位需重新配准。",
+          "sourceUrls": [
+            "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=28",
+            "https://docs.planning.org.uk/20220826/115/RELXRTRPFZ800/0pnwogrxo2kei759.pdf#page=1"
+          ],
+          "addedObjects": 4,
+          "archivedObjects": 2,
+          "audit": "result/blender/v339-verified/stage339/50l/audit.json"
+        },
+        {
+          "version": 340,
+          "status": "continuous-stone-threshold",
+          "scope": "木门双扇下方的石门槛延伸接到上级踏步，保留两级踏步和金属包边。门后石材进深按现有门位估算。",
+          "sourceUrls": [
+            "https://docs.planning.org.uk/20220826/115/RELXRTRPFZ800/0pnwogrxo2kei759.pdf#page=1",
+            "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=28"
+          ],
+          "addedObjects": 1,
+          "archivedObjects": 1,
+          "audit": "result/blender/v340-verified/stage340/50l/audit.json"
         }
       ],
       "glazingReview": {
@@ -5627,10 +6049,10 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/50l-exterior-a4a92d180615.glb",
-        "bytes": 251348,
-        "triangles": 15516,
-        "sha256": "a4a92d18061545ef5a2331cd85d1bb15e694b7bd99978f931dead24033d7c2e5",
+        "url": "/models/details/50l-exterior-1131bcc47e2c.glb",
+        "bytes": 258372,
+        "triangles": 15812,
+        "sha256": "1131bcc47e2c3a9bf89e9e8cc0f34a5498c08ff8fe89b651892fd78372812fa9",
         "bounds": {
           "min": [
             -51.70297622680664,
@@ -5652,9 +6074,9 @@
       "status": "facade",
       "interior": false,
       "exteriorDirection": [
-        -0.4030294120311737,
-        0.09950371831655502,
-        -0.9097616076469421
+        0.25971636068917786,
+        0.4694715627858908,
+        -0.8438861675165332
       ],
       "facadeScope": "Photo-informed street facade. Heights, bay spacing, unseen elevations and roof depth are estimated.",
       "localRefinement": {
@@ -5663,16 +6085,13 @@
         "scope": "LSE Global School of Sustainability image published 31 July 2025 supports the three-bay frontage and front roof character. Capture date unknown; dimensions, roof material specification, hidden dormer depth, attic grids and partly obscured left triangular pediment estimated. Central triangular and right segmental silhouettes distinguished. Original objects, other faces and interiors preserved; A photo-guided cubic curve replaces the GIS corner chamfer in owned mesh copies, joining adjacent wall tangents while preserving their endpoints. Corner masonry, glazing, frames and stone bands follow the curve; entry joinery remains flat. Curve depth, radius and portal placement are estimates; rear roof layout, unseen elevations and complete interiors remain unverified."
       },
       "latestReview": {
-        "version": 295,
-        "status": "photo-registered-corner-entrance",
-        "scope": "按实拍重建51L街角入口的叠层拱石、卷饰、楔石及深色基脚，保留原木门、玻璃及窗洞。",
+        "version": 355,
+        "status": "photographed-frontage",
+        "scope": "Sardinia Street转角近侧英国一楼的两扇提拉窗、砖平拱与石楔。其余窗格保留。",
         "sourceUrls": [
-          "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/lse-estate",
-          "https://www.lse.ac.uk/global-school-of-sustainability/news/2025/first-recipients-Global-Sustainability-Research-Fund"
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=29"
         ],
-        "addedObjects": 7,
-        "archivedObjects": 5,
-        "audit": "result/blender/lincoln-fronts295/audit.json"
+        "audit": "result/blender/v355-verified/stage355/51l/audit.json"
       },
       "streetGlazingReview204": {
         "version": 204,
@@ -5705,6 +6124,30 @@
           "version": 148,
           "status": "entry-glass-apertures-opened",
           "scope": "Two photographed entrance panes retain original geometry and neutral color with explicit browser opacity0.82. Only the timber door leaf and metal recess faces behind those panes receive actual mesh apertures. Surrounding door, frame and all other windows/roof remain unchanged. Dimensions and optics estimated; no complete interior claimed."
+        },
+        {
+          "version": 295,
+          "status": "photo-registered-corner-entrance",
+          "scope": "按实拍重建51L街角入口的叠层拱石、卷饰、楔石及深色基脚，保留原木门、玻璃及窗洞。",
+          "sourceUrls": [
+            "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/lse-estate",
+            "https://www.lse.ac.uk/global-school-of-sustainability/news/2025/first-recipients-Global-Sustainability-Research-Fund"
+          ],
+          "addedObjects": 7,
+          "archivedObjects": 5,
+          "audit": "result/blender/lincoln-fronts295/audit.json"
+        },
+        {
+          "version": 339,
+          "status": "two-recessed-street-windows-with-retained-glass",
+          "scope": "参照校方照片补临公园两扇拱窗的窗洞内衬和阴影深度。原玻璃、拱形窗格和相邻木门保持；窗洞深度为展示估算。",
+          "sourceUrls": [
+            "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=29",
+            "https://www.lse.ac.uk/global-school-of-sustainability/news/2025/first-recipients-Global-Sustainability-Research-Fund"
+          ],
+          "addedObjects": 2,
+          "archivedObjects": 0,
+          "audit": "result/blender/v339-verified/stage339/51l/audit.json"
         }
       ],
       "glazingReview": {
@@ -5773,10 +6216,10 @@
         ]
       ],
       "detailedExterior": {
-        "url": "/models/details/51l-exterior-e99722fde884.glb",
-        "bytes": 2844676,
-        "triangles": 219171,
-        "sha256": "e99722fde884be13994d4ae1855812723d7a5aaae488bbfebc3e84be81108d19",
+        "url": "/models/details/51l-exterior-52285ce17a58.glb",
+        "bytes": 2853900,
+        "triangles": 219595,
+        "sha256": "52285ce17a5844e5951119637c666dc2f52e2a75db7a4036d72e95297ac64b7b",
         "bounds": {
           "min": [
             -74.71239471435547,
@@ -5798,9 +6241,9 @@
       "status": "detailed",
       "interior": true,
       "exteriorDirection": [
-        -0.5680005550384521,
-        0.4820992350578308,
-        0.6670500040054321
+        -0.37726777568664294,
+        0.5299192642332049,
+        0.7595094461710081
       ],
       "localRefinement": {
         "description": "Portugal Street historic triple lights and mansard; Carey Street five glazed semicircular heads, three-storey projecting oriels, distinct ground glazing and curved corner entrance; retained stepped roof and skylight",
@@ -5808,16 +6251,17 @@
         "scope": "April2025 As Existing elevations guide Carey, Portugal and Watkins Plaza facade rhythms and visible roof contours. Current source-backed controls remain registered to the retained GIS boundary; global datum, hidden roof returns and unlabelled sections remain estimates. Independent low service annex footprint, full current interiors and complete plant details remain unresolved. Exterior exports now identify the current public interior collection from metadata or its semantic role and trim only temporary underground public meshes. The blue strip previously visible below the isolated building was underground carpet within the GIS boundary, not an outside platform. Native LG geometry and interior derivatives are retained."
       },
       "latestReview": {
-        "version": 291,
-        "scope": "Register the Watkins Plaza entrance to the as-existing elevation. Restore the projecting dark canopy, five glazed leaves, three transom lights and the brick-and-stone pier bands seen in the September photographs.",
-        "audit": "result/blender/lrb-watkins291/audit.json",
+        "version": 363,
+        "scope": "John Watkins Plaza缓坡、入口门槛、门厅和第二道双扇玻璃门，保留外层五扇门及雨篷。",
+        "audit": "result/blender/v363-verified/stage363/lrb/audit.json",
         "sourceUrls": [
           "https://www.flickr.com/photos/199177136@N04/55587234361/",
+          "https://info.lse.ac.uk/current-students/estates-division/facilities-guide/social-and-green-space",
           "https://unsplash.com/photos/lse-library-entrance-with-glass-doors-3WV1exEnfck",
-          "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/lionel-robbins-building"
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/lionel-robbins-building"
         ],
         "limitations": [
-          "Canopy depth and small fixtures are photo-fitted. The April 2025 elevation controls the entrance aperture and bay registration."
+          "AccessAble describes slight slopes, a central automatic door between two manual pairs and an inner pair with a 1.80 m clear opening. The approach gradient, lobby depth, side lights, threshold details and shrubs are estimates. No access certification or route guidance."
         ]
       },
       "interiorSections": [
@@ -5966,6 +6410,19 @@
             "Five lower glazed divisions and three by two upper lights are evidenced; door operating modes are not assigned.",
             "The0.282mthreshold bridge follows actual retainedFFL/paving levels; its width/tread depth remain a local model estimate, not a surveyed accessible route."
           ]
+        },
+        {
+          "version": 291,
+          "scope": "Register the Watkins Plaza entrance to the as-existing elevation. Restore the projecting dark canopy, five glazed leaves, three transom lights and the brick-and-stone pier bands seen in the September photographs.",
+          "audit": "result/blender/lrb-watkins291/audit.json",
+          "sourceUrls": [
+            "https://www.flickr.com/photos/199177136@N04/55587234361/",
+            "https://unsplash.com/photos/lse-library-entrance-with-glass-doors-3WV1exEnfck",
+            "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/lionel-robbins-building"
+          ],
+          "limitations": [
+            "Canopy depth and small fixtures are photo-fitted. The April 2025 elevation controls the entrance aperture and bay registration."
+          ]
         }
       ],
       "entranceCanopyReview": {
@@ -6063,6 +6520,22 @@
           "No source supports concealing the issue with a fake backing,room or optical darkening."
         ]
       },
+      "closeupImage": "lrb-watkins-entrance",
+      "detailView": {
+        "label": "广场入口",
+        "position": [
+          27.156581,
+          2.86,
+          -3.384213
+        ],
+        "target": [
+          33.98667065515604,
+          2.29,
+          -8.981611625740573
+        ],
+        "fov": 55.4,
+        "context": true
+      },
       "bounds": {
         "min": [
           24.86898422241211,
@@ -6130,10 +6603,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/lrb-exterior-0596afdfa697.glb",
-        "bytes": 6301548,
-        "triangles": 697675,
-        "sha256": "0596afdfa697e7d466a36427d284d203f1b4561ee17a0b3a1ceaf54504496999",
+        "url": "/models/details/lrb-exterior-70cf3bab41f1.glb",
+        "bytes": 6319320,
+        "triangles": 698447,
+        "sha256": "70cf3bab41f1b6c9805153bfed0096096a6448909379088c26e952250413037f",
         "bounds": {
           "min": [
             24.86898422241211,
@@ -6420,18 +6893,15 @@
         "scope": "Nick Kane completed-building photos guide academic-wing windows and pale concrete. Previous GIS footprint, floor heights and window centres retained; aperture proportions and grid profiles estimated. Hidden elevations, rear massing, current roof works and complete interiors remain under review. Nick Kane built photographs 02 and 03 guide north podium joinery. Original aperture and pane vertices retained; only twenty generic frame rails replaced with fifteen measured replacement rails. Obsolete rear-wing sill and trim overlaps and the overhanging mezzanine slab edge cut out of the three retained north podium apertures; retained floor height and stair aperture preserved. Glass finish estimated; photo capture date unknown, whole roof and full interior structure remain unresolved. ConcreteCentre Techrete project interview (2022) specifies 38 north upper fins, 11.5m height, 0.3m street width, 0.5m depth and 2.4m return. Span, absolute level and return thickness estimated. Central north opening, lower screen and full interiors remain unresolved. North fissure and roof setback follow completed-building photographs and architect-described three-wing topology. Local depths, new opening proportions, optical finish and roof datum are estimates; full massing and complete interior remain under review. Native original walls, slabs and materials retained as archived sources."
       },
       "latestReview": {
-        "version": 297,
-        "scope": "Fit the two sloping glazed heads at the north entrance and restore the separate 1.33 m single glass door and visible mat beside the revolving door. Use the same entrance in the Great Hall.",
-        "audit": "result/blender/mar-north-entry297/audit.json",
+        "version": 356,
+        "scope": "Portsmouth Street stone return and window seat facing George IV. Red and white letters moved here from the north forecourt. The Great Hall shares the corrected glazing and solid wall.",
+        "audit": "result/blender/v356-verified/stage356/mar/audit.json",
         "sourceUrls": [
-          "https://www.accessable.co.uk/london-school-of-economics/access-guides/marshall-building",
-          "https://www.flickr.com/photos/lseinpictures/53100239119/"
+          "https://www.lse.ac.uk/all-images/lse-logo-outside-marshall.x8e6fc201.jpg",
+          "https://www.lse.ac.uk/all-images/istock-2237539363.x9d921110.jpg",
+          "https://www.flickr.com/photos/199177136@N04/55587234571/"
         ],
-        "captureDates": [
-          "2022-03-08",
-          "2022-07-05"
-        ],
-        "limitations": "The door height, threshold profile, sloping panel positions and optical finish follow photographic estimates."
+        "limitations": "The photo dates for the letters are unconfirmed. Measurements and movable planting are visual estimates."
       },
       "portsmouthFacadeReview291": {
         "version": 291,
@@ -6847,58 +7317,72 @@
           "https://knauf.com/en-GB/case-studies/knauf-ceiling-solutions/education/the-marshall-building-london-school-of-economics"
         ]
       },
+      "northEntranceReview297": {
+        "version": 297,
+        "scope": "Fit the two sloping glazed heads at the north entrance and restore the separate 1.33 m single glass door and visible mat beside the revolving door. Use the same entrance in the Great Hall.",
+        "audit": "result/blender/mar-north-entry297/audit.json",
+        "sourceUrls": [
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/marshall-building",
+          "https://www.flickr.com/photos/lseinpictures/53100239119/"
+        ],
+        "captureDates": [
+          "2022-03-08",
+          "2022-07-05"
+        ],
+        "limitations": "The door height, threshold profile, sloping panel positions and optical finish follow photographic estimates."
+      },
       "bounds": {
         "min": [
           -45.36553955078125,
-          0.0,
+          -0.050999999046325684,
           -80.22682189941406
         ],
         "max": [
           23.357263565063477,
           42.80000305175781,
-          -24.454532623291016
+          -23.447288513183594
         ]
       },
       "exteriorFramingCorners": [
         [
-          23.732569098701788,
-          0.0,
-          -33.250520097241
+          5.3763945028734845,
+          -0.050999999046325684,
+          -80.91668379006249
         ],
         [
-          -27.970901008767605,
-          0.0,
-          -13.444631466445484
+          24.576775362328455,
+          -0.050999999046325684,
+          -33.39406064252245
         ],
         [
-          23.732569098701788,
+          5.3763945028734845,
           42.80000305175781,
-          -33.250520097241
+          -80.91668379006249
         ],
         [
-          -27.970901008767605,
+          24.576775362328455,
           42.80000305175781,
-          -13.444631466445484
+          -33.39406064252245
         ],
         [
-          5.424966926900979,
-          0.0,
-          -81.04269843744231
+          -46.19763672172021,
+          -0.050999999046325684,
+          -60.079428260305825
         ],
         [
-          -46.27850318056842,
-          0.0,
-          -61.236809806646804
+          -26.997255862265238,
+          -0.050999999046325684,
+          -12.556805112765769
         ],
         [
-          5.424966926900979,
+          -46.19763672172021,
           42.80000305175781,
-          -81.04269843744231
+          -60.079428260305825
         ],
         [
-          -46.27850318056842,
+          -26.997255862265238,
           42.80000305175781,
-          -61.236809806646804
+          -12.556805112765769
         ]
       ],
       "interiorBounds": {
@@ -6914,28 +7398,28 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/mar-exterior-aea891014f91.glb",
-        "bytes": 3063352,
-        "triangles": 280207,
-        "sha256": "aea891014f91cdb5875fc018b9a1641a833a73dd314a7f172d0bf66178818c53",
+        "url": "/models/details/mar-exterior-544f71451c6f.glb",
+        "bytes": 3024440,
+        "triangles": 276753,
+        "sha256": "544f71451c6f3bc63023f6a6c11a05d2f9932dbbd70e7e728effd667868b33f5",
         "bounds": {
           "min": [
             -45.36549377441406,
-            0.0,
+            -0.050999999046325684,
             -80.22334289550781
           ],
           "max": [
             23.357263565063477,
             42.80000305175781,
-            -24.454532623291016
+            -23.447288513183594
           ]
         }
       },
       "detailedInterior": {
-        "url": "/models/details/mar-interior-1b06b42d44c1.glb",
-        "bytes": 608824,
-        "triangles": 60043,
-        "sha256": "1b06b42d44c1403cf7daa9deb02a0488e1416a25a89dc03f23d1403481f97c2c",
+        "url": "/models/details/mar-interior-b55e3aa45ea1.glb",
+        "bytes": 610488,
+        "triangles": 59983,
+        "sha256": "b55e3aa45ea12541a06b49c78255e0ae2df46b7fccc6dac8e3afba827c742b18",
         "bounds": {
           "min": [
             -44.53135299682617,
@@ -7608,6 +8092,27 @@
           "https://www.lse.ac.uk/study-at-lse/Assets/PDF/Open-Day/Open-Day-July-2026-programme.pdf#page=18"
         ]
       },
+      "review341": {
+        "audit": "result/blender/v341-verified/stage341/old/audit.json",
+        "scope": "The stepped stone profile joins the fitted fanlight bead to the retained Houghton arch masonry.",
+        "limitations": [
+          "The profile and concealed depth are estimated from photographs."
+        ],
+        "sources": [
+          "https://commons.wikimedia.org/wiki/File:Final_Sale,_Old_Building,_LSE_2026-03-05.jpg",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537"
+        ]
+      },
+      "review351": {
+        "scope": "Stone backing, figured shield and motto scroll above the Houghton Street entrance of the Old Building.",
+        "sources": "data/collections/old-heraldry351/sources.json",
+        "audit": "result/blender/v351-verified/stage351/old-heraldry/audit.json",
+        "references": [
+          "https://blogs.lse.ac.uk/lsehistory/2017/06/20/cheerful-nonsense-with-brains-behind-it-devising-the-lse-coat-of-arms/",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-260nw-2848859977.jpg",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=32"
+        ]
+      },
       "bounds": {
         "min": [
           -39.16532897949219,
@@ -7675,10 +8180,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-cdf76fd0d266.glb",
-        "bytes": 11127196,
-        "triangles": 954914,
-        "sha256": "cdf76fd0d2662fe80fe751a8bd3f5dbb58e8dc2b107e1c8efc606347426a10b4",
+        "url": "/models/details/old-exterior-cd6c92af6af9.glb",
+        "bytes": 11010644,
+        "triangles": 915779,
+        "sha256": "cd6c92af6af9cd3c137aaec6ed5eec2276e609894187f32c1758828ac308c9db",
         "bounds": {
           "min": [
             -39.1646614074707,
@@ -8175,15 +8680,16 @@
         "scope": "Ayesa restoration completed June 2023; exterior images published in 2023/2024, precise capture date and 2026 paint condition unverified. Photo-estimated colour palette, not measured colour standards. Existing geometry, roof tiles, inscription and interiors retained. Roof silhouette, unseen elevations and full current interior still require review."
       },
       "latestReview": {
-        "version": 288,
-        "scope": "Seat both shop thresholds at the retained walking level and close the narrow east Yorkstone paving return.",
-        "audit": "result/blender/ocs-approach287/audit.json",
+        "version": 366,
+        "scope": "补齐橱窗后的八块展板布局、临街门槛、墙脚、排水槽和路面。",
+        "audit": "result/blender/v366-verified/stage366/ocs/audit.json",
         "sourceUrls": [
+          "https://blogs.lse.ac.uk/lsehistory/2026/06/03/in-the-footsteps-of-little-nell-part-1/",
+          "https://www.flickr.com/photos/pedralexpereira/55570602664",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=53",
           "https://www.ayesa.com/en/projects/the-old-curiosity-shop/"
         ],
-        "limitations": [
-          "The small return follows the existing estimated street registration and restoration photographs."
-        ]
+        "limitations": "版式参考2026年校方照片，小字不作转录。橱窗进深、石板和排水口按照片估计。"
       },
       "interiorView": {
         "position": [
@@ -8228,28 +8734,43 @@
           "source": "Sykes works-completeMay2023 and Ayesa restoration photographs published2024; image capture dates unknown"
         }
       ],
+      "detailView": {
+        "label": "沿街展窗",
+        "position": [
+          -45.428424,
+          1.71,
+          -32.148892
+        ],
+        "target": [
+          -42.716541,
+          2.79,
+          -40.411906
+        ],
+        "fov": 43.2,
+        "context": true
+      },
       "bounds": {
         "min": [
           -47.91916275024414,
-          0.1379999965429306,
+          -0.057999998331069946,
           -47.04456329345703
         ],
         "max": [
           -38.47317886352539,
           6.659917831420898,
-          -39.1242561340332
+          -38.00483703613281
         ]
       },
       "exteriorFramingCorners": [
         [
           -40.439152486456685,
-          0.1379999965429306,
+          -0.057999998331069946,
           -47.12722555284404
         ],
         [
-          -37.7589721268298,
-          0.1379999965429306,
-          -39.69217611142684
+          -37.44524679279496,
+          -0.057999998331069946,
+          -38.82187521499804
         ],
         [
           -40.439152486456685,
@@ -8257,29 +8778,29 @@
           -47.12722555284404
         ],
         [
-          -37.7589721268298,
+          -37.44524679279496,
           6.659917831420898,
-          -39.69217611142684
+          -38.82187521499804
         ],
         [
-          -47.94549150716402,
-          0.1379999965429306,
-          -44.42134678572639
+          -48.08809369436922,
+          -0.057999998331069946,
+          -44.369941669405556
         ],
         [
-          -45.26531114753714,
-          0.1379999965429306,
-          -36.98629734430919
+          -45.09418800070749,
+          -0.057999998331069946,
+          -36.064591331559555
         ],
         [
-          -47.94549150716402,
+          -48.08809369436922,
           6.659917831420898,
-          -44.42134678572639
+          -44.369941669405556
         ],
         [
-          -45.26531114753714,
+          -45.09418800070749,
           6.659917831420898,
-          -36.98629734430919
+          -36.064591331559555
         ]
       ],
       "interiorBounds": {
@@ -8295,20 +8816,20 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/ocs-exterior-04c1554cd236.glb",
-        "bytes": 1352972,
-        "triangles": 115912,
-        "sha256": "04c1554cd236a6c252ffa84f57649f63bb4562c943c50cf5e48daae9ad5cded4",
+        "url": "/models/details/ocs-exterior-d27e6310ca39.glb",
+        "bytes": 1370428,
+        "triangles": 116464,
+        "sha256": "d27e6310ca3994daa546909f675d6e4e941ade0de63931279c68feaa8c4fdba2",
         "bounds": {
           "min": [
             -47.91916275024414,
-            0.1379999965429306,
+            -0.057999998331069946,
             -47.04456329345703
           ],
           "max": [
             -38.47317886352539,
             6.659917831420898,
-            -39.1242561340332
+            -38.00483703613281
           ]
         }
       },
@@ -8353,12 +8874,18 @@
         "scope": "Shared PAN/FAW entrance guided by the AccessAble provider survey and exterior photograph. Clear width and 780mm push-pad height are documented; door registration, height and plate sizes remain estimates. The provider mentions August 2020 survey context; precise image capture and 2026 access condition unverified. Original revolving-door geometry and other facade components retained. Roof, unseen elevations and full interiors remain under review."
       },
       "latestReview": {
-        "version": 256,
-        "status": "photo-guided-entrance-mesh-and-forecourt-correction",
-        "scope": "Correct910entrance fascia apertures to horizontal diamond form and close unsupported per-cell tile gaps without adding vertices or faces. Retain full fascia outline, aperture centres, UVs, silver finish and glazing. Replace generic metal planter boxes and raised timber benches with three photo-proportioned grey planter and low-seat groups;24original leaf clusters are rigidly relocated. Archive the demonstrably wrong-side cycle proxy without inventing its unregistered new location. Verify ground contacts, closed stone bodies and three door-exterior approach volumes; no traversal through original closed doors or thresholds is proved. Dimensions and placement remain estimates from undated historical images, not2026measurements.",
-        "audit": "result/blender/pan256/audit.json",
-        "forecourtAudit": "result/blender/forecourt256/audit.json",
-        "photographDate": "unknown;2022publication and2018project completion are not photo dates"
+        "version": 357,
+        "scope": "Shared entrance to Pankhurst and Fawcett Houses, fascia, transoms, two revolving drums and visible foyer. The geometry is owned by PAN and displayed from both building entries.",
+        "audit": "result/blender/v357-verified/stage357/pan/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=22",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=33",
+          "https://info.lse.ac.uk/current-students/your-first-weeks/assets/documents/Self-Guided-Campus-Tour.pdf#page=16",
+          "https://www.shutterstock.com/image-photo/london-uk-may-05-2026-entrance-2816957697"
+        ],
+        "limitations": [
+          "Depth, dimensions, shading and planting are estimated. The entrance banner is movable. A public-facing recess does not establish the full ground-floor layout."
+        ]
       },
       "interiorView": {
         "position": [
@@ -8385,6 +8912,14 @@
           "scope": "25 independent panes replace eight narrow modules in the lowest five main entrance-side rows; perimeter frames and spandrel joints align. Upper seven rows, angled return, roof and entrance retained. Elevations remain estimates.",
           "source": "Archived entrance photograph tower_photos_round4_tower_round4_tour_p16_0.png and LSE Estate007 photograph",
           "photographDate": "unknown"
+        },
+        {
+          "version": 256,
+          "status": "photo-guided-entrance-mesh-and-forecourt-correction",
+          "scope": "Correct910entrance fascia apertures to horizontal diamond form and close unsupported per-cell tile gaps without adding vertices or faces. Retain full fascia outline, aperture centres, UVs, silver finish and glazing. Replace generic metal planter boxes and raised timber benches with three photo-proportioned grey planter and low-seat groups;24original leaf clusters are rigidly relocated. Archive the demonstrably wrong-side cycle proxy without inventing its unregistered new location. Verify ground contacts, closed stone bodies and three door-exterior approach volumes; no traversal through original closed doors or thresholds is proved. Dimensions and placement remain estimates from undated historical images, not2026measurements.",
+          "audit": "result/blender/pan256/audit.json",
+          "forecourtAudit": "result/blender/forecourt256/audit.json",
+          "photographDate": "unknown;2022publication and2018project completion are not photo dates"
         }
       ],
       "glazingReview": {
@@ -8426,6 +8961,21 @@
           "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-3-pankhurst-house-fawcett-house-pethick-lawrence-house-to-the-lionel-robbins-building",
           "https://www.lse.ac.uk/study-at-lse/Assets/PDF/Open-Day/Open-Day-July-2026-programme.pdf#page=19"
         ]
+      },
+      "closeupImage": "pan-faw-entrance",
+      "detailView": {
+        "label": "共用入口",
+        "position": [
+          85.899847,
+          1.73,
+          63.999358
+        ],
+        "target": [
+          70.245726,
+          2.64,
+          64.559108
+        ],
+        "fov": 46.4
       },
       "bounds": {
         "min": [
@@ -8494,10 +9044,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/pan-exterior-e8b6e9a53f21.glb",
-        "bytes": 1323632,
-        "triangles": 111901,
-        "sha256": "e8b6e9a53f21c87244ec1c978b3692f8354eb825bda7fd50bdeddb712f617cbb",
+        "url": "/models/details/pan-exterior-b052bc25eed0.glb",
+        "bytes": 1289344,
+        "triangles": 103927,
+        "sha256": "b052bc25eed05ab359ceb448c6d319978b88bd58f3b42c6e046e378fcc54c7de",
         "bounds": {
           "min": [
             53.72006607055664,
@@ -8940,18 +9490,23 @@
       ],
       "facadeScope": "Photo-informed street facade. Heights, bay spacing, unseen elevations and roof depth are estimated.",
       "localRefinement": {
-        "description": "Lower blue-black podium with brass starbursts, three-column upper wing, exposed brick side and right roof louvres",
-        "newComponents": 19,
-        "scope": "Street mass division and facade based on venue photography currently published by Sadlers Wells; upload paths are 2023, exact capture date unverified. Heights and hidden elevations estimated, adjacent SAW chimney excluded. Existing interior retained."
+        "description": "Continuous rooftop louvres, panelled concrete return, recessed theatre glazing, warmed marquee and connected Portugal Street footway",
+        "newComponents": 18,
+        "scope": "Visible frontage and paving compared with theatre photography. Return construction and glazing optics are estimated."
       },
       "latestReview": {
-        "version": 225,
-        "status": "photo-supported-entry-and-street-roof-frame",
-        "scope": "Restore three paired entrance leaves and their transom framing; add only the photo-visible shallow street roof lattice. Retain11 glazing solids, their0.82web opacity, original openings, main volumes and auditorium.",
-        "addedObjects": 9,
-        "archivedObjects": 3,
-        "audit": "result/blender/pea-exterior225/audit.json",
-        "limitations": "Photo dates unknown; dimensions, roof member sections and unseen construction estimated. Unseen rear roof remains unverified."
+        "version": 352,
+        "status": "photo-supported-theatre-return-and-paving",
+        "scope": "连贯四道屋顶百叶及石压顶，按照片恢复临Sheffield Street的混凝土分板。11片玻璃按原洞口改为单面，并补门后的可见进深；门外接回原人行道。",
+        "sourceUrls": [
+          "https://www.sadlerswells.com/your-visit/peacock-theatre/",
+          "https://www.sadlerswells.com/your-visit/accessibility/getting-to-our-theatres/peacock-theatre-visual-guide/",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=35"
+        ],
+        "addedObjects": 18,
+        "archivedObjects": 6,
+        "audit": "result/blender/v352-verified/stage352/peacock-frontage/audit.json",
+        "limitations": "混凝土分板、百叶截面和窗后阴影按照片估算。"
       },
       "interiorView": {
         "position": [
@@ -8971,6 +9526,15 @@
           "version": 43,
           "status": "reviewed-no-change",
           "addedObjects": 0
+        },
+        {
+          "version": 225,
+          "status": "photo-supported-entry-and-street-roof-frame",
+          "scope": "Restore three paired entrance leaves and their transom framing; add only the photo-visible shallow street roof lattice. Retain11 glazing solids, their0.82web opacity, original openings, main volumes and auditorium.",
+          "addedObjects": 9,
+          "archivedObjects": 3,
+          "audit": "result/blender/pea-exterior225/audit.json",
+          "limitations": "Photo dates unknown; dimensions, roof member sections and unseen construction estimated. Unseen rear roof remains unverified."
         }
       ],
       "glazingReview": {
@@ -8991,55 +9555,55 @@
       "bounds": {
         "min": [
           -74.89566040039062,
-          0.0,
+          -2.6702881683604573e-08,
           12.048809051513672
         ],
         "max": [
           -54.22328186035156,
           20.219999313354492,
-          31.919677734375
+          32.03202438354492
         ]
       },
       "exteriorFramingCorners": [
         [
-          -68.12724047517996,
-          0.0,
-          31.94948994570627
+          -74.9941841067615,
+          -2.6702881683604573e-08,
+          15.189629732052152
         ],
         [
-          -75.12132157358542,
-          0.0,
-          15.34220349971115
+          -60.90766488580949,
+          -2.6702881683604573e-08,
+          9.438491972338719
         ],
         [
-          -68.12724047517996,
+          -74.9941841067615,
           20.219999313354492,
-          31.94948994570627
+          15.189629732052152
         ],
         [
-          -75.12132157358542,
+          -60.90766488580949,
           20.219999313354492,
-          15.34220349971115
+          9.438491972338719
         ],
         [
-          -54.21047138851168,
-          0.0,
-          26.08850766323275
+          -68.05250889415696,
+          -2.6702881683604573e-08,
+          32.19218564245557
         ],
         [
-          -61.20455248691713,
-          0.0,
-          9.481221217237632
+          -53.965989673204945,
+          -2.6702881683604573e-08,
+          26.441047882742136
         ],
         [
-          -54.21047138851168,
+          -68.05250889415696,
           20.219999313354492,
-          26.08850766323275
+          32.19218564245557
         ],
         [
-          -61.20455248691713,
+          -53.965989673204945,
           20.219999313354492,
-          9.481221217237632
+          26.441047882742136
         ]
       ],
       "interiorBounds": {
@@ -9055,20 +9619,20 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/pea-exterior-d59d462380bd.glb",
-        "bytes": 106900,
-        "triangles": 7705,
-        "sha256": "d59d462380bd4f8ee2cecabb43e01aab06fe4b75145659fd029cdaad4ba6e10a",
+        "url": "/models/details/pea-exterior-6e81562005c1.glb",
+        "bytes": 123436,
+        "triangles": 8017,
+        "sha256": "6e81562005c17a124bf4bdbcb8c1b356f0e876790ee8fc11f187d97fb3720559",
         "bounds": {
           "min": [
             -74.89566040039062,
-            0.0,
+            -2.6702881683604573e-08,
             12.048809051513672
           ],
           "max": [
             -54.22328186035156,
             20.219999313354492,
-            31.919677734375
+            32.03202438354492
           ]
         }
       },
@@ -9226,13 +9790,14 @@
         "scope": "Entrance positions corrected within the inherited opening;15exact batches copied. Material parameters remain photographic estimates. The tower and current full interiors remain unverified."
       },
       "latestReview": {
-        "version": 257,
-        "scope": "Only the physical lower canopy face reuses the existing yellow entry finish shown in the historical official estate photograph. The other five faces, mesh, UVs, normals, all original glass and upper architecture remain unchanged.",
-        "audit": "result/blender/pel257/audit.json",
-        "limitations": [
-          "Undated historical image, not measured colour or2026condition.",
-          "Inherited tower massing, roof and complete interiors remain unverified."
-        ]
+        "version": 365,
+        "scope": "入口按室内接待模型重建三翼旋转玻璃门、右侧单门及接待台，补齐门前坡面和三根路桩。",
+        "audit": "result/blender/v365-verified/stage365/pel/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/Pethick-Lawrence-web.jpg",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/pethick-lawrence-house-tower-3"
+        ],
+        "limitations": "入口依据校方实拍和通行调查。玻璃曲率、坡度和路桩位置为估计值。"
       },
       "interiorView": {
         "position": [
@@ -9276,16 +9841,17 @@
       "detailView": {
         "label": "入口细节",
         "position": [
-          120.52918,
-          7.7,
-          78.57797
+          117.049065,
+          1.79,
+          84.235327
         ],
         "target": [
-          111.91476,
-          3.45,
-          90.8577
+          111.973774,
+          2.26,
+          90.825807
         ],
-        "fov": 48
+        "fov": 43.5,
+        "context": true
       },
       "previousReviews": [
         {
@@ -9311,7 +9877,7 @@
         "min": [
           100.59361267089844,
           0.0,
-          87.91686248779297
+          86.82067108154297
         ],
         "max": [
           125.48580932617188,
@@ -9321,44 +9887,44 @@
       },
       "exteriorFramingCorners": [
         [
-          95.58528644835222,
+          128.51881847726813,
           0.0,
-          104.34075981122037
+          114.06622527771756
         ],
         [
-          108.01177101880592,
+          110.27244761089858,
           0.0,
-          86.17967135660528
+          123.60126659444933
         ],
         [
-          95.58528644835222,
+          128.51881847726813,
           44.150001525878906,
-          104.34075981122037
+          114.06622527771756
         ],
         [
-          108.01177101880592,
+          110.27244761089858,
           44.150001525878906,
-          86.17967135660528
+          123.60126659444933
         ],
         [
-          119.13731575398063,
+          113.46039942786693,
           0.0,
-          120.45592435659714
+          85.25025170092394
         ],
         [
-          131.5638003244343,
+          95.2140285614974,
           0.0,
-          102.29483590198205
+          94.78529301765572
         ],
         [
-          119.13731575398063,
+          113.46039942786693,
           44.150001525878906,
-          120.45592435659714
+          85.25025170092394
         ],
         [
-          131.5638003244343,
+          95.2140285614974,
           44.150001525878906,
-          102.29483590198205
+          94.78529301765572
         ]
       ],
       "interiorBounds": {
@@ -9374,15 +9940,15 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/pel-exterior-66c697975683.glb",
-        "bytes": 6188040,
-        "triangles": 507439,
-        "sha256": "66c69797568345006a4996c099650786a1f99bc7de08a743bc336c20ed8e1c86",
+        "url": "/models/details/pel-exterior-a1e3dcf03764.glb",
+        "bytes": 6219572,
+        "triangles": 509067,
+        "sha256": "a1e3dcf03764614c3734509c01110e5e99921a319e18523737f37cdec12ad9cf",
         "bounds": {
           "min": [
             100.59568786621094,
             0.0,
-            87.91686248779297
+            86.82067108154297
           ],
           "max": [
             125.485107421875,
@@ -9501,16 +10067,17 @@
       "detailView": {
         "label": "转角细节",
         "position": [
-          -38.240465215674796,
-          3.8,
-          -36.400646925201144
+          -36.564201,
+          1.73,
+          -35.411776
         ],
         "target": [
-          -34.53196256541387,
-          2.65,
-          -27.113719940414157
+          -34.526405,
+          2.36,
+          -27.072868
         ],
-        "fov": 45
+        "fov": 44.6,
+        "context": true
       },
       "localRefinement": {
         "description": "Neutral pale joinery, horizontal mixed-brick courses and two photographed chimney stacks",
@@ -9518,13 +10085,20 @@
         "scope": "Photo-guided corner bookshop with neutral pale joinery, warm mixed masonry and two photographed roof stacks. Undated image; window geometry retained, roof registration estimated, Current bookshop name confirmed by LSE facilities guide; exact lettering and unseen interior unverified."
       },
       "latestReview": {
-        "version": 338,
-        "scope": "Measured 0.76m Sheffield Street door opening, 0.15m step and 1.30m card-reader height.",
-        "audit": "result/blender/portsmouth-entrance338/audit.json",
+        "version": 366,
+        "scope": "移除转角门洞内的挡板，沿Portsmouth Street与Sheffield Street接回书架、窗台、书车和独立校门。",
+        "audit": "result/blender/v366-verified/stage366/por/audit.json",
         "sourceUrls": [
-          "https://www.accessable.co.uk/london-school-of-economics/london-school-of-economics/access-guides/1-portsmouth-street"
+          "https://www.palmtreesandpellegrino.com/6-must-visit-bookstores-in-london/",
+          "https://img.peerspace.com/image/upload/f_auto%2Cq_auto%2Cdpr_auto%2Cw_1920/savhkhzzyadmte3aawkg",
+          "https://img.peerspace.com/image/upload/f_auto%2Cq_auto%2Cdpr_auto%2Cw_1920/h6voxgs0btd4u1odcchi",
+          "https://img.peerspace.com/image/upload/f_auto%2Cq_auto%2Cdpr_auto%2Cw_3840/ri5xfuy09rmpouhddr8h",
+          "https://www.flolondon.co.uk/all-posts/whats-on-in-london-this-week-11-17-august-2025",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/1-portsmouth-street",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=37",
+          "https://info.lse.ac.uk/current-students/estates-division/facilities-guide/shops-banks-and-post-offices"
         ],
-        "limits": "The pavement patch boundary and individual details follow visible photographic proportions."
+        "limitations": "推车随营业情况移动。陈列、门扇开启角度和室内进深按照片估计。"
       },
       "previousReviews": [
         {
@@ -9567,44 +10141,44 @@
       },
       "exteriorFramingCorners": [
         [
-          -34.16553895005963,
+          -40.41744950346983,
           0.0,
-          -14.94462951027006
+          -18.025351989785545
         ],
         [
-          -40.555699618186225,
+          -35.079330107869055,
           0.0,
-          -18.11959337863457
+          -29.213452611680985
         ],
         [
-          -34.16553895005963,
+          -40.41744950346983,
           17.579999923706055,
-          -14.94462951027006
+          -18.025351989785545
         ],
         [
-          -40.555699618186225,
+          -35.079330107869055,
           17.579999923706055,
-          -18.11959337863457
+          -29.213452611680985
         ],
         [
-          -28.75511227752728,
+          -33.96356126044258,
           0.0,
-          -25.83404342300502
+          -14.94604235793251
         ],
         [
-          -35.14527294565388,
+          -28.625441864841807,
           0.0,
-          -29.009007291369528
+          -26.134142979827953
         ],
         [
-          -28.75511227752728,
+          -33.96356126044258,
           17.579999923706055,
-          -25.83404342300502
+          -14.94604235793251
         ],
         [
-          -35.14527294565388,
+          -28.625441864841807,
           17.579999923706055,
-          -29.009007291369528
+          -26.134142979827953
         ]
       ],
       "interiorBounds": {
@@ -9620,10 +10194,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/por-exterior-6522affa934f.glb",
-        "bytes": 1093572,
-        "triangles": 81775,
-        "sha256": "6522affa934f6a69acdf36632533886e72626b5bdfeb53eb22ea720bfcd1bf11",
+        "url": "/models/details/por-exterior-abffe1bdcc51.glb",
+        "bytes": 1128952,
+        "triangles": 82975,
+        "sha256": "abffe1bdcc51935e082ebcfa1537422a3110b552c0039268f497433f637083f9",
         "bounds": {
           "min": [
             -39.27674865722656,
@@ -9736,24 +10310,17 @@
         "scope": "Main street bay count, central entrance and alternating pediment order follow the 22 March 2022 photo and the official property handbook. The adjoining three-bay building is excluded. Mapped footprint, existing 23m height and storey datums retained; dimensions, colour and pane subdivisions estimated. Guide records 120cm door opening and five steps beyond the doors; no five-step exterior staircase invented. Roof, unseen elevations and the full interior remain unresolved. Existing independent 2015 tea-room sample retained."
       },
       "latestReview": {
-        "version": 186,
-        "scope": "Four ground-floor street windows retain their glass geometry, UVs and curved-head frames, with neutral dielectric transmission revealing pale vertical blinds.80slats and four recessed shadow fields express only the photographed window treatment. Door panes and upper/side windows unchanged.",
-        "sources": [
-          {
-            "local": "data/建筑图片/SAR_Sardinia House/01_建筑实拍/exteriors_lse_estate_025.jpg",
-            "url": "https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate",
-            "captureDate": null
-          },
-          {
-            "local": "data/建筑图片/SAR_Sardinia House/01_建筑实拍/campus_photos_round2_SAR_geograph_5974706_01.jpg",
-            "url": "https://www.geograph.org.uk/photo/5974706",
-            "captureDate": "2018-08-07"
-          }
+        "version": 369,
+        "scope": "保留原窗洞和木门，校正窗楣、校名、临街窗后空间和树池铺装。",
+        "audit": "result/blender/v369-verified/stage369/sar/audit.json",
+        "sourceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Sardinia_House,_London,_March_2022.jpg",
+          "https://commons.wikimedia.org/wiki/File:Sardinia_House,_Sardinia_Street_7_Jan_2017_03.jpg",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=38",
+          "https://www.lse.ac.uk/International-History/Images/Misc/Sardinia-House-PORTRAIT.JPG",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/sardinia-house"
         ],
-        "limits": "Slat pitch, coverage, setback and glazing optics estimated. No surveyed specification or complete present-day room reconstruction.",
-        "audit": "result/blender/stage186/glazing-verification.json",
-        "addedObjects": 3,
-        "archivedObjects": 1
+        "limitations": "手册照片拍摄时间未标注，窗后工位、铺装和车架位置为估计。"
       },
       "entranceReview": {
         "version": 298,
@@ -9763,18 +10330,19 @@
         "audit": "result/blender/sar-entrance298-verified/audit.json"
       },
       "detailView": {
-        "label": "木框玻璃门与挂招牌",
+        "label": "Sardinia Street主入口",
         "position": [
-          -90.80307,
-          3.48,
-          -57.94147
+          -84.018759,
+          1.487,
+          -56.232992
         ],
         "target": [
-          -83.54192,
-          2.18,
-          -50.74593
+          -83.577068,
+          2.024,
+          -50.799359
         ],
-        "fov": 35
+        "fov": 48.37,
+        "context": true
       },
       "closeupImage": "sar-windows",
       "interiorView": {
@@ -9822,55 +10390,55 @@
       },
       "bounds": {
         "min": [
-          -92.75189208984375,
-          -0.05999999865889549,
-          -55.23292541503906
+          -94.36470031738281,
+          -0.06700000166893005,
+          -59.22601318359375
         ],
         "max": [
           -66.10152435302734,
-          23.149999618530273,
+          23.32200050354004,
           -28.556074142456055
         ]
       },
       "exteriorFramingCorners": [
         [
-          -93.189861110708,
-          -0.05999999865889549,
-          -48.43095975374976
+          -94.51386839802825,
+          -0.06700000166893005,
+          -51.49302862452895
         ],
         [
-          -74.8456125831484,
-          -0.05999999865889549,
-          -56.36282535046402
+          -76.16961987046867,
+          -0.06700000166893005,
+          -59.42489422124321
         ],
         [
-          -93.189861110708,
-          23.149999618530273,
-          -48.43095975374976
+          -94.51386839802825,
+          23.32200050354004,
+          -51.49302862452895
         ],
         [
-          -74.8456125831484,
-          23.149999618530273,
-          -56.36282535046402
+          -76.16961987046867,
+          23.32200050354004,
+          -59.42489422124321
         ],
         [
           -84.44089614818233,
-          -0.05999999865889549,
+          -0.06700000166893005,
           -28.196982554493484
         ],
         [
           -66.09664762062275,
-          -0.05999999865889549,
+          -0.06700000166893005,
           -36.12884815120775
         ],
         [
           -84.44089614818233,
-          23.149999618530273,
+          23.32200050354004,
           -28.196982554493484
         ],
         [
           -66.09664762062275,
-          23.149999618530273,
+          23.32200050354004,
           -36.12884815120775
         ]
       ],
@@ -9887,19 +10455,19 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/sar-exterior-10fe5925160d.glb",
-        "bytes": 1384464,
-        "triangles": 107843,
-        "sha256": "10fe5925160dbb937b36c9a1a7a537bbe3d9679008b62aa85fb28bfc30203e91",
+        "url": "/models/details/sar-exterior-17aa76b2df60.glb",
+        "bytes": 1074308,
+        "triangles": 79171,
+        "sha256": "17aa76b2df605930ce921cfd14596c24d550092ff14334f0b7b5555acc8e8f8f",
         "bounds": {
           "min": [
-            -92.74727630615234,
-            -0.05999999865889549,
-            -55.22830581665039
+            -94.36470031738281,
+            -0.06700000166893005,
+            -59.22601318359375
           ],
           "max": [
             -66.10612487792969,
-            23.149999618530273,
+            23.32200050354004,
             -28.56066131591797
           ]
         }
@@ -9997,14 +10565,17 @@
         "scope": "The D-D section sets the longitudinal roof fold. Transverse continuation, PV positions and some stair and floor details remain estimates. The represented public circulation comprises the checked floors, lower stairs, ST03 and ST04 groups. Existing independent rooms retain their geometry and collection ownership."
       },
       "latestReview": {
-        "version": 292,
-        "scope": "Three groups of dark Jatoba fins register to the retained entrance mullions. Thirty-two low panes use a clearer material while the original panes and brick envelope retain their geometry.",
-        "audit": "result/blender/saw-exterior292/audit.json",
+        "version": 363,
+        "scope": "Sheffield Street入口玻璃内的夹层边梁、栏杆和线性灯。",
+        "audit": "result/blender/v363-verified/stage363/saw/audit.json",
         "sourceUrls": [
           "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
-          "https://www.lse.ac.uk/alumni-friends-and-partners/news/global-alumni-board-on-campus-for-memorable-final-meeting"
+          "https://www.lse.ac.uk/alumni-friends-and-partners/news/global-alumni-board-on-campus-for-memorable-final-meeting",
+          "https://gemjoinery.ie/projects/lse-saw-swee-hock-student-centre/"
         ],
-        "limitations": "Fin profiles, finish and glass transparency are estimates from photographs."
+        "limitations": [
+          "The upper line follows the existing 3.45 m mezzanine. The visible rail, shaded soffit and lighting rhythm are estimates from outside the glazing."
+        ]
       },
       "glazingReview206": {
         "version": 206,
@@ -10060,6 +10631,30 @@
           "limitations": [
             "Existing stair/lift conflict remains unresolved.",
             "Requires floor-labelled continuous imagery or main-stair construction plans to distinguish all upper/lower flights."
+          ]
+        },
+        {
+          "version": 292,
+          "scope": "Three groups of dark Jatoba fins register to the retained entrance mullions. Thirty-two low panes use a clearer material while the original panes and brick envelope retain their geometry.",
+          "audit": "result/blender/saw-exterior292/audit.json",
+          "sourceUrls": [
+            "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
+            "https://www.lse.ac.uk/alumni-friends-and-partners/news/global-alumni-board-on-campus-for-memorable-final-meeting"
+          ],
+          "limitations": "Fin profiles, finish and glass transparency are estimates from photographs."
+        },
+        {
+          "version": 359,
+          "scope": "依据Sheffield Street入口照片，在现有木格栅间补出双扇玻璃门、斜面门套、门槛、入口内侧和两组红褐色V形支撑。",
+          "audit": "result/blender/v359-verified/stage359/saw/audit.json",
+          "sources": [
+            "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-5-sir-arthur-lewis-building-to-the-saw-swee-hock-centre",
+            "https://www.lse.ac.uk/alumni-friends-and-partners/news/global-alumni-board-on-campus-for-memorable-final-meeting",
+            "https://gemjoinery.ie/projects/lse-saw-swee-hock-student-centre/",
+            "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=39"
+          ],
+          "limitations": [
+            "门洞位置、尺寸、开启角度和支撑点按既有模型与照片估计。门后仅表现可见范围。"
           ]
         }
       ],
@@ -10389,10 +10984,24 @@
         "audit": "result/blender/saw-desert-room321/audit.json",
         "scope": "依据校方同址照片复原Faith Centre二层Desert Room的三联彩玻、木地板、暗红圆柱、侧窗和活动座席，局部尺寸及家具布置依图估算。"
       },
+      "detailView": {
+        "label": "入口细节",
+        "position": [
+          -50.07529,
+          1.64,
+          -7.357148
+        ],
+        "target": [
+          -56.369516,
+          2.45,
+          -12.493949
+        ],
+        "fov": 46
+      },
       "bounds": {
         "min": [
           -84.59269714355469,
-          -0.03999999910593033,
+          -0.04800000041723251,
           -37.33588790893555
         ],
         "max": [
@@ -10404,12 +11013,12 @@
       "exteriorFramingCorners": [
         [
           -84.8192931361867,
-          -0.03999999910593033,
+          -0.04800000041723251,
           -28.685403143071618
         ],
         [
           -56.25126968898587,
-          -0.03999999910593033,
+          -0.04800000041723251,
           -40.8494099927281
         ],
         [
@@ -10424,12 +11033,12 @@
         ],
         [
           -65.45789344852868,
-          -0.03999999910593033,
+          -0.04800000041723251,
           16.786202314242097
         ],
         [
           -36.88987000132785,
-          -0.03999999910593033,
+          -0.04800000041723251,
           4.622195464585616
         ],
         [
@@ -10456,14 +11065,14 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/saw-exterior-68de9ba8cc17.glb",
-        "bytes": 11647060,
-        "triangles": 925581,
-        "sha256": "68de9ba8cc17d4c6421b6c60b64e6a02fd57d2f25b774701bcc4f0a156294233",
+        "url": "/models/details/saw-exterior-ef9f58dbe027.glb",
+        "bytes": 11668488,
+        "triangles": 926695,
+        "sha256": "ef9f58dbe027d949972b267f840d2802b76fccbb603af3cf95dab84766e48e67",
         "bounds": {
           "min": [
             -84.59269714355469,
-            -0.03999999910593033,
+            -0.04800000041723251,
             -37.33588790893555
           ],
           "max": [
@@ -10666,9 +11275,9 @@
       "status": "facade",
       "interior": true,
       "exteriorDirection": [
-        -0.7961925268173218,
-        0.5449883341789246,
-        -0.26280227303504944
+        -0.7072743636337062,
+        0.4067366430758002,
+        -0.5782112742985605
       ],
       "facadeScope": "Four-bay street elevation with its photographed paired timber entry, cream joinery, external bottle filler and stone threshold.",
       "localRefinement": {
@@ -10735,7 +11344,8 @@
           1.690000057220459,
           -8.269583702087402
         ],
-        "fov": 41
+        "fov": 41,
+        "context": true
       },
       "interiorCollection": "SHF338_SHF_PORTSMOUTH_LINK",
       "interiorStudy": {
@@ -10876,14 +11486,17 @@
         "scope": "September 2023 front photography and architect project photos guide floor count, sash colour and projecting bays. Absolute heights, bay dimensions, roof arrangement, rear elevations, carving and complete interior remain unverified. Jestico + Whiles built-project photograph guides two front tower roof profiles and lantern joinery. Existing tower centers and primary roof endpoints retained; curvature, pane and frame dimensions and optical finish are photo estimates. Original objects archived, other facades and all interiors unchanged; full roof arrangement and rear elevations unresolved."
       },
       "latestReview": {
-        "version": 293,
-        "scope": "The glass pavilion uses the Sir Arthur Lewis Building name on a transparent transom. The entrance has the surveyed 1.60m manual opening and 1.10m automatic door with stainless pulls.",
-        "audit": "result/blender/sal-exterior293/audit.json",
+        "version": 365,
+        "scope": "统一入口外观与公共室内的接待台、玻璃闸门、通道及照明。",
+        "audit": "result/blender/v365-verified/stage365/sal/audit.json",
         "sourceUrls": [
-          "https://www.accessable.co.uk/london-school-of-economics/access-guides/sir-arthur-lewis-building",
-          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-7-the-cheng-kin-ku-building-to-sir-arthur-lewis-building"
+          "https://www.jesticowhiles.com/wp-content/uploads/2024/01/2393_N33155_high-2048x1534.jpg",
+          "https://www.jesticowhiles.com/wp-content/uploads/2024/01/2393_N32926_high.jpg",
+          "https://www.jesticowhiles.com/wp-content/uploads/2024/01/Lincolns-Inn-Fields-LSE-Project-Images-011-scaled.jpg",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-7-the-cheng-kin-ku-building-to-sir-arthur-lewis-building",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/sir-arthur-lewis-building"
         ],
-        "limitations": "Frame depth, sidelights and glass optics are photographic estimates."
+        "limitations": "台高和通道宽度参照2026年调查，侧墙、前坪、家具体量与配色为估计值。"
       },
       "gableCopingReview184": {
         "version": 184,
@@ -11107,9 +11720,25 @@
         "componentSha256": "549e49b489b561869e1201c1d0f00d34981e608c8ac742e3a3919c9bc8075dc1",
         "scope": "Two historical glass batches reduce intrinsic cyan at retained luminance. Geometry,window frames,entrance pavilion,tower glazing and source optical parameters preserved. Photo dates and exact optical properties remain unverified."
       },
+      "closeupImage": "sal-entrance-exterior",
+      "detailView": {
+        "label": "主入口",
+        "position": [
+          92.564866,
+          1.72,
+          -118.617492
+        ],
+        "target": [
+          94.159991,
+          1.84,
+          -112.255213
+        ],
+        "fov": 43.5,
+        "context": true
+      },
       "bounds": {
         "min": [
-          91.77339935302734,
+          90.17134094238281,
           -0.10000000149011612,
           -137.53904724121094
         ],
@@ -11121,49 +11750,49 @@
       },
       "exteriorFramingCorners": [
         [
-          141.89933102021797,
+          108.88682045295145,
           -0.10000000149011612,
-          -137.70665101298113
+          -73.19966778958232
         ],
         [
-          160.522552029703,
+          90.16961644981791,
           -0.10000000149011612,
-          -96.5565566527721
+          -114.58212084013746
         ],
         [
-          141.89933102021797,
+          108.88682045295145,
           37.04820251464844,
-          -137.70665101298113
+          -73.19966778958232
         ],
         [
-          160.522552029703,
+          90.16961644981791,
           37.04820251464844,
-          -96.5565566527721
+          -114.58212084013746
         ],
         [
-          90.50142389941256,
+          160.51655820408615,
           -0.10000000149011612,
-          -114.44559660671655
+          -96.5516989738069
         ],
         [
-          109.12464490889761,
+          141.7993542009526,
           -0.10000000149011612,
-          -73.29550224650751
+          -137.93415202436205
         ],
         [
-          90.50142389941256,
+          160.51655820408615,
           37.04820251464844,
-          -114.44559660671655
+          -96.5516989738069
         ],
         [
-          109.12464490889761,
+          141.7993542009526,
           37.04820251464844,
-          -73.29550224650751
+          -137.93415202436205
         ]
       ],
       "interiorBounds": {
         "min": [
-          91.77339935302734,
+          90.17134094238281,
           -0.10000000149011612,
           -131.987548828125
         ],
@@ -11174,13 +11803,13 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/sal-exterior-05f5925c94e4.glb",
-        "bytes": 5506288,
-        "triangles": 452244,
-        "sha256": "05f5925c94e4dfb61118abb12b862e6f3c405f682a066e0af2701d7e3bf2da49",
+        "url": "/models/details/sal-exterior-777a5c419fd1.glb",
+        "bytes": 5530056,
+        "triangles": 453160,
+        "sha256": "777a5c419fd1eefabcc2dbf7352e829090cc9e82cd4f5709bef0ff99c9b579d5",
         "bounds": {
           "min": [
-            91.78036499023438,
+            90.17134094238281,
             -0.10000000149011612,
             -137.53207397460938
           ],
@@ -11192,13 +11821,13 @@
         }
       },
       "detailedInterior": {
-        "url": "/models/details/sal-interior-70aa7dce6afa.glb",
-        "bytes": 221004,
-        "triangles": 16584,
-        "sha256": "70aa7dce6afa0e7e83b406dc66f06406b19131342394572c2ab68e66cb18b492",
+        "url": "/models/details/sal-interior-f1498fea97fc.glb",
+        "bytes": 244732,
+        "triangles": 17500,
+        "sha256": "f1498fea97fc3e9fe04ffc7ccab18f6b018342e70c403ca0cf218663242c1609",
         "bounds": {
           "min": [
-            91.78036499023438,
+            90.17134094238281,
             -0.10000000149011612,
             -131.98057556152344
           ],
@@ -11402,16 +12031,17 @@
       "detailView": {
         "label": "入口细节",
         "position": [
-          -8.393289566040039,
-          1.850000023841858,
-          8.510435104370117
+          -4.55691,
+          1.68,
+          8.575182
         ],
         "target": [
-          -6.1983819007873535,
-          1.9500000476837158,
-          12.53378963470459
+          -6.125609,
+          1.757,
+          12.708889
         ],
-        "fov": 52
+        "fov": 48,
+        "context": true
       },
       "localRefinement": {
         "description": "folded jamb return; cap shadow joint; head flashing; flashing downstand; sill front fascia",
@@ -11419,20 +12049,15 @@
         "scope": "Construction interpretation anchored to existing photographed openings; dimensions estimated. No new opening locations or interior changes."
       },
       "latestReview": {
-        "version": 336,
-        "status": "photographed-st-clements-lane-frontage",
-        "scope": "按2026年10月照片重建St Clement’s Lane主入口、窗列和狭窄步道。",
+        "version": 365,
+        "scope": "保留St Clement’s Lane的双扇门、入口宽度和坡道，补上花槽、标牌与门厅。",
+        "audit": "result/blender/v365-verified/stage365/stc/audit.json",
         "sourceUrls": [
           "https://www.lse.ac.uk/all-images/gsos-st-clements-stc-building.x73413360.jpg",
           "https://phoenixstoragelive.blob.core.windows.net/sectionimages/f01611ec-c306-bb4e-b7d5-98841744f643",
-          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Images/LSE-Estate/STC-web.jpg"
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/st-clement-s#outside-access-main-entrance"
         ],
-        "limitations": [
-          "入口净宽来自踏勘。局部窗距、路缘高度及未见的侧门位置仍待现场核实。"
-        ],
-        "audit": "result/blender/stc-lane336/audit.json",
-        "addedObjects": 74,
-        "archivedObjects": 53
+        "limitations": "楼面参考2026年10月照片，花槽依据早期近景，门厅深度和灯具位置为估计值。"
       },
       "facadeFinishReview197": {
         "version": 197,
@@ -11549,10 +12174,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/stc-exterior-29e57e61963a.glb",
-        "bytes": 3206384,
-        "triangles": 261503,
-        "sha256": "29e57e61963a5115e80e21c4a1fd9afab3f79540314ed8b012167bf89358937d",
+        "url": "/models/details/stc-exterior-220a6c6b9af3.glb",
+        "bytes": 3236016,
+        "triangles": 262207,
+        "sha256": "220a6c6b9af326b85f1cbd5f92c622441d148e1f7c1edebc0fcc731d39a558a0",
         "bounds": {
           "min": [
             -17.60181427001953,
