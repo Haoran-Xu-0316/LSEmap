@@ -4,20 +4,27 @@ import {createServer} from 'vite';
 test('background attachment waits for navigation, cancels cleanly, and keeps authored finishes',async({page})=>{
  const server=await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error'});
  try{
-  await server.listen();await page.goto('http://127.0.0.1:'+server.httpServer.address().port);
+  await server.listen();
+  await page.route('**/__navigation-test', route => route.fulfill({
+    contentType:'text/html', body:'<!doctype html><link rel="icon" href="/favicon.svg">',
+  }));
+  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/__navigation-test');
   const result=await page.evaluate(async()=>{
    const {CampusViewer}=await import('/src/viewer.js');
    const THREE=await import('/@id/three');
    const {applySurfaceDetail,refineMaterialFinish}=await import('/src/surface-materials.js');
-   const host={loadController:new AbortController(),disposed:false,interacting:true,transition:null,lastNavigationAt:0};
+   const host = Object.assign(Object.create(CampusViewer.prototype), {
+    loadController: new AbortController(), disposed: false, interacting: true,
+    transition: null, mode: "campus", lastNavigationAt: 0,
+   });
    let resolved=false;
-   const pending=CampusViewer.prototype.waitForBackgroundFrame.call(host).then(value=>{resolved=true;return value;});
+   const pending=host.waitForBackgroundFrame().then(value=>{resolved=true;return value;});
    await new Promise(r=>setTimeout(r,180));const paused=!resolved;
    host.interacting=false;host.lastNavigationAt=performance.now();
    await new Promise(r=>setTimeout(r,80));const quiet=!resolved;
    const resumed=await pending;
    host.interacting=true;
-   const cancelled=CampusViewer.prototype.waitForBackgroundFrame.call(host);host.loadController.abort();
+   const cancelled=host.waitForBackgroundFrame();host.loadController.abort();
    const aborted=await cancelled;
    const finishes=[];
    for(const name of ['WEB_SITE_V47_slab_0','WEB_London plane foliage','WEB_SITE_V47_wood_0']){
