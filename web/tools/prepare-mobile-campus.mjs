@@ -18,8 +18,26 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
   await MeshoptSimplifier.ready;
   // Permit removal of subpixel seams and disconnected ornaments in the distant
   // overview. Full authored primitives remain in each selected building asset.
-  const overviewSimplifier={...MeshoptSimplifier,simplify:(indices,positions,stride,count,error)=>
-    MeshoptSimplifier.simplify(indices,positions,stride,count,error,['Permissive','Prune'])};
+  const overviewSimplifier={...MeshoptSimplifier,simplify(indices,positions,stride,count,error){
+    const result=MeshoptSimplifier.simplify(indices,positions,stride,count,error,['Permissive','Prune']);
+    // A batch of disconnected thin features (e.g. PAN's window frames) can
+    // disappear entirely under Prune. Keep the welded source in that case.
+    return result[0].length ? result : [indices,0];
+  }};
+  // The Watkins door stiles and sill share two large batches with the rest
+  // of the library. Lock only the vestibule, in campus world coordinates.
+  const libraryEntrance = {...MeshoptSimplifier, simplify(indices, positions, stride, count, error) {
+    const locked = new Uint8Array(positions.length / stride);
+    for (let i=0, j=0; i<positions.length; i+=stride, j++) {
+      if (positions[i+1] > 3.3) continue;
+      const x = positions[i] - 33.906588, z = positions[i+2] + 8.892192;
+      const across = .761272*x + .648433*z, inward = .648433*x - .761272*z;
+      if (Math.abs(across) < 2.75 && inward > -.3 && inward < 3.05) locked[j] = 1;
+    }
+    return MeshoptSimplifier.simplifyWithAttributes(
+      indices, positions, stride, new Float32Array(0), 0, [], locked, count, error, ['Permissive','Prune']
+    );
+  }};
   const document=await io.readBinary(sourceBytes);
   function owner(node){for(let p=node;p;p=p.getParentNode()){const code=p.getExtras().buildingCode;if(code)return code;}return 'OTHER';}
   function stats(doc){const grouped={};for(const node of doc.getRoot().listNodes())if(node.getMesh()){
@@ -41,7 +59,55 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
   const meshes=new Map();for(const node of document.getRoot().listNodes())if(node.getMesh())meshes.set(node.getMesh(),owner(node));
   for(const[mesh,code]of meshes){
    if(['SITE','LANDSCAPE','CONTEXT','OTHER'].includes(code))continue;
-   for(const p of mesh.listPrimitives())if(p.getAttribute('POSITION').getCount()>1200){weldPrimitive(p);simplifyPrimitive(p,{simplifier:overviewSimplifier,ratio:.12,error:.008,lockBorder:false});}
+   for(const p of mesh.listPrimitives()){
+    if(p.getAttribute('POSITION').getCount()<=1200)continue;
+    // Pruning at the default tolerance removes entire pickets, sash bars
+    // and keystones. Only tighten the error on those material batches.
+    const material=(p.getMaterial()?.getName()??'').replace(/\.\d+$/, '');
+    let error=.008;
+    // The six window seats share a batch with the precast fins. At the
+    // campus tolerance they collapse into the glass behind the seat.
+    if(code==='MAR' && material==='WEB_MAR314_precast_fins') error=.001;
+    // Sheffield Street has oblique screens, a shallow lobby and four slim
+    // canopy legs. The campus tolerance moves the back wall through its trim.
+    if(code==='SAW' && ['WEB_SAW_V82_seal','WEB_SAW_V82_jatoba',
+       'WEB_SAW_NEXT_D2_steel_red','WEB_SAW292_jatoba_screen_brown'].includes(material))error=.00035;
+    // A collapsed centre bar or blind makes the old three-light pattern
+    // reappear. The new folded profiles already use fewer faces than before.
+    if (code==='OLD' && /^WEB_OLD371_(?:steel|lining|glass|portland)$/.test(material)) continue;
+    // The five surfaces of a window recess share a single colour atlas.
+    // Collapsing the rear into the glass leaves an open edge at a fold.
+    if ((code==='PAN' || code==='FAW') &&
+        /^WEB_(?:PAN|FAW)370_(?:lining|ribbon_glass)$/.test(material)) continue;
+    if(code==='PAN'){
+      // The black title and white LSE mark are meshes. Even a small error
+      // severs letter strokes, so retain the two original lettering batches.
+      if(['WEB_PAN_D3_dark','WEB_MAR_V48_LSE_white_sides'].includes(material))continue;
+      // Keep the transoms from disappearing and both drum rails circular.
+      if(['WEB_GLASS181_shell_PAN166_entry_reflective_clear_glass',
+          'WEB_PAN_V88_dark_door_frame'].includes(material))error=.00035;
+    }
+    // Preserve the curved door leaves, narrow mullions and flush threshold.
+    if(code==='CBG' && material.startsWith('WEB_CBG362_'))error=.00035;
+    // Keep small metal strokes on the recessed mosaic. Joining nearby
+    // edges here flattens the aperture of the 9 and the inner S curves.
+    if(code==='KGS' && material==='WEB_KGS361_gold_leaf')continue;
+    if(code==='KGS' && material==='WEB_KGS361_green_mosaic')error=.00035;
+    if(code==='5LF' && material==='WEB_5LF_black') error=.00035;
+    // At Coopers, pruning the inclined louvres reveals a flat black panel.
+    // Preserve the shallow steps between shutter frames, sash bars and glass.
+    if(code==='49L' && ['WEB_49L_NEXT_COOPERS_shutter','WEB_49L_NEXT_COOPERS_white',
+       'WEB_49L312_dressings'].includes(material))error=.0009;
+    // Sardinia's projecting window heads, reveals and sign have narrow, disconnected parts.
+    // Preserve only the street face. The infill and party walls still use the overview tolerance.
+    if (code==='SAR' && /^(?:WEB_SAR_V119_(?:frame|stone|metal|brick)|WEB_SAR369_bathstone|WEB_SAR298_(?:matte_cast_iron|satin_silver_lettering))$/.test(material)) continue;
+    if(code==='51L' && material==='WEB_INFILL_frame') error=.00035;
+    if(code==='51L' && ['WEB_INFILL_stone','WEB_INFILL_red'].includes(material)) error=.001;
+    weldPrimitive(p);
+    const vestibule = code==='LRB' && (material==='WEB_LRB196_FINISH_LRB_NEXT_LRB_V35_graphite_frames'
+      || material==='WEB_ATRIA_aluminium');
+    simplifyPrimitive(p,{simplifier:vestibule ? libraryEntrance : overviewSimplifier,ratio:.12,error,lockBorder:false});
+   }
   }
   await document.transform(prune({keepExtras:true,keepAttributes:true,keepSolidTextures:true}));
   // Configure Draco directly: its convenience transform would also weld the
@@ -51,6 +117,8 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
    quantizationBits:{POSITION:20,NORMAL:10,TEX_COORD:12,COLOR:8,GENERIC:12}});
   const bytes=await io.writeBinary(document),reopened=await io.readBinary(bytes),after=stats(reopened);
   for(const mesh of reopened.getRoot().listMeshes())for(const primitive of mesh.listPrimitives()){
+   if(!primitive.getAttribute('POSITION').getCount() || !primitive.getIndices()?.getCount())
+    throw Error('Empty mobile primitive: '+primitive.getMaterial()?.getName());
    if(primitive.getMaterial()?.getExtras().surfaceDetail?.kind==='brick'&&!primitive.getAttribute('TEXCOORD_0'))
     throw Error('Procedural masonry lost its authored coordinates');
   }
