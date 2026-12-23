@@ -45,11 +45,11 @@ export async function fetchStartupJson(url, {
   }
 }
 
-/** Gallery hashes are optional at startup; the catalogue is required for 3D. */
-export function loadStartupMetadata({signal} = {}) {
-  const gallery = fetchStartupJson('/gallery-manifest.json', {
+/** On retry, keep verified metadata but restart any unfinished gallery request. */
+export function loadStartupMetadata({signal, needCatalogue = true, needGallery = true} = {}) {
+  const catalogue = needCatalogue ? fetchStartupJson('/models/catalogue.json', {signal}) : null;
+  const gallery = needGallery ? fetchStartupJson('/gallery-manifest.json', {
     signal, timeout: 2000, attempts: 1,
-  }).catch(() => null);
-  const catalogue = fetchStartupJson('/models/catalogue.json', {signal});
+  }).catch(() => null) : null;
   return {catalogue, gallery};
 }
