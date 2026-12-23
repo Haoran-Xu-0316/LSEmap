@@ -11,7 +11,7 @@ test('overview history reduces pan orbit and zoom aliasing without trails or per
   const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
   const server=await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error',plugins:[{
     name:'shimmer-measurement',configureServer(server){server.middlewares.use('/__shimmer155',(_,res)=>{
-      res.setHeader('Content-Type','text/html');res.end(`<!doctype html><style>body{margin:0}#stage{width:960px;height:768px}#labels{display:none}</style><div id="stage"></div><div id="labels"></div><script type="module">
+      res.setHeader('Content-Type','text/html');res.end(`<!doctype html><link rel="icon" href="data:,"><style>body{margin:0}#stage{width:960px;height:768px}#labels{display:none}</style><div id="stage"></div><div id="labels"></div><script type="module">
       import * as THREE from '/@fs/${process.cwd()}/node_modules/three/build/three.module.js';
       import {CampusViewer} from '/src/viewer.js';
 
