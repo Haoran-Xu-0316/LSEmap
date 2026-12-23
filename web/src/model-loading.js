@@ -90,8 +90,10 @@ function modelTransport(signal, idleTimeout) {
 }
 
 const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
-const brotliRoute = /^\/models\/campus\.glb\?br=(?:(?:mobile-)?[0-3]|mobile)&v=[a-f0-9]{64}$/;
-const brotliUrl = (revision, selection) => `/models/campus.glb?br=${selection}&v=${revision}`;
+const brotliRoute = /^\/models\/campus\.glb\?br=(?:(?:mobile-)?[0-3]|mobile)&v=[a-f0-9]{64}(?:&h=[a-f0-9]{64})?$/;
+const brotliUrl = (revision, selection, sha256) => `/models/campus.glb?br=${selection}&v=${revision}&h=${sha256}`;
+// HTTP previews can return the whole desktop GLB for a Worker-only query.
+const supportsWorkerBrotli = () => globalThis.location?.protocol !== 'http:';
 
 function requireBrotliResponse(response) {
   // A static-only local preview can treat the query as the full raw GLB.
@@ -157,14 +159,14 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
       return {url:descriptor.url, bytes};
     }
     const transports = [
-      descriptor.brotli && brotliUrl(source,'mobile'),
+      supportsWorkerBrotli() && descriptor.brotli && brotliUrl(source,'mobile',descriptor.brotli.sha256),
       descriptor.transport && typeof DecompressionStream === 'function' && descriptor.transport.url,
       descriptor.url,
     ].filter(Boolean);
     const [url,...fallbackUrls] = transports;
     const bytes = await downloadVerifiedModel(url, {
       signal, onProgress:progress, priority:'high', expectedSha256:descriptor.sha256,
-      expectedBytes:descriptor.bytes, fallbackUrls, byteCache:campusByteCache,
+      expectedBytes:descriptor.bytes, fallbackUrls, mobile:true, byteCache:campusByteCache,
     });
     return {url, bytes};
   }, result => result, {signal:cancellation.signal, onProgress, idleTimeout:Infinity, cancelDownload:cancel}).finally(cancellation.dispose);
@@ -209,7 +211,8 @@ export async function downloadVerifiedModel(url, {
   signal, onProgress, expectedSha256, expectedBytes, fallbackUrl, fallbackUrls = fallbackUrl ? [fallbackUrl] : [],
   fetchModel = fetch, priority = "auto",
   fallbackIdleTimeout = preferredTransportIdleTimeout,
-  byteCache = /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb(?:\.gz)?$/.test(url) ? campusByteCache : null,
+  mobile = /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb(?:\.gz)?$/.test(url),
+  byteCache = mobile ? campusByteCache : null,
 } = {}) {
   const digest = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
     .map(n => n.toString(16).padStart(2, '0')).join('');
@@ -235,7 +238,9 @@ export async function downloadVerifiedModel(url, {
   const integrityError = () => Object.assign(new Error('Model download failed integrity validation'),{name:'ModelIntegrityError'});
   const attempts = [url,...(fallbackUrls.length ? fallbackUrls : [url])];
   for (const [attempt,requestUrl] of attempts.entries()) {
-    const canSwitch = fallbackUrls.length > 0 && attempt + 1 < attempts.length;
+    // A direct GLB also has one retry with a fresh request. A silent socket
+    // should not cost the full final-attempt timeout before that retry.
+    const canSwitch = attempt + 1 < attempts.length;
     const transfer = modelTransport(signal, canSwitch ? fallbackIdleTimeout : modelIdleTimeout);
     const requestSignal = transfer.signal;
     try {
@@ -286,12 +291,15 @@ export async function downloadVerifiedModel(url, {
       if (loaded !== bytes.byteLength || !validHeader(bytes.buffer) || (expected && await digest(bytes)!==expected.toLowerCase()))
         throw integrityError();
       throwIfAborted(requestSignal);
-      if (byteCache && cacheHash) persistCampusBytes(byteCache,cacheHash,bytes.buffer,signal);
+      if (byteCache && cacheHash) persistCampusBytes(byteCache, cacheHash, bytes.buffer, signal, {mobile});
       return bytes.buffer;
     } catch (error) {
       throwIfAborted(signal);
-      if (attempt + 1 === attempts.length || (!fallbackUrls.length && !error.retryable &&
-          !['TypeError','ModelIntegrityError'].includes(error.name))) throw error;
+      // External cancellation has already propagated above. A cancelled
+      // per-request signal here is an idle timeout, including WebKit AbortError.
+      const retryable = requestSignal.aborted || error.retryable ||
+        error.name === 'TypeError' || error.name === 'ModelIntegrityError';
+      if (!canSwitch || (!fallbackUrls.length && !retryable)) throw error;
     } finally {
       transfer.dispose();
     }
@@ -318,10 +326,32 @@ function validCampusManifest(manifest, mobile) {
     manifest.parts.reduce((sum,part) => sum+part.bytes,0) === manifest.bytes;
 }
 
+// GLTFLoader's binary parser otherwise copies the entire BIN chunk before
+// slicing the individual buffer views. Share the verified GLB on cache hits
+// too. Each decoder still receives its own transferable range, never the cache.
+function campusViews(url, buffer, signal, segments) {
+  return {
+    url, byteLength:buffer.byteLength,
+    async read(begin, length) {
+      const end = begin + length;
+      if (!Number.isSafeInteger(begin) || !Number.isSafeInteger(length) ||
+          begin < 0 || length < 0 || end > buffer.byteLength)
+        throw new RangeError('Campus buffer view exceeds GLB bounds');
+      if (segments) {
+        const relevant = segments.filter(part => part.begin < end && part.end > begin);
+        await Promise.all(relevant.map(part => part.done));
+      }
+      throwIfAborted(signal);
+      return buffer.slice(begin, end);
+    },
+  };
+}
+
 /** Download lossless compressed campus segments concurrently into the final GLB. */
 export async function downloadCampusModel(url, options = {}) {
   const {signal, onProgress, onSegments, fetchModel = fetch, priority = "high", mobile = false,
     supportsCompression = typeof DecompressionStream === 'function',
+    supportsBrotli = supportsWorkerBrotli(),
     byteCache = campusByteCache, expectedSourceModel, embeddedManifest,
     fallbackIdleTimeout = preferredTransportIdleTimeout} = options;
   const query = url.includes('?') ? url.slice(url.indexOf('?')) : '';
@@ -356,6 +386,7 @@ export async function downloadCampusModel(url, options = {}) {
   if (validHeader(cached) && await digest(cached) === manifest.sha256) {
     throwIfAborted(signal);
     onProgress?.({loaded:manifest.bytes, total:manifest.bytes, lengthComputable:true});
+    onSegments?.(campusViews(url, cached, signal));
     return cached;
   }
   const bytes = new Uint8Array(manifest.bytes);
@@ -421,8 +452,8 @@ export async function downloadCampusModel(url, options = {}) {
       offset += part.bytes;
       const done = (async () => {
         const variants = [
-          part.brotli && validHash(manifest.sourceModelSha256) &&
-            {path:brotliUrl(manifest.sourceModelSha256,mobile ? `mobile-${index}` : index),encoding:'br'},
+          supportsBrotli && part.brotli && validHash(manifest.sourceModelSha256) &&
+            {path:brotliUrl(manifest.sourceModelSha256,mobile ? `mobile-${index}` : index,part.brotli.sha256),encoding:'br'},
           supportsCompression && part.compressed,
         ].filter(Boolean);
         for (const transport of variants) {
@@ -438,26 +469,14 @@ export async function downloadCampusModel(url, options = {}) {
       return {begin, end:offset, done};
     });
     const allSegments = Promise.all(segments.map(segment => segment.done));
-    onSegments?.({
-      url, byteLength:bytes.length,
-      async read(begin, length) {
-        const end = begin + length;
-        if (!Number.isSafeInteger(begin) || !Number.isSafeInteger(length) ||
-            begin < 0 || length < 0 || end > bytes.length)
-          throw new RangeError('Campus buffer view exceeds GLB bounds');
-        const relevant = segments.filter(segment => segment.begin < end && segment.end > begin);
-        await Promise.all(relevant.map(segment => segment.done));
-        throwIfAborted(controller.signal);
-        return bytes.buffer.slice(begin, end);
-      },
-    });
+    onSegments?.(campusViews(url, bytes.buffer, controller.signal, segments));
     await allSegments;
     throwIfAborted(signal);
     const header = new DataView(bytes.buffer);
     if (header.getUint32(0,true) !== 0x46546c67 || header.getUint32(4,true) !== 2 ||
         header.getUint32(8,true) !== bytes.length || await digest(bytes) !== manifest.sha256)
       throw new Error('Campus model integrity mismatch');
-    if (byteCache) persistCampusBytes(byteCache, manifest.sha256, bytes.buffer, signal);
+    if (byteCache) persistCampusBytes(byteCache, manifest.sha256, bytes.buffer, signal, {mobile});
     return bytes.buffer;
   } catch (error) { controller.abort(error); throw error; }
   finally { signal?.removeEventListener('abort',abort); }
