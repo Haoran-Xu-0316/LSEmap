@@ -10,7 +10,10 @@ export function deviceBudget(environment = globalThis) {
     mobile,
     shadowSize: mobile ? 1024 : 4096,
     decoderWorkers: mobile ? 1 : Math.min(4, Math.max(2, navigator.hardwareConcurrency || 2)),
-    exteriorLimit: mobile ? 2 : Infinity,
+    exteriorLimit: mobile ? 2 : 6,
+    // Keep even the two largest decoded facades (SAW and OLD) available together.
+    exteriorBytes: mobile ? Infinity : 144 * 1024 * 1024,
+    interiorLimit: mobile ? 2 : 4,
     pixelRatio: mobile ? 1.75 : 1.5,
   });
 }
