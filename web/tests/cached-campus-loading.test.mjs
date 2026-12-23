@@ -58,3 +58,24 @@ test('cancellation during cache lookup cannot return a stale success',async()=>{
     fetchModel:async()=>Response.json(f.manifest),
   }),{name:'AbortError'});
 });
+
+test('verified cache hits expose independent decoder views without a second full GLB', async () => {
+  const {buffer, manifest} = fixture();
+  const controller = new AbortController();
+  let views;
+  const returned = await downloadCampusModel('/models/campus.glb', {
+    signal:controller.signal, fetchModel:async () => Response.json(manifest),
+    byteCache:{read:async () => buffer}, onSegments:reader => { views = reader; },
+  });
+  assert.equal(returned, buffer);
+  assert.equal(views.byteLength, buffer.byteLength);
+  const bytes = await views.read(30, 6);
+  assert.deepEqual(bytes, buffer.slice(30, 36));
+  structuredClone(bytes, {transfer:[bytes]});
+  assert.equal(bytes.byteLength, 0);
+  assert.equal(hash(buffer), manifest.sha256);
+  await assert.rejects(views.read(90, 7), RangeError);
+  await assert.rejects(views.read(-1, 1), RangeError);
+  controller.abort();
+  await assert.rejects(views.read(0, 20), {name:'AbortError'});
+});
