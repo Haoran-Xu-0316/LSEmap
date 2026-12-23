@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ModelCache} from '../src/model-cache.js';
+import {ModelCache, recentModel, trimModels} from '../src/model-cache.js';
 
 const deferred = () => {
   let resolve;
@@ -8,6 +8,31 @@ const deferred = () => {
   return {promise,resolve};
 };
 const tick = () => new Promise(resolve => setImmediate(resolve));
+
+test('shared vertex buffers count once and visible facades survive budget pressure', () => {
+  function facade(name) {
+    const positions = new Float32Array(6);
+    const geometry = {
+      attributes: {position: {array: positions}, normal: {array: positions.subarray(3)}},
+      index: {array: new Uint16Array(3)},
+    };
+    return {name, traverse: visit => { visit({geometry}); visit({geometry}); }};
+  }
+
+  const models = new Map(['PAN', 'FAW', 'OLD', 'MAR'].map(code => [code, facade(code)]));
+  const retained = new Set(['PAN', 'FAW']);
+  const removed = [];
+  const dispose = model => removed.push(model.name);
+  recentModel(models, 'OLD');
+  // Each scene owns 24 bytes of vertex data and 6 bytes of indices.
+  assert.equal(trimModels(models, retained, dispose, 6, 90), true);
+  assert.deepEqual(removed, ['MAR']);
+  assert.equal(trimModels(models, retained, dispose, 6, 30), true);
+  assert.deepEqual([...models.keys()], ['PAN', 'FAW']);
+  retained.delete('PAN');
+  trimModels(models, retained, dispose, 6, 30);
+  assert.deepEqual(removed, ['MAR', 'OLD', 'PAN']);
+});
 
 function fixture(limit = 2) {
   const jobs = [], prepared = [], disposed = [];
