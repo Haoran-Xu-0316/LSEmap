@@ -3,10 +3,11 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { compressCampusBrotli, compressCampusSegment } from './campus_transport.mjs';
+import { compressCampusBrotli, compressCampusSegment, mobileSegmentSize } from './campus_transport.mjs';
 import { detailFor } from '../src/content.js';
 import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from '../src/gallery-images.js';
 import { compressedDetailUrl } from '../src/model-loading.js';
+import { prepareStreetReflections } from './bake-street-reflections.mjs';
 import { galleryRendererSignature, galleryModelSignature } from './gallery_signature.mjs';
 const root = 'dist';
 const catalogue = JSON.parse(await readFile(join(root, 'models/catalogue.json'), 'utf8'));
@@ -21,6 +22,7 @@ for (const building of catalogue.buildings) {
       throw new Error(`${building.code} gallery view ${name} belongs to ${owner ?? 'no rendered building'}`);
   }
 }
+await prepareStreetReflections();
 const rendererSha256 = await galleryRendererSignature();
 const modelAssetsSha256 = await galleryModelSignature(root);
 if (gallery.modelAssetsSha256 !== modelAssetsSha256) throw new Error("Gallery models are stale. Run npm run gallery.");
@@ -35,8 +37,8 @@ const mobileBytes=await readFile(join(root,mobile.url));
 if(mobileBytes.length!==mobile.bytes||createHash('sha256').update(mobileBytes).digest('hex')!==mobile.sha256)
   throw Error('Mobile overview integrity mismatch');
 const models = new Set(['campus.glb','catalogue.json','mobile-campus.json',mobile.url.replace('/models/','')]);
-// Smaller mobile segments let decoding begin sooner and bound a stalled retry.
-Object.assign(mobile, await packCampusTransport(mobileBytes,'campus-mobile',8*1024*1024));
+const mobilePartSize = mobileSegmentSize(mobileBytes.length);
+Object.assign(mobile, await packCampusTransport(mobileBytes,'campus-mobile',mobilePartSize));
 await writeFile(join(root,'models/mobile-campus.json'),JSON.stringify(mobile,null,2)+'\n');
 const detailTransports = new Map();
 for (const building of catalogue.buildings) {
@@ -75,30 +77,37 @@ for (const [name, variants] of images) {
 }
 // Keep both representations byte-identical while fitting the host asset limit.
 async function packCampusTransport(campus, name, partSize) {
-  const parts = [];
+  const segments = [];
   for (let offset = 0; offset < campus.length; offset += partSize) {
-    const bytes = campus.subarray(offset, offset + partSize);
-    const stem = `${name}-${parts.length}`;
+    segments.push(campus.subarray(offset, offset + partSize));
+  }
+  const parts = await Promise.all(segments.map(async (bytes, index) => {
+    const stem = `${name}-${index}`;
     const hash = createHash('sha256').update(bytes).digest('hex');
     const raw = `${stem}-${hash.slice(0,12)}.bin`;
-    await writeFile(join(root,'models',raw),bytes);
-    models.add(raw);
     const compressed = compressCampusSegment(bytes);
     const compressedHash = createHash('sha256').update(compressed).digest('hex');
     const gzip = `${stem}-${compressedHash.slice(0,12)}.bin.gz`;
-    await writeFile(join(root,'models',gzip),compressed);
-    models.add(gzip);
+    const [brotli] = await Promise.all([
+      compressCampusBrotli(bytes),
+      writeFile(join(root,'models',raw),bytes),
+      writeFile(join(root,'models',gzip),compressed),
+    ]);
     const part = {path:'/models/'+raw, bytes:bytes.length, sha256:hash,
       compressed:{path:'/models/'+gzip, bytes:compressed.length, sha256:compressedHash, encoding:'gzip'}};
-    const brotli = compressCampusBrotli(bytes);
     if (brotli.length < compressed.length) {
       const sha256 = createHash('sha256').update(brotli).digest('hex');
       const compressedBrotli = `${stem}-${sha256.slice(0,12)}.bin.br`;
       await writeFile(join(root,'models',compressedBrotli),brotli);
-      models.add(compressedBrotli);
       part.brotli = {path:'/models/'+compressedBrotli, bytes:brotli.length, sha256, encoding:'br'};
     }
-    parts.push(part);
+    return part;
+  }));
+  // Preserve manifest ordering across build hosts regardless of CPU scheduling.
+  for (const part of parts) {
+    models.add(part.path.slice('/models/'.length));
+    models.add(part.compressed.path.slice('/models/'.length));
+    if (part.brotli) models.add(part.brotli.path.slice('/models/'.length));
   }
   return {
     bytes:campus.length, sha256:createHash('sha256').update(campus).digest('hex'),
@@ -123,6 +132,7 @@ paths.push('gallery-manifest.json', 'index.html', 'favicon.svg', 'logo-lse.svg',
   'draco/draco_wasm_wrapper.js', 'draco/draco_decoder.wasm',
   'draco/LICENSE.txt', 'draco/THREE-LICENSE.txt', 'draco/README.md',
   '_headers', 'credits.txt', 'font-licenses/Roboto-OFL.txt',
+  'environment/street-reflections.webp',
   'environment/daylight-1k.hdr', 'environment/daylight-sky-2k.webp', 'environment/sources.json',
   'environment/asphalt-finish-512.webp', 'environment/stone-finish-512.webp',
   'environment/asphalt-relief-512.webp', 'environment/stone-relief-512.webp',
