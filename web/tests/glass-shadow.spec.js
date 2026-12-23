@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {createServer} from 'vite';
-import {writeFile} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 import * as THREE from 'three';
 import {prepareDetailedModel} from '../src/surface-materials.js';
 
@@ -18,7 +18,7 @@ test('clear pane shadows do not suppress daylight while solid frames keep their 
 });
 
 test('rendered daylight passes clear glazing and retains the frame shadow without extra meshes',async({page})=>{
- const html=`<script type="module">
+ const html=`<!doctype html><link rel="icon" href="/favicon.svg"><script type="module">
  import * as THREE from '/@fs/${process.cwd()}/node_modules/three/build/three.module.js';
  import {prepareDetailedModel} from '/src/surface-materials.js';
  const renderer=new THREE.WebGLRenderer();renderer.setSize(256,256);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -46,6 +46,7 @@ test('rendered daylight passes clear glazing and retains the frame shadow withou
   expect(proof.after.frameFloor).toEqual(proof.before.frameFloor);
   expect(proof.after.litFloor).toEqual(proof.before.litFloor);
   expect(proof.after.meshes).toBe(proof.before.meshes);expect(proof.after.calls).toBeLessThanOrEqual(proof.before.calls);expect(proof.after.textures).toBe(proof.before.textures);
+  await mkdir('result/blender/stage139', {recursive:true});
   await writeFile('result/blender/stage139/glass-shadow-verification.json',JSON.stringify(proof,null,2)+'\n');
  }finally{await server.close();}
 });
