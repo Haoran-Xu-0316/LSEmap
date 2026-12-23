@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Roboto";
-  src: url("./fonts/Roboto-variable.ttf") format("truetype");
+  src: url("./fonts/Roboto-variable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
@@ -729,13 +729,33 @@ dialog::backdrop {
   object-fit: contain;
 }
 .gallery-dialog figcaption {
-  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
   background: #fff;
 }
 .gallery-dialog h2 {
   font-size: 16px;
   font-weight: 500;
-  margin: 0 0 6px;
+  margin: 0;
+}
+#gallery-explore {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 12px;
+  color: white;
+  background: var(--ink);
+  font-size: 14px;
+  font-weight: 550;
+}
+#gallery-explore:hover {
+  background: #2b4654;
 }
 .gallery-dialog p {
   font-size: 11px;
