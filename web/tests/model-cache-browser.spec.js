@@ -1,33 +1,118 @@
-import {test,expect} from '@playwright/test';
-import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {test, expect} from '@playwright/test';
+import {mkdir, writeFile, readFile} from 'node:fs/promises';
 
-test('production reload reuses verified campus bytes without fetching any segment',async({page})=>{
- const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));
- page.on('request',request=>{if(/\/models\/campus-\d+-.*\.bin/.test(request.url()))requests.push(request.url());});
- const coldStart=Date.now();await page.goto('/');
- await expect(page.locator('canvas')).toHaveAttribute('data-ready','true',{timeout:70000});
- const coldMs=Date.now()-coldStart,coldCampusSegments=requests.length;
- const release=JSON.parse(await readFile('dist/release.json','utf8'));
- expect(coldCampusSegments).toBe(release.campusTransport.parts.length);
- await expect.poll(()=>page.evaluate(()=>new Promise(resolve=>{
-  const request=indexedDB.open('lsemap-model-bytes',1);
-  request.onsuccess=()=>{
-   const db=request.result,transaction=db.transaction('current-model','readonly');
-   const entry=transaction.objectStore('current-model').get('campus');
-   entry.onsuccess=()=>{resolve(entry.result?.blob?.size>40_000_000);db.close();};
-   entry.onerror=()=>{resolve(false);db.close();};
-  };
-  request.onerror=()=>resolve(false);
- })),{timeout:15000}).toBe(true);
- requests.length=0;const warmStart=Date.now();await page.reload();
- await expect(page.locator('canvas')).toHaveAttribute('data-ready','true',{timeout:70000});
- const warmMs=Date.now()-warmStart;
- expect(requests).toEqual([]);await expect(page.locator('canvas')).toHaveAttribute('data-sky-ready','true');
- await expect(page.locator('#fallback')).toBeHidden();expect(errors).toEqual([]);
- await mkdir('result/web/loading-cache-acceptance',{recursive:true});
- await writeFile('result/web/loading-cache-acceptance/measurement.json',JSON.stringify({coldMs,warmMs,coldCampusSegments,warmCampusSegments:0,errors},null,2)+'\n');
- await page.screenshot({path:'result/web/loading-cache-acceptance/desktop.png'});
-});
+const output = 'result/web/loading-cache-acceptance';
+
+async function storedModel(page) {
+  return page.evaluate(() => new Promise(resolve => {
+    const request = indexedDB.open('lsemap-model-bytes', 1);
+    request.onerror = () => resolve(null);
+    request.onsuccess = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('current-model')) {
+        db.close();
+        return resolve(null);
+      }
+      const tx = db.transaction('current-model', 'readonly');
+      const entry = tx.objectStore('current-model').get('campus');
+      tx.onabort = () => { db.close(); resolve(null); };
+      tx.oncomplete = () => {
+        db.close();
+        const record = entry.result;
+        resolve({
+          sha256: record?.sha256,
+          bytes: record?.buffer?.byteLength ?? record?.blob?.size,
+          storage: record?.buffer ? 'buffer' : 'blob',
+        });
+      };
+    };
+  }));
+}
+
+for (const mobile of [false, true]) {
+  const profile = mobile ? 'mobile' : 'desktop';
+  test.describe(profile + ' verified overview', () => {
+    test.use({hasTouch: mobile, viewport: mobile ? {width: 390, height: 844} : {width: 1440, height: 1000}});
+    test('reuses bytes on immediate refresh and a slow database open', async ({page}) => {
+      test.setTimeout(150000);
+      const descriptor = mobile
+        ? JSON.parse(await readFile('dist/models/mobile-campus.json', 'utf8'))
+        : JSON.parse(await readFile('dist/release.json', 'utf8')).campusTransport;
+      const errors = [], requests = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (/^\/models\/(?:campus(?:\.glb|-(?:mobile-)?\d+-.*\.bin)|details\/campus-mobile-)/.test(path))
+          requests.push(path);
+      });
+      // The binary parser must not allocate another full BIN chunk on a
+      // warm load. Count only copies made directly from the verified GLB.
+      await page.addInitScript(bytes => {
+        window.modelSlices = {count:0, largest:0};
+        const slice = ArrayBuffer.prototype.slice;
+        ArrayBuffer.prototype.slice = function (...args) {
+          const result = slice.apply(this, args);
+          if (this.byteLength === bytes) {
+            window.modelSlices.count++;
+            window.modelSlices.largest = Math.max(window.modelSlices.largest, result.byteLength);
+          }
+          return result;
+        };
+      }, descriptor.bytes);
+      const canvas = page.locator('canvas');
+      const open = async refresh => {
+        requests.length = 0;
+        const start = Date.now();
+        if (refresh) await page.reload();
+        else await page.goto('/');
+        await expect(canvas).toHaveAttribute('data-ready', 'true', {timeout: 70000});
+        await expect(canvas).toHaveAttribute('data-resource-profile', profile);
+        await expect(page.locator('#fallback')).toBeHidden();
+        return Date.now() - start;
+      };
+      const coldMs = await open(false);
+      const coldCampusSegments = requests.length;
+      expect(coldCampusSegments).toBe(descriptor.parts.length);
+
+      // Reload as soon as the first campus is usable, without waiting for IndexedDB.
+      const warmMs = await open(true);
+      const slices = await page.evaluate(() => window.modelSlices);
+      expect(slices.count).toBeGreaterThan(3);
+      expect(slices.largest).toBeLessThan(descriptor.bytes / 2);
+      expect(requests).toEqual([]);
+      await expect.poll(() => storedModel(page), {timeout: 10000}).toEqual({
+        sha256: descriptor.sha256, bytes: descriptor.bytes, storage: mobile ? 'buffer' : 'blob',
+      });
+
+      // Deliver the native database connection late but preserve its real transaction.
+      await page.addInitScript(() => {
+        const open = indexedDB.open;
+        indexedDB.open = function (...args) {
+          const request = open.apply(this, args);
+          if (args[0] === 'lsemap-model-bytes') {
+            Object.defineProperty(request, 'onsuccess', {set(callback) {
+              request.addEventListener('success', event => setTimeout(() => {
+                window.delayedCacheOpen = true;
+                callback.call(request, event);
+              }, 340));
+            }});
+          }
+          return request;
+        };
+      });
+      const delayedMs = await open(true);
+      expect(await page.evaluate(() => window.delayedCacheOpen)).toBe(true);
+      expect(requests).toEqual([]);
+      await expect(canvas).toHaveAttribute('data-sky-ready', 'true');
+      expect(errors).toEqual([]);
+      await mkdir(output, {recursive: true});
+      const file = mobile ? 'mobile-measurement.json' : 'measurement.json';
+      const measurement = {coldMs, warmMs, delayedMs, slices, coldCampusSegments, warmCampusSegments: requests.length, errors};
+      await writeFile(output + '/' + file, JSON.stringify(measurement, null, 2) + '\n');
+      await page.screenshot({path: output + '/' + profile + '.png'});
+    });
+  });
+}
 
 test('mobile remains usable when optional sky and persistent storage are unavailable',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
