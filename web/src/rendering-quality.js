@@ -34,11 +34,8 @@ class ColorManagedRenderPass extends SSAARenderPass {
     if (!this._sampleRenderTarget) this._sampleRenderTarget = new THREE.WebGLRenderTarget(
       width, height, {
         type: THREE.HalfFloatType, samples: this.rasterSamples,
+        depthTexture: new THREE.DepthTexture(width, height),
       });
-    if (this.captureDepth && !this._sampleRenderTarget.depthTexture) {
-      this._sampleRenderTarget.dispose();
-      this._sampleRenderTarget.depthTexture = new THREE.DepthTexture(width, height);
-    }
     return this._sampleRenderTarget;
   }
 
@@ -59,6 +56,87 @@ class ColorManagedRenderPass extends SSAARenderPass {
     }
     this.sampleTarget(readBuffer.width, readBuffer.height);
     super.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
+  }
+}
+
+// Use opposing depth samples so a flat facade or sloping pavement contributes
+// zero. Work in metres to keep the sky and surfaces across a street separate.
+// These deterministic offsets avoid temporal noise on fine window frames.
+const contactShading = /* glsl */ `
+  uniform highp sampler2D surfaceDepth;
+  uniform vec2 texel;
+  uniform vec2 pixelSlope;
+  uniform float logFar;
+  uniform vec2 clipPlanes;
+
+  float distanceAt(vec2 uv) {
+    float d = texture2D(surfaceDepth, uv).r;
+    if (logFar > 0.) return exp2(d * logFar) - 1.;
+    return clipPlanes.x * clipPlanes.y / mix(clipPlanes.y, clipPlanes.x, d);
+  }
+
+  float horizon(vec2 offset, float z) {
+    vec2 stepUV = offset * texel;
+    vec2 rise = z - vec2(distanceAt(vUv + stepUV), distanceAt(vUv - stepUV));
+    vec2 run = z * offset * pixelSlope;
+    float span = dot(run, run);
+    vec2 elevation = rise * inversesqrt(rise * rise + span);
+    // Ignore discontinuities larger than an architectural recess. Restrict
+    // the neighbourhood even further for very close door and stair views.
+    float gap = max(abs(rise.x), abs(rise.y));
+    float range = min(.95, .14 + 6. * sqrt(span));
+    float contact = max(0., elevation.x + elevation.y - .075);
+    return contact * (1. - smoothstep(.36 * range, range, gap));
+  }
+
+  float visibility() {
+    float z = distanceAt(vUv);
+    if (z <= .01 || z >= 420.) return 1.;
+    float nearRing = horizon(vec2(2., 0.), z) + horizon(vec2(0., 2.), z);
+    float middle = horizon(vec2(4., 4.), z) + horizon(vec2(-4., 4.), z);
+    float cover = .28 * nearRing + .22 * middle;
+    #ifndef COMPACT_CONTACTS
+      float outer = horizon(vec2(13., 0.), z) + horizon(vec2(0., 13.), z);
+      float inner = horizon(vec2(1., 1.), z) + horizon(vec2(-1., 1.), z);
+      cover = .6 * cover + .12 * outer + .08 * inner;
+    #endif
+    float fade = 1. - smoothstep(130., 420., z);
+    return 1. - min(.54, .59 * cover) * fade;
+  }
+`;
+
+// Fold contact shading into the existing linear-to-display pass. The depth
+// texture replaces the ordinary depth attachment, with no second scene draw.
+class ArchitecturalOutputPass extends OutputPass {
+  constructor(camera, source, compact = false) {
+    super();
+    this.camera = camera;
+    this.source = source;
+    Object.assign(this.uniforms, {
+      surfaceDepth: { value: null },
+      texel: { value: new THREE.Vector2() },
+      pixelSlope: { value: new THREE.Vector2() },
+      logFar: { value: 0 },
+      clipPlanes: { value: new THREE.Vector2() },
+    });
+    const sample = "gl_FragColor = texture2D( tDiffuse, vUv );";
+    const shader = this.material.fragmentShader;
+    if (!shader.includes(sample)) throw new Error("Review contact shading after the Three.js output shader update");
+    this.material.fragmentShader = shader
+      .replace("void main()", (compact ? "#define COMPACT_CONTACTS\n" : "") + contactShading + "\nvoid main()")
+      .replace(sample, sample + "\n gl_FragColor.rgb *= visibility();");
+  }
+
+  render(renderer, writeBuffer, readBuffer, ...args) {
+    const { camera, uniforms } = this;
+    const { width, height, depthTexture } = this.source();
+    const projection = camera.projectionMatrix.elements;
+    uniforms.surfaceDepth.value = depthTexture;
+    uniforms.texel.value.set(1 / width, 1 / height);
+    uniforms.pixelSlope.value.set(2 / (width * projection[0]), 2 / (height * projection[5]));
+    uniforms.logFar.value = renderer.capabilities.logarithmicDepthBuffer ? Math.log2(camera.far + 1) : 0;
+    uniforms.clipPlanes.value.set(camera.near, camera.far);
+    super.render(renderer, writeBuffer, readBuffer, ...args);
   }
 }
 
@@ -96,12 +174,13 @@ function createMobilePipeline(renderer, scene, camera) {
     renderer.capabilities.maxSamples >= 2 ? 2 : 0;
   scenePass.rasterSamples = rasterSamples;
   const sceneTarget = new THREE.WebGLRenderTarget(1, 1, {
-    type: THREE.HalfFloatType, depthBuffer: true, samples: rasterSamples,
+    type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(1, 1), samples: rasterSamples,
   });
   const displayTarget = new THREE.WebGLRenderTarget(1, 1, {
     type: THREE.UnsignedByteType, depthBuffer: false,
   });
-  const outputPass = new OutputPass();
+  const outputPass = camera.isPerspectiveCamera
+    ? new ArchitecturalOutputPass(camera, () => sceneTarget, true) : new OutputPass();
   const antialiasPass = createAntialiasPass();
   antialiasPass.renderToScreen = true;
   const size = new THREE.Vector2();
@@ -151,7 +230,8 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
   const temporalPass = new TemporalAntialiasingPass(scenePass, camera);
   let wideViewport = false;
   let needsSettle = false;
-  const outputPass = new OutputPass();
+  const outputPass = camera.isPerspectiveCamera
+    ? new ArchitecturalOutputPass(camera, () => scenePass._sampleRenderTarget) : new OutputPass();
   const antialiasPass = createAntialiasPass();
   // FXAA measures contrast in sRGB, after the existing exposure and tone mapping.
   composer.addPass(scenePass);
@@ -206,7 +286,6 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
       temporalPass.enabled = stabilize && wideViewport && camera.isPerspectiveCamera && allowTemporal();
       temporalPass.motion = moving;
       temporalPass.frameTime = time;
-      scenePass.captureDepth = temporalPass.enabled;
       if (!temporalPass.enabled || renderer.shadowMap.needsUpdate) temporalPass.reset();
       composer.render();
       // Always refine the final still, including close-up views without temporal AA.
