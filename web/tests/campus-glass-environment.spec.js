@@ -12,12 +12,33 @@ test('production overview, exteriors and representative interiors share the inte
  const viewer=new CampusViewer(document.querySelector('#canvas'),document.querySelector('#labels'),catalogue.buildings,()=>{},()=>{throw Error('Context lost')},()=>{},catalogue.sourceModelSha256);
  await viewer.load();
  await Promise.all(catalogue.buildings.filter(b=>b.detailedExterior).map(b=>viewer.loadExterior(b)));
- const inspect=group=>{let glass=0,bound=0,clearPaneMeshes=0,opaquePaneShadowErrors=[];group.traverse(o=>{if(!o.isMesh)return;const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials)if(isGlazingMaterial(m)){glass++;if(m.envMap===viewer.environmentTarget.texture&&m.envMapIntensity===1.65)bound++;}if(materials.length&&materials.every(m=>isGlazingMaterial(m)&&((m.transparent&&m.opacity<1)||m.transmission>0)&&!m.alphaTest&&!m.alphaToCoverage)){clearPaneMeshes++;if(o.castShadow)opaquePaneShadowErrors.push(o.name);}});return {glass,bound,clearPaneMeshes,opaquePaneShadowErrors};};
+ const inspect = (group, exterior = false) => {
+   let glass = 0, bound = 0, innerScreens = 0, clearPaneMeshes = 0;
+   const opaquePaneShadowErrors = [];
+   group.traverse(object => {
+     if (!object.isMesh) return;
+     const materials = Array.isArray(object.material) ? object.material : [object.material];
+     for (const material of materials) {
+       if (!isGlazingMaterial(material)) continue;
+       glass++;
+       // Through the exterior doors, the Houghton foyer reflects the shaded lobby.
+       // A visit inside the room still uses the interior lighting profile.
+       const screen = exterior && ['WEB_OLD174_foyer_glass', 'WEB_DETAIL_OLD174_foyer_glass'].includes(material.name);
+       if (screen) innerScreens++;
+       if (material.envMap === viewer.environmentTarget.texture && material.envMapIntensity === (screen ? .32 : 1.65)) bound++;
+     }
+     if (materials.length && materials.every(m => isGlazingMaterial(m) && ((m.transparent && m.opacity < 1) || m.transmission > 0) && !m.alphaTest && !m.alphaToCoverage)) {
+       clearPaneMeshes++;
+       if (object.castShadow) opaquePaneShadowErrors.push(object.name);
+     }
+   });
+   return {glass, bound, innerScreens, clearPaneMeshes, opaquePaneShadowErrors};
+ };
  const artwork=group=>{const out=[];group.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(m.userData.webEmission)out.push({name:m.name,color:m.emissive.toArray(),strength:m.emissiveIntensity});});return out;};
  const artBefore={overview:artwork(viewer.campus),detail:artwork(viewer.exteriors.get('LRB'))};
  viewer.highlight('LRB');const artSelected={overview:artwork(viewer.campus),detail:artwork(viewer.exteriors.get('LRB'))};
  viewer.highlight(null);const artCleared={overview:artwork(viewer.campus),detail:artwork(viewer.exteriors.get('LRB'))};
- const overview=inspect(viewer.campus),exteriors=catalogue.buildings.filter(b=>b.detailedExterior).map(b=>({code:b.code,...inspect(viewer.exteriors.get(b.code))})),interiors=[];
+ const overview=inspect(viewer.campus, true),exteriors=catalogue.buildings.filter(b=>b.detailedExterior).map(b=>({code:b.code,...inspect(viewer.exteriors.get(b.code), true)})),interiors=[];
  for(const code of ['MAR','OLD','CBG']){const b=catalogue.buildings.find(b=>b.code===code);viewer.select(b);await viewer.showInterior(b);await viewer.upgradeModel(b,'interior');interiors.push({code,base:inspect(viewer.interiors.get(viewer.activeInterior.key)),detailed:inspect(viewer.activeDetail.group),ready:viewer.canvas.dataset.detailReady});}
  const pel=catalogue.buildings.find(building=>building.code==='PEL');
  const entrance='pel-entrance-reception';
@@ -54,6 +75,8 @@ test('production overview, exteriors and representative interiors share the inte
       expect(color[2] * strength).toBeCloseTo(1.14, 5);
     }
   }
+  expect(proof.overview.innerScreens).toBe(1);
+  for (const b of proof.exteriors) expect(b.innerScreens, b.code).toBe(b.code === 'OLD' ? 1 : 0);
   expect(proof.overview.glass).toBeGreaterThan(0);expect(proof.overview.bound).toBe(proof.overview.glass);expect(proof.overview.clearPaneMeshes).toBeGreaterThan(0);expect(proof.overview.opaquePaneShadowErrors).toEqual([]);
    expect(proof.exteriors.map(b=>b.code)).toEqual(catalogue.buildings.filter(b=>b.detailedExterior).map(b=>b.code));
   for(const b of proof.exteriors){expect(b.bound,b.code).toBe(b.glass);expect(b.opaquePaneShadowErrors,b.code).toEqual([]);}
