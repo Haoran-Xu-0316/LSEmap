@@ -289,3 +289,126 @@ test('an unavailable catalogue leaves a bounded recoverable state', async ({page
     await expect(page.locator('#retry')).toBeEnabled();
   } finally {await page.goto('about:blank'); release();}
 });
+
+async function delayCampus(page) {
+  let proceed;
+  const waiting = new Promise(resolve => { proceed = resolve; });
+  await page.route(/\/models\/campus-(?:mobile-)?\d+-[a-f0-9]+\.bin(?:\.gz)?$/, async route => {
+    await waiting;
+    await route.continue();
+  });
+  return proceed;
+}
+
+for (const profile of ['desktop', 'mobile']) {
+  test.describe(profile + ' direct exterior', () => {
+    if (profile === 'mobile') test.use({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
+    test('the real facade works before the street and keeps the camera on arrival', async ({page}) => {
+      const release = await delayCampus(page);
+      const errors = [], requests = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('request', request => {
+        const {pathname} = new URL(request.url());
+        if (pathname.startsWith('/models/details/') && pathname.includes('-exterior-')) requests.push(pathname);
+      });
+      try {
+        await page.goto('/#SAR', {waitUntil: 'domcontentloaded'});
+        const canvas = page.locator('#canvas-container canvas');
+        await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-SAR');
+        await expect(canvas).toHaveAttribute('data-resource-profile', profile);
+        await expect(canvas).not.toHaveAttribute('data-ready', 'true');
+        await expect(page.locator('#loading')).toBeHidden();
+        await expect(page.locator('#context-toggle')).toBeDisabled();
+        await expect(page.locator('#zoom-in')).toBeEnabled();
+        await expect(page.locator('#interior-view')).toBeDisabled();
+        const bearing = () => page.locator('#north svg').evaluate(svg =>
+          Number(svg.style.transform.match(/rotate\(([-.\d]+)deg\)/)?.[1]));
+        const start = await bearing();
+        const box = await canvas.boundingBox();
+        await page.mouse.move(box.x + box.width * .42, box.y + box.height * .31);
+        await page.mouse.down();
+        await page.mouse.move(box.x + box.width * .56, box.y + box.height * .31, {steps: 10});
+        await page.mouse.up();
+        await expect.poll(async () => Math.abs((await bearing()) - start)).toBeGreaterThan(8);
+        const distance = (a,b) => Math.abs((a - b + 540) % 360 - 180);
+        await expect.poll(async () => {
+          const before = await bearing();
+          await page.waitForTimeout(140);
+          return distance(before, await bearing());
+        }).toBeLessThan(.2);
+        const rotated = await bearing();
+        if (profile === 'mobile') await page.locator('#detail-disclosure').click();
+        const preview = await page.locator('#detail-preview').elementHandle();
+        release();
+        await expect(canvas).toHaveAttribute('data-local-street', 'SAR');
+        await expect(canvas).toHaveAttribute('data-ready', 'true');
+        await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-SAR');
+        expect(distance(rotated, await bearing())).toBeLessThan(1);
+        expect(await preview.evaluate(node => node.isConnected)).toBe(true);
+        if (profile === 'mobile') await expect(page.locator('#detail-disclosure')).toHaveAttribute('aria-expanded', 'true');
+        await expect(page.locator('#interior-view')).toBeEnabled();
+        await expect(page.locator('#context-toggle')).toBeEnabled();
+        expect(requests).toHaveLength(1);
+        expect(requests[0]).toMatch(/\/sar-exterior-[a-f0-9]+\.glb(\.gz)?$/);
+        expect(errors).toEqual([]);
+      } finally { release(); }
+    });
+  });
+}
+
+test('navigation during startup cancels the obsolete detail and retains the final selection', async ({page}) => {
+  const release = await delayCampus(page);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  let releaseOld;
+  const pending = new Promise(resolve => { releaseOld = resolve; });
+  const wasRequested = page.waitForRequest(/\/models\/details\/old-exterior-/);
+  await page.route(/\/models\/details\/old-exterior-/, async route => {
+    await pending;
+    await route.continue();
+  });
+  try {
+    await page.goto('/#OLD', {waitUntil: 'domcontentloaded'});
+    await wasRequested;
+    await page.locator('#overview').click();
+    await expect(page.locator('#loading')).toBeVisible();
+    await page.locator('.building-row[data-code="MAR"]').click();
+    const canvas = page.locator('#canvas-container canvas');
+    await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-MAR');
+    await expect(canvas).not.toHaveAttribute('data-ready', 'true');
+    releaseOld();
+    await page.locator('#overview').click();
+    await expect(canvas).not.toHaveAttribute('data-detail-ready', /exterior-/);
+    await expect(page.locator('#loading')).toBeVisible();
+    await page.locator('.building-row[data-code="MAR"]').click();
+    await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-MAR');
+    release();
+    await expect(canvas).toHaveAttribute('data-local-street', 'MAR');
+    await expect(canvas).toHaveAttribute('data-campus-details', 'MAR');
+    await expect(page).toHaveURL(/#MAR$/);
+    await expect(page.locator('#fallback')).toBeHidden();
+    expect(errors).toEqual([]);
+  } finally { releaseOld(); release(); }
+});
+
+test('a failed early detail leaves a usable base building and a genuine retry', async ({page}) => {
+  const release = await delayCampus(page);
+  let broken = true;
+  await page.route(/\/models\/details\/sar-exterior-/, route => broken ? route.abort() : route.continue());
+  try {
+    await page.goto('/#SAR', {waitUntil: 'domcontentloaded'});
+    const retry = page.locator('#detail-quality-retry');
+    await expect(retry).toBeVisible();
+    release();
+    const canvas = page.locator('#canvas-container canvas');
+    await expect(canvas).toHaveAttribute('data-ready', 'true');
+    await expect(canvas).toHaveAttribute('data-local-street', 'SAR');
+    await expect(canvas).not.toHaveAttribute('data-detail-ready', 'exterior-SAR');
+    await expect(page.locator('#fallback')).toBeHidden();
+    await expect(page.locator('#loading')).toBeHidden();
+    broken = false;
+    await retry.click();
+    await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-SAR');
+    await expect(retry).toBeHidden();
+  } finally { release(); }
+});
