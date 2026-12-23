@@ -24,9 +24,43 @@ do not turn the experience into a mandatory guided sequence.
 
 ## Current Verified Baseline
 
-Edition 338 covers 32 catalogue records, 31 building exteriors, one construction-site
-exterior, 29 interior views and 65 named room studies. St Clement’s gains its documented
-Lane entrance, footway and GenDen work area.
+Edition 371 covers 32 catalogue records, 31 building exteriors, one construction-site
+exterior, 29 interior views and 65 named room studies. The entrance control opens the same camera and street setting as the matching gallery image at CBG, LRB, SAL, PAN and FAW. The library approach slopes toward two sets of doors. At CKK, raised blinds reveal the recessed entrance. At SAW, the mezzanine is visible behind the street glazing. Two views at CBG show a recessed entrance with curved glazing, side doors and a level approach.
+
+Old Building retains its 84 registered street windows along Houghton Street. The long wall and corner bays use 68 rebuilt steel grids. The oblique view shows both rows of planted sills. A second view shows the blinds behind a single window and a third follows the notice cases by the access ramp. Pankhurst House and Fawcett House share an office lining map across their 252 ribbon openings. All three buildings retain the separate room studies.
+
+Four views of Sardinia House show the school name, upper sashes, arched ground-floor glazing and street furniture. The isolated elevation clears the one tree directly in front of the door. The public streetscape and campus retain it. The same glazing and recessed window treatments appear in the campus and individual models. The lettering reuses the native contours in an embedded texture. The 65 independent rooms retain their previous geometry and bindings.
+
+The views at Cowdray House show the corner entrance, the return along St Clement’s Lane and the arched window. Two views at Lakatos Building show the door and cycle stands. Both addresses also share the new street-facing office detail between the overview and the individual buildings. The scene uses one embedded graphic per building and adds no separate room download.
+
+Five views cover the George IV bar and kerb, the Lincoln Chambers entrance hall and its two shopfronts. The campus and building views share the same glass and street-facing interiors. The separate room studies are unchanged.
+
+Three new street views show the book carts, the corner doorway at POR and the exhibition windows at OCS. The two shopfronts share their geometry across the campus and close views. The shelf and display graphics are packed into the models. Only the visible part of the bookshop is modelled.
+
+The PEL side door gives a view down the hall to the lift. STC has a clear approach beside a recessed planter and two glass finishes. At SAL the full lobby looks out onto the existing campus. Floor sections hide the street to keep the cut visible. These entrance studies reuse existing public spaces and add no room downloads.
+
+At 20 Kingsway the entrance view looks past an open timber leaf. The Aldwych corner at No. 61 retains all seven panes with a reception bay behind them. Columbia House has separate views of its main entrance, the Garrick corner and the Houghton Street doors. The reception and café glimpses do not change the room list.
+
+At King’s Chambers the front and oblique views show how the curved glass meets the timber doors beneath a green mosaic vault. At SAW a pair of glazed doors sits under the sloped canopy on Sheffield Street. An oblique view shows the open leaf, its pulls, two V supports and the threshold. The shallow entrance bay is estimated. The exterior glass finish separates the daylight reflected by the opposite street from the tint of the pane. At Connaught House the street study extends through the inner doors only as far as the visible recess. Handheld entrance cameras keep their original position when the panel opens. Pankhurst and Fawcett share a street-level view of the revolving doors, transoms and reception desk. At the Marshall Building, the red and white letters stand on Portsmouth Street beside the window seat. The gallery opens the camera used for each building, street, interior or room photograph in the model. Floor slices retain their clipping and room cameras support rotation and zoom.
+
+At No. 49, two street views show the paired top window, stepped sash frames and the lamps around the corner entrance. The footway meets the stone base. The curvature and setback of the entrance are estimated from an exterior photograph.
+
+At Lincoln’s Inn Fields, the close-ups show the gate and window boxes at No. 5, the timber threshold at No. 50 and two brick-headed sash windows at No. 51. No new interiors are inferred from these exterior views.
+
+61 Aldwych has three grouped
+Kingsway shopfronts and glazed entrances. Floor selectors open the historical lift lobbies
+on floors 4 and 6. Their fit-out is estimated from an undated interior photograph
+in the 2021 brochure. The street study
+includes both Kingsway footways, the visible Strand Underpass exit ramp and
+plane tree pits registered to the public tree inventory. The 1 Kingsway corner
+now has modelled shopfronts, recessed windows and a stepped roof. Its four west Kingsway neighbours have individually modelled façades and roof shapes.
+Reflections follow the camera on 72 street elevations across 31 buildings. The glass uses its orientation to select the street, so the reflection stays on the correct side as the camera moves around a corner. The campus and building views share one optional street image. Clear sightlines above the opposite roof pick up the existing sky panorama. At Marshall’s north entrance the two wings also reflect one another before the view reaches the park. On Houghton Street the inner red screen reflects less daylight than the outer doors. Light and shade on the reflected windows are estimated from the geometry of the opposite street and the daylight direction. Glass keeps its authored opacity, and indoor views stay independent of the street projections.
+Space House has a separate tower, Kingsway block, two-storey glass link and an open route beneath it. The roof terraces and window reveals are photographic estimates.
+Peacock Theatre now joins its rooftop louvres around Sheffield Street and connects its recessed doors to the Portugal Street footway.
+The Old Building’s carved crest now meets the stone arch.
+CKK’s eighth-floor terrace includes the photographed stone, light metal seating and roof planting.
+Marshall Building’s roof deck includes the photographed planters and green seating.
+Centre Building now includes the photographed second-floor terrace finishes and the red ceiling trays behind the stair glazing.
 Panel previews are sized for their display slots. The gallery retains full-resolution stills.
 Campus downloads prefer browser-native Brotli with lossless gzip and verified raw fallback.
 Edition 304 gives George IV an independent
@@ -69,7 +103,7 @@ crossing are included. SAW follows the longitudinal D-D roof
 section and includes coordinated public stairs and terraces. The overview
 defers three-millimetre brick chamfers
 until the selected exterior loads. The campus remains a partial architectural study.
-All 347 website gallery views use the production CampusViewer and exported GLBs.
+All 390 website gallery views use the production CampusViewer and exported GLBs.
 The build checks renderer, camera-preset and exported-model digests. Native
 comparison renders remain private.
 The viewer approximates Cycles finishes with self-hosted real-time materials.
@@ -141,9 +175,9 @@ layouts require a distinct presentation and an explicit user decision.
 ## Known Gaps
 
 61A is confirmed LSE property; the model boundary and adjoining geometry remain uncalibrated. 35L is a construction-site representation,
-not a completed future design. 50L, 51L and SHF are still awaiting interior evidence. Existing room samples represent historical or partial
+not a completed future design. 50L and 51L still lack usable interior evidence. SHF covers only its third-floor connecting ramp. Existing room samples represent historical or partial
 observations. Unseen elevations, dimensions and some roof geometry remain estimated.
-PEA includes an 846-seat auditorium study. Backstage and foyer coverage remain open.
+PEA includes an 846-seat auditorium study and separately selectable foyer and stalls routes.
 The 49L/50L envelope follows the 2022 architectural block
 plan and does not establish current tenancy boundaries.
 
