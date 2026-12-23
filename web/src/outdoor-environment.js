@@ -29,6 +29,15 @@ export function outdoorSkyVisible(mode, verticalDirection, wasVisible = false, i
   return !isolatedElevation && mode !== 'interior';
 }
 
+// Use the identical azimuth, horizon and panorama for the sky and exterior glass.
+export const PROJECT_SKY = /* glsl */ `
+  vec2 skyCoordinates(vec3 ray, mat3 rotation) {
+    vec3 direction = rotation * ray;
+    return vec2(atan(direction.z, direction.x) / 6.28318530718 + .5,
+                asin(clamp(direction.y, -1., 1.)) / 3.14159265359 + .5);
+  }
+`;
+
 // A sharp LDR background and the filtered HDR reflections have separate roles.
 // The built-in sky gradient remains available if the optional image fails.
 async function loadSkyBackdrop(viewer) {
@@ -78,6 +87,7 @@ export function createSkySurround(texture = null) {
       uniform vec3 horizon, ground, zenith;
       varying vec3 direction;
       ${DISTANT_GROUND_GLSL}
+      ${PROJECT_SKY}
       void main() {
         vec3 ray = normalize(direction);
         vec3 colour = mix(distantGround(ray.y, horizon, ground),
@@ -85,9 +95,7 @@ export function createSkySurround(texture = null) {
         float weight = photoStrength * smoothstep(.075 + aerialView * .16,
                                                     .24 + aerialView * .29, ray.y);
         if (weight > 0.001) {
-          vec3 panoramaRay = rotation * ray;
-          vec2 uv = vec2(atan(panoramaRay.z, panoramaRay.x) / 6.28318530718 + .5,
-                         asin(clamp(panoramaRay.y, -1.0, 1.0)) / 3.14159265359 + .5);
+          vec2 uv = skyCoordinates(ray, rotation);
           colour = mix(colour, texture2D(sky, uv).rgb, weight);
         }
         gl_FragColor = vec4(colour, 1.0);
@@ -160,6 +168,7 @@ export async function loadOutdoorEnvironment(viewer) {
     viewer.scene.environmentRotation.copy(SKY_ROTATION);
     setOutdoorEnvironmentIntensity(viewer, 0.25);
     viewer.skySurround.material.uniforms.sky.value = backdrop;
+    if (viewer.streetReflections) viewer.streetReflections.skyReady.value = backdrop ? 1 : 0;
     viewer.scene.traverse(object => {
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
         if (material?.envMap === previous?.texture) {
