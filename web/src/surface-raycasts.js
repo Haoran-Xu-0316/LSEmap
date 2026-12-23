@@ -75,10 +75,10 @@ export class SurfaceRaycasts {
   }
 
   schedule() {
-    if (this.disabled || this.building || this.timer !== undefined || !this.waiting.size) return;
-    const idle = typeof requestIdleCallback === 'function';
+    if (this.disabled || this.building || this.cancelScheduled || !this.waiting.size) return;
+    const idle = typeof requestIdleCallback === 'function' && typeof cancelIdleCallback === 'function';
     const run = () => {
-      this.timer = undefined;
+      this.cancelScheduled = undefined;
       if (this.disabled || !this.waiting.size) return;
       const source = this.waiting.values().next().value;
       this.waiting.delete(source.geometry);
@@ -88,8 +88,9 @@ export class SurfaceRaycasts {
         this.schedule();
       }
     };
-    this.cancelTimer = idle ? cancelIdleCallback : clearTimeout;
-    this.timer = idle ? requestIdleCallback(run) : setTimeout(run, 0);
+    const id = idle ? requestIdleCallback(run) : setTimeout(run, 0);
+    // Calling a native cancel function as a method of this instance throws in browsers.
+    this.cancelScheduled = idle ? () => cancelIdleCallback(id) : () => clearTimeout(id);
   }
 
   async build(source) {
@@ -145,7 +146,8 @@ export class SurfaceRaycasts {
 
   dispose() {
     this.disabled = true;
-    if (this.timer !== undefined) this.cancelTimer(this.timer);
+    this.cancelScheduled?.();
+    this.cancelScheduled = undefined;
     this.cancelBuild?.();
     this.worker?.terminate();
     for (const source of [...this.waiting.values(), ...this.indices.values()]) this.forget(source);
