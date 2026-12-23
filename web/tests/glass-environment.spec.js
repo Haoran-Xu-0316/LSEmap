@@ -20,7 +20,7 @@ test('shared daylight binds to glazing in both preparation paths without changin
 });
 
 test('rendered glass uses material daylight intensity without extra passes or textures',async({page})=>{
- const html=`<script type="module">
+ const html=`<!doctype html><link rel="icon" href="/favicon.svg"><script type="module">
  import * as THREE from '/@fs/${process.cwd()}/node_modules/three/build/three.module.js';
  import {refineMaterialFinish} from '/src/surface-materials.js';
  const renderer=new THREE.WebGLRenderer();renderer.setSize(128,128);
