@@ -92,7 +92,8 @@ test('the campus Worker serves the verified Brotli bytes for the requested relea
     return path.endsWith('parts.json') ? Response.json(f.manifest) : new Response(f.parts[0].brotli);
   }}};
   const url = `https://campus.test/models/campus.glb?br=0&v=${f.manifest.sourceModelSha256}`;
-  const response = await worker.fetch(new Request(url,{headers:{'Accept-Encoding':'gzip, br'}}),env);
+  const pinned = `${url}&h=${f.manifest.parts[0].brotli.sha256}`;
+  const response = await worker.fetch(new Request(pinned,{headers:{'Accept-Encoding':'gzip, br'}}),env);
   assert.equal(response.headers.get('Content-Encoding'),'br');
   assert.equal(response.headers.get('X-LSE-Model-Transport'),'brotli');
   assert.deepEqual(new Uint8Array(brotliDecompressSync(Buffer.from(await response.arrayBuffer()))),f.parts[0].raw);
@@ -102,6 +103,13 @@ test('the campus Worker serves the verified Brotli bytes for the requested relea
     headers:{'Accept-Encoding':'br'},
   }),env);
   assert.equal(stale.status,404);
+  const previousEncoding = await worker.fetch(new Request(`${url}&h=${'0'.repeat(64)}`, {
+    headers:{'Accept-Encoding':'br'},
+  }),env);
+  assert.equal(previousEncoding.status,404);
+  assert.equal(previousEncoding.headers.get('Cache-Control'),'no-store');
+  const legacy = await worker.fetch(new Request(url,{headers:{'Accept-Encoding':'br'}}),env);
+  assert.equal(legacy.status,200);
 });
 
 test('HTTP-decoded Brotli uses gzip only for the segment a static preview cannot serve',async()=>{
@@ -116,8 +124,24 @@ test('HTTP-decoded Brotli uses gzip only for the segment a static preview cannot
   const actual = await downloadCampusModel('/models/campus.glb',{fetchModel:mock});
   assert.deepEqual(new Uint8Array(actual),f.bytes);
   assert.equal(requests.filter(url=>url.includes('?br=')).length,3);
+  for (const url of requests.filter(path=>path.includes('?br='))) {
+    const query = new URL(url,'https://campus.test').searchParams;
+    assert.equal(query.get('h'),f.manifest.parts[Number(query.get('br'))].brotli.sha256);
+  }
   assert.deepEqual(requests.filter(url=>url.endsWith('.gz')),[f.parts[1].compressed.path]);
   assert.equal(requests.filter(url=>url.endsWith('.bin')).length,0);
+});
+
+test('static HTTP previews use gzip without probing the Worker route',async()=>{
+  const f = withBrotli(fixture(true));
+  const requests = [];
+  const received = await downloadCampusModel('/models/details/campus-mobile-current.glb', {
+    fetchModel:transport(f,requests), mobile:true, supportsBrotli:false, byteCache:null,
+    embeddedManifest:f.manifest, expectedSourceModel:f.manifest.sourceModelSha256,
+  });
+  assert.deepEqual(new Uint8Array(received),f.bytes);
+  assert.equal(requests.filter(path=>path.includes('?br=')).length,0);
+  assert.equal(requests.filter(path=>path.endsWith('.bin.gz')).length,f.parts.length);
 });
 
 test('a mobile Brotli request without headers switches to the verified gzip asset', async () => {
