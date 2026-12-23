@@ -14,53 +14,93 @@ export const buildingDetails = {
     images: [["35l-east-worksite", "35号东侧露台与施工木构"], ["35l-timber-frame", "35号施工木结构与中庭"], ["35l-retained-exterior", "Lincoln’s Inn Fields一侧保留立面"]],
   },
   "49L": {
-    description: "Coopers转角的浅奶油色砖墙与蓝灰色首层相接。圆窗上方设石雕卷饰和深灰压顶，街面保留绿色八角招牌与黑色雨篷。",
-    note: "街面根据2026年LSE物业手册中的照片修订。檐饰深度、细部尺度和未见背面为估算。",
-    images: [["49l-corner-crown", "Coopers转角石卷饰与蓝灰首层"], ["49l-exterior", "Coopers转角与街道"], ["coopers-2026-dining-interior", "橄榄绿护墙与首层用餐席"], ["coopers-2026-panelling-interior", "暖光壁灯、皮椅与石面餐桌"]],
+    description: "Coopers的蓝灰色墙裙沿街角转折。四盏灯嵌在黑色拱篷上，楼上的提拉窗两侧装有深色百叶，顶层靠转角处留出双扇窗。",
+    note: "窗格和雨篷参考校方照片，门洞进深与墙面弧度为估算。",
+    images: [
+      ["49l-exterior", "Coopers转角与街道"], ["49l-corner-entrance", "黑色拱篷与转角入口"],
+      ["49l-corner-crown", "Coopers北立面的百叶窗与石雕卷饰"], ["49l-portsmouth-seam", "Coopers百叶窗与50号砖墙交界"],
+      ["coopers-2026-dining-interior", "橄榄绿护墙与首层用餐席"], ["coopers-2026-panelling-interior", "暖光壁灯、皮椅与石面餐桌"]],
   },
   "61A": {
-    description: "61 Aldwych街角入口有多级石门套、三格上亮窗和四扇深铜色玻璃。中部三层窗带采用连续石柱与深色金属窗间板，屋顶角亭保留切角轮廓、分格窗和八面斜屋顶；Kingsway街翼的天窗列与连续坡屋面相接。",
-    note: "街角入口依据2025年现状立面图和LSE归档实拍。玻璃与石门套尺寸按照片估算，建筑边界及邻楼衔接仍待校准。",
-    images: [["61a-interior", "四、六层楼板与双中庭"], ["61a-floor4-interior", "4层双中庭与柱网"], ["61a-floor6-interior", "6层双中庭与柱网"], ["61a-portal", "街角三层石柱门户"], ["61a-belts", "三层连续石柱与金属窗间板"], ["61a-pavilion", "Kingsway天窗与坡屋面"], ["61a-exterior", "61 Aldwych转角入口与石材立面"]],
+    description: "Kingsway一侧有三组橱窗和两道窄门。转角入口嵌在层层内收的石门套里，铜色窗框后是木饰面等候区和浅色接待台。",
+    note: "门窗分格参考2025年现况图，接待区按2021年照片示意。",
+    images: [
+      ["61a-kingsway-shopfronts", "Kingsway三组橱窗与石门廊"], ["61a-kingsway-shopfront-detail", "青铜窗框与内收玻璃"],
+      ["61a-kingsway-footway", "Kingsway石板步道与悬铃木"],
+      ["61a-strand-underpass", "Strand Underpass出地坡道"],
+      ["61a-kingsway-crown-house", "1 Kingsway转角"],
+      ["61a-west-kingsway-frontages", "Kingsway西侧立面"],
+      ["61a-interior", "四、六层楼板与双中庭"], ["61a-floor4-interior", "4层双中庭与柱网"],
+      ["61a-floor6-interior", "6层双中庭与柱网"], ["61a-lobby4-interior", "4层电梯厅与木条吊顶"],
+      ["61a-lobby6-interior", "6层电梯厅与中庭玻璃"], ["61a-portal", "街角三层石柱门户"],
+      ["61a-belts", "三层连续石柱与金属窗间板"], ["61a-pavilion", "Kingsway天窗与坡屋面"],
+      ["61a-exterior", "61 Aldwych转角入口与石材立面"],
+    ],
   },
   "5LF": {
-    description: "Lincoln’s Inn Fields北侧的四层排屋，以黄褐色砖墙、三列白色推拉窗和浅色底层构成立面。入口台阶、黑色栏杆与两侧烟囱已加入模型。",
-    note: "用LSE官方地址地图定位点匹配OSM独立轮廓，正面参考归档照片。楼高、窗距、屋顶与未见背面仍为估计；未建立内部。",
-    images: [["5lf-exterior", "5 Lincoln’s Inn Fields砖立面与入口"]],
+    description: "Lincoln’s Inn Fields北侧的四层排屋，以黄褐色砖墙、三列白色推拉窗和浅色底层构成立面。黑铁门后是五级台阶，两排窗下共有五只花箱。",
+    note: "花木参考校方照片。屋顶、楼高与背面按现有资料估算。",
+    images: [["5lf-exterior", "5 Lincoln’s Inn Fields砖立面与入口"], ["5lf-entrance", "黑铁门与窗下花箱"]],
   },
   "COW": {
-    description: "Cowdray House的Portugal Street首层有浅石门面、奶油色木窗框和中央凸窗。红砖上层、浅石角带和屋顶窗延续街角轮廓。",
-    note: "沿街玻璃色和透光依据照片估算。室内可查看2019年项目照片支持的研讨厅局部。",
+    description: "Cowdray House的街角木门前有三级石阶，门顶是扇形气窗。沿Portugal Street转过红砖拱窗，可以看到奶油色木框的弧形凸窗。",
+    note: "外门单扇净宽约73厘米。内门距离、窗后工位和路缘位置按照片估计。",
     images: [
-      ["cow-portugal-bowed-window", "Portugal Street凸窗与浅石门面"],
-      ["cow-portugal-shopfront", "Cowdray House沿街三分窗群"],["cow-exterior", "Cowdray House屋顶窗与砖石转角"], ["cow-entrance", "Cowdray House拱券、柱饰与入口细节"], ["cow-short-street", "短街面红砖与转角石饰"]],
+      ["cow-exterior", "Cowdray House屋顶窗与砖石转角"],
+      ["cow-entrance", "Cowdray House门廊与石阶"],
+      ["cow-entrance-fanlight", "门楣与扇形气窗"],
+      ["cow-portugal-arch", "红砖拱窗与石窗台"],
+      ["cow-lane-paving", "St Clement’s Lane转角铺装"],
+      ["cow-short-street", "Portugal Street砖石转角"],
+      ["cow-portugal-bowed-window", "弧形木窗与竖帘"],
+      ["cow-portugal-shopfront", "沿街办公室和临街车架"],
+    ],
   },
   GIV: {
-    description: "George IV坐落在Portugal Street与Portsmouth Street转角。底层砖拱窗、斜角徽牌与上层成对窗列延续到斜折屋面和六座老虎窗。",
-    note: "用2026年9月从Marshall Building拍摄的街景校核首层拱窗的暗色玻璃，再以2025年街角照片核对两侧。玻璃色和楼体尺寸为估计。",
-    images: [["giv-exterior", "George IV街角与屋顶"], ["giv-entrance", "Portugal Street拱窗与转角徽牌"]],
+    description: "George IV坐落在Portugal Street和Portsmouth Street交会处。透过街角拱窗，可以看到芥末黄卡座、吊灯和木桶桌。沿街两面挂招牌上方是成对的砖石窗。",
+    note: "首层陈设参考翻修后的校方照片。招牌图案、灯光和路桩位置按街景估计。",
+    images: [
+      ["giv-exterior", "George IV街角与屋顶"],
+      ["giv-entrance", "街角拱窗与两面挂招牌"],
+      ["giv-corner-bar", "从拱窗看卡座与吧台"],
+      ["giv-portugal-kerb", "Portugal Street路缘与入口"],
+      ["giv-portsmouth-arches", "Portsmouth Street拱窗与吊灯"],
+    ],
   },
   "KGS": {
-    description: "King’s Chambers的两组石材凸窗向街道展开，绿色陶瓷顶层与铅色弧顶构成屋顶轮廓。中央红色木门前有花岗岩门套、浅色弧阶和弯曲扶手。",
-    note: "入口参照校方物业手册的同址照片与公开踏勘。颜色、扶手弧度和局部尺寸按图照估算。",
-    images: [["kgs-exterior", "King’s Chambers顶部凸窗与绿色陶砖"], ["kgs-portugal-portal", "King’s Chambers花岗岩入口与弧阶"], ["kgs-entrance", "King’s Chambers石材拱券与绿色入口铭牌"], ["kgs-cupola", "King’s Chambers穹顶与铅皮拼缝"],
+    description: "King’s Chambers的两组石材凸窗向街道展开，绿色陶瓷顶层与铅色弧顶构成屋顶轮廓。入口内凹的绿色半穹顶上有金色题字和日芒纹。弧形玻璃从双扇木门两侧向街面展开。",
+    note: "入口按校方照片和建筑档案复原，进深与尺寸为估算值。",
+    images: [["kgs-exterior", "King’s Chambers顶部凸窗与绿色陶砖"], ["kgs-portugal-portal", "King’s Chambers弧形侧窗与花岗岩台阶"], ["kgs-entrance", "King’s Chambers绿色半穹顶与镀金题字"], ["kgs-cupola", "King’s Chambers穹顶与铅皮拼缝"],
       ["kgs-rag-shop-window-interior", "RAG慈善店陈列与街面"]
     ],
   },
   LAK: {
-    description: "Lakatos Building的Portugal Street立面有两组木门和中央凸窗，广场侧红砖立面由石山花及拱窗砖塔收顶。",
-    note: "首层依据校方2026年物业手册，广场侧屋顶依据2022年实拍。局部尺寸、山花雕饰及未见构造按图估算。",
+    description: "Lakatos Building的两组白色木门分列凸窗两侧，右侧石柱上有楼名牌和读卡器。转到John Watkins Plaza一侧，石山花中央可以看到盾徽。",
+    note: "首层参考校方2026年物业手册，广场侧参考2022年街景。窗帘、室内陈设和雕饰按照片估计。",
     images: [
-      ["lakatos-portugal-office-front", "Lakatos首层木门及凸窗"],
-      ["lakatos-plaza-gable", "Lakatos广场侧石山花与砖塔"],["lak-exterior", "Lakatos转角砖石立面与坡顶"], ["lak-windows", "广场侧拱窗、细窗格与石材窗饰"]],
+      ["lak-exterior", "Lakatos转角砖石立面与坡顶"],
+      ["lakatos-portugal-office-front", "Lakatos临街木门与弧形凸窗"],
+      ["lak-west-door", "木门、门牌和内门厅"],
+      ["lak-cycle-stands", "自行车架与临街窗台"],
+      ["lakatos-plaza-gable", "John Watkins Plaza侧山花与盾徽"],
+      ["lak-windows", "广场侧拱窗与窗楣"],
+    ],
   },
   LCH: {
-    description: "Lincoln Chambers中央拱窗与上层三联窗连接两侧石材凸窗，红棕砖墙与浅色窗框相间。首层宽店窗围合退入式三拱门廊，保留绿色铭牌、木门与棋盘地面。",
-    note: "Portsmouth Street屋面按实拍恢复两座砖山墙及三扇老虎窗。楼体尺度、局部石饰和背面为估计。",
-    images: [["lch-exterior", "Lincoln Chambers沿街立面"], ["lch-entrance", "凹入门廊、三面拱口与棋盘地面"], ["lch-volunteer-reception-interior", "拱形门、志愿服务台和沿街座位"], ["lch-volunteer-lounge-interior", "内院高窗、木框软椅与活动桌"]],
+    description: "Lincoln Chambers的棋盘格门廊通向三处空间。左边是志愿者中心，中央木门通往主楼梯，右边是LSE Shop。",
+    note: "中央门净宽约99厘米。窗后陈设依据实拍估计，商品会随季节更换。",
+    images: [
+      ["lch-exterior", "Lincoln Chambers沿街立面"],
+      ["lch-entrance", "三面门廊与棋盘格地面"],
+      ["lch-foyer", "木门与主楼梯"],
+      ["lch-volunteer-windows", "志愿者中心临街座位"],
+      ["lch-shop-windows", "LSE Shop橱窗"],
+      ["lch-volunteer-reception-interior", "志愿服务台与沿街座位"],
+      ["lch-volunteer-lounge-interior", "内院高窗与活动桌"],
+    ],
   },
   "50L": {
-    "description": "Portsmouth Street的50/50A连续门面以红砖、浅色窗框和石材拱形入口展开。50号双扇木门前有两级金属包边踏步和一块嵌入铺地的网格。",
+    "description": "Portsmouth Street的50/50A连续门面以红砖、浅色窗框和石材拱形入口展开。50号双扇木门有六块凹入木板，深色木槛下接两级石阶，三联窗两侧有落水管。",
     "note": "楼体位置依据2022年规划总图，外壳覆盖50/50A。木门及入口饰面参考2026年LSE物业手册，其他临街细节参考同址实拍。构件尺度按照片估算。",
     "images": [
         ["portsmouth-flush-crossing", "Portsmouth Street无标线路缘接驳"],
@@ -69,21 +109,23 @@ export const buildingDetails = {
             "50l-exterior",
             "50 Lincoln’s Inn Fields沿街立面"
         ],
-        ["50l-threshold", "50号木门门槛与金属网格"],
-        ["50l-frontage", "50号砂岩门套与三联窗"]
+        ["50l-threshold", "50号木槛与石阶"],
+        ["50l-frontage", "50号三联窗与两侧落水管"]
     ]
 },
   "51L": {
-    "description": "51 Lincoln’s Inn Fields的两道浅石檐带绕过红砖转角。街角木门上方有层叠拱石、卷饰和中央楔石。",
-    "note": "转角檐带按2026年LSE手册与校方刊照配准。石檐截面与外挑深度为估算。",
+    "description": "51 Lincoln’s Inn Fields的两道浅石檐带绕过红砖转角。沿Sardinia Street可见白色提拉窗、红砖平拱和浅色石楔。",
+    "note": "2026年LSE物业手册和校方实拍为参照，玻璃后的窗洞进深按照片估算。",
     "images": [
         [
             "51l-exterior",
             "51 Lincoln’s Inn Fields街角"
         ],
+        ["51l-sardinia-sashes", "Sardinia Street砖拱与提拉窗"],
         ["51l-corner-pediment", "街角叠层石门头与深色基脚"],
         ["51l-curved-stone-belts", "转角两道石檐带"],
-        ["51l-lincoln-fanlights", "51号临公园立面拱窗"]
+        ["51l-lincoln-fanlights", "51号临公园立面拱窗"],
+        ["51l-arched-reveal", "51号拱窗玻璃与窗洞进深"]
     ]
 },
   "PAR": {
@@ -97,41 +139,41 @@ export const buildingDetails = {
     "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"], ["pea-ticket-foyer-interior", "售票门厅与圆形吊顶"], ["pea-ticket-stair-interior", "红地毯楼梯与候场座席"], ["pea-stalls-bar-threshold", "池座酒吧、升降台与门槛"]]
 },
   "PEL": {
-    "description": "Pethick-Lawrence House入口采用外挑银色菱纹门楣、黄色窗框、内收透光窗和旋转玻璃门。",
-    "note": "门楣与窗面参考2026版校方物业手册的同址照片，光学参数与窗膛深度为估算。",
+    "description": "Pethick-Lawrence House银色门楣下，左边是旋转玻璃门，右边的单门通往接待台和客梯。",
+    "note": "门前坡度与路桩位置依据照片估算。",
     "images": [["pel-exterior", "Pethick-Lawrence House塔楼"], ["pel-entrance", "银色门楣与旋转玻璃门"], ["pel-entry-photographed-approach", "入口黄框与红色立牌"], ["pel-entrance-reception", "首层接待与通道"], ["pel-reception-lift", "客梯入口"], ["clements-inn-gateway", "Clement’s Inn南口与步行门"]]
 },
-  "POR": {
-    "description": "1 Portsmouth Street的The Gilded Acorn转角书店：斜切入口、外挑招牌、铅条橱窗、街名牌与上层木窗分别建模，配以暖色砖墙、灰白窗框和照片可见的屋顶烟囱。",
-    "note": "Sheffield Street入口按实勘复原石踏步、门洞与蓝色楼梯。",
-    "images": [
-      ["por-sheffield-access-entrance", "Sheffield Street门牌、踏步与木门"],
-      ["por-entrance-stone-step", "Portsmouth Street 1号门槛与街面"],
-      ["por-sheffield-stair-interior", "入口蓝色楼梯与右侧木扶手"],
-      ["por-stair-landing-interior", "蓝色踏步转角和上平台"],
-        [
-            "por-exterior",
-            "1 Portsmouth Street转角与店面"
-        ],
-        ["por-entrance", "转角入口、铅条橱窗与街名牌"],
-        ["por-roof", "转角红砖、烟囱与屋顶栏杆"]
-    ]
-},
+  POR: {
+    description: "The Gilded Acorn书店开在Portsmouth Street与Sheffield Street的转角。沿着书车和橱窗绕到侧街，可以看到通往楼上的校门。",
+    note: "书架和窗边陈列参考店内外照片，书车位置随营业情况变化。",
+    images: [
+      ["por-exterior", "1 Portsmouth Street转角与店面"],
+      ["por-entrance", "转角入口与铅条橱窗"],
+      ["por-bookstall", "橱窗与书车"],
+      ["por-shop-threshold", "从转角望向书架"],
+      ["por-sheffield-access-entrance", "Sheffield Street侧门"],
+      ["por-entrance-stone-step", "校门踏步与铺地"],
+      ["por-sheffield-stair-interior", "蓝色楼梯与木扶手"],
+      ["por-stair-landing-interior", "转角与上平台"],
+      ["por-roof", "红砖、烟囱与屋顶栏杆"],
+    ],
+  },
   "SAR": {
-    "description": "红砖立面有五组宽窗。中央木框玻璃双门前设带18枚采光块的短坡，门内可见五级台阶。",
-    "note": "入口依据2016年踏勘及2022年街景。坡度与局部尺寸为估算，茶水间为历史样本。",
-    "images": [
-        ["sar-entrance-lifts", "五级石阶与平台升降机"],
-        ["sar-platform-landing", "平台升降机与入口门"],
-        ["sar-ground-floor-lift", "首层通道与红色客梯轿厢"],
-        [
-            "sar-exterior",
-            "Sardinia House红砖立面"
-        ],
-        ["sar-windows", "木框玻璃门与挂招牌"],
-        ["sar-approach", "入口短坡与方形采光块"]
-    ]
-},
+    description: "五组白色提拉窗下，浅色石檐横贯红砖墙面。黑色挂招牌标出木框双门，门前短坡嵌有18块采光玻璃。",
+    note: "窗后陈设和车架位置按照片估计。茶水间展示2015年改造方案。",
+    images: [
+      ["sar-exterior", "Sardinia House红砖立面"],
+      ["sar-windows", "木框玻璃门与挂招牌"],
+      ["sar-approach", "入口短坡与方形采光块"],
+      ["sar-lettering", "石檐校名与校徽"],
+      ["sar-sashes", "三角窗楣与白色提拉窗"],
+      ["sar-arched-window", "拱窗、玻璃和铁栏"],
+      ["sar-street", "Sardinia Street行道树和车架"],
+      ["sar-entrance-lifts", "五级石阶与平台升降机"],
+      ["sar-platform-landing", "平台升降机与入口门"],
+      ["sar-ground-floor-lift", "首层通道与红色客梯轿厢"],
+    ],
+  },
   "SHF": {
     primaryInteriorImage: "shf-portsmouth-link-interior",
     "description": "Sheffield Street的奶白门框分隔两扇深色格窗木门，入口旁设室外饮水器，浅石门槛接到红砖铺地。",
@@ -151,8 +193,8 @@ export const buildingDetails = {
     ]
 },
   STC: {
-    description: "St Clement’s Lane主入口有红色门侧、灰色招牌和1.38米宽的短坡。沿街的凹入窗列下方是窄石步道与地下窗护栏。",
-    note: "窗距与路面高程依据照片估算。",
+    description: "St Clement’s Lane主入口的红色门侧旁设有花槽，右侧短坡通向玻璃门。沿街保留了石板步道与地下窗护栏。",
+    note: "门厅深度和路面高程依据照片估算。",
     images: [
       ["stc-lane-piers-and-footway", "St Clement’s Lane窗列、石路缘与地下窗护栏"],
       ["stc-genden-window-bays-interior", "GenDen落地窗、木椅与沿窗绿植"],
@@ -165,8 +207,8 @@ export const buildingDetails = {
   },
   COL: {
     description:
-      "Columbia House以浅色石材立面沿Aldwych与Houghton Street转角展开。凹入窗洞、石材分缝与连续檐口沿街展开。Houghton Street另有一处Garrick银框玻璃双门。",
-    note: "Houghton窗列与檐线依据2020现状图。Garrick地下层SKVP依据校方实照重建点餐与近侧用餐区，家具尺寸为估算。",
+      "Columbia House的浅色石墙从Aldwych转入Houghton Street。Garrick街角入口用深色门框，透过玻璃可见吊灯和木桌椅。沿Houghton Street还有一组银框双门。",
+    note: "首层座位按校方照片示意。地下层SKVP另有点餐区和用餐区视图。",
     images: [
       ["col-exterior", "Columbia House光整石柱与街角块石"],
       ["col-houghton", "Houghton街立面与屋顶窗"],
@@ -191,18 +233,21 @@ export const buildingDetails = {
     ],
   },
   MAR: {
-    description: "Marshall Building面向林肯公园，浅色混凝土竖肋落在波特兰石裙楼上。北入口的LSE石刻位于斜顶玻璃上方，旋转门通往Great Hall。",
+    description: "Marshall Building面向林肯公园，浅色混凝土竖肋落在波特兰石裙楼上。北入口的LSE石刻位于斜顶玻璃上方。沿Portsmouth Street走到另一侧，红白立体校标紧邻窗下坐台，透过玻璃可见Great Hall楼梯。",
     note: "内部涵盖公共大厅、局部楼层、教室及B2体育馆。体育馆采用校方公布的净尺寸，观景廊和球场线位置按图照估算。",
-    images: [["mar-exterior", "Marshall Building北立面"], ["mar-first-transfer-interior", "一层至二层结构支承"], ["mar-second-void-interior", "二层菱形挑空"], ["mar-second-lift-openings-interior", "二层电梯井开口"], ["mar-third-lift-openings-interior", "三层井口与混凝土核心"],
+    images: [
+      ["mar-exterior", "Marshall Building北立面"],
+      ["mar-lse-sign", "Portsmouth Street立体校标与窗下坐台"],
+      ["mar-portsmouth-glass", "Portsmouth Street百叶窗与大厅楼梯"],
+      ["mar-roof-garden", "八楼露台花槽与座椅"], ["mar-first-transfer-interior", "一层至二层结构支承"], ["mar-second-void-interior", "二层菱形挑空"], ["mar-second-lift-openings-interior", "二层电梯井开口"], ["mar-third-lift-openings-interior", "三层井口与混凝土核心"],
       ["mar-rear-wall", "西侧石墙、板缝与相邻窗列"],
       ["mar-lincolns-inn-loggias", "广场侧折角窗"],
       ["mar-lincolns-inn-returns", "内退玻璃与栏杆"],
       ["mar-academic-wings", "办公翼窗格"],
-      ["mar-lse-sign", "LSE立体标志"],
       ["mar-entrance", "Lincoln’s Inn Fields斜窗顶与两种入口门"],
       ["mar-entry-limestone", "北入口石刻与斜顶玻璃"],
       ["mar-podium-windows", "底座高窗"],
-      ["mar-hall", "Grand Hall公共大厅"],
+      ["mar-hall", "Great Hall公共大厅"],
       ["mar-stair", "弧形楼梯与平台连接"],
       ["mar-sports-hall-gallery-interior", "体育馆B1玻璃观景廊"],
       ["portsmouth-street", "Portsmouth Street铺装"],
@@ -226,11 +271,14 @@ export const buildingDetails = {
   },
   SAW: {
     description:
-      "折面红砖表皮围合Sheffield Street转角。立面凹折、透空砖屏与窗洞形成丰富层次。",
+      "Sheffield Street转角的红砖屏风顺着街道折转。入口处，两组红色钢撑托起雨篷，木格栅后是挑高门厅和夹层。",
     note: "内部按2014指南区分七层轮廓，保留主楼梯并协调平台连接。绝对尺度、层高和楼梯位置为估算，未复原完整房间及2026年布局。",
-    images: [["saw-upper-spiral-interior", "五至六层螺旋梯"], ["saw-sixth-arrival-interior", "六层梯孔与到达平台"], 
+    images: [
       ["saw-exterior", "Saw Swee Hock折面立面"],
+      ["saw-sheffield-entrance", "Sheffield Street入口"],
       ["saw-brick", "透空砖屏细节"],
+      ["saw-upper-spiral-interior", "五至六层螺旋梯"],
+      ["saw-sixth-arrival-interior", "六层梯孔与到达平台"],
       ["saw-public-interior", "公共楼层与主楼梯"],
       ["saw-globe", "The World Turned Upside Down"],
       ["sheffield-street", "Sheffield Street"],
@@ -245,16 +293,18 @@ export const buildingDetails = {
   },
   CBG: {
     description:
-      "红色遮阳与橙色侧面围合Centre Building的玻璃幕墙。教学翼六层屋顶设开放露台、花池、木座凳和透明栏杆。",
-    note: "屋顶露台按建筑师实照和六层图纸配准，铺面、栏杆与植被的局部尺度为估算。",
-    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["cbg-square-upper-glazing-shades", "塔楼上部错列双层窗与红橙遮阳"], ["cbg-square-upper-stair-glazing", "楼梯玻璃近景"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["clements-inn-upper-crossing", "Clement’s Inn上平台连接"], ["clements-inn-lower-approach", "Clement’s Inn下层步道与直梯入口"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"],
+      "Centre Building的红橙色遮阳板沿玻璃幕墙错落排布。广场一侧，白色交叉支撑下的红色雨棚通向两扇旋转门，两旁各有一扇平开门。",
+    note: "入口和屋顶露台参考建筑图纸与实景照片。门体尺寸、门厅陈设和露台局部尺度为估算。",
+    images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"],
+      ["cbg-square-entrance", "Centre Building广场入口"], ["cbg-revolving-doors", "玻璃旋转门与红色雨棚"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["cbg-square-upper-glazing-shades", "塔楼上部错列双层窗与红橙遮阳"], ["cbg-square-upper-stair-glazing", "楼梯玻璃近景"], ["cbg-square-red-stair-ceilings", "广场侧楼梯红色吊顶"],
+      ["cbg-level2-terrace", "二层露台"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["clements-inn-upper-crossing", "Clement’s Inn上平台连接"], ["clements-inn-lower-approach", "Clement’s Inn下层步道与直梯入口"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"],
       ["cbg-square-braced-glazing", "Centre Building广场侧X撑与三列玻璃"]
     ],
   },
   LRB: {
     description:
-      "葡萄牙街侧设历史三联窗和阁楼窗，Carey Street侧为五组大拱窗、三层凸窗与圆角入口。北向采光圆顶下方是螺旋坡道和玻璃电梯。",
-    note: "两段街道立面依据2025年现状图纸重建。配准、未标尺寸、色彩及室内层高仍含估算。",
+      "John Watkins广场从缓坡接到图书馆的两道玻璃门。沿Portugal Street能看到成组三联窗，北侧采光圆顶下是螺旋坡道和玻璃电梯。",
+    note: "街道立面依据2025年图纸，入口参考AccessAble实地调查。坡度、门斗进深和室内层高为估算。",
     images: [
       ["plaza-cafe-watkins-entrance", "Plaza Café黑框玻璃和凹入门口"],
       ["plaza-cafe-step-free-threshold", "Plaza Café门槛与广场石板"],
@@ -268,9 +318,9 @@ export const buildingDetails = {
   },
   CKK: {
     description:
-      "面向Lincoln’s Inn Fields的石材立面以中央拱形门厅、两侧窄窗组和双排老虎窗坡顶组成。屋顶设玻璃会议亭和遮阳露台，内部设木饰面公共中庭。",
+      "面向Lincoln’s Inn Fields的主入口有两根石柱和半圆形采光窗。向上看，双排老虎窗嵌在深色坡顶，玻璃会议亭退到露台后方。",
     note: "K54首层餐厅依据2026年校方开业实拍建模，家具摆位和室内尺度为照片估算。",
-    images: [["ckk-exterior", "Cheng Kin Ku正立面与坡屋顶"], ["ckk-entrance", "中央拱形采光窗与柱式门厅"], ["ckk-stone-arch", "中央放射石拱与内收玻璃"], ["ckk-roof-pavilion", "玻璃会议亭与遮阳露台"], ["ckk-interior", "Cheng Kin Ku公共中庭"], ["ckk-sounding-board-interior", "公共中庭木墙与双层廊桥"], ["ckk-115-rear-windows-interior", "CKK.1.15排式座位与转角窗"],
+    images: [["ckk-exterior", "Cheng Kin Ku正立面与坡屋顶"], ["ckk-entrance", "中央拱形采光窗与柱式门厅"], ["ckk-stone-arch", "中央放射石拱与内收玻璃"], ["ckk-roof-pavilion", "玻璃会议亭与遮阳露台"], ["ckk-roof-terrace", "八楼露台石板与白色座椅"], ["ckk-space-house", "Kingsway对街的Space House"], ["ckk-space-house-bridge", "圆塔支柱与双层玻璃连桥"], ["ckk-interior", "Cheng Kin Ku公共中庭"], ["ckk-sounding-board-interior", "公共中庭木墙与双层廊桥"], ["ckk-115-rear-windows-interior", "CKK.1.15排式座位与转角窗"],
       ["ckk-110-teaching-interior", "CKK.1.10十八席U形桌与教学端"],
       ["ckk-110-seating-interior", "CKK.1.10来源椅位、两窗湾与完整天花"],
       ["ckk-lg08-theatre-interior", "Sheikh Zayed Theatre座席与舞台"],
@@ -282,11 +332,14 @@ export const buildingDetails = {
   },
   OLD: {
     description:
-      "Houghton Street一侧以暖灰石块、放射拱石和蓝色推拉窗为主。深凹主拱内是Recycle Group的Final Sale网格装置。",
-    note: "两侧石材质感参考2026年9月街景和近照，石材色与细颗粒为照片估算。Clare Market侧为Student Services Centre。",
+      "Houghton Street主拱内是Recycle Group的《Final Sale》。沿坡道望去，两排花箱衬着深蓝色钢窗，转角处的高窗延伸到石檐下。",
+    note: "窗格参考南立面图。花箱、百叶帘和展框配色按照片估计。学生服务中心在Clare Market一侧。",
     images: [
       ["old-vera-anstey", "Vera Anstey Room与U形会议桌"],
-      ["old-vera-screen-wall", "窗边木墙及2025年更新的显示屏"],["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
+      ["old-vera-screen-wall", "窗边木墙及2025年更新的显示屏"],["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"],
+      ["old-houghton-bays", "Houghton Street沿街窗带"], ["old-houghton-planters", "蓝钢窗与垂叶花箱"], ["old-houghton-notices", "坡道旁的迎新展框"],
+      ["old-houghton-stone-reveal", "拱窗石材收口与金属边框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
+      ["old-clare-sign", "Clare Market立体校标与蓝窗"],
       ["old-ssc-glass-entry", "Student Services Centre磨砂标志与银色门杆"],
       ["old-clare-market-return", "Clare Market转角拱窗与石材"],
       ["old-ffr-servery-interior", "四层餐厅取餐区"],
@@ -296,7 +349,7 @@ export const buildingDetails = {
   },
   SAL: {
     description:
-      "Sir Arthur Lewis Building的北立面面向Lincoln’s Inn Fields。两座角塔之间是双层卷曲山墙，凸窗下方设石雕纹章。八道铅皮落水管沿红砖窗间带分布。",
+      "Sir Arthur Lewis Building的北立面面向Lincoln’s Inn Fields。两座角塔之间是双层卷曲山墙。侧巷的玻璃门通向接待台、闸机和公共走廊。",
     note: "立面主要尺度依据照片估计，未见背面仍简化。",
     images: [["sal-interior", "公共走廊与楼梯"], ["sal-lg-stairs-interior", "LG公共主梯"], ["sal-g-corridor-interior", "G公共环廊"], ["sal-connected-entry-interior", "入口亭与公共通廊"], ["sal-exterior", "Sir Arthur Lewis Building沿街立面"], ["sal-north-frontage", "北立面红砖与铅皮落水管"], ["sal-central-gable", "中央山墙、凸窗与石雕纹章"], ["sal-tower-roofs", "塔楼屋顶"], ["sal-oriels", "凸窗侧窗与蓝色窗框"], ["sal-public-entrance", "玻璃入口亭与公共接待"], ["sal-entrance-exterior", "公共入口与历史立面"], ["sal-b01-seating-interior", "SAL.B.01二十席与入口窗湾"]],
   },
@@ -314,8 +367,8 @@ export const buildingDetails = {
   },
   KSW: {
     description:
-      "Kingsway短边入口以石门廊嵌入红砖墙面，中央凸窗、石窗套与蓝色门灯形成辨识特征。",
-    note: "主门面方向已根据资料校正；背面和屋顶仍为简化形态。",
+      "20 Kingsway的红砖立面中央有一座凸窗。下方是浅色石门廊，蓝色灯架和红色校徽在左侧，两级踏步直抵木门。",
+    note: "门扇角度和门厅进深按照片估算，屋顶和背面已简化。",
     images: [["ksw-exterior", "20 Kingsway完整主立面"], ["ksw-212-teaching-wall-interior", "KSW.2.12双屏教学墙"], ["ksw-102-seating-interior", "KSW.1.02两排写字板椅与侧窗"], ["ksw-202-teaching-wall-interior", "KSW.2.02白板、投影和研讨座席"], ["remnant-crossing", "Remnant Street落坡路缘与过街白点"]],
   },
   OCS: {
@@ -324,16 +377,18 @@ export const buildingDetails = {
     note: "2026年实拍确认深色玻璃和青绿色展板。屋顶和木框依据修复后照片，展板小字未转录。",
     images: [
       ["ocs-exterior", "Old Curiosity Shop街景"],
+      ["ocs-entrance", "沿街展窗与石板路"],
       ["ocs-roof", "瓦屋顶与木框门窗"],
     ],
   },
   PAN: {
     description:
-      "与Fawcett House相接的灰色预制板塔楼。水平窗带延伸至转角，底部为双旋转门共用入口，旁侧深色玻璃上方延续银色菱网和黄色下缘。",
-    note: "13层依据地图属性，44m高度为估计；入口家具位置参考照片。",
+      "主入口上方的五扇宽窗与预制板竖缝对齐。楼下的双旋转门通往两座塔楼。",
+    note: "13层沿用地图记录，楼高约44米。窗后布置按照片估计。",
     images: [
       ["pan-faw-exterior", "Pankhurst House外观"],
       ["pan-faw-entrance", "双旋转门与镂空门楣"],
+      ["pan-office-windows", "入口上方的五联窗"],
       ["pan-return", "首层转角玻璃与窗框"],
       ["clements-inn-apron", "Clement’s Inn沥青前坪"],
       ["clements-inn-lower-walk", "Clement’s Inn低位步道与单车架"],
@@ -342,12 +397,13 @@ export const buildingDetails = {
   },
   FAW: {
     description:
-      "与Pankhurst House形成连续塔楼界面，灰色板缝、细金属窗框与部分遮帘表现立面节奏。",
-    note: "共墙依据地理轮廓处理，未添加假窗；楼层高度仍为估计。",
+      "横向长窗沿外墙折向转角。靠近Clement’s Inn的窗下露出浅灰色预制板，细金属窗框后可见深浅不一的百叶帘。",
+    note: "层高和窗后布置为估计。",
     images: [
       ["fawcett-south-roof-and-ribbon", "南侧窗带与屋顶服务平台"],
       ["fawcett-north-roof-line", "北侧屋脊与屋面机房"],
       ["faw-exterior", "Fawcett House外观"],
+      ["faw-folded-windows", "转角窗带与百叶帘"],
       ["pan-faw-entrance", "共用入口细节"],
       ["faw-102-seating-interior", "FAW.1.02四组六人桌与木饰面隔断"],
       ["faw-103-seating-interior", "FAW.1.03小组座位与斜边窗带"]
