@@ -8,7 +8,7 @@ from pathlib import Path
 import ast, array, hashlib, json, math, sys
 import bpy, bmesh
 from mathutils import Vector
-ROOT=Path('/Users/haoranxu/Desktop/LSEmap')
+ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'result/blender/LSE_campus_detailed_v236.blend'
 BASE_SHA='3834a5f04b94806175ec8344944a03da7694d7ef1447e9cbb37ed44a684bf6bd'
 OUT=ROOT/'result/blender/kgs-surface237'
