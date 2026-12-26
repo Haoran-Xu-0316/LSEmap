@@ -1,6 +1,8 @@
 import {test,expect} from '@playwright/test';
 import {createServer} from 'vite';
-import {writeFile} from 'node:fs/promises';
+import {mkdir, writeFile} from 'node:fs/promises';
+
+test.beforeAll(() => mkdir('result/web/overview-stability', {recursive:true}));
 
 async function pageFor(page,script){
  const server=await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error',plugins:[{name:'overview-stability',configureServer(s){s.middlewares.use('/__stability',(_,res)=>{res.setHeader('Content-Type','text/html');res.end(`<!doctype html><style>body{margin:0}#stage{width:960px;height:768px}#labels{display:none}</style><div id="stage"></div><div id="labels"></div><script type="module">${script}</script>`);});}}]});
@@ -30,9 +32,70 @@ test('subpixel facade edges vary less with filtered output and preserve flat col
  `);
  try{
   await page.waitForFunction(()=>window.proof,null,{timeout:15000});const proof=await page.evaluate(()=>window.proof);
-  expect(errors).toEqual([]);await writeFile('result/web/overview-stability/edge-verification.json',JSON.stringify(proof,null,2)+'\n');expect(proof.rawDelta.rms).toBeGreaterThan(.1);expect(proof.ratio).toBeLessThan(.9);expect(proof.backgroundFiltered).toEqual(proof.backgroundRaw);expect(proof.disposed).toBe(2);
+  expect(errors).toEqual([]);
+  expect(proof.rawDelta.rms).toBeGreaterThan(.1);expect(proof.ratio).toBeLessThan(.9);expect(proof.backgroundFiltered).toEqual(proof.backgroundRaw);expect(proof.disposed).toBe(2);
   await writeFile('result/web/overview-stability/edge-verification.json',JSON.stringify(proof,null,2)+'\n');
  }finally{await server.close();}
+});
+
+test('desktop motion preserves composer pixels while skipping redundant full-screen copies', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const server = await pageFor(page, `
+    import * as THREE from '/@fs/${process.cwd()}/node_modules/three/build/three.module.js';
+    import { createRenderPipeline } from '/src/rendering-quality.js';
+    const renderer = new THREE.WebGLRenderer({ alpha: true, logarithmicDepthBuffer: true });
+    renderer.setPixelRatio(1.5);
+    renderer.setSize(800, 480);
+    renderer.setClearColor(0xe9e8e3, 0.75);
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 0.9;
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 800 / 480, 0.02, 6000);
+    camera.position.z = 10;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 1), new THREE.MeshBasicMaterial({ color: 0x243541 }));
+    mesh.rotation.z = 0.18;
+    scene.add(mesh);
+    const reference = createRenderPipeline(renderer, scene, camera);
+    const motion = createRenderPipeline(renderer, scene, camera);
+    for (const pipeline of [reference, motion]) pipeline.resize(800, 480);
+    // Omit the motion hint to run the standard composer at the same sample count.
+    reference.scenePass.sampleLevel = 0;
+    const gl = renderer.getContext(), { width, height } = renderer.domElement;
+    const draw = renderer.render.bind(renderer);
+    let scenes, passes;
+    renderer.render = (object, view) => {
+      if (object === scene) scenes++; else passes++;
+      return draw(object, view);
+    };
+    const capture = (pipeline, options) => {
+      scenes = passes = 0;
+      pipeline.render(options);
+      const pixels = new Uint8Array(width * height * 4);
+      gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      return pixels;
+    };
+    const frames = [];
+    for (const [time, stabilize] of [[1000, true], [1016, true], [1300, true], [1316, false]]) {
+      camera.position.x += 0.02;
+      const expected = capture(reference, { time, stabilize });
+      const actual = capture(motion, { time, stabilize, moving: true });
+      const weight = stabilize ? motion.temporalPass.uniforms.historyWeight.value : null;
+      const foreground = actual[4 * (width * (height / 2) + width / 2)] < actual[0];
+      frames.push({ scenes, passes, weight, foreground, equal: actual.every((value, i) => value === expected[i]) });
+    }
+    window.proof = { width, height, frames, error: gl.getError() };
+    reference.dispose(); motion.dispose(); mesh.geometry.dispose(); mesh.material.dispose(); renderer.dispose();
+  `);
+  try {
+    await page.waitForFunction(() => window.proof);
+    expect(errors).toEqual([]);
+    expect(await page.evaluate(() => window.proof)).toEqual({
+      width: 1200, height: 720, error: 0,
+      frames: [0, 0.7, 0, null].map(weight => ({
+        scenes: 1, passes: weight === null ? 2 : 3, weight, foreground: true, equal: true,
+      })),
+    });
+  } finally { await server.close(); }
 });
 
 test('campus gestures keep a stable raster grid and resize updates the filter',async({page})=>{
