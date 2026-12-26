@@ -1814,8 +1814,8 @@ export class CampusViewer {
       this.inertiaMoving = false;
       this.needsRender = true;
     }
-    const moving = this.interacting || this.inertiaMoving || Boolean(this.transition) ||
-      performance.now() - this.lastNavigationAt < 200;
+    const cameraMoving = this.interacting || this.inertiaMoving || Boolean(this.transition);
+    const moving = cameraMoving || performance.now() - this.lastNavigationAt < 200;
     if (!moving && this.needsNearbyExteriors) {
       void this.loadCampusExteriors();
     }
@@ -1828,7 +1828,9 @@ export class CampusViewer {
     const changed = this.needsRender;
     if (changed || finalStill) {
       this.needsRender = false;
-      if (!moving) this.globe?.update(this);
+      // A phone can finish a camera cut in this one frame. The 200 ms
+      // navigation grace period does not guarantee another render.
+      if (!cameraMoving) this.globe?.update(this);
       if (switchLayer) {
         this.navigationCampus.visible = useNavigation;
         this.renderPipeline.resetHistory();
