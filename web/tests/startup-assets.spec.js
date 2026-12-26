@@ -1,0 +1,65 @@
+import {test, expect} from '@playwright/test';
+
+const path = '/?test=rollout#OLD';
+function countLoads(page) {
+  let loads = 0;
+  page.on('request', request => { if (request.resourceType() === 'document') loads++; });
+  return () => loads;
+}
+const missing = route => route.fulfill({status: 404, body: 'Not found'});
+
+for (const [pattern, count] of [
+  [/^\/assets\/index-[\w-]+\.css$/, 1],
+  [/^\/assets\/index-[\w-]+\.js$/, 2],
+  [/^\/assets\/viewer-[\w-]+\.js$/, 2],
+]) test('one startup recovery for ' + pattern, async ({page}) => {
+  const loads = countLoads(page);
+  let failed = 0;
+  await page.route(url => pattern.test(url.pathname), route => {
+    if (loads() > 1 || new URL(route.request().url()).search) return route.continue();
+    failed++;
+    return missing(route);
+  });
+  await page.goto(path, {waitUntil: 'commit'});
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', 'exterior-OLD', {timeout: 45000});
+  await expect(page.locator('.masthead')).toHaveCSS('display', 'flex');
+  expect(failed).toBeGreaterThan(0);
+  expect(loads()).toBe(count);
+  expect(page.url().endsWith(path)).toBe(true);
+});
+
+for (const denied of [false, true]) test('no loop with persistent asset failure, storage denied ' + denied, async ({page}) => {
+  if (denied) await page.addInitScript(() => Object.defineProperty(window, 'sessionStorage', {
+    get() { throw new DOMException('Storage disabled', 'SecurityError'); },
+  }));
+  const loads = countLoads(page);
+  await page.route(url => /^\/assets\/(?:index|viewer)-[\w-]+\.js$/.test(url.pathname), missing);
+  await page.goto(path);
+  await expect.poll(loads).toBe(denied ? 1 : 2);
+  await expect(page.locator('#retry')).toBeVisible();
+  await expect(page.locator('#loading')).toBeHidden();
+  await page.waitForTimeout(1100);
+  expect(loads()).toBe(denied ? 1 : 2);
+  await page.unrouteAll();
+  await page.locator('#retry').click();
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD', {timeout:45000});
+  expect(page.url().endsWith(path)).toBe(true);
+});
+
+test('runtime failures keep manual retry and a ready map ignores late chunk errors', async ({page}) => {
+  const loads = countLoads(page);
+  let outage = true;
+  await page.route(url => url.pathname.endsWith('/models/catalogue.json'), route =>
+    outage ? route.fulfill({status: 503}) : route.continue());
+  await page.route('**/*.webp', missing);
+  await page.goto(path);
+  await expect(page.locator('#fallback')).toBeVisible();
+  await page.waitForTimeout(1200);
+  expect(loads()).toBe(1);
+  outage = false;
+  await page.locator('#retry').click();
+  await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true', {timeout: 45000});
+  await page.locator('link[rel="modulepreload"][href^="/assets/viewer-"]').first().dispatchEvent('error');
+  await page.waitForTimeout(1200);
+  expect(loads()).toBe(1);
+});
