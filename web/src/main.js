@@ -506,7 +506,7 @@ async function start() {
   const startupSignal = startupController.signal;
   const {mobile, decoderWorkers} = deviceBudget();
   const retrying = !$("#fallback").hidden;
-  $("#loading-copy").textContent = "正在准备校园模型…";
+  $("#loading-copy").textContent = "加载3D地图…";
   $("#fallback").hidden = true;
   viewer?.dispose();
   viewer = null;
@@ -518,35 +518,40 @@ async function start() {
     if (attempt !== loadAttempt) return;
     const text = event.total
       ? event.loaded >= event.total
-        ? "正在整理建筑几何…"
-        : `正在加载校园模型 ${Math.round(event.loaded / event.total * 100)}%`
-      : "正在加载校园模型…";
+        ? "准备显示…"
+        : `加载3D地图 ${Math.round(event.loaded / event.total * 100)}%`
+      : "加载3D地图…";
     const copy = $("#loading-copy");
     if (copy.textContent !== text) copy.textContent = text;
   };
   const beginDownload = revision => {
     const options = {mobile, sourceModelSha256:revision, signal:startupSignal, onProgress, startupTransport};
     const connection = navigator.connection;
-    const constrained = connection
-      ? connection.saveData || connection.downlink <= 2 || /2g|3g/.test(connection.effectiveType)
-      : mobile;
-    const compactRevision = "015ae13b69bb4f64ca59e09fe16c3cee8e775fad21c08452c154959088b1eb26";
-    if (!constrained || revision !== compactRevision) return startCampusDownload(options);
+    // On constrained links reserve bandwidth for the building the visitor opens.
+    const constrained = connection && (connection.saveData || /2g|3g/.test(connection.effectiveType) ||
+      (connection.downlink > 0 && connection.downlink <= 2));
+    const navigation = __NAVIGATION_MODEL__;
+    if (revision !== navigation.source || (import.meta.env.PROD && startupTransport?.desktop?.sourceModelSha256 !== revision))
+      return startCampusDownload(options);
     const controller = new AbortController();
     const {signal, dispose} = combineAbortSignals([startupSignal, controller.signal]);
     const packed = import.meta.env.PROD && typeof DecompressionStream === "function";
     const transportUrl = packed ? compactCampusUrl + ".gz" : compactCampusUrl;
     const promise = downloadVerifiedModel(transportUrl, {
-      signal, onProgress, priority:"high", mobile:true,
+      // The HTTP cache owns this immutable asset. Reserve the one IndexedDB
+      // slot for the much larger stationary scene across repeat visits.
+      signal, onProgress, priority:"high", byteCache:null, fallbackIdleTimeout:5000,
       fallbackUrl:packed ? compactCampusUrl : undefined,
-      expectedBytes:3895368,
-      expectedSha256:"d02ef9ce812724adf4a14008e2a6adc827e66e8cf7522d91c25406f8ee9713f7",
+      expectedBytes:navigation.bytes, expectedSha256:navigation.sha256,
     }).then(bytes => ({url:compactCampusUrl, bytes})).catch(() => {
       throwIfAborted(signal);
       return startCampusDownload({...options, signal}).promise;
     }).finally(dispose);
     promise.catch(() => {});
-    return {promise, cancel:() => controller.abort()};
+    return {
+      promise, cancel:() => controller.abort(), navigationUrl:compactCampusUrl,
+      refine:constrained ? null : signal => startCampusDownload({...options, signal, onProgress:undefined}),
+    };
   };
   const decoderReady = import("./campus-decoder.js").then(({createCampusDecoder, disposeCampusDecoder}) => {
     if (startupSignal.aborted) return null;
