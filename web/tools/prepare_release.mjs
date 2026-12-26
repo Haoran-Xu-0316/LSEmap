@@ -9,6 +9,7 @@ import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from '../s
 import { compressedDetailUrl } from '../src/model-loading.js';
 import { prepareStreetReflections } from './bake-street-reflections.mjs';
 import { galleryRendererSignature, galleryModelSignature } from './gallery_signature.mjs';
+import { runtimeCatalogue } from './runtime-catalogue.mjs';
 const root = 'dist';
 const catalogue = JSON.parse(await readFile(join(root, 'models/catalogue.json'), 'utf8'));
 const gallery = JSON.parse(await readFile(join(root, 'gallery-manifest.json'), 'utf8'));
@@ -148,6 +149,16 @@ const htmlPath = join(root, 'index.html');
 const html = await readFile(htmlPath, 'utf8');
 const entryScript = html.match(/<script[^>]*src="(\/assets\/[^"]+\.js)"/)?.[1];
 if (!entryScript) throw new Error('Missing application entry script');
+// Keep the complete model register and asset digests available to tooling.
+// Browsers use only the fields required by the viewer and the release check.
+await mkdir(join(root, 'runtime/models'), {recursive:true});
+for (const [path, payload] of [
+  ['runtime/models/catalogue.json', runtimeCatalogue(catalogue)],
+  ['runtime/release.json', {entryScript, sourceModelSha256: catalogue.sourceModelSha256, modelAssetsSha256}],
+]) {
+  await writeFile(join(root, path), JSON.stringify(payload));
+  paths.push(path);
+}
 if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</head>'))
   throw new Error('Unable to bind the campus revision to the release HTML');
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
@@ -159,6 +170,7 @@ const cover = await sharp(join(root, 'images/campus.webp')).resize({width:840}).
 const coverPath = 'assets/campus-' + createHash('sha256').update(cover).digest('hex').slice(0,12) + '.webp';
 await writeFile(join(root, coverPath), cover);
 const preload = [];
+let navigationPreload;
 for (const file of await readdir(join(root, 'assets'))) {
   const asset = `assets/${file}`;
   paths.push(asset);
@@ -170,7 +182,7 @@ for (const file of await readdir(join(root, 'assets'))) {
     paths.push(asset + '.gz');
     // Match the loader's transport choice before the application module runs.
     // Browsers without a gzip stream decoder should only download the raw GLB.
-    preload.push(`<script>{
+    navigationPreload = `<script>{
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'fetch';
@@ -178,11 +190,15 @@ for (const file of await readdir(join(root, 'assets'))) {
       link.fetchPriority = 'high';
       link.href = '/${asset}' + (typeof DecompressionStream === 'function' ? '.gz' : '');
       document.head.append(link);
-    }</script>`);
+    }</script>`;
   }
 }
 const startupTags = [revisionTag, transportTag, ...preload].join('\n    ');
-await writeFile(htmlPath, html.replace('</head>', startupTags + '\n  </head>')
+// Inline transport selection must run before a stylesheet can block scripts.
+const entryTag = '<script type="module"';
+if (!navigationPreload || !html.includes(entryTag)) throw Error('Missing campus startup tags');
+await writeFile(htmlPath, html.replace(entryTag, navigationPreload + '\n    ' + entryTag)
+  .replace('</head>', startupTags + '\n  </head>')
   .replace('src="/images/campus.webp"', 'src="/' + coverPath + '"'));
 const assets = {};
 for (const path of paths) {
