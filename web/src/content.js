@@ -7,6 +7,26 @@ export const statusNames = {
   construction: "施工地块",
   unlocated: "独立轮廓待确认",
 };
+
+// These views belong to the campus. The host identifies the gallery that
+// carries the original camera, not a building to isolate when a match opens.
+export const campusLandmarks = [
+  { image: "saw-globe", host: "SAW", name: "大地球", aliases: ["Globe", "The World Turned Upside Down", "世界颠倒", "颠倒的世界", "地球仪"] },
+  { image: "LIF-park-public", host: "MAR", name: "Lincoln’s Inn Fields", aliases: ["林肯公园", "Lincoln Inn Fields"] },
+  { image: "houghton-aldwych-gateway", host: "COL", name: "Houghton Street", aliases: ["霍顿街", "豪顿街"] },
+  { image: "watkins-plaza", host: "LRB", name: "John Watkins Plaza", aliases: ["沃特金斯广场", "图书馆广场", "John Watkins广场"] },
+  { image: "lse-square-paving", host: "CBG", name: "LSE Square", aliases: ["LSE广场", "校园广场"] },
+];
+
+export const buildingAliases = {
+  CBG: "中心楼 中心大楼",
+  LRB: "图书馆",
+  MAR: "马歇尔楼 马歇尔大楼",
+  OLD: "老楼 老教学楼",
+  SAW: "学生中心",
+  PEA: "孔雀剧院",
+};
+
 export const buildingDetails = {
   "35L": {
     description: "Firoz Lalji Global Hub仍在施工。保留砖石立面内可见胶合木梁柱、东侧露台的施工板面和临时护边。",
