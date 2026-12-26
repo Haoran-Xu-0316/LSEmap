@@ -1,5 +1,5 @@
 /** Parse the embedded glTF with binary views supplied by verified transport segments. */
-export async function parseSegmentedCampus(segments, loader, waitForCamera) {
+export async function parseSegmentedCampus(segments, loader, waitForCamera, signal) {
   const header = new DataView(await segments.read(0, 20));
   if (header.getUint32(0, true) !== 0x46546c67 || header.getUint32(4, true) !== 2 ||
       header.getUint32(8, true) !== segments.byteLength || header.getUint32(16, true) !== 0x4e4f534a)
@@ -29,15 +29,77 @@ export async function parseSegmentedCampus(segments, loader, waitForCamera) {
       }))
     return null;
 
+  // A verified Draco view takes a slot immediately before its transferable
+  // copy. Release it on decode completion. Images never consume a slot.
+  const source = loader.dracoLoader;
+  const background = waitForCamera && source;
+  const draco = new Set();
+  const pending = [];
+  const active = new Set();
+  let available = source?.workerLimit || 1;
+  let failure;
+
+  function stop(error) {
+    if (failure) return;
+    failure = error;
+    for (const reject of active) reject(error);
+    for (const job of pending) job.reject(error);
+    pending.length = 0;
+  }
+  const abort = () => stop(signal?.reason ?? new DOMException("Viewer closed", "AbortError"));
+  async function reserve() {
+    if (failure) throw failure;
+    if (available) available--;
+    else await new Promise((resolve, reject) => pending.push({resolve, reject}));
+    if (await waitForCamera() === false) abort();
+    if (failure) throw failure;
+  }
+
+  if (background) {
+    for (const mesh of json.meshes ?? []) for (const primitive of mesh.primitives) {
+      const encoded = primitive.extensions?.KHR_draco_mesh_compression;
+      if (encoded) draco.add(encoded.bufferView);
+    }
+    if (signal?.aborted) abort();
+    else signal?.addEventListener("abort", abort, {once: true});
+    // Foreground loaders keep the original decoder, with no background queue.
+    loader.setDRACOLoader({
+      preload: () => source.preload(),
+      async decodeDracoFile(bytes, resolve, ids, types, color, reject) {
+        if (failure) return reject(failure);
+        active.add(reject);
+        try { await source.decodeDracoFile(bytes, resolve, ids, types, color, stop); }
+        catch (error) { stop(error); }
+        finally {
+          active.delete(reject);
+          if (pending.length) pending.shift().resolve();
+          else available++;
+        }
+      },
+    });
+  }
+
   loader.register(() => ({
     name:'LSE_segmented_campus',
     async loadBufferView(index) {
       const view = json.bufferViews[index];
-      const bytes = await segments.read(binaryStart + (view.byteOffset ?? 0), view.byteLength);
+      const start = binaryStart + (view.byteOffset ?? 0);
+      if (draco.has(index)) return segments.read(start, view.byteLength, reserve);
+      const bytes = await segments.read(start, view.byteLength);
       if (waitForCamera && await waitForCamera() === false)
         throw new DOMException("Viewer closed", "AbortError");
       return bytes;
     },
   }));
-  return loader.parseAsync(json, segments.url.slice(0, segments.url.lastIndexOf('/') + 1));
+  try {
+    return await loader.parseAsync(json, segments.url.slice(0, segments.url.lastIndexOf('/') + 1));
+  } catch (error) {
+    stop(error);
+    throw error;
+  } finally {
+    if (background) {
+      signal?.removeEventListener("abort", abort);
+      loader.setDRACOLoader(source);
+    }
+  }
 }
