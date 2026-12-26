@@ -247,6 +247,8 @@ test.describe('touch startup', () => {
   });
 
   test('a damaged mobile gzip retries only its corresponding raw segment', async ({page, request}) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection',
+      {value:{effectiveType:'4g', downlink:10}}));
     const {parts,url} = await (await request.get('/models/mobile-campus.json')).json();
     const broken = parts.at(-1);
     const files = new Set([url,...parts.flatMap(part=>[part.compressed.path,part.path])]);
