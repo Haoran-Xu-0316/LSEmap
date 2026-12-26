@@ -266,6 +266,14 @@ function renderDetail(building) {
     exterior.id = "exterior-view";
     exterior.setAttribute("aria-pressed", "true");
     function openExterior(capture, closeup = false) {
+      // Fit the facade to the space actually available after room controls
+      // close. ResizeObserver runs too late for this camera change.
+      if (stage.classList.contains("interior-view")) {
+        stage.classList.remove("interior-view");
+        if ($("#interior-sections")) $("#interior-sections").hidden = true;
+        if ($("#interior-spaces")) $("#interior-spaces").hidden = true;
+        if (detailPanel.dataset.expanded === "false") syncMobileDetailLayout();
+      }
       setExpanded(false);
       requestedInterior = null;
       if (closeup && !capture) viewer.showDetail(building);
@@ -280,9 +288,6 @@ function renderDetail(building) {
       $("#detail-view")?.setAttribute("aria-pressed", String(closeup));
       $("#context-toggle").disabled = false;
       $("#context-toggle").setAttribute("aria-pressed", String(viewer.contextVisible));
-      stage.classList.remove("interior-view");
-      if ($("#interior-sections")) $("#interior-sections").hidden = true;
-      if ($("#interior-spaces")) $("#interior-spaces").hidden = true;
     }
     exterior.addEventListener("click", () => openExterior(null));
     $("#gallery-explore").onclick = async () => {
@@ -363,6 +368,7 @@ function renderDetail(building) {
             interior.disabled = false;
             if (spaceControl) spaceControl.disabled = false;
             if (!interior.dataset.failed) interior.textContent = interiorLabel;
+            if (current === building) syncMobileDetailLayout();
           }
         }
       };
