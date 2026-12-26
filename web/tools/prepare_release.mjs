@@ -153,16 +153,37 @@ if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</hea
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
 const startupTransport = JSON.stringify({desktop:campusTransport,mobile}).replaceAll('<','\\u003c');
 const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
-await writeFile(htmlPath, html.replace('</head>', `  ${revisionTag}\n  ${transportTag}\n  </head>`));
+// Start the viewer in parallel with the page shell. A small current render
+// covers the network round trip without competing with the real GLB.
+const cover = await sharp(join(root, 'images/campus.webp')).resize({width:840}).webp({quality:76}).toBuffer();
+const coverPath = 'assets/campus-' + createHash('sha256').update(cover).digest('hex').slice(0,12) + '.webp';
+await writeFile(join(root, coverPath), cover);
+const preload = [];
 for (const file of await readdir(join(root, 'assets'))) {
   const asset = `assets/${file}`;
   paths.push(asset);
-  if (file.startsWith('campus-low-bandwidth-') && file.endsWith('.glb')) {
+  if (/^(viewer|three|campus-decoder)-[\w-]+\.js$/.test(file))
+    preload.push('<link rel="modulepreload" crossorigin href="/' + asset + '" />');
+  if (/^campus-low-bandwidth-[\w-]+\.glb$/.test(file)) {
     const bytes = await readFile(join(root, asset));
     await writeFile(join(root, asset + '.gz'), compressCampusSegment(bytes));
     paths.push(asset + '.gz');
+    // Match the loader's transport choice before the application module runs.
+    // Browsers without a gzip stream decoder should only download the raw GLB.
+    preload.push(`<script>{
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+      link.fetchPriority = 'high';
+      link.href = '/${asset}' + (typeof DecompressionStream === 'function' ? '.gz' : '');
+      document.head.append(link);
+    }</script>`);
   }
 }
+const startupTags = [revisionTag, transportTag, ...preload].join('\n    ');
+await writeFile(htmlPath, html.replace('</head>', startupTags + '\n  </head>')
+  .replace('src="/images/campus.webp"', 'src="/' + coverPath + '"'));
 const assets = {};
 for (const path of paths) {
   const data = await readFile(join(root, path));
