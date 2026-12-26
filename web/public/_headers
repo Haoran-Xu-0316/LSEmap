@@ -30,3 +30,5 @@
   Cache-Control: no-cache
 /release.json
   Cache-Control: no-cache
+/runtime/*
+  Cache-Control: no-cache
