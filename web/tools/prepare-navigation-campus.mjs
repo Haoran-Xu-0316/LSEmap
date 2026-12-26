@@ -7,6 +7,7 @@ import {ALL_EXTENSIONS, KHRDracoMeshCompression} from '@gltf-transform/extension
 import {weldPrimitive} from '@gltf-transform/functions';
 import {MeshoptSimplifier} from 'meshoptimizer';
 import draco3d from 'draco3dgltf';
+import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile} from 'node:fs/promises';
 import {MeshStandardMaterial} from 'three';
@@ -26,8 +27,46 @@ const scene = output.createScene().setExtras({sourceModelSha256:catalogue.source
   sourceCampusSha256:hash(source)});
 const materials = new Map();
 const tolerance = {LANDSCAPE:.82, CONTEXT:.46, SITE:.18, CBG:.075};
+const globe = 'WEB_SITE_NEXT_SITE_NEXT_globe_cartography_India_green';
+const inlay = 'WEB_SITE_V48_globe_paving_inlay';
+// Two distinct surfaces meet at the ring. Sheffield Street's Yorkstone
+// sits only 3mm above its dark grout, so both curved boundaries must survive.
+const pavingDisc = /^WEB_SITE_V47_(?:grout|slab_[0-4])$/;
+const pavingCourses = /^WEB_SITE_V47_(?:slab_[0-4]|edge_[12])\.001$/;
+const streetGrout = 'WEB_SITE211_SITE_V47_grout_Sheffield_Street';
+const streetStones = /^WEB_SITE211_SITE_V47_yorkstone_Sheffield_Street_[0-4]$/;
+const sphere = input.getRoot().listNodes().find(node => node.getExtras().buildingCode === 'SITE')
+  .getMesh().listPrimitives().find(p => p.getMaterial().getName() === globe).getAttribute('POSITION');
+const min = sphere.getMin([]), max = sphere.getMax([]);
+const centreX = (min[0] + max[0]) / 2, centreZ = (min[2] + max[2]) / 2;
+const landmarks = new Map();
 function hash(bytes) { return createHash('sha256').update(bytes).digest('hex'); }
 const linearByte = x => Math.round(255 * Math.max(0, Math.min(1, x)));
+
+async function attachGlobePreview(original, material) {
+  const image = original.getBaseColorTexture().getImage();
+  const approved = catalogue.generatedTextures.find(record =>
+    record.kind === 'cartography' && record.sha256 === hash(image) && record.bytes === image.length);
+  if (!approved) throw Error('Unverified globe cartography');
+  const preview = await sharp(image).resize({width:512})
+    .png({palette:true, colours:256, dither:0, compressionLevel:9}).toBuffer();
+  material.setBaseColorTexture(output.createTexture(approved.name + '-512')
+    .setMimeType('image/png').setImage(preview));
+  const sampler = original.getBaseColorTextureInfo();
+  material.getBaseColorTextureInfo().setTexCoord(0)
+    .setMagFilter(sampler.getMagFilter()).setMinFilter(sampler.getMinFilter());
+}
+
+// Preserve the sphere's UV seam, smooth normals and concentric inlay. Only
+// copy the geometry so the original 4K map stays in the detailed campus.
+function copyLandmark(primitive, material) {
+  const copy = accessor => output.createAccessor().setBuffer(buffer)
+    .setType(accessor.getType()).setArray(accessor.getArray());
+  const result = output.createPrimitive().setMaterial(material).setIndices(copy(primitive.getIndices()));
+  for (const key of ['POSITION','NORMAL','TEXCOORD_0'])
+    result.setAttribute(key, copy(primitive.getAttribute(key)));
+  return result;
+}
 
 function surface(primitive, code) {
   const original = primitive.getMaterial();
@@ -55,6 +94,26 @@ function surface(primitive, code) {
   return {rgb, role:glass ? 'Windows' : 'Masonry'};
 }
 
+// Grout separates the paving into independent stones. Keep complete stones
+// touching the 10m approach so no cut runs through a slab or its curved edge.
+function retainGlobePaving(points, original, simplified) {
+  const keep = new Uint8Array(points.length / 3);
+  for (let i = 0; i < keep.length; i++) {
+    const dx = points[3*i] - centreX, dz = points[3*i+2] - centreZ;
+    keep[i] = dx*dx + dz*dz <= 10*10;
+  }
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let i = 0; i < original.length; i += 3) {
+      const a = original[i], b = original[i+1], c = original[i+2];
+      if (keep[a] === keep[b] && keep[b] === keep[c]) continue;
+      keep[a] = keep[b] = keep[c] = 1;
+      changed = true;
+    }
+  }
+  return [...simplified.filter(i => !keep[i]), ...original.filter(i => keep[i])];
+}
+
 function append(batch, p, rgb, code) {
   for (const key of p.listSemantics()) if (key !== 'POSITION') p.setAttribute(key, null);
   weldPrimitive(p);
@@ -62,11 +121,14 @@ function append(batch, p, rgb, code) {
   let faces = new Uint32Array(p.getIndices().getArray());
   const scale = MeshoptSimplifier.getScale(points, 3);
   // Bound simplification in world metres. Keep the tighter spacing of CBG's fins.
-  if (faces.length > 72 && scale > 0) {
+  const name = p.getMaterial().getName();
+  const preserve = code === 'SITE' && (pavingDisc.test(name) || name === streetGrout);
+  if (faces.length > 72 && scale > 0 && !preserve) {
     const metres = tolerance[code] ?? .20;
     const [simple] = MeshoptSimplifier.simplify(faces, points, 3, 0,
       Math.min(metres / scale, .1), ['Permissive','Prune']);
-    faces = simple;
+    faces = code === 'SITE' && (pavingCourses.test(name) || streetStones.test(name))
+      ? retainGlobePaving(points, faces, simple) : simple;
   }
   const vertices = new Uint32Array(points.length / 3);
   for (const index of faces) {
@@ -87,10 +149,19 @@ for (const node of input.getRoot().listNodes()) {
   const batches = new Map();
   for (const p of node.getMesh().listPrimitives()) {
     const {role, rgb} = surface(p,code);
+    if (code === 'SITE' && (role === globe || role === inlay)) {
+      if (landmarks.has(role)) throw Error('Duplicate landmark: ' + role);
+      landmarks.set(role, p);
+      const material = materials.get(role);
+      if (role === globe) await attachGlobePreview(p.getMaterial(), material);
+      batches.set(role, {landmark:copyLandmark(p, material)});
+      continue;
+    }
     if (!batches.has(role)) batches.set(role, {xyz:[], colors:[], indices:[]});
     append(batches.get(role), p, rgb, code);
   }
   for (const [role, b] of batches) {
+    if (b.landmark) { mesh.addPrimitive(b.landmark); continue; }
     if (!b.indices.length) continue;
     if (!materials.has(role)) materials.set(role, output.createMaterial(role)
       .setDoubleSided(true).setMetallicFactor(0).setRoughnessFactor(role === 'Windows' ? .32 : .85));
@@ -107,11 +178,22 @@ for (const node of input.getRoot().listNodes()) {
 }
 output.createExtension(KHRDracoMeshCompression).setRequired(true).setEncoderOptions({
   method:KHRDracoMeshCompression.EncoderMethod.EDGEBREAKER, encodeSpeed:4, decodeSpeed:7,
-  quantizationBits:{POSITION:17, COLOR:8},
+  quantizationBits:{POSITION:17, COLOR:8, NORMAL:10, TEX_COORD:12},
 });
 const bytes = await io.writeBinary(output);
 const root = (await io.readBinary(bytes)).getRoot();
 const primitives = root.listMeshes().flatMap(mesh => mesh.listPrimitives());
+for (const role of [globe, inlay]) {
+  const original = landmarks.get(role);
+  const saved = primitives.find(p => p.getMaterial().getName() === role);
+  if (!original || !saved || saved.getIndices().getCount() !== original.getIndices().getCount() ||
+      ['POSITION','NORMAL','TEXCOORD_0'].some(key =>
+        saved.getAttribute(key)?.getCount() !== original.getAttribute(key).getCount()))
+    throw Error('Lost landmark geometry: ' + role);
+}
+if (root.listTextures().length !== 1 ||
+    root.listMaterials().find(m => m.getName() === globe).getBaseColorTexture() !== root.listTextures()[0])
+  throw Error('Unexpected navigation textures');
 const triangles = primitives.reduce((sum, p) => sum + p.getIndices().getCount()/3, 0);
 const codes = new Set(root.listNodes().map(node => node.getExtras().buildingCode));
 if (catalogue.buildings.some(b => b.bounds && !codes.has(b.code))) throw Error('Lost a campus building');
