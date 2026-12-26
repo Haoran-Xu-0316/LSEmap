@@ -125,7 +125,7 @@ function validMobileTransport(descriptor, source) {
 }
 
 /** Start one verified overview transfer before the WebGL module is ready. */
-export function startCampusDownload({mobile, sourceModelSha256, signal, onProgress, startupTransport}) {
+export function startCampusDownload({mobile, sourceModelSha256, signal, onProgress, startupTransport, priority = "high"}) {
   const controller = new AbortController();
   const cancellation = combineAbortSignals([signal, controller.signal]);
   const cancel = () => controller.abort();
@@ -137,7 +137,7 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
       const url = sourceModelSha256
         ? `/models/campus.glb?v=${encodeURIComponent(sourceModelSha256)}` : '/models/campus.glb';
       const bytes = await downloadCampusModel(url, {
-        signal, onProgress:progress, expectedSourceModel:sourceModelSha256, onSegments:publishSegments,
+        signal, priority, onProgress:progress, expectedSourceModel:sourceModelSha256, onSegments:publishSegments,
         embeddedManifest:startupTransport?.desktop,
       });
       return {url, bytes};
@@ -153,7 +153,7 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
       });
     if (descriptor.parts) {
       const bytes = await downloadCampusModel(descriptor.url, {
-        signal, onProgress:progress, onSegments:publishSegments, mobile:true,
+        signal, priority, onProgress:progress, onSegments:publishSegments, mobile:true,
         expectedSourceModel:source, embeddedManifest:descriptor,
       });
       return {url:descriptor.url, bytes};
@@ -165,7 +165,7 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
     ].filter(Boolean);
     const [url,...fallbackUrls] = transports;
     const bytes = await downloadVerifiedModel(url, {
-      signal, onProgress:progress, priority:'high', expectedSha256:descriptor.sha256,
+      signal, onProgress:progress, priority, expectedSha256:descriptor.sha256,
       expectedBytes:descriptor.bytes, fallbackUrls, mobile:true, byteCache:campusByteCache,
     });
     return {url, bytes};
