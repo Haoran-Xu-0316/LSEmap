@@ -8,6 +8,21 @@ import { startReleaseSync } from "./release-sync.js";
 import { detailFor } from "./content.js";
 import { galleryCaptureFor, galleryCoverIndex, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
 
+// Browser downlink estimates fluctuate even during a single page load.
+// Prefer the actual overview transfer, leaving metered and 3G links alone.
+function canRefineCampus(url) {
+  const connection = navigator.connection;
+  if (connection?.saveData || /2g|3g/.test(connection?.effectiveType)) return false;
+  const resource = performance.getEntriesByName(new URL(url, location.href).href, "resource").at(-1);
+  const minimumMbps = 2;
+  if (resource?.transferSize > 0 && resource.encodedBodySize > 0 && resource.duration > 0) {
+    const mbps = resource.encodedBodySize * 8 / (resource.duration * 1000);
+    return mbps > minimumMbps;
+  }
+  // A memory/disk cache hit does not measure bandwidth.
+  return !(connection?.downlink > 0 && connection.downlink <= minimumMbps);
+}
+
 const $ = (selector) => document.querySelector(selector);
 const sidebar = $("#sidebar");
 const stage = $("#stage");
@@ -526,10 +541,6 @@ async function start() {
   };
   const beginDownload = revision => {
     const options = {mobile, sourceModelSha256:revision, signal:startupSignal, onProgress, startupTransport};
-    const connection = navigator.connection;
-    // On constrained links reserve bandwidth for the building the visitor opens.
-    const constrained = connection && (connection.saveData || /2g|3g/.test(connection.effectiveType) ||
-      (connection.downlink > 0 && connection.downlink <= 2));
     const navigation = __NAVIGATION_MODEL__;
     if (revision !== navigation.source || (import.meta.env.PROD && startupTransport?.desktop?.sourceModelSha256 !== revision))
       return startCampusDownload(options);
@@ -537,6 +548,7 @@ async function start() {
     const {signal, dispose} = combineAbortSignals([startupSignal, controller.signal]);
     const packed = import.meta.env.PROD && typeof DecompressionStream === "function";
     const transportUrl = packed ? compactCampusUrl + ".gz" : compactCampusUrl;
+    const refine = signal => startCampusDownload({...options, signal, onProgress:undefined});
     const promise = downloadVerifiedModel(transportUrl, {
       // The HTTP cache owns this immutable asset. Reserve the one IndexedDB
       // slot for the much larger stationary scene across repeat visits.
@@ -550,7 +562,8 @@ async function start() {
     promise.catch(() => {});
     return {
       promise, cancel:() => controller.abort(), navigationUrl:compactCampusUrl,
-      refine:constrained ? null : signal => startCampusDownload({...options, signal, onProgress:undefined}),
+      // Read timing only after navigation bytes are available and decoded.
+      get refine() { return canRefineCampus(transportUrl) ? refine : null; },
     };
   };
   const decoderReady = import("./campus-decoder.js").then(({createCampusDecoder, disposeCampusDecoder}) => {
