@@ -507,6 +507,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   const pavingGrid = kind === 'paving-grid' || watkinsApproach;
   const edgeCourse = /SITE213_SITE_V47_slab_flush_edge_courses/i.test(material.name);
   const houghtonPaving = /SITE(?:172_SITE_V47_slab_\d+_Houghton|173_SITE_V47_slab_Houghton_paving_continuation)/i.test(material.name);
+  const oldLimestone = /^WEB_(?:DETAIL_)?OLD313_limestone_/.test(material.name);
   const paving = pavingGrid || kind === 'stone' || asphalt;
   const grass = kind === 'grass', gravel = kind === 'gravel';
   let detail = material.userData.surfaceDetail;
@@ -610,7 +611,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   // a shader. Otherwise the textured foyer is lit as an outdoor pavement.
   const previous = material.onBeforeCompile;
   const previousKey = previous === THREE.Material.prototype.onBeforeCompile ? "" : material.customProgramCacheKey();
-  material.customProgramCacheKey = () => previousKey + `lse-surface-finish18-${groundAsset ? "captured" : "procedural"}-${roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.customProgramCacheKey = () => previousKey + `lse-surface-finish18-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -672,7 +673,19 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       // Keep the source palette midpoint without oversized concrete blotches.
       vec3 surfaceColor = mix(surfaceColorA, surfaceColorB, 0.5 + (grain - 0.5) * ${paving ? "0.45" : outdoor ? "1.2" : "0.32"});
       float surfaceHeight = resolvedGrain * surfaceBump * noiseVisibility;
-      ${slateRoof ? `
+      ${oldLimestone ? `
+      // OLD has modelled ashlar joints and arch voussoirs. Use the actual
+      // courses, adding just the mottling and runoff visible on the stone.
+      float stoneClarity = 1. - smoothstep(.06, .34, length(fwidth(vSurfacePosition)));
+      if (stoneClarity > 0.) {
+        float runoff = surfaceNoise(surfacePoint * vec3(.21, .21, .018));
+        float mineral = .13 * (coarseGrain - .5) + .08 * (resolvedGrain - .5);
+        float weather = .095 * smoothstep(.46, .89, runoff) * coarseVisibility;
+        float foot = 1. - smoothstep(.2, 1.48, vSurfacePosition.y);
+        vec3 tint = vec3(.995, .981, .954) + mineral - weather - .095 * foot;
+        surfaceColor *= mix(vec3(1.), tint, stoneClarity);
+      }
+      ` : slateRoof ? `
       // Use elevation for continuous courses across the curved mansard.
       // The course height is a photographic estimate. Fade before it aliases.
       float slateCourse = vSurfacePosition.y / .16;
@@ -732,6 +745,16 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       ` : ""}
 
     `;
+    if (oldLimestone) {
+      // Pale paving and the opposite facade return daylight to Clare Market.
+      // Keep this local to that frontage, away from the sunlit Houghton arch.
+      shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `
+        float clareCourt = (1. - smoothstep(42., 52., vSurfacePosition.z))
+          * (1. - smoothstep(10., 24., vSurfacePosition.y));
+        outgoingLight += vec3(.174, .155, .125) * diffuseColor.rgb * clareCourt;
+        #include <opaque_fragment>
+      `);
+    }
     if (pavingGrid || kind === 'stone' || asphalt) {
       shader.uniforms.surfaceHorizon = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.horizon) };
       shader.uniforms.surfaceGround = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.ground) };
