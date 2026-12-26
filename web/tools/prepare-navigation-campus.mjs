@@ -11,7 +11,7 @@ import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile} from 'node:fs/promises';
 import {MeshStandardMaterial} from 'three';
-import {refineMaterialFinish, isGlazingMaterial} from '../src/surface-materials.js';
+import {refineMaterialFinish, isGlazingMaterial, outdoorSurfaceKind} from '../src/surface-materials.js';
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
   'draco3d.decoder': await draco3d.createDecoderModule(),
@@ -29,10 +29,13 @@ const materials = new Map();
 const tolerance = {LANDSCAPE:.82, CONTEXT:.46, SITE:.18, CBG:.075};
 const globe = 'WEB_SITE_NEXT_SITE_NEXT_globe_cartography_India_green';
 const inlay = 'WEB_SITE_V48_globe_paving_inlay';
+const courtWire = 'WEB_COURT248_estimated_coated_wire_grid';
+const courtPosts = 'WEB_COURT248_estimated_coated_posts';
 // Two distinct surfaces meet at the ring. Sheffield Street's Yorkstone
 // sits only 3mm above its dark grout, so both curved boundaries must survive.
 const pavingDisc = /^WEB_SITE_V47_(?:grout|slab_[0-4])$/;
 const pavingCourses = /^WEB_SITE_V47_(?:slab_[0-4]|edge_[12])\.001$/;
+const footway = /^WEB_SITE213_SITE_V47_slab_(?:footway|concrete|flush_edge)_courses$/;
 const streetGrout = 'WEB_SITE211_SITE_V47_grout_Sheffield_Street';
 const streetStones = /^WEB_SITE211_SITE_V47_yorkstone_Sheffield_Street_[0-4]$/;
 const sphere = input.getRoot().listNodes().find(node => node.getExtras().buildingCode === 'SITE')
@@ -57,8 +60,8 @@ async function attachGlobePreview(original, material) {
     .setMagFilter(sampler.getMagFilter()).setMinFilter(sampler.getMinFilter());
 }
 
-// Preserve the sphere's UV seam, smooth normals and concentric inlay. Only
-// copy the geometry so the original 4K map stays in the detailed campus.
+// Keep both the globe's UV seam and the metre coordinates of each fence
+// panel. Only copy geometry so the original 4K map stays in the full campus.
 function copyLandmark(primitive, material) {
   const copy = accessor => output.createAccessor().setBuffer(buffer)
     .setType(accessor.getType()).setArray(accessor.getArray());
@@ -71,13 +74,8 @@ function copyLandmark(primitive, material) {
 function surface(primitive, code) {
   const original = primitive.getMaterial();
   const name = original.getName();
-  // Street cropping relies on the original material names for trees and paving.
-  if (code === 'SITE' || code === 'LANDSCAPE') {
-    if (!materials.has(name)) materials.set(name, output.createMaterial(name)
-      .setBaseColorFactor([...original.getBaseColorFactor().slice(0,3), 1])
-      .setDoubleSided(true).setMetallicFactor(0).setRoughnessFactor(original.getRoughnessFactor()));
-    return {role:name};
-  }
+  const publicSpace = code === 'SITE' || code === 'LANDSCAPE';
+  if (publicSpace && materials.has(name)) return {role:name};
   const material = new MeshStandardMaterial();
   material.name = name;
   material.userData = original.getExtras();
@@ -86,6 +84,16 @@ function surface(primitive, code) {
   material.metalness = original.getMetallicFactor();
   material.transparent = original.getAlphaMode() === 'BLEND';
   material.opacity = original.getBaseColorFactor()[3];
+  if (publicSpace) {
+    // The navigation layer skips the detailed shaders. Bake their shared
+    // base palette so roads and lawns do not change colour during a drag.
+    if (['asphalt','paving-grid','grass','gravel'].includes(outdoorSurfaceKind(name)))
+      refineMaterialFinish(material);
+    materials.set(name, output.createMaterial(name)
+      .setBaseColorFactor([...material.color.toArray(), 1])
+      .setDoubleSided(true).setMetallicFactor(0).setRoughnessFactor(material.roughness));
+    return {role:name};
+  }
   refineMaterialFinish(material, null, {code});
   const glass = isGlazingMaterial(material);
   if (glass && material.transparent) material.color.lerp({r:.09,g:.13,b:.17}, .52);
@@ -122,9 +130,20 @@ function append(batch, p, rgb, code) {
   const scale = MeshoptSimplifier.getScale(points, 3);
   // Bound simplification in world metres. Keep the tighter spacing of CBG's fins.
   const name = p.getMaterial().getName();
-  const preserve = code === 'SITE' && (pavingDisc.test(name) || name === streetGrout);
+  // The sparse lawn and gravel polygons already encode path openings.
+  // Collapsing their edges exposes the pale ground beneath the park.
+  // The original street and park trunks are slender. The landscape
+  // tolerance can remove a whole trunk or a pavilion support at once.
+  const timber = (code === 'LANDSCAPE' || code === 'SITE') &&
+    (/Oak public interior$/.test(name) || name === 'WEB_PARK233_estimated_timber');
+  const preserve = timber || code === 'SITE' && (pavingDisc.test(name) || name === streetGrout) ||
+    code === 'LANDSCAPE' && (name === courtPosts || ['grass','gravel'].includes(outdoorSurfaceKind(name)));
   if (faces.length > 72 && scale > 0 && !preserve) {
-    const metres = tolerance[code] ?? .20;
+    // Body and border are separate batches. Keep both within half the
+    // 14 cm flush border width so the paths survive a wide moving view.
+    let metres = tolerance[code] ?? .20;
+    if (code === 'SITE' && footway.test(name)) metres = .07;
+    if (code === 'LANDSCAPE' && /foliage/i.test(name)) metres = .52;
     const [simple] = MeshoptSimplifier.simplify(faces, points, 3, 0,
       Math.min(metres / scale, .1), ['Permissive','Prune']);
     faces = code === 'SITE' && (pavingCourses.test(name) || streetStones.test(name))
@@ -149,11 +168,18 @@ for (const node of input.getRoot().listNodes()) {
   const batches = new Map();
   for (const p of node.getMesh().listPrimitives()) {
     const {role, rgb} = surface(p,code);
-    if (code === 'SITE' && (role === globe || role === inlay)) {
+    if ((code === 'SITE' && (role === globe || role === inlay)) ||
+        (code === 'LANDSCAPE' && role === courtWire)) {
       if (landmarks.has(role)) throw Error('Duplicate landmark: ' + role);
       landmarks.set(role, p);
       const material = materials.get(role);
       if (role === globe) await attachGlobePreview(p.getMaterial(), material);
+      if (role === courtWire) {
+        const original = p.getMaterial();
+        if (!original.getExtras().wireMesh) throw Error('Missing court wire dimensions');
+        material.setExtras(original.getExtras()).setAlphaMode(original.getAlphaMode())
+          .setBaseColorFactor(original.getBaseColorFactor());
+      }
       batches.set(role, {landmark:copyLandmark(p, material)});
       continue;
     }
@@ -183,7 +209,7 @@ output.createExtension(KHRDracoMeshCompression).setRequired(true).setEncoderOpti
 const bytes = await io.writeBinary(output);
 const root = (await io.readBinary(bytes)).getRoot();
 const primitives = root.listMeshes().flatMap(mesh => mesh.listPrimitives());
-for (const role of [globe, inlay]) {
+for (const role of [globe, inlay, courtWire]) {
   const original = landmarks.get(role);
   const saved = primitives.find(p => p.getMaterial().getName() === role);
   if (!original || !saved || saved.getIndices().getCount() !== original.getIndices().getCount() ||
