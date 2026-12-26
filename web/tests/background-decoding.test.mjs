@@ -45,6 +45,27 @@ test('a viewer disposed while waiting never starts decoding', async () => {
   gate.resolve(); await flush(); assert.equal(decodeCount, 0);
 });
 
+test('a mid-decode navigation pause defers the deadline and a real stall still expires', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const finish = deferred();
+  let pause, cancelled = 0;
+  const loaded = loadModelInStages(() => new ArrayBuffer(20), (_, setPaused) => {
+    pause = setPaused;
+    return finish.promise;
+  }, {decodeTimeout:90, cancelDownload:() => { cancelled++; }});
+  await flush();
+  t.mock.timers.tick(70);
+  pause(true);
+  t.mock.timers.tick(1000);
+  assert.equal(cancelled, 0);
+  const rejection = assert.rejects(loaded, /decoding timed out/);
+  pause(false);
+  t.mock.timers.tick(90);
+  await rejection;
+  assert.equal(cancelled, 1);
+  finish.resolve();
+});
+
 test('a failed scheduling gate rejects the load and cancels its transfer', async () => {
   let cancelled = 0, decoded = false;
   await assert.rejects(loadModelInStages(() => new ArrayBuffer(20), () => { decoded = true; }, {
