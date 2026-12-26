@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import {runtimeCatalogue} from '../tools/runtime-catalogue.mjs';
+import {campusLandmarks, detailFor} from '../src/content.js';
+import {galleryCaptureFor, galleryImagesForRelease, isEntranceView} from '../src/gallery-images.js';
+import {compressedDetailUrl} from '../src/model-loading.js';
+import {interiorDaylight} from '../src/interior-lighting.js';
+
+const source = readFileSync(new URL('../public/models/catalogue.json', import.meta.url));
+const full = JSON.parse(source);
+const projected = runtimeCatalogue(full);
+const bytes = Buffer.from(JSON.stringify(projected));
+const runtime = JSON.parse(bytes);
+
+test('the browser catalogue preserves identity and leaves publication evidence untouched', () => {
+  assert.deepEqual(full, JSON.parse(source));
+  // JSON.stringify canonicalises -0 to 0. Apply the same round trip to the full source.
+  assert.deepEqual(runtime, runtimeCatalogue(JSON.parse(JSON.stringify(full))));
+  assert.equal(runtime.version, full.version);
+  assert.equal(runtime.sourceModelSha256, full.sourceModelSha256);
+  assert.deepEqual(runtime.buildings.map(b => b.code), full.buildings.map(b => b.code));
+  assert.ok(gzipSync(bytes).length < gzipSync(source).length / 2);
+});
+
+test('every building, room and section retains its framing, evidence and verified assets', () => {
+  function compareView(actual, expected) {
+    for (const key of ['interiorAsset', 'interiorBounds', 'interiorView', 'interiorDaylight',
+      'interiorSections', 'interiorSectionScope', 'interiorStudy']) {
+      assert.deepEqual(actual[key], expected[key], (expected.id ?? expected.code) + ' ' + key);
+    }
+    assert.deepEqual(interiorDaylight(actual), interiorDaylight(expected));
+    for (const key of ['detailedExterior', 'detailedInterior']) {
+      const asset = expected[key];
+      if (!asset) continue;
+      const {url, bytes, sha256} = asset;
+      assert.deepEqual(actual[key], {url, bytes, sha256});
+      assert.equal(compressedDetailUrl(actual[key]), compressedDetailUrl(asset));
+    }
+  }
+  for (const [i, building] of full.buildings.entries()) {
+    // Check the unencoded records as well, including the exact sign of every coordinate.
+    const actual = projected.buildings[i];
+    for (const key of ['name', 'address', 'status', 'bounds', 'exteriorFramingCorners', 'exteriorDirection',
+      'detailView', 'closeupImage', 'interior', 'defaultInteriorSpace']) {
+      assert.deepEqual(actual[key], building[key], building.code + ' ' + key);
+    }
+    compareView(actual, building);
+    assert.deepEqual(actual.interiorSpaces?.map(s => s.id), building.interiorSpaces?.map(s => s.id));
+    for (const [index, room] of (building.interiorSpaces ?? []).entries()) {
+      const space = actual.interiorSpaces[index];
+      for (const key of ['label', 'gallery', 'scope']) assert.equal(space[key], room[key]);
+      compareView(space, room);
+    }
+  }
+});
+
+test('all descriptions, image sets, camera actions and landmark searches agree with the source', () => {
+  const {images} = JSON.parse(readFileSync(new URL('../public/gallery-manifest.json', import.meta.url)));
+  const byName = new Map(images.map(image => [image.name, image]));
+  assert.deepEqual(galleryImagesForRelease(runtime.buildings), galleryImagesForRelease(full.buildings));
+  for (const [i, building] of full.buildings.entries()) {
+    const actual = runtime.buildings[i];
+    assert.deepEqual(detailFor(actual), detailFor(building));
+    for (const [name] of detailFor(building).images) {
+      const image = byName.get(name);
+      assert.ok(image, name);
+      assert.equal(galleryCaptureFor(actual, image), image, name);
+      assert.equal(isEntranceView(actual, image), isEntranceView(building, image), name);
+    }
+  }
+  for (const {host, image} of campusLandmarks) {
+    const building = runtime.buildings.find(b => b.code === host);
+    assert.equal(galleryCaptureFor(building, byName.get(image))?.mode, 'campus', image);
+  }
+});
