@@ -202,6 +202,27 @@ test.describe('phone navigation', () => {
     await expect(page).toHaveURL(/#MAR$/);
   });
 
+  test('room controls and the phone toolbar move together on the first frame', async ({page}) => {
+    await page.goto('/#MAR');
+    await expect(page.locator('#interior-view')).toBeEnabled();
+    const spaces = page.locator('#interior-spaces');
+    for (const button of ['#interior-view', '#exterior-view']) {
+      // A later ResizeObserver pass can mask a stale inset. Read both edges
+      // together when the room selector actually changes visibility.
+      const gap = await spaces.evaluate((panel, selector) => new Promise(resolve => {
+        const observer = new MutationObserver(() => {
+          observer.disconnect();
+          const top = document.querySelector('#sidebar').getBoundingClientRect().top;
+          const bottom = document.querySelector('.map-toolbar').getBoundingClientRect().bottom;
+          resolve(top - bottom);
+        });
+        observer.observe(panel, {attributes:true, attributeFilter:['hidden']});
+        document.querySelector(selector).click();
+      }), button);
+      expect(gap).toBeCloseTo(12, 0);
+    }
+  });
+
   test('swiping the sheet handle changes only the disclosure', async ({page, browserName}) => {
     test.skip(browserName !== 'chromium', 'Native touch sequences use Chromium DevTools.');
     await page.goto('/#MAR');
