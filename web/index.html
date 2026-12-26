@@ -11,13 +11,65 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#e7ecef" />
+    <script>
+      // A new release may reach the HTML edge before its hashed assets.
+      (() => {
+        let pending, entryMissing = false;
+        function showRetry() {
+          if (!entryMissing) return;
+          // Without the entry module there is no application click handler.
+          const show = () => {
+            document.querySelector("#fallback img").src = document.querySelector(".loading-preview").src;
+            document.getElementById("loading").hidden = true;
+            document.getElementById("fallback-message").textContent = "地图资源未能加载，请检查网络后重试。";
+            document.getElementById("fallback").hidden = false;
+            document.getElementById("retry").onclick = () => location.reload();
+          };
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, {once:true});
+          else show();
+        }
+        function retryModule() {
+          if (pending) return;
+          pending = setTimeout(() => {
+            if (document.querySelector("#canvas-container canvas")) return;
+            if (navigator.onLine === false) return showRetry();
+            const key = "lsemap-startup-reload";
+            try {
+              if (sessionStorage.getItem(key) === location.href) return showRetry();
+              sessionStorage.setItem(key, location.href);
+              if (sessionStorage.getItem(key) !== location.href) return showRetry();
+            } catch { return showRetry(); }
+            location.reload();
+          }, 900);
+          const cancel = () => clearTimeout(pending);
+          addEventListener("pagehide", cancel, {once: true});
+          document.getElementById("retry")?.addEventListener("click", cancel, {once: true});
+        }
+        addEventListener("vite:preloadError", ({payload}) => {
+          const viewer = document.querySelector('link[rel="modulepreload"][href^="/assets/viewer-"]');
+          if (viewer && payload?.message?.endsWith(viewer.href)) retryModule();
+        });
+        addEventListener("error", ({target}) => {
+          if (target.tagName === "SCRIPT" && target.type === "module" &&
+              /^\/assets\/index-[\w-]+\.js$/.test(target.getAttribute("src"))) {
+            entryMissing = true;
+            retryModule();
+          }
+          if (target.tagName !== "LINK") return;
+          const path = target.getAttribute("href");
+          if (target.rel === "modulepreload" && /^\/assets\/viewer-[\w-]+\.js$/.test(path)) retryModule();
+          if (target.rel === "stylesheet" && /^\/assets\/index-[\w-]+\.css$/.test(path))
+            target.href = path + "?retry=1";
+        }, true);
+      })();
+    </script>
     <meta
       name="description"
       content="自由探索伦敦政治经济学院校园建筑。旋转模型、定位楼宇，查看建筑外观与公共空间细节。独立建筑研究项目。"
     />
     <link rel="preload" href="/src/fonts/Roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
-    <link rel="preload" href="/draco/draco_wasm_wrapper.js" as="fetch" crossorigin fetchpriority="low" />
-    <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" type="application/wasm" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/draco/draco_wasm_wrapper.js" as="fetch" crossorigin fetchpriority="high" />
+    <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" type="application/wasm" crossorigin fetchpriority="high" />
     <title>LSEmap — LSE校园地图</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
