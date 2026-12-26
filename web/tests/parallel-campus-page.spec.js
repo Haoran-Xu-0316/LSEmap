@@ -115,7 +115,13 @@ for (const saveData of [true, false]) {
     await expect(canvas).toHaveAttribute("data-globe-ready", "full");
     await expect(canvas).toHaveAttribute("data-campus-quality", layer);
     expect(maps()).toHaveLength(saveData ? 1 : 0);
-    if (saveData) expect(paths.filter(path => segment.test(path))).toHaveLength(0);
+    const facades = () => paths.filter(p => p.startsWith('/models/details/') && p.includes('-exterior-'));
+    if (saveData) {
+      expect(paths.filter(path => segment.test(path))).toHaveLength(0);
+      expect(facades()).toEqual([]);
+    } else {
+      await expect.poll(() => facades()[0]).toMatch(/^\/models\/details\/saw-exterior-/);
+    }
     await page.locator("#overview").click();
     await expect(canvas).toHaveAttribute("data-ready", "true");
     await expect(page.locator("#fallback")).toBeHidden();
