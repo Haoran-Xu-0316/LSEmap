@@ -142,6 +142,7 @@ export async function loadOutdoorEnvironment(viewer) {
     const bytes = await response.arrayBuffer();
     throwIfAborted(viewer.loadController.signal);
     if (viewer.disposed) return false;
+    if (viewer.waitForBackgroundFrame && !await viewer.waitForBackgroundFrame()) return false;
     const data = new HDRLoader().parse(bytes);
     texture = new THREE.DataTexture(data.data, data.width, data.height,
       THREE.RGBAFormat, data.type);
@@ -158,6 +159,10 @@ export async function loadOutdoorEnvironment(viewer) {
     backdrop = await backdropPending;
     throwIfAborted(viewer.loadController.signal);
     if (viewer.disposed) return false;
+    if (backdrop && viewer.renderer.initTexture) {
+      if (!await viewer.waitForBackgroundFrame()) return false;
+      viewer.renderer.initTexture(backdrop);
+    }
     const previousBackdrop = viewer.skyBackdrop;
     const previous = viewer.environmentTarget;
     const previousSky = viewer.skyTexture;
