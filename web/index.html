@@ -15,7 +15,7 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
       name="description"
       content="自由探索伦敦政治经济学院校园建筑。旋转模型、定位楼宇，查看建筑外观与公共空间细节。独立建筑研究项目。"
     />
-    <link rel="preload" href="/src/fonts/Roboto-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/Roboto-variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
     <link rel="preload" href="/draco/draco_wasm_wrapper.js" as="fetch" crossorigin fetchpriority="low" />
     <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" type="application/wasm" crossorigin fetchpriority="low" />
     <title>LSEmap — LSE校园地图</title>
@@ -84,8 +84,11 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           <p id="scene-subtitle" hidden>拖动旋转，右键平移，点击建筑探索</p>
         </div>
         <div id="loading" class="loading" role="status">
-          <span class="loading-indicator" aria-hidden="true"></span
-          ><span id="loading-copy">正在准备校园模型…</span>
+          <img class="loading-preview" alt="" decoding="async" fetchpriority="high" src="/images/campus.webp" />
+          <div class="loading-status">
+            <span class="loading-indicator" aria-hidden="true"></span>
+            <span id="loading-copy">加载3D地图…</span>
+          </div>
         </div>
         <div id="fallback" class="fallback" hidden>
           <img decoding="async" alt="LSE校园建筑模型鸟瞰" />
