@@ -34,6 +34,10 @@ async function loadTexturePair(viewer, relief) {
       texture.magFilter = THREE.LinearFilter;
       texture.anisotropy = Math.min(4, viewer.renderer.capabilities.getMaxAnisotropy());
       texture.needsUpdate = true;
+      if (viewer.renderer.initTexture) {
+        if (!await viewer.waitForBackgroundFrame()) throw new Error('Viewer disposed');
+        viewer.renderer.initTexture(texture);
+      }
       return {slot:asset.kind + (relief ? 'Relief' : ''),texture};
     } catch (error) {
       texture?.dispose();
