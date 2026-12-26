@@ -1,7 +1,9 @@
 import "./style.css";
 import {deviceBudget} from "./device-budget.js";
 import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
-import {startCampusDownload} from "./model-loading.js";
+import {downloadVerifiedModel, startCampusDownload} from "./model-loading.js";
+import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
+import compactCampusUrl from "./campus-low-bandwidth.glb?url";
 import { startReleaseSync } from "./release-sync.js";
 import { detailFor } from "./content.js";
 import { galleryCaptureFor, galleryCoverIndex, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
@@ -522,9 +524,27 @@ async function start() {
     const copy = $("#loading-copy");
     if (copy.textContent !== text) copy.textContent = text;
   };
-  const beginDownload = revision => startCampusDownload({
-    mobile, sourceModelSha256:revision, signal:startupSignal, onProgress, startupTransport,
-  });
+  const beginDownload = revision => {
+    const options = {mobile, sourceModelSha256:revision, signal:startupSignal, onProgress, startupTransport};
+    const connection = navigator.connection;
+    const constrained = connection
+      ? connection.saveData || connection.downlink <= 2 || /2g|3g/.test(connection.effectiveType)
+      : mobile;
+    const compactRevision = "015ae13b69bb4f64ca59e09fe16c3cee8e775fad21c08452c154959088b1eb26";
+    if (!constrained || revision !== compactRevision) return startCampusDownload(options);
+    const controller = new AbortController();
+    const {signal, dispose} = combineAbortSignals([startupSignal, controller.signal]);
+    const promise = downloadVerifiedModel(compactCampusUrl, {
+      signal, onProgress, priority:"high", mobile:true,
+      expectedBytes:3895368,
+      expectedSha256:"d02ef9ce812724adf4a14008e2a6adc827e66e8cf7522d91c25406f8ee9713f7",
+    }).then(bytes => ({url:compactCampusUrl, bytes})).catch(() => {
+      throwIfAborted(signal);
+      return startCampusDownload({...options, signal}).promise;
+    }).finally(dispose);
+    promise.catch(() => {});
+    return {promise, cancel:() => controller.abort()};
+  };
   const decoderReady = import("./campus-decoder.js").then(({createCampusDecoder, disposeCampusDecoder}) => {
     if (startupSignal.aborted) return null;
     const loader = createCampusDecoder(decoderWorkers);
