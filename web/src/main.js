@@ -609,6 +609,9 @@ async function start() {
     const transportUrl = packed ? compactCampusUrl + ".gz" : compactCampusUrl;
     const refine = signal => startCampusDownload({...options, signal, onProgress:undefined, priority:"low"});
     const promise = downloadVerifiedModel(transportUrl, {
+      // This local, hashed asset uses a preload without crossorigin. WebKit
+      // matches its mode and Chromium also matches the credentials flag.
+      fetchModel: (url, options) => fetch(url, {...options, mode:"no-cors", credentials:"include"}),
       // The HTTP cache owns this immutable asset. Reserve the one IndexedDB
       // slot for the much larger stationary scene across repeat visits.
       signal, onProgress, priority:"high", byteCache:null, fallbackIdleTimeout:5000,
