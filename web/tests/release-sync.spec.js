@@ -52,3 +52,34 @@ test('re-exported assets refresh an open tab even when native source and bundle 
   await navigation;
   expect(new URL(page.url()).hash).toBe('#CBG');
 });
+
+test('a page restored from history retains its canvas, selection and metadata', async ({page}) => {
+  const requests = [];
+  page.on('request', request => requests.push(new URL(request.url()).pathname));
+  await page.goto('/#OLD');
+  const canvas = page.locator('#canvas-container canvas');
+  await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-OLD', {timeout: 45000});
+  const original = await canvas.elementHandle();
+  const bearing = () => page.locator('#north svg').evaluate(svg => svg.style.transform);
+  const before = await bearing();
+  for (const type of ['pagehide', 'pageshow']) {
+    await page.evaluate(type => dispatchEvent(new PageTransitionEvent(type, {persisted:true})), type);
+  }
+  await expect(canvas).toHaveCount(1);
+  expect(await original.evaluate(element => element.isConnected)).toBe(true);
+  expect(await bearing()).toBe(before);
+  await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-OLD');
+  await page.locator('#overview').click();
+  await expect(page).not.toHaveURL(/#OLD$/);
+  expect(requests.filter(path => path.endsWith('/models/catalogue.json'))).toEqual(['/runtime/models/catalogue.json']);
+  expect(requests.filter(path => path.endsWith('/release.json'))).not.toContain('/release.json');
+  await expect(page.locator('#fallback')).toBeHidden();
+});
+
+test('a missing compact catalogue can use the complete register during a rollout', async ({page}) => {
+  await page.route('**/runtime/models/catalogue.json', route => route.fulfill({status:404}));
+  const full = page.waitForResponse(url => new URL(url.url()).pathname === '/models/catalogue.json');
+  await page.goto('/#MAR');
+  expect((await full).ok()).toBe(true);
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', 'exterior-MAR', {timeout:45000});
+});
