@@ -124,6 +124,30 @@ test.describe('phone navigation', () => {
     await expect(page.locator('#empty-search')).toBeVisible();
   });
 
+  test('a delayed campus failure and retry preserve the open building sheet', async ({page}) => {
+    const campus = /\/(?:assets\/campus-low-bandwidth-[\w-]+\.glb|models\/[^/]+\.bin)(?:\.gz)?$/;
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await page.route(campus, async route => {
+      await gate;
+      await route.abort('failed');
+    });
+    await page.goto('/#OLD', {waitUntil: 'domcontentloaded'});
+    const disclosure = page.locator('#detail-disclosure');
+    await disclosure.tap();
+    const photo = await page.locator('#detail-preview').elementHandle();
+    release();
+    await expect(page.locator('#fallback')).toBeVisible();
+    await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#exterior-view')).toBeDisabled();
+    await page.unroute(campus);
+    await page.locator('#retry').tap();
+    await expect(page.locator('#exterior-view')).toBeEnabled();
+    await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    expect(await photo.evaluate(node => node.isConnected)).toBe(true);
+    await expect(page).toHaveURL(/#OLD$/);
+  });
+
   test('browse without opening the keyboard, then switch views and rotate', async ({page}) => {
     await page.goto('/');
     const search = page.locator('#building-search');
@@ -135,7 +159,18 @@ test.describe('phone navigation', () => {
     await expect(page.locator('#sidebar')).toBeHidden();
     await expect(page).not.toHaveURL(/#/);
     await toggle.tap();
+    const list = page.locator('#building-list');
+    await expect(page.locator('.building-row')).toHaveCount(buildings.length);
+    await list.evaluate(node => {node.scrollTop = 500;});
+    await search.fill('a');
+    await expect(list).toHaveJSProperty('scrollTop', 0);
     await search.fill('MAR');
+    for (const [width,height] of [[844,390],[390,664]]) {
+      await page.setViewportSize({width,height});
+      await expect(page.locator('#stage')).toHaveJSProperty('inert', width < height);
+      await expect(search).toBeFocused();
+      await expect(search).toHaveValue('MAR');
+    }
     await search.press('Enter');
     await expect(page).toHaveURL(/#MAR$/);
     await expect(page.locator('#stage')).not.toHaveAttribute('inert', '');
