@@ -24,6 +24,16 @@ float surfaceNoise(vec3 p) {
 }
 `;
 
+// Integrate the finite joint across each projected pixel axis. A single
+// smoothstep widens a millimetre joint into a dark band at grazing angles.
+const pavingJointGLSL = `
+vec2 pavingFace(vec2 seamDistance, vec2 footprint, float jointWidth) {
+  vec2 pixel = max(footprint, vec2(.001));
+  vec2 overlap = min(vec2(jointWidth), .5 * (pixel + jointWidth) - seamDistance);
+  return 1.0 - clamp(overlap / pixel, 0.0, 1.0);
+}
+`;
+
 // The exporter records the physical role. Collection names such as GLAZING
 // also contain stone, painted joinery and lights, so they are not material roles.
 export function isGlazingMaterial(material) {
@@ -575,6 +585,10 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
     surfaceBrick: { value: new THREE.Vector3(detail.brickWidth || .225, detail.rowHeight || .078, detail.mortarSize || .007) },
   };
   const groundAsset = groundTextures && paving ? GROUND_FINISHES.find(asset => asset.kind === (asphalt ? 'asphalt' : 'stone')) : null;
+  const projectedPavers = paving && (brick || edgeCourse || pavingGrid);
+  const sampleGround = name => projectedPavers
+    ? `textureGrad(${name}, groundPoint, groundDx, groundDy)`
+    : `texture2D(${name}, groundPoint)`;
   if (groundAsset) {
     uniforms.groundFinish = groundTextures[groundAsset.kind];
     uniforms.groundRelief = groundTextures[groundAsset.kind+"Relief"];
@@ -583,6 +597,12 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
     uniforms.groundReady = groundTextures.ready;
     uniforms.groundMetres = {value:groundAsset.metres};
     uniforms.groundMean = {value:groundAsset.mean};
+    // Physical slabs already have joints. Offset each existing stone variant
+    // consistently in both the campus and detailed model, without rescaling.
+    if (!asphalt && !projectedPavers) {
+      const variant = Number(/(?:SITE_V47_slab_|SITE321_Remnant_paving_)(\d+)/.exec(material.name)?.[1] ?? 0);
+      uniforms.groundOffset = { value: new THREE.Vector2(.754878, .56984).multiplyScalar(variant) };
+    }
     // Measured channel mean keeps wear variation centred on the authored dry finish.
     uniforms.groundRoughnessMean = {value:groundAsset.roughnessMean ?? .5};
   }
@@ -590,7 +610,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   // a shader. Otherwise the textured foyer is lit as an outdoor pavement.
   const previous = material.onBeforeCompile;
   const previousKey = previous === THREE.Material.prototype.onBeforeCompile ? "" : material.customProgramCacheKey();
-  material.customProgramCacheKey = () => previousKey + `lse-surface-finish17-${groundAsset ? "captured" : "procedural"}-${roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? "brick" : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.customProgramCacheKey = () => previousKey + `lse-surface-finish18-${groundAsset ? "captured" : "procedural"}-${roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -608,6 +628,8 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       uniform float surfaceScale, surfaceBump, surfaceMobileFilter;
       uniform vec3 surfaceColorA, surfaceColorB, surfaceMortar, surfaceBrick;
       ${groundAsset ? 'uniform sampler2D groundFinish, groundRelief; uniform float groundReady, groundReliefReady, groundMetres, groundMean, groundHeight, groundRoughnessMean;' : ''}
+      ${uniforms.groundOffset ? 'uniform vec2 groundOffset;' : ''}
+      ${projectedPavers ? pavingJointGLSL : ''}
       ${noiseGLSL}
     ` + shader.fragmentShader;
     const pattern = brick ? `
@@ -620,10 +642,15 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       brickPoint.x += mod(row, 2.0) * surfaceBrick.x * 0.5;
       vec2 inBrick = mod(brickPoint, surfaceBrick.xy);
       vec2 seamDistance = min(inBrick, surfaceBrick.xy - inBrick);
+      ${paving ? `
+      vec2 seamFace = pavingFace(seamDistance, footprint, surfaceBrick.z * .9);
+      float face = seamFace.x * seamFace.y;
+      ` : `
       float edgeWidth = max(footprint.x, footprint.y);
       float face = smoothstep(surfaceBrick.z * .45 - edgeWidth,
                               surfaceBrick.z * .45 + edgeWidth,
                               min(seamDistance.x, seamDistance.y));
+      `}
       float variation = surfaceHash(vec3(floor(brickPoint / surfaceBrick.xy), 1.0));
       vec3 resolvedColor = mix(surfaceMortar, mix(surfaceColorA, surfaceColorB, variation), face);
       // Subpixel tiles converge to their area-weighted colour instead of aliasing.
@@ -665,9 +692,9 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       float courseFootprint = fwidth(coursePoint);
       float courseVisibility = 1.0 - smoothstep(.18, .60, courseFootprint);
       float courseDistance = min(mod(coursePoint, .60), .60 - mod(coursePoint, .60));
-      float courseFace = smoothstep(.002 - courseFootprint, .002 + courseFootprint, courseDistance);
+      float courseFace = pavingFace(vec2(courseDistance), vec2(courseFootprint), .004).x;
       float courseTone = surfaceHash(vec3(floor(coursePoint / .60), 13.0, 2.0));
-      surfaceColor *= mix(1.0, mix(.68, .97 + courseTone * .06, courseFace), courseVisibility);
+      surfaceColor *= mix(1.0, mix(.72, .98 + courseTone * .04, courseFace), courseVisibility);
       surfaceHeight += courseFace * .0006 * courseVisibility;
       ` : pavingGrid ? `
       // Some continuous paving also supplies the material for vertical edges.
@@ -687,12 +714,11 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       slabPoint.x += mod(floor(slabPoint.y / slabSize.y), 2.0) * slabSize.x * .5;
       vec2 inSlab = mod(slabPoint, slabSize);
       vec2 seamDistance = min(inSlab, slabSize - inSlab);
-      vec2 seamFace = smoothstep(vec2(.003) - slabFootprint,
-                                 vec2(.003) + slabFootprint, seamDistance);
-      float slabFace = min(seamFace.x, seamFace.y);
+      vec2 seamFace = pavingFace(seamDistance, slabFootprint, .006);
+      float slabFace = seamFace.x * seamFace.y;
       float slabTone = surfaceHash(vec3(floor(slabPoint / slabSize), 3.0));
-      surfaceColor *= mix(1.0, mix(.66, .96 + slabTone * .08, slabFace), slabVisibility);
-      surfaceHeight += slabFace * .0012 * slabVisibility;
+      surfaceColor *= mix(1.0, mix(.74, .98 + slabTone * .04, slabFace), slabVisibility);
+      surfaceHeight += slabFace * .0008 * slabVisibility;
       ` : grass ? `
       // Quiet broad turf tones, with faint maintenance bands rather than large
       // camouflage patches. This is an estimated finish, not surveyed mowing.
@@ -739,20 +765,27 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
         // World metres retain the same scale on base campus and detailed meshes.
         // Keep the photographed stone subtle enough to reveal individual slabs.
         // The existing palette, joints and shallow relief remain independent.
-        vec3 groundSample = texture2D(groundFinish, vSurfacePosition.xz / groundMetres).rgb;
+        vec2 groundPoint = vSurfacePosition.xz / groundMetres;
+        ${projectedPavers ? `
+        // Offset only within the existing courses. Keep the continuous
+        // gradients so moving over a joint never selects a coarser mip.
+        vec2 groundDx = dFdx(groundPoint), groundDy = dFdy(groundPoint);
+        groundPoint += vec2(1.0, 3.71) * ${brick ? 'variation' : edgeCourse ? 'courseTone' : 'slabTone'};
+        ` : asphalt ? '' : 'groundPoint += groundOffset;'}
+        vec3 groundSample = ${sampleGround('groundFinish')}.rgb;
         float groundTone = dot(groundSample, vec3(.2126, .7152, .0722)) / groundMean;
         // The same mip-filtered photo supplies centimetre-scale wear. Fade its
         // added contrast as a pixel grows beyond the visible surface features.
         float groundDetailVisibility = 1.0 - smoothstep(.03, .16, length(fwidth(vSurfacePosition.xz)));
-        vec3 groundNormal = normalize(cross(dFdx(vSurfacePosition), dFdy(vSurfacePosition)));
+        vec3 groundNormal = ${pavingGrid && !brick ? 'pavingNormal' : 'normalize(cross(dFdx(vSurfacePosition), dFdy(vSurfacePosition)))'};
         float groundFace = smoothstep(.65, .95, abs(groundNormal.y));
         surfaceColor *= mix(1.0, clamp(groundTone, .72, 1.26), groundFace * ${groundAsset.kind === 'stone' ? 'mix(.10, .15, groundDetailVisibility)' : '.30'});
-        if (groundReliefReady > .5) {
+        if (groundReliefReady > .5${projectedPavers ? ' && groundDetailVisibility > 0.0' : ''}) {
           // One filtered sample supplies both wear and shallow relief. World
           // coordinates align it exactly with the captured colour map.
-          vec2 reliefPoint = vSurfacePosition.xz / groundMetres;
-          vec2 reliefData = texture2D(groundRelief, reliefPoint).rg;
-          float reliefVisibility = 1.0 - smoothstep(.5, 2.0, length(fwidth(reliefPoint * ${groundAsset.kind === 'stone' ? '32.0' : '512.0'})));
+          vec2 reliefData = ${sampleGround('groundRelief')}.rg;
+          float reliefVisibility = 1.0 - smoothstep(.5, 2.0, length(${projectedPavers ? 'abs(groundDx) + abs(groundDy)' : 'fwidth(groundPoint)'}) * ${groundAsset.kind === 'stone' ? '32.0' : '512.0'});
+          ${projectedPavers ? `reliefVisibility *= ${brick ? 'face' : edgeCourse ? 'courseFace' : 'slabFace'};` : ''}
           surfaceHeight += (reliefData.r - .5) * groundHeight * reliefVisibility * groundFace;
           capturedRoughness = .5 + (reliefData.g - groundRoughnessMean);
           capturedFace = groundFace${groundAsset.kind === 'stone' ? ' * groundDetailVisibility' : ''};
