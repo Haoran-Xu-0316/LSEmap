@@ -80,17 +80,23 @@ export class TemporalAntialiasingPass extends Pass {
             float distance = exp2(depth * logFar) - 1.0;
             view.xyz *= -distance / view.z;
           }
+          // Even a rejected pixel seeds depth and colour for the next frame.
+          gl_FragColor = vec4(current, log2(1.0 - view.z) / logFar);
+          if (historyWeight == 0.0 || depth > 0.99999) return;
           vec4 oldView = previousView * cameraWorld * view;
           vec4 projected = previousProjection * oldView;
+          if (projected.w <= 0.0) return;
           vec2 oldUv = projected.xy / projected.w * 0.5 + 0.5;
+          if (any(lessThan(oldUv, vec2(0.0))) || any(greaterThan(oldUv, vec2(1.0)))) return;
           vec4 history = texture2D(previousColor, oldUv);
           float oldDistance = exp2(history.a * logFar) - 1.0;
           float mismatch = abs(oldDistance + oldView.z) / max(1.0, -oldView.z);
-          float inside = step(0.0, oldUv.x) * step(oldUv.x, 1.0) *
-                         step(0.0, oldUv.y) * step(oldUv.y, 1.0) * step(0.0, projected.w);
+          float weight = historyWeight * (1.0 - smoothstep(0.002, 0.01, mismatch));
+          if (weight == 0.0) return;
           vec3 minimum = current, maximum = current, mean = vec3(0.0), squares = vec3(0.0);
           for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-            vec3 sampleColor = texture2D(currentColor, vUv + vec2(float(x), float(y)) * pixelSize).rgb;
+            vec3 sampleColor = x == 0 && y == 0 ? current :
+              texture2D(currentColor, vUv + vec2(float(x), float(y)) * pixelSize).rgb;
             minimum = min(minimum, sampleColor); maximum = max(maximum, sampleColor);
             mean += sampleColor; squares += sampleColor * sampleColor;
           }
@@ -99,9 +105,7 @@ export class TemporalAntialiasingPass extends Pass {
           minimum = min(current, max(minimum, mean - deviation * 1.5));
           maximum = max(current, min(maximum, mean + deviation * 1.5));
           vec3 retained = clamp(reconstructHistory(oldUv), minimum, maximum);
-          float weight = historyWeight * inside * (1.0 - smoothstep(0.002, 0.01, mismatch)) * step(depth, 0.99999);
-          float savedDepth = log2(1.0 - view.z) / logFar;
-          gl_FragColor = vec4(mix(current, retained, weight), savedDepth);
+          gl_FragColor.rgb = mix(current, retained, weight);
         }
       `,
     });
@@ -125,6 +129,15 @@ export class TemporalAntialiasingPass extends Pass {
   }
 
   render(renderer, writeBuffer, readBuffer) {
+    const target = this.resolve(renderer, readBuffer);
+    this.copyMaterial.uniforms.image.value = target.texture;
+    renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
+    this.copyQuad.render(renderer);
+  }
+
+  // The motion pipeline consumes the resolved HDR target directly. Its alpha
+  // is reprojected depth, so only the display pass should make it opaque.
+  resolve(renderer, readBuffer) {
     if (!this.history) this.history = [0, 1].map(() =>
       new THREE.WebGLRenderTarget(this.size.x, this.size.y, {
         type: THREE.HalfFloatType, depthBuffer: false,
@@ -153,9 +166,6 @@ export class TemporalAntialiasingPass extends Pass {
     const target = this.history[this.frame % 2];
     renderer.setRenderTarget(target);
     this.quad.render(renderer);
-    this.copyMaterial.uniforms.image.value = target.texture;
-    renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
-    this.copyQuad.render(renderer);
     this.previousView.copy(camera.matrixWorldInverse);
     this.previousProjection.copy(camera.projectionMatrix);
     this.previousPosition.copy(this.position);
@@ -163,6 +173,7 @@ export class TemporalAntialiasingPass extends Pass {
     this.lastTime = now;
     this.valid = true;
     this.frame++;
+    return target;
   }
 
   dispose() {
