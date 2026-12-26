@@ -534,8 +534,11 @@ async function start() {
     if (!constrained || revision !== compactRevision) return startCampusDownload(options);
     const controller = new AbortController();
     const {signal, dispose} = combineAbortSignals([startupSignal, controller.signal]);
-    const promise = downloadVerifiedModel(compactCampusUrl, {
+    const packed = import.meta.env.PROD && typeof DecompressionStream === "function";
+    const transportUrl = packed ? compactCampusUrl + ".gz" : compactCampusUrl;
+    const promise = downloadVerifiedModel(transportUrl, {
       signal, onProgress, priority:"high", mobile:true,
+      fallbackUrl:packed ? compactCampusUrl : undefined,
       expectedBytes:3895368,
       expectedSha256:"d02ef9ce812724adf4a14008e2a6adc827e66e8cf7522d91c25406f8ee9713f7",
     }).then(bytes => ({url:compactCampusUrl, bytes})).catch(() => {
