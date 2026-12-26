@@ -39,7 +39,8 @@ test('navigate before the full campus arrives, then restore the full still witho
     await expect.poll(() => requests.filter(p => segment.test(p)).length).toBe(3);
     expect(requests.filter(p => overview.test(p))).toHaveLength(1);
     expect(requests.includes('/models/campus.glb')).toBe(false);
-    expect(requests.includes('/draco/draco_decoder.wasm')).toBe(true);
+    for (const file of ['draco_decoder.wasm', 'draco_wasm_wrapper.js'])
+      expect(requests.filter(path => path === '/draco/' + file)).toHaveLength(1);
     const box = await canvas.boundingBox();
     const initial = await bearing();
     await page.mouse.move(box.x + box.width * .38, box.y + box.height * .6);
