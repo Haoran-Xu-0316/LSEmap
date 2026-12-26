@@ -399,42 +399,49 @@ export class CampusViewer {
     ).finally(cancellation.dispose);
   }
 
-  async load(onProgress, {sourceModelSha256 = this.modelRevision || undefined, startupDownload} = {}) {
+  async readCampus(transfer, background = false) {
     const signal = this.loadController.signal;
-    const transfer = startupDownload ?? startCampusDownload({
-      mobile:this.budget.mobile, sourceModelSha256, onProgress, signal,
-    });
-    const parsed = transfer.segments?.then(segments => segments
+    let navigation = false;
+    // During refinement, defer parsing until the camera has settled. The
+    // foreground fallback still decodes segments as soon as each is available.
+    const parse = segments => segments
       ? parseSegmentedCampus(segments, new GLTFLoader().setDRACOLoader(this.draco))
-      : null).catch(() => null);
+      : null;
+    const parsed = background ? null : transfer.segments?.then(parse).catch(() => null);
     let decodeOwnsModel = false, gltf;
     try {
       gltf = await loadModelInStages(
         () => transfer.promise,
         async ({url, bytes}) => {
+          navigation = Boolean(url && url === transfer.navigationUrl);
           decodeOwnsModel = true;
-          return await parsed ?? this.loader.parseAsync(bytes, THREE.LoaderUtils.extractUrlBase(url));
+          const model = background ? await parse(await transfer.segments) : await parsed;
+          return model ?? this.loader.parseAsync(bytes, THREE.LoaderUtils.extractUrlBase(url));
         },
-        {signal, idleTimeout:Infinity, cancelDownload:transfer.cancel, discardModel:model => disposeModel(model.scene)},
+        {signal, idleTimeout:Infinity, cancelDownload:transfer.cancel,
+          beforeDecode:background ? () => this.waitForBackgroundFrame() : undefined,
+          discardModel:model => disposeDetailedModel(model.scene)},
       );
     } catch (error) {
       // The parser can finish while the full model's hash is still being
       // checked. Never attach that result after an aborted or failed transfer.
-      if (!decodeOwnsModel) void parsed?.then(model => { if (model) disposeModel(model.scene); });
+      if (!decodeOwnsModel) void parsed?.then(model => { if (model) disposeDetailedModel(model.scene); });
       throw error;
     }
-    this.campus = gltf.scene;
-    this.scene.add(this.campus);
-    const codes = new Set(this.buildings.map((b) => b.code));
-    this.campus.traverse((object) => {
+    return {campus: gltf.scene, navigation};
+  }
+
+  prepareCampus(campus, navigation) {
+    const groups = new Map();
+    campus.traverse((object) => {
       const code = object.userData.buildingCode;
-      if (code) this.groups.set(code, object);
+      if (code) groups.set(code, object);
     });
     const contextMeshes = new Set();
-    this.groups.get("CONTEXT")?.traverse((object) => {
+    groups.get("CONTEXT")?.traverse((object) => {
       if (object.isMesh) contextMeshes.add(object);
     });
-    this.campus.traverse((object) => {
+    campus.traverse((object) => {
       if (object.isMesh) {
         prepareMeshShadows(object);
         const materials = Array.isArray(object.material)
@@ -446,6 +453,9 @@ export class CampusViewer {
         object.material = materials.map((material) => {
           const copy = material.clone();
           prepareGlazingSides(copy);
+          // Colours were baked at export. Avoid compiling the full set of
+          // masonry and street shaders for the first interactive frame.
+          if (navigation) return copy;
           refineMaterialFinish(copy, this.environmentTarget.texture, front);
           if (contextMeshes.has(object) && !isGlazingMaterial(copy)) {
             // Calm opaque surroundings without overwriting the same glass
@@ -463,12 +473,21 @@ export class CampusViewer {
         if (object.material.length === 1) object.material = object.material[0];
       }
     });
-    this.groups.get("SITE")?.traverse((object) => {
+    groups.get("SITE")?.traverse((object) => {
       if (object.isMesh) object.castShadow = false;
     });
     for (const object of contextMeshes) object.castShadow = false;
-    prepareStaticModel(this.campus);
-    this.campus.updateMatrixWorld(true);
+    prepareStaticModel(campus);
+    campus.updateMatrixWorld(true);
+    return groups;
+  }
+
+  attachCampus(campus, groups) {
+    this.localContext?.dispose();
+    this.campus = campus;
+    this.groups = groups;
+    this.scene.add(campus);
+    const codes = new Set(this.buildings.map(b => b.code));
     this.localContext = new LocalSceneContext([this.groups.get("SITE"), this.groups.get("LANDSCAPE")]);
     this.localContext.onPavingReady = () => {
       this.clearStartupGround();
@@ -478,6 +497,54 @@ export class CampusViewer {
     this.pickable = [...this.groups]
       .filter(([code]) => codes.has(code))
       .map(([, object]) => object);
+  }
+
+  // The two models share the same world coordinates. Keep the original camera,
+  // selection, control target and DOM labels while replacing the pick surfaces.
+  async refineCampus(download) {
+    if (!await this.waitForBackgroundFrame()) return;
+    const {campus} = await this.readCampus(download(this.loadController.signal), true);
+    try {
+      if (!await this.waitForBackgroundFrame()) return;
+      const initialEnvironment = this.environmentTarget.texture;
+      const groups = this.prepareCampus(campus, false);
+      if (groups.size !== this.groups.size || [...this.groups.keys()].some(code => !groups.has(code)))
+        throw Error("Campus groups differ from the navigation layer");
+      // Shaders can compile while the small scene is still responsive.
+      if (this.renderer.extensions.has("KHR_parallel_shader_compile"))
+        await this.renderer.compileAsync(campus, this.camera, this.scene);
+      if (!await this.waitForBackgroundFrame()) return;
+      // The outdoor HDR can finish while the shader programs are compiling.
+      if (initialEnvironment !== this.environmentTarget.texture) campus.traverse(object => {
+        if (object.material?.envMap === initialEnvironment)
+          object.material.envMap = this.environmentTarget.texture;
+      });
+      // The retained orbit layer is only ever shown without a selection.
+      if (this.activeCode) this.tintBuildings(null);
+      this.navigationCampus = this.campus;
+      this.navigationGroups = this.groups;
+      this.navigationCampus.visible = false;
+      this.attachCampus(campus, groups);
+      this.applyEnvironmentRotation(campus);
+      this.highlight(this.activeCode);
+      this.toggleContext(this.contextVisible);
+      this.renderPipeline.resetHistory();
+      this.canvas.dataset.campusQuality = "full";
+      if (!this.budget.mobile) this.surfaceRaycasts.prepare(campus);
+    } finally {
+      if (this.campus !== campus) disposeDetailedModel(campus);
+    }
+  }
+
+  async load(onProgress, {sourceModelSha256 = this.modelRevision || undefined, startupDownload} = {}) {
+    const transfer = startupDownload ?? startCampusDownload({
+      mobile:this.budget.mobile, sourceModelSha256, onProgress, signal:this.loadController.signal,
+    });
+    const {campus, navigation} = await this.readCampus(transfer);
+    this.attachCampus(campus, this.prepareCampus(campus, navigation));
+    this.canvas.dataset.campusQuality = navigation ? "navigation" : "full";
+    // Present one real frame immediately before the four still samples.
+    if (navigation) this.lastNavigationAt = performance.now();
     this.campusBounds = new THREE.Box3();
     for (const building of this.buildings) {
       if (building.bounds)
@@ -501,11 +568,17 @@ export class CampusViewer {
     }
     this.needsRender = true;
     this.canvas.dataset.ready = "true";
-    if (!this.budget.mobile) void this.waitForBackgroundFrame().then(ready => {
+    if (!navigation && !this.budget.mobile) void this.waitForBackgroundFrame().then(ready => {
       if (ready) this.surfaceRaycasts.prepare(this.campus);
     });
     this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this),
       loadDistrictContext(this), loadStreetReflections(this)]);
+    if (navigation && transfer.refine) {
+      this.refinement = this.refineCampus(transfer.refine).catch(error => {
+        if (!this.disposed && error.name !== "AbortError")
+          console.warn("Keeping the navigation model while detail is unavailable", error);
+      });
+    }
   }
 
   // Explicit desktop preloads belong to the caller (e.g. the full gallery renderer).
@@ -955,9 +1028,7 @@ export class CampusViewer {
     return this.upgradeModel(building, "exterior");
   }
 
-  highlight(code) {
-    this.activeCode = code;
-    if (mobileLayout.matches) this.updateCameraProjection();
+  tintBuildings(code) {
     for (const [name, group] of this.groups) {
       if (["SITE", "CONTEXT", "LANDSCAPE"].includes(name)) continue;
       group.traverse((object) => {
@@ -973,6 +1044,12 @@ export class CampusViewer {
         }
       });
     }
+  }
+
+  highlight(code) {
+    this.activeCode = code;
+    if (mobileLayout.matches) this.updateCameraProjection();
+    this.tintBuildings(code);
     if (this.ready && code && !this.labels.some((label) => label.code === code)) {
       const building = this.buildings.find((b) => b.code === code);
       if (building?.bounds) this.addLabel(building);
@@ -1611,15 +1688,35 @@ export class CampusViewer {
     if (!moving && this.needsNearbyExteriors) {
       void this.loadCampusExteriors();
     }
-    // Wheel start/end events may both precede this RAF. Keep that new frame on
-    // the one-scene-draw path, then refine once after the quiet interval.
-    const finalStill = this.renderPipeline.needsSettle && !moving;
+    // At street scale keep the real facade, even in motion. A wide orbit can
+    // use the resident navigation layer without changing the raycast scene.
+    const useNavigation = Boolean(this.navigationCampus && moving && distance > 130 &&
+      this.mode === "campus" && !this.activeCode);
+    const switchLayer = this.navigationCampus && this.navigationCampus.visible !== useNavigation;
+    const finalStill = (this.renderPipeline.needsSettle && !moving) || switchLayer;
     const changed = this.needsRender;
     if (changed || finalStill) {
       this.needsRender = false;
+      if (switchLayer) {
+        this.navigationCampus.visible = useNavigation;
+        this.renderPipeline.resetHistory();
+        if (!useNavigation && this.navigationShadows) {
+          this.renderer.shadowMap.needsUpdate = true;
+          this.navigationShadows = false;
+        }
+      }
+      const showCampus = this.campus?.visible;
+      if (useNavigation) {
+        // Only rebuild a still shadow if an orbit frame replaced its casters.
+        if (this.renderer.shadowMap.needsUpdate) this.navigationShadows = true;
+        this.campus.visible = false;
+        for (const [code, group] of this.navigationGroups)
+          group.visible = this.groups.get(code).visible;
+      }
       try {
         this.renderPipeline.render({ moving, time, progressive: true, restart: changed });
       } finally {
+        if (useNavigation) this.campus.visible = showCampus;
         // A WebGL failure can bypass the scene's normal after-render hook.
         this.restoreStreetMeshes();
       }
@@ -1634,7 +1731,7 @@ export class CampusViewer {
       }
     }
     return this.needsRender || Boolean(this.transition) || this.inertiaMoving ||
-      (!this.interacting && (this.renderPipeline.needsSettle || this.needsNearbyExteriors));
+      (!this.interacting && (useNavigation || this.renderPipeline.needsSettle || this.needsNearbyExteriors));
   }
 
   dispose() {
