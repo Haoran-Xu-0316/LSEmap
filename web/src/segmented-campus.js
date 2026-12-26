@@ -1,5 +1,5 @@
 /** Parse the embedded glTF with binary views supplied by verified transport segments. */
-export async function parseSegmentedCampus(segments, loader) {
+export async function parseSegmentedCampus(segments, loader, waitForCamera) {
   const header = new DataView(await segments.read(0, 20));
   if (header.getUint32(0, true) !== 0x46546c67 || header.getUint32(4, true) !== 2 ||
       header.getUint32(8, true) !== segments.byteLength || header.getUint32(16, true) !== 0x4e4f534a)
@@ -14,6 +14,7 @@ export async function parseSegmentedCampus(segments, loader) {
       binaryStart + binaryLength !== segments.byteLength)
     return null;
 
+  if (waitForCamera && await waitForCamera() === false) return null;
   const json = JSON.parse(new TextDecoder().decode(new Uint8Array(prefix, 0, jsonLength)));
   // Keep the normal GLB path for layouts beyond the single embedded buffer
   // emitted by the campus exporter.
@@ -30,9 +31,12 @@ export async function parseSegmentedCampus(segments, loader) {
 
   loader.register(() => ({
     name:'LSE_segmented_campus',
-    loadBufferView(index) {
+    async loadBufferView(index) {
       const view = json.bufferViews[index];
-      return segments.read(binaryStart + (view.byteOffset ?? 0), view.byteLength);
+      const bytes = await segments.read(binaryStart + (view.byteOffset ?? 0), view.byteLength);
+      if (waitForCamera && await waitForCamera() === false)
+        throw new DOMException("Viewer closed", "AbortError");
+      return bytes;
     },
   }));
   return loader.parseAsync(json, segments.url.slice(0, segments.url.lastIndexOf('/') + 1));
