@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import sharp from "sharp";
+import draco3d from "draco3dgltf";
 import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from "../src/gallery-images.js";
 import { compressedDetailUrl } from "../src/model-loading.js";
 import { verifyApprovedImageMaps } from "./approved_image_maps.mjs";
@@ -209,6 +210,110 @@ assert(mobile.decodedBytes<=96*1024*1024);
 const mobileBytes=await readFile(join(output,mobile.url));
 assert.equal(mobileBytes.length,mobile.bytes);
 assert.equal(createHash('sha256').update(mobileBytes).digest('hex'),mobile.sha256);
+
+function embeddedView(bytes, model, index) {
+  const view = model.bufferViews[index];
+  assert(view?.buffer === 0 && view.byteLength > 0 && !model.buffers[0].uri, 'Missing embedded globe data');
+  const start = 28 + bytes.readUInt32LE(12) + (view.byteOffset ?? 0);
+  const data = bytes.subarray(start, start + view.byteLength);
+  assert.equal(data.length, view.byteLength, 'Truncated globe data');
+  return data;
+}
+
+// Decode just the two landmark primitives. Draco may reorder vertices, but
+// each normal and its UV must survive together, including both seam vertices.
+function landmarkGeometry(draco, model, bytes, primitive) {
+  const compressed = primitive.extensions.KHR_draco_mesh_compression;
+  const data = embeddedView(bytes, model, compressed.bufferView);
+  const decoder = new draco.Decoder(), mesh = new draco.Mesh(), values = new draco.DracoFloat32Array();
+  try {
+    assert(decoder.DecodeArrayToMesh(data, data.length, mesh).ok(), 'Invalid globe geometry');
+    const count = mesh.num_points(), faces = mesh.num_faces();
+    assert(count > 0 && faces > 0);
+    assert.equal(model.accessors[primitive.indices].count, 3 * faces);
+    const pairs = Array.from({length:count}, () => []);
+    for (const [key, size, type] of [['POSITION',3,draco.POSITION], ['NORMAL',3,draco.NORMAL], ['TEXCOORD_0',2,draco.TEX_COORD]]) {
+      const accessor = model.accessors[primitive.attributes[key]];
+      assert.equal(accessor?.type, 'VEC' + size, key);
+      assert.equal(accessor.count, count, key);
+      const id = compressed.attributes[key];
+      assert(Number.isInteger(id), 'Missing Draco attribute: ' + key);
+      const attribute = decoder.GetAttributeByUniqueId(mesh, id);
+      assert(attribute.ptr && attribute.attribute_type() === type && attribute.num_components() === size, key);
+      if (key === 'POSITION') continue;
+      assert(decoder.GetAttributeFloatForAllPoints(mesh, attribute, values), key);
+      for (let i = 0; i < count; i++)
+        for (let c = 0; c < size; c++) pairs[i].push(values.GetValue(i * size + c));
+    }
+    const coordinates = pairs.map(pair => pair.join(',')).sort().join('\n');
+    return {count, faces, mapping:createHash('sha256').update(coordinates).digest('hex')};
+  } finally {
+    draco.destroy(values); draco.destroy(mesh); draco.destroy(decoder);
+  }
+}
+
+function textureBindings(object, path) {
+  return Object.entries(object).flatMap(([key, value]) => {
+    if (!value || typeof value !== 'object') return [];
+    const field = path + '.' + key;
+    return key.endsWith('Texture') ? [field] : textureBindings(value, field);
+  });
+}
+
+async function verifyGlobeAssets(campus, campusBytes) {
+  const approved = catalogue.generatedTextures.find(record => record.kind === 'cartography');
+  assert(approved, 'Missing approved campus cartography');
+  const draco = await draco3d.createDecoderModule();
+  function landmark(model, pattern) {
+    const site = model.nodes.find(node => node.extras?.buildingCode === 'SITE');
+    const parts = model.meshes[site.mesh].primitives.filter(p => pattern.test(model.materials[p.material].name));
+    assert.equal(parts.length, 1, 'Expected one SITE primitive for ' + pattern);
+    return parts[0];
+  }
+  const globe = /_globe_cartography_/;
+  for (const pattern of [globe, /_globe_paving_inlay$/]) {
+    const source = landmark(campus, pattern), preview = landmark(navigation, pattern);
+    const name = campus.materials[source.material].name;
+    assert.equal(navigation.materials[preview.material].name, name);
+    assert.deepEqual(Object.keys(preview.attributes).sort(), Object.keys(source.attributes).sort(), name);
+    assert.deepEqual(landmarkGeometry(draco, navigation, rawOverview, preview),
+      landmarkGeometry(draco, campus, campusBytes, source), 'Navigation geometry drifted: ' + name);
+  }
+
+  const material = landmark(navigation, globe).material;
+  const base = navigation.materials[material].pbrMetallicRoughness;
+  assert.deepEqual(base.baseColorFactor ?? [1,1,1,1], [1,1,1,1], 'Tinted navigation globe');
+  assert.equal(navigation.meshes.flatMap(mesh => mesh.primitives).filter(p => p.material === material).length, 1);
+  assert.deepEqual(textureBindings(navigation.materials, 'materials'),
+    [`materials.${material}.pbrMetallicRoughness.baseColorTexture`], 'Unexpected navigation texture binding');
+  assert.equal(base.baseColorTexture.index, 0);
+  assert.equal(base.baseColorTexture.texCoord ?? 0, 0);
+  assert(!base.baseColorTexture.extensions, 'Unexpected globe texture transform');
+  assert.equal(navigation.textures.length, 1);
+  assert.equal(navigation.textures[0].source, 0);
+  assert.equal(navigation.images.length, 1);
+  const preview = navigation.images[0];
+  assert(preview.uri === undefined && preview.mimeType === 'image/png' && preview.name === approved.name + '-512',
+    'Unexpected navigation globe image');
+  const thumbnail = embeddedView(rawOverview, navigation, preview.bufferView);
+  const {format, width, height} = await sharp(thumbnail).metadata();
+  assert.deepEqual([format, width, height], ['png', 512, 256], 'Invalid navigation globe preview');
+
+  const source = campus.materials[landmark(campus, globe).material].pbrMetallicRoughness.baseColorTexture;
+  const image = campus.images[campus.textures[source.index].source];
+  assert.equal(image.name, approved.name);
+  const original = embeddedView(campusBytes, campus, image.bufferView);
+  const path = '/assets/globe-' + approved.sha256.slice(0, 16) + '.png';
+  const published = await readFile(join(output, path));
+  assert(published.equals(original), 'Published globe differs from the campus map');
+  assert.equal(published.length, approved.bytes);
+  assert.equal(createHash('sha256').update(published).digest('hex'), approved.sha256);
+  assert.deepEqual(release.assets[path], {bytes:approved.bytes, sha256:approved.sha256}, path);
+  const expected = await sharp(original).resize({width:512})
+    .png({palette:true, colours:256, dither:0, compressionLevel:9}).toBuffer();
+  assert(thumbnail.equals(expected), 'Navigation preview differs from the approved globe map');
+}
+
 for (const filename of [
   mobile.url.replace('/models/',''),
   ...detailAssets.map((asset) => asset.url.replace("/models/", "")),
@@ -230,6 +335,7 @@ for (const filename of [
   // Explicit native-map hashes apply to overview and selected models alike.
   // Reference photographs remain forbidden unless separately authored/approved.
   verifyApprovedImageMaps(buffer, document, catalogue.generatedTextures, filename);
+  if (filename === 'campus.glb') await verifyGlobeAssets(document, buffer);
   if (filename.startsWith("details/")) {
     for (const mesh of document.meshes) {
       for (const primitive of mesh.primitives) {
