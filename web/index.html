@@ -9,13 +9,13 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#e7ecef" />
     <meta
       name="description"
       content="自由探索伦敦政治经济学院校园建筑。旋转模型、定位楼宇，查看建筑外观与公共空间细节。独立建筑研究项目。"
     />
-    <link rel="preload" href="/src/fonts/Roboto-variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/src/fonts/Roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
     <link rel="preload" href="/draco/draco_wasm_wrapper.js" as="fetch" crossorigin fetchpriority="low" />
     <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" type="application/wasm" crossorigin fetchpriority="low" />
     <title>LSEmap — LSE校园地图</title>
@@ -33,7 +33,7 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
         <button
           id="index-toggle"
           class="text-button"
-          aria-controls="sidebar"
+          aria-controls="index-panel"
           aria-expanded="true"
         >
           建筑目录
@@ -54,18 +54,22 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
               <path d="m16 16 5 5" /></svg
             ><input
               id="building-search"
-              aria-label="搜索楼名、代码或地址"
+              aria-label="搜索楼名、代码或地址，也可搜索地标"
               type="search"
-              placeholder="搜索楼名、代码或地址"
+              placeholder="楼名、代码、地址或地标"
               autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
           /></label>
           <div
             id="building-list"
             class="building-list"
-            aria-label="楼宇列表"
+            aria-label="楼宇与地标"
           ></div>
           <p id="empty-search" class="empty-state" hidden>
-            未找到这栋建筑。<br />试试楼宇代码，如MAR。
+            未找到匹配结果。
           </p>
         </section>
         <section
@@ -130,6 +134,7 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           <span class="tool-divider"></span>
           <button
             id="labels-toggle"
+            aria-label="标签"
             aria-pressed="true"
             title="显示或隐藏楼宇名称"
           >
@@ -140,6 +145,7 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           </button>
           <button
             id="context-toggle"
+            aria-label="周边"
             aria-pressed="true"
             title="显示或隐藏周边建筑"
           >
@@ -201,7 +207,7 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
         <dt>缩放</dt>
         <dd>鼠标指向想看的位置后滚动缩放；手机双指捏合，或使用底部加减按钮。</dd>
         <dt>定位</dt>
-        <dd>点击建筑或标签，也可在目录搜索楼名、代码或地址。</dd>
+        <dd>点击建筑或标签，也可在目录搜索楼名、代码、地址或地标。</dd>
         <dt>键盘</dt>
         <dd>
           用Tab选择目录与控制按钮；聚焦模型后用方向键平移，+ /
