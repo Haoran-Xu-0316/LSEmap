@@ -3,9 +3,23 @@ import * as THREE from 'three';
 import { readFile } from 'node:fs/promises';
 const catalogue = JSON.parse(await readFile('web/public/models/catalogue.json', 'utf8'));
 
+// The viewer captures the MediaQueryList on import. Keep the two screen
+// profiles independent, even when the worker has already framed a desktop.
+async function cameraViewer(mobile) {
+  const previous = globalThis.matchMedia;
+  globalThis.matchMedia = () => ({ matches: mobile });
+  try {
+    const url = new URL('../src/viewer.js', import.meta.url);
+    url.searchParams.set('camera', mobile ? 'phone' : 'desktop');
+    return (await import(url.href)).CampusViewer;
+  } finally {
+    if (previous) globalThis.matchMedia = previous;
+    else delete globalThis.matchMedia;
+  }
+}
+
 test('entrances keep the photographed sightline above the mobile sheet and restore full projection', async () => {
-  globalThis.matchMedia = () => ({ matches: true });
-  const { CampusViewer } = await import('../src/viewer.js');
+  const CampusViewer = await cameraViewer(true);
   const entrances = catalogue.buildings.filter(b => b.detailView);
   expect(entrances.map(b => b.code)).toEqual(expect.arrayContaining(['COW', 'LAK', 'SAR', 'GIV', 'LCH', 'OCS', 'POR', 'CON', 'SAW', '49L', 'CBG', 'LRB', 'SAL', 'PAN', 'FAW']));
   const streets = new Set(['49L', '50L', 'COW', 'LAK', 'SAR', 'KGS', 'GIV', 'LCH', 'OCS', 'POR', 'SHF', 'STC', 'PEL', 'CBG', 'LRB', 'SAL']);
@@ -99,8 +113,7 @@ test('a street lens skips only off-screen leaves and restores visibility for pic
 });
 
 test('SAL shows the existing campus through the hall, but excludes it from plans and standalone rooms', async () => {
-  globalThis.matchMedia ??= () => ({ matches: false });
-  const { CampusViewer } = await import('../src/viewer.js');
+  const CampusViewer = await cameraViewer(false);
   const sal = catalogue.buildings.find(b => b.code === 'SAL');
   const viewer = Object.assign(Object.create(CampusViewer.prototype), {
     mode: 'interior', activeCode: 'SAL', activeInterior: { spaceId: null },
