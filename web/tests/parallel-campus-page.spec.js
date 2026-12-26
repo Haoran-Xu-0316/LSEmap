@@ -3,7 +3,23 @@ import {test, expect} from '@playwright/test';
 const segment = /^\/models\/campus-\d+-[a-f0-9]+\.bin\.gz$/;
 const overview = /^\/assets\/campus-low-bandwidth-[\w-]+\.glb\.gz$/;
 
+// Control both signals without making the test suite spend seconds on a
+// throttled transfer. Unrelated Resource Timing entries remain untouched.
+async function networkProfile(page, connection, duration) {
+  await page.addInitScript(({connection, duration}) => {
+    Object.defineProperty(navigator, 'connection', {value:connection});
+    if (duration === undefined) return;
+    const original = performance.getEntriesByName.bind(performance);
+    performance.getEntriesByName = (url, type) => {
+      if (type !== 'resource' || !url.includes('campus-low-bandwidth-')) return original(url, type);
+      return [{duration, encodedBodySize:1500000, transferSize:duration ? 1500300 : 0}];
+    };
+  }, {connection, duration});
+}
+
 test('navigate before the full campus arrives, then restore the full still without resetting the orbit', async ({page}) => {
+  // A fast transfer should override a stale estimate below 2 Mbps.
+  await networkProfile(page, {effectiveType:'4g', downlink:1.75}, 800);
   const requests = [], errors = [];
   page.on('request', r => requests.push(new URL(r.url()).pathname));
   page.on('pageerror', e => errors.push(e.message));
@@ -51,6 +67,7 @@ test('navigate before the full campus arrives, then restore the full still witho
 });
 
 test('a failed refinement keeps the interactive overview and detailed selection', async ({page}) => {
+  await networkProfile(page, {effectiveType:'4g', downlink:10});
   await page.route(url => url.pathname.startsWith('/models/campus-'), route => route.fulfill({status:503,body:'Unavailable'}));
   const failed = page.waitForEvent('console', message => message.text().includes('Keeping the navigation model'));
   await page.goto('/');
@@ -61,13 +78,14 @@ test('a failed refinement keeps the interactive overview and detailed selection'
   await expect(page.locator('#fallback')).toBeHidden();
 });
 
-for (const [profile, connection] of [
+for (const [profile, connection, duration] of [
   ['data saver', {saveData:true}],
   ['3G', {effectiveType:'3g'}],
-  ['limited downlink', {effectiveType:'4g', downlink:2}],
+  ['cache hit with limited downlink', {effectiveType:'4g', downlink:2}, 0],
+  ['slow transfer despite a fast estimate', {effectiveType:'4g', downlink:10}, 7500],
 ]) {
   test(`${profile} reserves bandwidth for the selected building`, async ({page}) => {
-    await page.addInitScript(value => Object.defineProperty(navigator, 'connection', {value}), connection);
+    await networkProfile(page, connection, duration);
     const paths = [];
     page.on('request', request => paths.push(new URL(request.url()).pathname));
     await page.goto('/');
