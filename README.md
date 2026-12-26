@@ -18,7 +18,9 @@ A direct building link such as `/#SAR` loads its exterior alongside the campus. 
 
 The [Centre Building](https://rshp.com/projects/education/lse-centre-building/) opens at an oblique angle to show the glazing and red and orange fins across both wings. Select the square view in its gallery to see the approach from LSE Square.
 
-Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes a campus overview, 184 exterior views, 44 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level. The campus globe opens in the full street scene.
+Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes one overview, 187 exterior views, 44 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level.
+
+Search for 大地球, Lincoln’s Inn Fields, Houghton Street, John Watkins Plaza or LSE Square to open a street or park view. At the globe, the map resolves as you approach. In the park, the moving view retains the lawn edges, trees, pavilion supports and wire court entrance. Beyond the campus, nearby blocks use mapped footprints with estimated window spacing and stone trim.
 
 Use 周边 to include or hide the surrounding street in an entrance close-up. At 49L, 50L, CBG, COW, GIV, KGS, LAK, LCH, LRB, OCS, PEL, POR, SAL, SAR, SHF and STC it starts on. At narrower entrances it starts off to keep the view clear. The same setting carries over from the corresponding gallery image.
 
@@ -299,7 +301,7 @@ uses mapped heights or storey counts where supplied and estimates elsewhere.
 The district loads after the campus and fades into the daylight horizon.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 390 gallery images use the
+finishes and public structural elements. All 395 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
@@ -307,16 +309,18 @@ Left drag and one-finger drag orbit the campus, buildings and rooms. Right drag,
 Shift-drag and two-finger drag pan. Wheel and pinch zoom toward the visible surface.
 The first campus model begins downloading alongside the WebGL module. Gallery
 metadata arrives independently of the interactive model.
-Foreground models request high network priority. On desktop, background exterior
-refinements request low priority for up to four visible buildings after the
-camera settles close enough to resolve their fine geometry.
+Foreground models request high network priority. On a fast desktop connection,
+up to four nearby facades load at low priority once the camera settles.
+The selected landmark's building takes precedence if it is visible and nearby.
+On metered or slow connections the viewer leaves this bandwidth for explicit selections.
 Room entry and detail presentation reuse the same prepared scene when their asset
 URL matches. Switching rooms aborts obsolete entry/detail transfers; late decoder
 results are released without blocking or overwriting the current selection.
 Background exterior refinements pause inside a room.
-The desktop segment index retries temporary gateway failures. Draco decoding
-starts as individual verified buffer ranges arrive. The complete campus digest
-must pass before the first scene is displayed.
+The compact overview is interactive while the full scene is in transit. Draco
+decoding starts as verified buffer ranges arrive. Background transfers into
+decoder workers pause during gestures. The complete campus digest must pass
+before the full scene replaces the overview in the current camera position.
 Brotli requests carry the compressed segment's checksum so that browser caches
 can distinguish two packages of the same model. Local HTTP previews use gzip
 directly. Roboto is served as WOFF2.
