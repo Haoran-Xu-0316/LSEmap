@@ -129,6 +129,42 @@ for (const saveData of [true, false]) {
   });
 }
 
+test.describe('phone landmark navigation', () => {
+  test.use({viewport:{width:390, height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:3});
+  for (const saveData of [true, false]) {
+    test(`the globe sharpens without another touch on the ${saveData ? 'navigation' : 'full'} layer`, async ({page}) => {
+      await networkProfile(page, {saveData, effectiveType:'4g', downlink:10}, 800);
+      const maps = [];
+      page.on('request', request => {
+        if (/^\/assets\/globe-[a-f0-9]{16}\.png$/.test(new URL(request.url()).pathname))
+          maps.push(request.url());
+      });
+      await page.goto('/');
+      const canvas = page.locator('#canvas-container canvas');
+      const layer = saveData ? 'navigation' : 'full';
+      await expect(canvas).toHaveAttribute('data-campus-quality', layer, {timeout:45000});
+      await expect(canvas).toHaveAttribute('data-district-ready', 'true');
+      const search = page.locator('#building-search');
+      const directory = page.locator('#index-toggle');
+      await directory.tap();
+      await search.fill('林肯公园');
+      await page.setViewportSize({width:844, height:390});
+      await page.setViewportSize({width:390, height:844});
+      await page.locator('[data-landmark="LIF-park-public"]').tap();
+      await expect(page.locator('#sidebar')).toBeHidden();
+      await expect(canvas).toHaveAttribute('data-globe-ready', 'preview');
+      expect(maps).toHaveLength(0);
+      await directory.tap();
+      await search.fill('大地球');
+      await page.locator('[data-landmark="saw-globe"]').tap();
+      // No follow-up drag or resize should be needed to trigger the sharp map.
+      await expect(canvas).toHaveAttribute('data-globe-ready', 'full');
+      await expect(canvas).toHaveAttribute('data-campus-quality', layer);
+      expect(maps).toHaveLength(saveData ? 1 : 0);
+    });
+  }
+});
+
 test('browsers without stream decompression preload only the raw overview', async ({page}) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'DecompressionStream', {value:undefined});
