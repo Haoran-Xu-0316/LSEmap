@@ -47,6 +47,7 @@ let retryGallery;
 let viewer;
 let current = null;
 let desktopIndexOpen = true;
+let compactIndexOpen = false;
 let gallery = [];
 let galleryIndex = 0;
 let loadAttempt = 0;
@@ -60,7 +61,11 @@ function element(tag, className, text) {
 }
 
 function setSidebar(open) {
-  if (!current && !compactLayout.matches) desktopIndexOpen = open;
+  if (!current) {
+    if (compactLayout.matches) compactIndexOpen = open;
+    else desktopIndexOpen = open;
+  }
+  if (!open || current) search.blur();
   sidebar.classList.toggle("closed", !open);
   sidebar.classList.toggle("show-detail", open && Boolean(current));
   indexToggle.setAttribute("aria-expanded", String(open && !current));
@@ -119,7 +124,7 @@ function renderList() {
       const row = directoryRow("地标", name, () => {
         if (!capture || !viewer?.ready || !$("#fallback").hidden) return;
         search.blur();
-        overview(false, true, capture);
+        overview(false, true, {...capture, landmarkHost: host});
         $("#view-mode").textContent = name;
         viewer.canvas.focus({preventScroll: true});
       });
@@ -284,7 +289,7 @@ function renderDetail(building) {
       const capture = galleryCapture();
       if (!capture || building !== current) return;
       if (capture.mode === "campus") {
-        overview(false, true, capture);
+        overview(false, true, {...capture, landmarkHost: building.code});
         $("#overview").focus({ preventScroll: true });
         return;
       }
@@ -415,7 +420,7 @@ function renderDetail(building) {
     interiorControls.append(section);
   }
   if (interiorControls.childElementCount) detailPanel.append(interiorControls);
-  if (building.detailedExterior && $("#fallback").hidden) {
+  if (building.detailedExterior) {
     const quality = element("div", "detail-quality");
     const status = element("span", "", "正在准备建筑细节…");
     status.id = "detail-quality-status";
@@ -480,7 +485,7 @@ function syncStartupControls() {
 }
 
 function updateDetailQuality({ code, kind, state }) {
-  if (current?.code !== code) return;
+  if (current?.code !== code || !$("#fallback").hidden) return;
   if (!viewer?.ready) syncStartupControls();
   const status = $("#detail-quality-status");
   if (!status) return;
@@ -560,7 +565,10 @@ function showFailure(message) {
     ? galleryImageUrl("campus") : "/images/campus.webp";
   $("#fallback").hidden = false;
   $("#fallback-message").textContent = message;
-  if (current) renderDetail(current);
+  // Only a lost WebGL context can leave an active interior to reset.
+  // A failed startup transfer should leave the reader's sheet intact.
+  if (current && viewer) renderDetail(current);
+  detailPanel.querySelector(".detail-quality")?.setAttribute("hidden", "");
   syncStartupControls();
   syncGalleryAction();
 }
@@ -571,14 +579,12 @@ async function start() {
   startupController = new AbortController();
   const startupSignal = startupController.signal;
   const {mobile, decoderWorkers} = deviceBudget();
-  const retrying = !$("#fallback").hidden;
   galleryPending = !galleryRecords.size;
   retryGallery = null;
   $("#loading-copy").textContent = "加载3D地图…";
   $("#fallback").hidden = true;
   viewer?.dispose();
   viewer = null;
-  if (current && retrying) renderDetail(current);
   syncStartupControls();
   syncGalleryAction();
   let candidate, startupDownload;
@@ -729,7 +735,10 @@ async function start() {
   }
 }
 
-search.addEventListener("input", renderList);
+search.addEventListener("input", () => {
+  list.scrollTop = 0;
+  renderList();
+});
 search.addEventListener("keydown", event => {
   if (event.key !== "Enter" || event.isComposing) return;
   const row = list.childElementCount === 1 ? list.firstElementChild : list.querySelector("[data-exact]");
@@ -826,7 +835,7 @@ window.addEventListener("popstate", () => {
 });
 function syncSidebarLayout() {
   // CSS and ResizeObserver adapt layout without rebuilding the selected view.
-  setSidebar(Boolean(current) || (!compactLayout.matches && desktopIndexOpen));
+  setSidebar(Boolean(current) || (compactLayout.matches ? compactIndexOpen : desktopIndexOpen));
   syncMobileDetailLayout();
 }
 sheetLayout.addEventListener("change", syncSidebarLayout);
@@ -834,15 +843,16 @@ compactLayout.addEventListener("change", syncSidebarLayout);
 const detailLayout = new ResizeObserver(syncMobileDetailLayout);
 detailLayout.observe(detailPanel);
 detailLayout.observe(mapToolbar);
-window.addEventListener("pagehide", () => {
+window.addEventListener("pagehide", event => {
+  // Safari may freeze the whole page and resume it without restarting JS.
+  if (event.persisted) return;
   startupController?.abort();
   viewer?.dispose();
 });
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted) {
-    viewer = null;
-    startReleaseSync();
-    start();
+window.addEventListener("pageshow", event => {
+  if (event.persisted && viewer?.ready) {
+    viewer.resize();
+    viewer.needsRender = true;
   }
 });
 setSidebar(!compactLayout.matches);
