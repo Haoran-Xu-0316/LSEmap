@@ -23,7 +23,169 @@ for(const width of [1440,724,390])test(`clean glass interface at ${width}px`,asy
  await expect(page.locator('.detail-quality')).toBeHidden();
  await expect(page.locator('#exterior-view')).toBeVisible();
  await expect(page.locator('#interior-view')).toBeVisible();
+ const fonts=await page.evaluate(async()=>{
+   await document.fonts.ready;
+   return performance.getEntriesByType('resource')
+     .filter(entry=>entry.name.includes('/Roboto-')).map(entry=>new URL(entry.name).pathname);
+ });
+ expect(fonts).toEqual([expect.stringMatching(/\/Roboto-latin-variable(?:-[\w-]+)?\.woff2$/)]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`result/web/ui-polish/glass-${width}.png`});
  expect(errors).toEqual([]);
+});
+
+test.describe('phone navigation', () => {
+  test.use({viewport: {width: 390, height: 664}, hasTouch: true, isMobile: true});
+
+  test('a landmark search can recover once from a transient gallery failure', async ({page}) => {
+    let requests = 0;
+    await page.route('**/gallery-manifest.json*', route => ++requests === 1
+      ? route.fulfill({status:503, body:'Temporarily unavailable'})
+      : route.continue());
+    await page.goto('/');
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await page.locator('#index-toggle').tap();
+    const search = page.locator('#building-search');
+    await search.fill('OLD');
+    await expect(page.locator('[data-code="OLD"].building-row')).toBeVisible();
+    expect(requests).toBe(1);
+    for (const term of ['Globe', '地球', '大地球']) await search.fill(term);
+    const globe = page.locator('[data-landmark="saw-globe"]');
+    await expect(globe).toBeEnabled();
+    await globe.tap();
+    await expect(page.locator('#view-mode')).toHaveText('大地球');
+    expect(requests).toBe(2);
+  });
+
+  test('landmarks use validated campus cameras without replacing address matches', async ({page}) => {
+    let release, manifest;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route('**/gallery-manifest.json*', async route => {
+      const response = await route.fetch();
+      manifest = await response.json();
+      await pending;
+      await route.fulfill({response});
+    });
+    const search = page.locator('#building-search');
+    const toggle = page.locator('#index-toggle');
+    const match = page.locator('[data-landmark]');
+    try {
+      await page.goto('/', {waitUntil: 'domcontentloaded'});
+      await toggle.tap();
+      await expect(page.locator('.building-row')).toHaveCount(buildings.length);
+      await expect(match).toHaveCount(0);
+      await search.fill('Globe');
+      await expect(match).toBeDisabled();
+    } finally { release(); }
+    await expect(match).toBeEnabled();
+    for (const [query, image] of [
+      ['世界颠倒', 'saw-globe'], ['大地球', 'saw-globe'], ['林肯公园', 'LIF-park-public'],
+      ["Lincoln's Inn Fields", 'LIF-park-public'], ['Houghton Street', 'houghton-aldwych-gateway'],
+      ['John Watkins Plaza', 'watkins-plaza'], ['LSE Square', 'lse-square-paving'],
+    ]) {
+      if (!(await search.isVisible())) await toggle.tap();
+      await search.fill(query);
+      await expect(match).toHaveAttribute('data-landmark', image);
+      if (query === 'Houghton Street') await expect(page.locator('[data-code="OLD"].building-row')).toHaveCount(1);
+      if (query === '大地球') await match.tap();
+      else await search.press('Enter');
+      await expect(page.locator('#sidebar')).toBeHidden();
+      await expect(page.locator('canvas')).toBeFocused();
+      await expect(page).not.toHaveURL(/#/);
+      const camera = manifest.images.find(record => record.name === image);
+      expect(camera).toMatchObject({mode:'campus', code:'CAMPUS', detail:null});
+      const {position, target} = camera.view;
+      const bearing = Math.atan2(position[0] - target[0], position[2] - target[2]) * 180 / Math.PI;
+      await expect.poll(() => page.locator('#north svg').evaluate(svg =>
+        parseFloat(svg.style.transform.slice(7)))).toBeCloseTo(bearing, 0);
+    }
+    await toggle.tap();
+    await search.fill('图书馆');
+    await expect(page.locator('.building-row')).toHaveAttribute('data-code', 'LRB');
+    await search.fill('');
+    await expect(page.locator('.building-row')).toHaveCount(buildings.length);
+    await expect(match).toHaveCount(0);
+  });
+
+  test('a malformed street camera never opens and #OLD remains accessible', async ({page}) => {
+    await page.route('**/gallery-manifest.json*', async route => {
+      const response = await route.fetch();
+      const manifest = await response.json();
+      const globe = manifest.images.find(record => record.name === 'saw-globe');
+      globe.view.position = globe.view.target;
+      await route.fulfill({response, json: manifest});
+    });
+    await page.goto('/#OLD');
+    await expect(page.locator('.detail-code')).toHaveText('OLD');
+    await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision', /.+/);
+    await page.locator('.back-button').tap();
+    await page.locator('#building-search').fill('Globe');
+    await expect(page.locator('[data-landmark]')).toHaveCount(0);
+    await expect(page.locator('#empty-search')).toBeVisible();
+  });
+
+  test('browse without opening the keyboard, then switch views and rotate', async ({page}) => {
+    await page.goto('/');
+    const search = page.locator('#building-search');
+    const toggle = page.locator('#index-toggle');
+    await toggle.tap();
+    await expect(search).not.toBeFocused();
+    await expect(search).toHaveCSS('font-size', '16px');
+    await page.touchscreen.tap(370, 330);
+    await expect(page.locator('#sidebar')).toBeHidden();
+    await expect(page).not.toHaveURL(/#/);
+    await toggle.tap();
+    await search.fill('MAR');
+    await search.press('Enter');
+    await expect(page).toHaveURL(/#MAR$/);
+    await expect(page.locator('#stage')).not.toHaveAttribute('inert', '');
+    const disclosure = page.locator('#detail-disclosure');
+    await disclosure.tap();
+    await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    await page.locator('#interior-view').tap();
+    await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#interior-space')).toBeVisible();
+    for (const [width, height] of [[320,568], [568,320], [844,390]]) {
+      await page.setViewportSize({width, height});
+      const toolbar = await page.locator('.map-toolbar').boundingBox();
+      const panel = await page.locator('#sidebar').boundingBox();
+      const canvas = await page.locator('canvas').boundingBox();
+      expect(toolbar.x).toBeGreaterThanOrEqual(0);
+      expect(toolbar.x + toolbar.width).toBeLessThanOrEqual(width);
+      if (width < height) expect(toolbar.y + toolbar.height).toBeLessThanOrEqual(panel.y - 10);
+      else {
+        expect(canvas.x).toBeGreaterThanOrEqual(panel.x + panel.width);
+        expect(canvas.y + canvas.height).toBeLessThanOrEqual(toolbar.y);
+        expect(canvas.height).toBeGreaterThan(height / 2);
+      }
+      await expect(page.locator('#interior-view')).toHaveAttribute('aria-pressed', 'true');
+    }
+    await page.locator('#overview').tap();
+    await expect(page.locator('#sidebar')).toBeHidden();
+    await page.locator('#overview').tap();
+    await page.goBack();
+    await expect(page).toHaveURL(/#MAR$/);
+  });
+
+  test('swiping the sheet handle changes only the disclosure', async ({page, browserName}) => {
+    test.skip(browserName !== 'chromium', 'Native touch sequences use Chromium DevTools.');
+    await page.goto('/#MAR');
+    const touch = await page.context().newCDPSession(page);
+    const heading = page.locator('.detail-header');
+    const swipe = async (dx, dy) => {
+      const box = await heading.boundingBox();
+      const x = box.x + box.width / 2, y = box.y + 5;
+      await touch.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]});
+      await touch.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x:x+dx, y:y+dy}]});
+      await touch.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    };
+    await expect(heading).toBeVisible();
+    await swipe(0, -52);
+    await expect(page.locator('#detail-disclosure')).toHaveAttribute('aria-expanded', 'true');
+    await swipe(60, 26);
+    await expect(page.locator('#detail-disclosure')).toHaveAttribute('aria-expanded', 'true');
+    await swipe(0, 52);
+    await expect(page.locator('#detail-disclosure')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page).toHaveURL(/#MAR$/);
+  });
 });
