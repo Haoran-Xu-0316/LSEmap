@@ -313,14 +313,18 @@ const streetGLSL = /* glsl */ `
   }
 `;
 
+export function isMarshallEntranceGlass(material, front) {
+  return front?.code === "MAR" &&
+    /_(?:MAR177_ground_glass_panes_dielectric|MAR314_(?:door|upper|fixed)_clear_glass)$/.test(material.name);
+}
+
 // Keep per-pane colour, opacity and direct solar highlights. Alpha compositing
 // attenuates the indirect specular term on clear glass, especially head-on.
 export function applyGlassOptics(material, front) {
   const clear = material.transparent;
   if (!front && !clear) return;
   const dots = clear && front?.code === "PEL" && /_PEL365_(?:drum|door)_glass$/.test(material.name);
-  const folded = front?.code === "MAR" &&
-    /_(?:MAR177_ground_glass_panes_dielectric|MAR314_(?:door|upper|fixed)_clear_glass)$/.test(material.name);
+  const folded = isMarshallEntranceGlass(material, front);
   const previousCompile = material.onBeforeCompile;
   const previousKey = material.customProgramCacheKey();
   material.customProgramCacheKey = () => previousKey + "-glass8-" + (folded ? "folded" : front ? "street" : "sky") + (clear ? "-clear" : "") + (dots ? "-dots" : "");
