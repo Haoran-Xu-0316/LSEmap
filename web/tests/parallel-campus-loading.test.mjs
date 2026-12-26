@@ -2,7 +2,59 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {downloadCampusModel} from '../src/model-loading.js';
+import {parseSegmentedCampus} from '../src/segmented-campus.js';
 const hash=b=>createHash('sha256').update(b).digest('hex');
+test('verified views decode independently and a new gesture holds the next batch', async () => {
+  // A two-view GLB with the second view arriving after navigation resumes.
+  const json = JSON.stringify({buffers:[{byteLength:8}], bufferViews:[
+    {buffer:0, byteLength:4}, {buffer:0, byteOffset:4, byteLength:4},
+  ]});
+  const length = Math.ceil(json.length / 4) * 4;
+  const raw = Buffer.alloc(28 + length + 8, 32);
+  [0x46546c67, 2, raw.length, length, 0x4e4f534a].forEach((n,i) => raw.writeUInt32LE(n, 4*i));
+  raw.write(json, 20);
+  raw.writeUInt32LE(8, 20 + length);
+  raw.writeUInt32LE(0x004e4942, 24 + length);
+  raw.writeUInt32LE(10, raw.length - 8);
+  raw.writeUInt32LE(20, raw.length - 4);
+  const pending = Promise.withResolvers();
+  const gesture = Promise.withResolvers();
+  const first = Promise.withResolvers();
+  const held = Promise.withResolvers();
+  const segments = {
+    url: '/campus.glb', byteLength: raw.length,
+    async read(offset, length) {
+      if (offset === raw.length - 4) await pending.promise;
+      return Uint8Array.from(raw.subarray(offset, offset + length)).buffer;
+    },
+  };
+  const order = [];
+  const loader = {
+    register(factory) { this.plugin = factory(); },
+    parseAsync(doc) {
+      return Promise.all(doc.bufferViews.map(async (_, index) => {
+        const value = new DataView(await this.plugin.loadBufferView(index)).getUint32(0, true);
+        order.push(value);
+        if (!index) first.resolve();
+        return value;
+      }));
+    },
+  };
+  let moving = false;
+  const parsed = parseSegmentedCampus(segments, loader, () => {
+    if (moving) { held.resolve(); return gesture.promise; }
+  });
+  await first.promise;
+  moving = true;
+  pending.resolve();
+  await held.promise;
+  assert.deepEqual(order, [10]);
+  gesture.resolve(true);
+  assert.deepEqual(await parsed, [10,20]);
+  let checks = 0;
+  await assert.rejects(parseSegmentedCampus(segments, loader, () => ++checks === 1),
+    {name:'AbortError'});
+});
 function fixture(){
  const bytes=new Uint8Array(60);const view=new DataView(bytes.buffer);view.setUint32(0,0x46546c67,true);view.setUint32(4,2,true);view.setUint32(8,60,true);
  for(let i=20;i<60;i++)bytes[i]=i;
