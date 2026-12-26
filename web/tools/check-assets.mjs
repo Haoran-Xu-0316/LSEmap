@@ -19,6 +19,12 @@ async function walk(directory) {
   }
 }
 await walk(output);
+const overview = files.find(file => /campus-low-bandwidth-[\w-]+\.glb$/.test(file));
+assert(overview, 'Missing low-bandwidth overview');
+const rawOverview = await readFile(overview);
+const packedOverview = await readFile(overview + '.gz');
+assert(packedOverview.length < rawOverview.length, 'Overview transport must reduce transfer size');
+assert(gunzipSync(packedOverview).equals(rawOverview), 'Overview transport changed the model');
 for (const file of files) {
   assert(
     relative(output, file) === 'models/campus.glb' || (await stat(file)).size < 25 * 1024 * 1024,
