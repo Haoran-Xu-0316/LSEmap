@@ -71,6 +71,11 @@ async function verifyCampusTransport(descriptor, original) {
 }
 await verifyCampusTransport(transport,await readFile(join(output, 'models/campus.glb')));
 const mobile = JSON.parse(await readFile(join(output,'models/mobile-campus.json'),'utf8'));
+const navigation = JSON.parse(rawOverview.subarray(20, 20 + rawOverview.readUInt32LE(12)));
+assert.equal(navigation.scenes[0].extras.sourceCampusSha256, transport.sha256);
+assert.equal(navigation.scenes[0].extras.sourceModelSha256, transport.sourceModelSha256);
+assert.deepEqual(navigation.nodes.map(n => n.extras.buildingCode).sort(), mobile.buildingCodes);
+assert(packedOverview.length < 2 * 1024 * 1024);
 assert.equal(mobile.sourceModelSha256,transport.sourceModelSha256);
 await verifyCampusTransport(mobile,await readFile(join(output,mobile.url)));
 const release = JSON.parse(await readFile(join(output, 'release.json'), 'utf8'));
@@ -83,6 +88,8 @@ assert.deepEqual(JSON.parse(inlineTransport), {desktop:transport,mobile},
   'Startup transport differs from the verified release files');
 assert.equal(transport.sourceModelSha256, release.sourceModelSha256);
 assert(!release.assets['/models/campus.glb']);
+const coverPath = html.match(/src="(\/assets\/campus-[a-f0-9]+\.webp)"/)?.[1];
+assert(coverPath && release.assets[coverPath]?.bytes < 100000, 'Missing or oversized first paint');
 const declaredFiles = new Set([
   '/release.json', '/.assetsignore', '/models/campus.glb', ...Object.keys(release.assets),
 ]);
