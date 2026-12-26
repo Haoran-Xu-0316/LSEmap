@@ -59,8 +59,15 @@ export function loadModelInStages(download, decode, {
       if (beforeDecode) await beforeDecode();
       if (settled) return;
       phase = "decode";
-      arm(decodeTimeout, "Model decoding timed out");
-      const model = await decode(bytes);
+      // A segmented decoder can yield repeatedly to navigation. Only enforce
+      // the stall deadline while the decoder is allowed to make progress.
+      const setDecodePaused = paused => {
+        if (settled) return;
+        if (paused) clearTimeout(timer);
+        else arm(decodeTimeout, "Model decoding timed out");
+      };
+      setDecodePaused(false);
+      const model = await decode(bytes, setDecodePaused);
       if (settled) { discardModel(model); return; }
       settled = true;
       cleanup();
@@ -332,7 +339,7 @@ function validCampusManifest(manifest, mobile) {
 function campusViews(url, buffer, signal, segments) {
   return {
     url, byteLength:buffer.byteLength,
-    async read(begin, length) {
+    async read(begin, length, beforeCopy) {
       const end = begin + length;
       if (!Number.isSafeInteger(begin) || !Number.isSafeInteger(length) ||
           begin < 0 || length < 0 || end > buffer.byteLength)
@@ -341,6 +348,7 @@ function campusViews(url, buffer, signal, segments) {
         const relevant = segments.filter(part => part.begin < end && part.end > begin);
         await Promise.all(relevant.map(part => part.done));
       }
+      if (beforeCopy) await beforeCopy();
       throwIfAborted(signal);
       return buffer.slice(begin, end);
     },
