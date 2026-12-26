@@ -152,7 +152,7 @@ export async function loadStreetReflections(viewer) {
   const { streetMap, streetReady } = viewer.streetReflections;
   const { signal } = viewer.loadController;
   if (viewer.disposed || signal.aborted) return false;
-  let bitmap;
+  let bitmap, texture;
   try {
     // The optional asset keeps a stable public path across renderer updates.
     const response = await fetch(STREET_MAP, { signal, priority: "low", cache: "no-cache" });
@@ -161,10 +161,14 @@ export async function loadStreetReflections(viewer) {
     if (viewer.disposed || signal.aborted) return false;
     const { columns, rows, tileWidth, tileHeight } = STREET_GRID;
     if (bitmap.width !== columns * tileWidth || bitmap.height !== rows * tileHeight) return false;
-    const texture = new THREE.Texture(bitmap);
+    texture = new THREE.Texture(bitmap);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.flipY = false;
     texture.needsUpdate = true;
+    if (viewer.renderer?.initTexture) {
+      if (!await viewer.waitForBackgroundFrame()) return false;
+      viewer.renderer.initTexture(texture);
+    }
     streetMap.value = texture;
     bitmap = null;
     streetReady.value = 1;
@@ -174,6 +178,7 @@ export async function loadStreetReflections(viewer) {
   } catch {
     return false;
   } finally {
+    if (bitmap) texture?.dispose();
     bitmap?.close();
     if (!viewer.disposed) viewer.canvas.dataset.streetReflections = streetReady.value ? "ready" : "fallback";
   }
