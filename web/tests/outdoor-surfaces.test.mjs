@@ -1,5 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import draco3d from 'draco3dgltf';
 import * as THREE from 'three';
 import {createGroundTextureState} from '../src/ground-textures.js';
 import {outdoorSurfaceKind,refineMaterialFinish,applySurfaceDetail} from '../src/surface-materials.js';
@@ -10,10 +12,24 @@ function compileFinish(name, {textures = null, detail, front = null} = {}) {
   refineMaterialFinish(material, null, front);
   applySurfaceDetail(material, textures, front);
   const shader = {uniforms: {}, vertexShader: '#include <project_vertex>',
-    fragmentShader: '#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>'};
+    fragmentShader: '#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <opaque_fragment>'};
   material.onBeforeCompile(shader);
   return {...shader, key: material.customProgramCacheKey()};
 }
+
+test('Old Building keeps its carved stone courses and the same filtered finish in both layers', () => {
+  const campus = compileFinish('WEB_OLD313_limestone_1');
+  const detail = compileFinish('WEB_DETAIL_OLD313_limestone_1');
+  assert.equal(campus.fragmentShader, detail.fragmentShader);
+  assert.match(campus.fragmentShader, /stoneClarity.*fwidth/);
+  assert.match(campus.fragmentShader, /outgoingLight.*clareCourt/);
+  assert.doesNotMatch(campus.fragmentShader, /slabVisibility/);
+  for (const name of ['WEB_Pale campus paving', 'WEB_DETAIL_61A364_limestone']) {
+    const other = compileFinish(name);
+    assert.notEqual(campus.key, other.key);
+    assert.doesNotMatch(other.fragmentShader, /stoneClarity|clareCourt/);
+  }
+});
 
 test('all road and paving families receive their intended shared surface treatment',()=>{
   for(const [name,kind] of [['WEB_Road asphalt','asphalt'],['WEB_CLM_V73_asphalt','roof-flat'],
@@ -96,4 +112,111 @@ test('street asphalt is matte and distinct from stone without modifying existing
   const clm=new THREE.MeshStandardMaterial({name:'WEB_CLM_V73_asphalt',color:new THREE.Color(.039,.042,.041)});
   const color=clm.color.clone();refineMaterialFinish(road);refineMaterialFinish(clm);
   assert(road.color.r<.1);assert.equal(road.roughness,.97);assert(clm.color.equals(color));
+});
+
+test('the navigation model retains the tree trunks and timber supports at their original height', async () => {
+  async function timber(path) {
+    const bytes = await readFile(path);
+    const model = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
+    const records = new Map();
+    for (const {extras, mesh} of model.nodes) {
+      if (!['LANDSCAPE', 'SITE'].includes(extras?.buildingCode)) continue;
+      for (const p of model.meshes[mesh].primitives) {
+        const {name} = model.materials[p.material];
+        if (!/Oak public interior$|PARK233_estimated_timber$/.test(name)) continue;
+        const {min, max} = model.accessors[p.attributes.POSITION];
+        records.set(extras.buildingCode + '/' + name, {
+          indices:model.accessors[p.indices].count, bounds:[...min, ...max].map(value => value.toFixed(3)),
+        });
+      }
+    }
+    return records;
+  }
+  const original = await timber('web/public/models/campus.glb');
+  assert.equal(original.size, 4);
+  assert.deepEqual(await timber('web/src/campus-low-bandwidth.glb'), original);
+});
+
+test('navigation retains park surfaces, mapped footways and the shared street finishes', async () => {
+  const draco = await draco3d.createDecoderModule();
+  // Interior points where the pale base used to show through the footway.
+  // Include both park approaches and two other streets in the same batch.
+  const crossings = {
+    footway: [[-94.25,-132.45], [97.35,-215.95], [190.5,292.3], [-223.3,-269.7]],
+    concrete: [[-54.25,-86.25]],
+    flush_edge: [],
+  };
+  // Compare projected areas, not raw triangle counts. Welding omits several
+  // zero-area triangles along the original path openings.
+  function area(data, positionId, probes = []) {
+    const missing = new Set(probes);
+    const decoder = new draco.Decoder(), mesh = new draco.Mesh();
+    const points = new draco.DracoFloat32Array(), face = new draco.DracoInt32Array();
+    try {
+      assert(decoder.DecodeArrayToMesh(data, data.length, mesh).ok());
+      const position = decoder.GetAttributeByUniqueId(mesh, positionId);
+      assert(decoder.GetAttributeFloatForAllPoints(mesh, position, points));
+      let sum = 0;
+      for (let i = 0; i < mesh.num_faces(); i++) {
+        decoder.GetFaceFromMesh(mesh, i, face);
+        const [a, b, c] = [0, 1, 2].map(j => 3 * face.GetValue(j));
+        const dx = j => points.GetValue(j) - points.GetValue(a);
+        const dz = j => points.GetValue(j + 2) - points.GetValue(a + 2);
+        const determinant = dx(b) * dz(c) - dz(b) * dx(c);
+        if (!determinant) continue;
+        sum += Math.abs(determinant) / 2;
+        for (const point of missing) {
+          const x = point[0] - points.GetValue(a), z = point[1] - points.GetValue(a + 2);
+          const u = (x * dz(c) - z * dx(c)) / determinant;
+          const v = (z * dx(b) - x * dz(b)) / determinant;
+          if (u >= 0 && v >= 0 && u + v <= 1) missing.delete(point);
+        }
+      }
+      assert.deepEqual([...missing], [], 'Footway opened over the base paving');
+      return sum;
+    } finally {
+      for (const object of [points, face, mesh, decoder]) draco.destroy(object);
+    }
+  }
+  async function surfaces(path) {
+    const bytes = await readFile(path), length = bytes.readUInt32LE(12);
+    const model = JSON.parse(bytes.toString('utf8', 20, 20 + length));
+    const result = new Map();
+    for (const node of model.nodes.filter(n => ['SITE', 'LANDSCAPE'].includes(n.extras?.buildingCode))) {
+      for (const p of model.meshes[node.mesh].primitives) {
+        const {name, pbrMetallicRoughness: pbr} = model.materials[p.material];
+        const kind = outdoorSurfaceKind(name);
+        const pathType = node.extras.buildingCode === 'SITE' &&
+          /SITE213_SITE_V47_slab_(footway|concrete|flush_edge)_courses$/.exec(name)?.[1];
+        if (!pathType && !['grass', 'gravel', 'asphalt', 'paving-grid'].includes(kind)) continue;
+        const surface = {color: pbr.baseColorFactor, roughness: pbr.roughnessFactor ?? 1, pathType};
+        if (pathType || kind === 'grass' || kind === 'gravel') {
+          const compressed = p.extensions.KHR_draco_mesh_compression;
+          const view = model.bufferViews[compressed.bufferView], start = 28 + length + (view.byteOffset ?? 0);
+          surface.area = area(bytes.subarray(start, start + view.byteLength),
+            compressed.attributes.POSITION, crossings[pathType]);
+        }
+        result.set(name, surface);
+      }
+    }
+    return result;
+  }
+  const source = await surfaces('web/public/models/campus.glb');
+  const overview = await surfaces(new URL('../src/campus-low-bandwidth.glb', import.meta.url));
+  assert.deepEqual(new Set([...source].map(([name, entry]) => entry.pathType || outdoorSurfaceKind(name))),
+    new Set(['asphalt', 'grass', 'gravel', 'paving-grid', ...Object.keys(crossings)]));
+  for (const [name, reference] of source) {
+    const saved = overview.get(name);
+    assert(saved, name);
+    if (reference.pathType) {
+      assert(Math.abs(saved.area / reference.area - 1) < .05, name);
+      continue;
+    }
+    const expected = new THREE.MeshStandardMaterial({name, roughness:reference.roughness});
+    expected.color.fromArray(reference.color);
+    refineMaterialFinish(expected);
+    assert.deepEqual(saved.color, [...expected.color.toArray(), 1], name);
+    assert.equal(saved.roughness, expected.roughness, name);
+    if (reference.area) assert(Math.abs(saved.area - reference.area) < .2, name);
+  }
 });
