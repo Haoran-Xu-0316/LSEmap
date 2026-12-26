@@ -19,6 +19,7 @@ import { createGroundTextureState, loadGroundTextures, disposeGroundTextures } f
 import { ModelCache, recentModel, trimModels } from "./model-cache.js";
 import { compressedDetailUrl, loadModelInStages, downloadVerifiedModel, downloadCampusModel, startCampusDownload } from "./model-loading.js";
 import {parseSegmentedCampus} from "./segmented-campus.js";
+import {CampusGlobe, seatGlobe} from "./campus-globe.js";
 import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDetail, refineMaterialFinish, prepareMeshShadows, prepareGlazingSides, isGlazingMaterial } from "./surface-materials.js";
 
 const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
@@ -85,7 +86,8 @@ function createDaylightTexture() {
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // Match the CSS bottom-sheet breakpoint, not the canvas narrowed by a desktop sidebar.
-const mobileLayout = matchMedia("(max-width: 700px)");
+const mobileLayout = matchMedia("(max-width: 700px) and (min-height: 481px), (max-width: 519px)");
+const landscapeLayout = matchMedia("(min-width: 520px) and (max-height: 480px)");
 const boxFromData = ({ min, max }) =>
   new THREE.Box3(new THREE.Vector3(...min), new THREE.Vector3(...max));
 
@@ -182,7 +184,9 @@ export class CampusViewer {
     this.controlRotation = new THREE.Quaternion();
     this.inertiaMoving = false;
     this.controls.enableDamping = true;
-    this.controls.dampingFactor = 0.08;
+    // Follow the pointer closely, and settle before subpixel drift can keep
+    // the navigation layer on screen for another second after release.
+    this.controls.dampingFactor = reducedMotion.matches ? 1 : 0.18;
     this.resetDampingClock = useTimeBasedDamping(this.controls);
     const updateControls = this.controls.update;
     this.controls.update = (deltaTime) => {
@@ -402,12 +406,17 @@ export class CampusViewer {
   async readCampus(transfer, background = false) {
     const signal = this.loadController.signal;
     let navigation = false;
-    // During refinement, defer parsing until the camera has settled. The
-    // foreground fallback still decodes segments as soon as each is available.
-    const parse = segments => segments
-      ? parseSegmentedCampus(segments, new GLTFLoader().setDRACOLoader(this.draco))
-      : null;
-    const parsed = background ? null : transfer.segments?.then(parse).catch(() => null);
+    // Each segment releases hundreds of views together. Share one idle gate
+    // across the batch instead of polling once per Draco primitive.
+    let idle;
+    const waitForCamera = () => {
+      if (signal.aborted) return false;
+      if (!this.navigationIsBusy()) return;
+      return idle ??= this.waitForBackgroundFrame().finally(() => { idle = null; });
+    };
+    const parsed = transfer.segments?.then(segments => segments && parseSegmentedCampus(
+      segments, new GLTFLoader().setDRACOLoader(this.draco), background ? waitForCamera : null,
+    )).catch(() => null);
     let decodeOwnsModel = false, gltf;
     try {
       gltf = await loadModelInStages(
@@ -415,7 +424,7 @@ export class CampusViewer {
         async ({url, bytes}) => {
           navigation = Boolean(url && url === transfer.navigationUrl);
           decodeOwnsModel = true;
-          const model = background ? await parse(await transfer.segments) : await parsed;
+          const model = await parsed;
           return model ?? this.loader.parseAsync(bytes, THREE.LoaderUtils.extractUrlBase(url));
         },
         {signal, idleTimeout:Infinity, cancelDownload:transfer.cancel,
@@ -482,11 +491,17 @@ export class CampusViewer {
     return groups;
   }
 
-  attachCampus(campus, groups) {
+  attachCampus(campus, groups, navigation = false) {
     this.localContext?.dispose();
     this.campus = campus;
     this.groups = groups;
     this.scene.add(campus);
+    const landmark = seatGlobe(groups.get("SITE"));
+    if (landmark) {
+      if (navigation) this.globe = new CampusGlobe(landmark);
+      else this.globe?.attachFull(landmark);
+      this.canvas.dataset.globeReady = this.globe && !this.globe.upgraded ? "preview" : "full";
+    }
     const codes = new Set(this.buildings.map(b => b.code));
     this.localContext = new LocalSceneContext([this.groups.get("SITE"), this.groups.get("LANDSCAPE")]);
     this.localContext.onPavingReady = () => {
@@ -497,6 +512,88 @@ export class CampusViewer {
     this.pickable = [...this.groups]
       .filter(([code]) => codes.has(code))
       .map(([, object]) => object);
+  }
+
+  // compileAsync only prepares shader programs. The first actual draw still
+  // allocates every vertex/index buffer and uploads the textures. Run that
+  // work in small idle batches, without rendering the full campus over the map.
+  async warmCampus(campus) {
+    const {renderer, camera} = this;
+    const meshes = [];
+    campus.traverse(object => {
+      if (object.isMesh && !/globe_cartography/.test(object.material.name)) meshes.push(object);
+    });
+    const stage = new THREE.Scene();
+    const sun = this.sun.clone();
+    stage.add(sun, this.fill.clone(), this.hemisphere.clone());
+    const target = new THREE.WebGLRenderTarget(1, 1, {depthBuffer:false});
+    let environment = this.environmentTarget.texture;
+    try {
+      // Match the linear offscreen pass, not the screen's colour conversion.
+      if (renderer.extensions.has("KHR_parallel_shader_compile")) {
+        const previous = renderer.getRenderTarget();
+        let compiling;
+        try {
+          renderer.setRenderTarget(target);
+          compiling = renderer.compileAsync(campus, camera, this.scene);
+        } finally { renderer.setRenderTarget(previous); }
+        await compiling;
+      }
+      const limit = (this.budget.mobile ? 3 : 6) * 1024 * 1024;
+      // The first few batches tend to contain many distinct shader variants.
+      let batchSize = 16;
+      for (let index = 0; index < meshes.length;) {
+        if (!await this.waitForBackgroundFrame()) return false;
+        // An arriving sky can retire the original reflection map while
+        // the detached campus is waiting for the next available frame.
+        if (environment !== this.environmentTarget.texture) {
+          for (const {material} of meshes) {
+            if (material.envMap === environment) material.envMap = this.environmentTarget.texture;
+          }
+          environment = this.environmentTarget.texture;
+        }
+        const started = performance.now();
+        const batch = [];
+        let bytes = 0;
+        while (index < meshes.length && batch.length < batchSize && bytes < limit) {
+          const {geometry, material} = meshes[index++];
+          for (const attr of Object.values(geometry.attributes)) bytes += attr.array.byteLength;
+          bytes += geometry.index?.array.byteLength ?? 0;
+          // Share immutable attributes and materials; the original object and
+          // its picking/scene hierarchy never move into the temporary scene.
+          const proxy = new THREE.Mesh(geometry, material);
+          proxy.frustumCulled = false;
+          proxy.receiveShadow = true;
+          batch.push(proxy);
+          stage.add(proxy);
+        }
+        const previous = renderer.getRenderTarget();
+        const pendingShadow = renderer.shadowMap.needsUpdate;
+        stage.environment = this.scene.environment;
+        sun.shadow.map = this.sun.shadow.map;
+        const ranges = new Map();
+        try {
+          // A single triangle binds the full VAO. Keep the visible shadow map.
+          for (const {geometry} of batch) {
+            if (ranges.has(geometry)) continue;
+            ranges.set(geometry, geometry.drawRange.count);
+            geometry.drawRange.count = 3;
+          }
+          renderer.shadowMap.needsUpdate = false;
+          renderer.setRenderTarget(target);
+          renderer.render(stage, camera);
+        } finally {
+          renderer.setRenderTarget(previous);
+          renderer.shadowMap.needsUpdate = pendingShadow;
+          for (const [geometry, count] of ranges) geometry.drawRange.count = count;
+          stage.remove(...batch);
+        }
+        const cost = performance.now() - started;
+        if (cost > 10) batchSize = Math.max(8, batchSize >> 1);
+        else if (cost < 5) batchSize = Math.min(112, batchSize + 16);
+      }
+      return true;
+    } finally { target.dispose(); }
   }
 
   // The two models share the same world coordinates. Keep the original camera,
@@ -510,10 +607,7 @@ export class CampusViewer {
       const groups = this.prepareCampus(campus, false);
       if (groups.size !== this.groups.size || [...this.groups.keys()].some(code => !groups.has(code)))
         throw Error("Campus groups differ from the navigation layer");
-      // Shaders can compile while the small scene is still responsive.
-      if (this.renderer.extensions.has("KHR_parallel_shader_compile"))
-        await this.renderer.compileAsync(campus, this.camera, this.scene);
-      if (!await this.waitForBackgroundFrame()) return;
+      if (!await this.warmCampus(campus) || !await this.waitForBackgroundFrame()) return;
       // The outdoor HDR can finish while the shader programs are compiling.
       if (initialEnvironment !== this.environmentTarget.texture) campus.traverse(object => {
         if (object.material?.envMap === initialEnvironment)
@@ -541,7 +635,7 @@ export class CampusViewer {
       mobile:this.budget.mobile, sourceModelSha256, onProgress, signal:this.loadController.signal,
     });
     const {campus, navigation} = await this.readCampus(transfer);
-    this.attachCampus(campus, this.prepareCampus(campus, navigation));
+    this.attachCampus(campus, this.prepareCampus(campus, navigation), navigation);
     this.canvas.dataset.campusQuality = navigation ? "navigation" : "full";
     // Present one real frame immediately before the four still samples.
     if (navigation) this.lastNavigationAt = performance.now();
@@ -1594,27 +1688,34 @@ export class CampusViewer {
     const height = this.viewportHeight;
     const occupied = [];
     const mobileDetail = mobileLayout.matches && this.activeCode;
-    const maxY = mobileDetail ? height * this.mobileDetailFraction() - 16 : height - 115;
+    // Landscape phones reserve a separate strip for the toolbar, outside
+    // this canvas. Keep the labels clear of the compass in its top corner.
+    const landscape = landscapeLayout.matches;
+    const minY = landscape ? 36 : 105;
+    const maxY = mobileDetail ? height * this.mobileDetailFraction() - 16 : height - (landscape ? 16 : 115);
+    const projected = new THREE.Vector3();
     const ordered = [...this.labels].sort(
       (a, b) =>
         Number(b.code === this.activeCode) - Number(a.code === this.activeCode),
     );
     for (const label of ordered) {
-      const projected = label.position.clone().project(this.camera);
+      projected.copy(label.position).project(this.camera);
       const x = ((projected.x + 1) * width) / 2;
       const y = ((-projected.y + 1) * height) / 2;
+      const expanded = label.code === this.activeCode && !mobileLayout.matches && !landscape && width >= 320;
+      const labelWidth = expanded ? 210 : 50;
+      const halfWidth = labelWidth / 2;
       let visible =
         this.labelsVisible &&
         (this.groups.get(label.code)?.visible || this.exteriors.get(label.code)?.visible || this.activeDetail?.code === label.code) &&
         this.mode === "campus" &&
         projected.z > -1 &&
         projected.z < 1 &&
-        x > 24 &&
-        x < width - 24 &&
-        y > 105 &&
-        y < maxY;
-      const labelWidth =
-        label.code === this.activeCode && width >= 700 ? 210 : 50;
+        x > halfWidth &&
+        x < width - halfWidth &&
+        y > minY &&
+        y < maxY &&
+        !(landscape && x + halfWidth > width - 52 && y < 84);
       if (
         visible &&
         occupied.some(
@@ -1674,7 +1775,7 @@ export class CampusViewer {
     const pixelMovement = (angularMovement + linearMovement / distance) * pixelsPerRadian;
     // OrbitControls' change epsilon can briefly report stillness before its
     // residual input is exhausted. Resolve the subpixel tail once, without a jump.
-    if (pixelMovement > 0.02) {
+    if (pixelMovement > 0.05) {
       this.inertiaMoving = true;
       this.needsRender = true;
       this.lastNavigationAt = performance.now();
@@ -1697,6 +1798,7 @@ export class CampusViewer {
     const changed = this.needsRender;
     if (changed || finalStill) {
       this.needsRender = false;
+      if (!moving) this.globe?.update(this);
       if (switchLayer) {
         this.navigationCampus.visible = useNavigation;
         this.renderPipeline.resetHistory();
@@ -1745,6 +1847,9 @@ export class CampusViewer {
     this.detailRequest += 1;
     this.detailCache.dispose();
     this.localContext?.dispose();
+    this.globe?.dispose();
+    if (this.campus) disposeDetailedModel(this.campus);
+    if (this.navigationCampus) disposeDetailedModel(this.navigationCampus);
     for (const group of this.exteriors.values()) disposeDetailedModel(group);
     this.exteriors.clear();
     for (const group of this.interiors.values()) disposeDetailedModel(group);
