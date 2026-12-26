@@ -186,7 +186,6 @@ for (const file of await readdir(join(root, 'assets'))) {
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'fetch';
-      link.crossOrigin = 'anonymous';
       link.fetchPriority = 'high';
       link.href = '/${asset}' + (typeof DecompressionStream === 'function' ? '.gz' : '');
       document.head.append(link);
