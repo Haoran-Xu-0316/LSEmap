@@ -8,6 +8,10 @@ v371更新Old Building的Houghton Street立面。参照[2022年南立面图](htt
 
 窗框截面、绿植和窗后陈设按照片估计，其余展板采用抽象图案。新增3个近景机位，模型净减3418个三角面。拱门、街道通行面和65个独立室内空间未改动。
 
+v371网页材质更新参考2026年9月的Marshall Building入口照片、Clare Market现场照片和[Centre Building建筑师实拍](https://rshp.com/projects/education/lse-centre-building/)。MAR入口减弱玻璃的灰白底色，石材和凹刻分别补光。CBG遮阳板保留红色为主、橙色为辅的内侧和浅色外侧，屋顶16块屏板恢复淡绿色。OLD学生服务中心调整蓝色钢框。
+
+透明玻璃保留原透明度。磨砂膜、乳白玻璃和压花玻璃砖保留模型设定的粗糙度，避免出现清晰的街景倒影。色彩和反光强度依据照片估计。三套外观沿用同一批模型，桌面总览、移动总览和单楼视图分别校验181项玻璃材质。
+
 ## 历次更新
 
 v370参照[LSE楼宇照片](https://info.lse.ac.uk/staff/divisions/estates-division/lse-estate/LSE-Estate)和2026–27物业手册中的[Fawcett House](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=22)及[Pankhurst House](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=33)，调整Clement’s Inn两栋楼的上层窗带。主入口上方保留五联窗，折面保留原有开口和银灰窗框。PAN的108段窗带与FAW的144段窗带增加窗台、侧边和百叶帘。两栋楼共用一张512×256的窗后贴图。窗后进深、百叶开合和灯具位置按照片估计。
