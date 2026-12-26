@@ -154,7 +154,15 @@ const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourc
 const startupTransport = JSON.stringify({desktop:campusTransport,mobile}).replaceAll('<','\\u003c');
 const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
 await writeFile(htmlPath, html.replace('</head>', `  ${revisionTag}\n  ${transportTag}\n  </head>`));
-for (const file of await readdir(join(root, 'assets'))) paths.push(`assets/${file}`);
+for (const file of await readdir(join(root, 'assets'))) {
+  const asset = `assets/${file}`;
+  paths.push(asset);
+  if (file.startsWith('campus-low-bandwidth-') && file.endsWith('.glb')) {
+    const bytes = await readFile(join(root, asset));
+    await writeFile(join(root, asset + '.gz'), compressCampusSegment(bytes));
+    paths.push(asset + '.gz');
+  }
+}
 const assets = {};
 for (const path of paths) {
   const data = await readFile(join(root, path));
