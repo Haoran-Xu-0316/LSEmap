@@ -4,27 +4,28 @@ Production Worker: `lsemap`
 URL: https://lsemap.xhr0316.workers.dev/
 GitHub: `Haoran-Xu-0316/LSEmap`, branch `main`
 
-Run `npm run deploy` from the repository root with an authenticated Wrangler
-session. It builds the website, verifies gallery/model signatures, validates the
-runtime asset set and uploads only the checked files through an isolated temporary
-directory. That temporary directory is removed after deployment.
-
-For an already verified build, `node web/tools/deploy_release.mjs` checks each
-file against `dist/release.json` before uploading. The Worker streams the unchanged
-campus GLB from bounded static segments; other runtime assets are served directly.
-
 Cloudflare Workers Builds is connected to `Haoran-Xu-0316/LSEmap`, branch `main`.
 The configured pipeline uses `npm run build`, followed by `npx wrangler deploy`.
-Recent releases required the verified direct deployment command when the connected
-build did not publish the latest source; do not infer publication from a push. The public
-`.assetsignore` excludes the oversized complete campus GLB; its verified bounded
-segments are uploaded and served by the Worker. Keep all 28 default interior
-models required by the build and viewer fallback, alongside detailed assets.
+The public `.assetsignore` excludes the oversized complete campus GLB.
+The Worker serves its verified segments. Keep all 29 default interior models
+required by the build and viewer fallback alongside the named rooms.
 
 A successful push does not guarantee a successful build. Verify the GitHub branch SHA and
 the online `/release.json`, then compare changed asset checksums and open the
 updated buildings on desktop and mobile before reporting release completion.
 Keep the existing Worker name, URL and self-hosted runtime dependencies.
+
+The browser uses `/runtime/models/catalogue.json` and `/runtime/release.json`.
+The build checks both against the complete records in `/models/catalogue.json`
+and `/release.json`. Check all four at the same origin after a rollout.
+The compact release descriptor identifies the entry script and model revisions.
+Use the complete record for asset checksums.
+
+If a direct deployment is needed, `npm run deploy` uses an authenticated Wrangler
+session. It builds the website, verifies the gallery and model signatures and
+uploads checked files from an isolated temporary directory. For an existing
+build, `node web/tools/deploy_release.mjs` checks each file against
+`dist/release.json` before upload. Both paths remove the temporary directory.
 
 The optional HDR sky, compact2048px sky backdrop, four512px ground colour/data textures and their source/license record belong to the verified release
 asset set. Gallery capture waits for optional sky and ground loading and records its renderer signature.
@@ -39,10 +40,11 @@ The existing campus Worker route serves precompressed Brotli for the desktop
 segments and mobile overview when the browser accepts it. Gzip and raw
 fallbacks produce the same decoded bytes. A single version-checked file-backed
 browser cache avoids repeat downloads without accumulating model editions.
-Campus startup begins the Draco library loads in parallel with the renderer module.
-The campus and on-demand detail views share that decoder instance. Desktop Draco
-workers can decode binary views after the relevant raw segments
-pass their digests. Scene attachment follows whole-model verification.
+The navigation preload runs before the stylesheet can block scripts. Draco
+loads alongside the renderer. Background geometry waits for a free worker
+before copying its verified byte range. A stalled or failed refinement leaves
+the interactive navigation model in place. Tests for these paths are in
+`web/tests/startup-loading282.spec.js` and `web/tests/parallel-campus-loading.test.mjs`.
 The ODbL district file `environment/london-district.json` is verified with
 the release and loads at low priority after the campus is ready.
 
