@@ -1,7 +1,8 @@
 import { createStreetReflections, loadStreetReflections, disposeStreetReflections } from "./street-reflections.js";
+import { applyFoliageDetail, isFoliageMaterial } from "./foliage-materials.js";
 import * as THREE from "three";
 import {deviceBudget} from "./device-budget.js";
-import {combineAbortSignals} from "./abort-utils.js";
+import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { useTimeBasedDamping, stopControlInertia } from "./control-timing.js";
 import { createBuildingPicker } from "./building-picking.js";
@@ -408,23 +409,37 @@ export class CampusViewer {
     let navigation = false;
     // Each segment releases hundreds of views together. Share one idle gate
     // across the batch instead of polling once per Draco primitive.
-    let idle;
+    let idle, setDecodePaused;
     const waitForCamera = () => {
       if (signal.aborted) return false;
       if (!this.navigationIsBusy()) return;
-      return idle ??= this.waitForBackgroundFrame().finally(() => { idle = null; });
+      if (idle) return idle;
+      setDecodePaused?.(true);
+      idle = this.waitForBackgroundFrame().finally(() => {
+        idle = null;
+        setDecodePaused?.(false);
+      });
+      return idle;
     };
+    let parseError;
     const parsed = transfer.segments?.then(segments => segments && parseSegmentedCampus(
-      segments, new GLTFLoader().setDRACOLoader(this.draco), background ? waitForCamera : null,
-    )).catch(() => null);
+      segments, new GLTFLoader().setDRACOLoader(this.draco), background ? waitForCamera : null, signal,
+    )).catch(error => { parseError = error; return null; });
     let decodeOwnsModel = false, gltf;
     try {
       gltf = await loadModelInStages(
         () => transfer.promise,
-        async ({url, bytes}) => {
+        async ({url, bytes}, pause) => {
           navigation = Boolean(url && url === transfer.navigationUrl);
           decodeOwnsModel = true;
+          setDecodePaused = pause;
+          if (idle) pause(true);
           const model = await parsed;
+          if (!model) throwIfAborted(signal);
+          // A missing segment layout can use the standard loader. An actual
+          // background decoder failure must not resubmit the whole scene
+          // outside the camera gate while the navigation layer is working.
+          if (background && parseError) throw parseError;
           return model ?? this.loader.parseAsync(bytes, THREE.LoaderUtils.extractUrlBase(url));
         },
         {signal, idleTimeout:Infinity, cancelDownload:transfer.cancel,
@@ -462,9 +477,17 @@ export class CampusViewer {
         object.material = materials.map((material) => {
           const copy = material.clone();
           prepareGlazingSides(copy);
-          // Colours were baked at export. Avoid compiling the full set of
-          // masonry and street shaders for the first interactive frame.
-          if (navigation) return copy;
+          // Use baked colours at startup. The wire fence needs the full
+          // coverage shader or it obscures the entire court.
+          if (navigation && !copy.userData.wireMesh) {
+            // Rebuild smooth crown normals once on the small welded mesh.
+            if (isFoliageMaterial(copy)) {
+              if (!object.geometry.getAttribute("normal")) object.geometry.computeVertexNormals();
+              copy.flatShading = false;
+              applyFoliageDetail(copy);
+            }
+            return copy;
+          }
           refineMaterialFinish(copy, this.environmentTarget.texture, front);
           if (contextMeshes.has(object) && !isGlazingMaterial(copy)) {
             // Calm opaque surroundings without overwriting the same glass
@@ -667,8 +690,12 @@ export class CampusViewer {
     });
     this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this),
       loadDistrictContext(this), loadStreetReflections(this)]);
-    if (navigation && transfer.refine) {
-      this.refinement = this.refineCampus(transfer.refine).catch(error => {
+    const refine = navigation && transfer.refine;
+    // Keep the same measured network budget for the nearby facade queue.
+    // Explicitly selected buildings always load, even on a metered link.
+    this.allowNearbyExteriors = !this.budget.mobile && (!navigation || Boolean(refine));
+    if (refine) {
+      this.refinement = this.refineCampus(refine).catch(error => {
         if (!this.disposed && error.name !== "AbortError")
           console.warn("Keeping the navigation model while detail is unavailable", error);
       });
@@ -781,7 +808,7 @@ export class CampusViewer {
   }
 
   async loadCampusExteriors() {
-    if (this.budget.mobile || this.activeCode || this.mode !== "campus" || this.loadingNearbyExteriors) return;
+    if (!this.needsNearbyExteriors) return;
     this.exteriorViewChanged = false;
     this.loadingNearbyExteriors = true;
     try {
@@ -795,7 +822,9 @@ export class CampusViewer {
       const nearby = this.exteriorBounds.map(({building, bounds}) => ({
         building, bounds, distance: bounds.distanceToPoint(this.camera.position),
       })).filter(({bounds, distance}) => distance <= detailDistance && frustum.intersectsBox(bounds))
-        .sort((a, b) => a.distance - b.distance).slice(0, NEARBY_EXTERIOR_LIMIT);
+        .sort((a, b) => Number(b.building.code === this.landmarkHost) -
+          Number(a.building.code === this.landmarkHost) || a.distance - b.distance)
+        .slice(0, NEARBY_EXTERIOR_LIMIT);
       this.nearbyExteriors = new Set(nearby.map(({building}) => building.code));
       if (this.trimExteriors()) this.toggleContext(this.contextVisible);
       for (const {building} of nearby) {
@@ -815,7 +844,7 @@ export class CampusViewer {
 
   get needsNearbyExteriors() {
     return this.ready && this.exteriorViewChanged && !this.loadingNearbyExteriors &&
-      !this.budget.mobile && !this.activeCode && this.mode === "campus";
+      this.allowNearbyExteriors && !this.activeCode && this.mode === "campus";
   }
 
   addLabel(building) {
@@ -959,6 +988,7 @@ export class CampusViewer {
 
   home(animate = true, capture = null) {
     if (this.disposed) return;
+    this.landmarkHost = capture?.landmarkHost;
     this.showCampus();
     this.highlight(null);
     this.cancelExteriorLoads(null);
