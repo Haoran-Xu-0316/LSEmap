@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { applyGlassOptics } from "./street-reflections.js";
+import { applyGlassOptics, isMarshallEntranceGlass } from "./street-reflections.js";
 import {deviceBudget} from "./device-budget.js";
 import { GROUND_FINISHES } from "./ground-textures.js";
 import { applyFoliageDetail } from "./foliage-materials.js";
@@ -223,33 +223,58 @@ export function refineMaterialFinish(material, environmentMap = null, streetFron
   // Clare Market has painted blue steel with two distinct satin metal legends.
   // Keep the silver service sign above the darker Old Building lettering.
   if (streetFront?.code === "OLD") {
-    if (name.endsWith("_old321_clare_cobalt_steel")) material.color.setRGB(.020, .086, .315);
+    if (name.endsWith("_old321_clare_cobalt_steel")) material.color.setRGB(.018, .113, .344);
     if (name.endsWith("_old297_ssc_satin_gunmetal")) material.color.setRGB(.38, .405, .425);
     if (name.endsWith("_old297_ssc_satin_silver")) material.color.setRGB(.73, .75, .76);
   }
-  if (streetFront?.code === "CBG" && name.endsWith("_cbg362_opal")) {
-    // Restore the authored warm downlights without additional point lights.
-    material.emissive.setRGB(1, .91, .70);
-    material.emissiveIntensity = 1.65;
-    material.userData.webEmission = true;
-  } else if (streetFront?.code === "CBG" && name.endsWith("_cbg362_red_soffit")) {
-    // The soffit faces the pale square. Retain the red finish in reflected daylight.
-    material.color.multiplyScalar(1.5);
+  if (streetFront?.code === "MAR") {
+    // Warm paving reflects into the pale podium, less into the incised letters.
+    if (name.endsWith("_mar314_portland_stone")) material.emissive.setRGB(.078, .064, .048);
+    if (name.endsWith("_mar314_stone_recess")) material.emissive.setRGB(.037, .030, .022);
+  }
+  // RSHP's pale outward blade faces and coloured returns share a satin coating.
+  if (streetFront?.code === "CBG") {
+    const red = matches(/_cbg(?:194_red_powdercoat|204_teaching_red_shade_inner_face)\.001$/);
+    const orange = matches(/_cbg(?:194_orange_powdercoat|204_teaching_orange_shade_accent)\.001$/);
+    if (red || orange || matches(/_cbg(?:194_white_powdercoat\.004|204_teaching_neutral_shade_exterior\.001)$/)) {
+      if (red) material.color.setRGB(.595, .048, .019);
+      if (orange) material.color.setRGB(.78, .235, .028);
+      material.metalness = 0;
+      material.roughness = .46;
+    }
+    // Only the sixteen roof panels. The numbered copy also occurs indoors.
+    if (name.endsWith("_cbg203_roof_pale_green_screen")) {
+      material.color.setRGB(.42, .57, .55);
+      material.roughness = .22;
+    }
+    if (name.endsWith("_cbg362_opal")) {
+      // Restore the authored warm downlights without additional point lights.
+      material.emissive.setRGB(1, .91, .70);
+      material.emissiveIntensity = 1.65;
+      material.userData.webEmission = true;
+    } else if (name.endsWith("_cbg362_red_soffit")) {
+      material.color.multiplyScalar(1.5);
+    }
   }
   if (isGlazingMaterial(material)) {
     // Preserve tinted glazing while reducing the exaggerated cyan in older assets.
     const luminance = material.color.r * .2126 + material.color.g * .7152 + material.color.b * .0722;
     material.color.lerp(new THREE.Color(luminance, luminance, luminance), .28);
-    // A blended GLB uses its transmission tint as a surface colour too.
-    // Keep dark tints and diffusing finishes intact. Compress only the excess
-    // diffuse return from clear exterior sheets in linear light, once at load.
-    if (streetFront && material.transparent && !material.transmission && luminance > .10 &&
-        !/(?:frosted|opal|manifestation|translucent|film)/.test(name)) {
+    // A film or cast glass block scatters the scene. Retain its authored blur
+    // and filtered sky instead of projecting a sharp second street through it.
+    const diffusing = streetFront && /(?:frosted|opal|manifestation|textured_glass_block)/.test(name);
+    if (!diffusing) material.roughness = THREE.MathUtils.clamp(material.roughness, .12, .22);
+    // GLB alpha already exposes the room. Attenuate the pale diffuse layer on
+    // clearer panes without darkening the underlying geometry or scaling alpha.
+    if (streetFront && material.transparent && !material.transmission && !diffusing &&
+        luminance > .10 && !/(?:translucent|film)/.test(name)) {
       const excess = luminance - .10;
-      const diffuse = .10 + .06 * excess / (.06 + excess);
+      const tint = .10 + .06 * excess / (.06 + excess);
+      const clear = 1 - THREE.MathUtils.smoothstep(material.opacity, .20, .62);
+      const bright = THREE.MathUtils.smoothstep(luminance, .10, .35);
+      const diffuse = isMarshallEntranceGlass(material, streetFront) ? .052 : tint * (1 - .5 * clear * bright);
       material.color.multiplyScalar(diffuse / luminance);
     }
-    material.roughness = THREE.MathUtils.clamp(material.roughness, .12, .22);
     material.metalness = 0;
     // Houghton’s red inner screen faces a lit lobby, behind the clear doors.
     const innerScreen = streetFront?.code === "OLD" && name.endsWith("_old174_foyer_glass");
@@ -269,7 +294,7 @@ export function refineMaterialFinish(material, environmentMap = null, streetFron
       material.depthWrite = false;
       material.forceSinglePass = true;
     }
-    applyGlassOptics(material, innerScreen ? null : streetFront);
+    applyGlassOptics(material, innerScreen || diffusing ? null : streetFront);
   } else if (matches(/SITE_V47_iron$/i)) {
     // Bollards, bench supports and tree grates are painted iron: the coating
     // reflects as a dielectric, rather than dark polished bare metal.
