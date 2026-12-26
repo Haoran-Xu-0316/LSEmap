@@ -24,7 +24,13 @@ class ColorManagedRenderPass extends SSAARenderPass {
     // Four fixed subpixel samples cover horizontal and vertical facade edges.
     // The optional overview resolver reuses these samples between moving frames.
     this.sampleLevel = 2;
-    this.clearColorScratch = new THREE.Color();
+  }
+
+  bindTarget(renderer, target) {
+    renderer.setRenderTarget(target);
+    renderer.getClearColor(this.clearColor);
+    this.clearAlpha = renderer.getClearAlpha();
+    renderer.setClearColor(this.clearColor, this.clearAlpha);
   }
 
   sampleTarget(width, height) {
@@ -39,12 +45,28 @@ class ColorManagedRenderPass extends SSAARenderPass {
     return this._sampleRenderTarget;
   }
 
+  // Level zero has one centred sample at unit weight. Keep its original
+  // projection and MSAA resolve, without adding it to an empty HDR buffer.
+  renderMotion(renderer, width, height) {
+    const sample = this.sampleTarget(width, height);
+    const { camera } = this;
+    const hasView = camera.view?.enabled;
+    const autoClear = renderer.autoClear;
+    try {
+      if (!hasView) camera.setViewOffset(width, height, 0, 0, width, height);
+      this.bindTarget(renderer, sample);
+      renderer.autoClear = false;
+      renderer.clear();
+      renderer.render(this.scene, camera);
+      return sample;
+    } finally {
+      renderer.autoClear = autoClear;
+      if (!hasView) camera.clearViewOffset();
+    }
+  }
+
   render(renderer, writeBuffer, readBuffer, deltaTime, maskActive) {
-    renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer);
-    renderer.getClearColor(this.clearColorScratch);
-    this.clearColor.copy(this.clearColorScratch);
-    this.clearAlpha = renderer.getClearAlpha();
-    renderer.setClearColor(this.clearColorScratch, renderer.getClearAlpha());
+    this.bindTarget(renderer, this.renderToScreen ? null : writeBuffer);
     if (this.stillTexture) {
       this._copyUniforms.tDiffuse.value = this.stillTexture;
       this._copyUniforms.opacity.value = 1;
@@ -64,6 +86,7 @@ class ColorManagedRenderPass extends SSAARenderPass {
 // These deterministic offsets avoid temporal noise on fine window frames.
 const contactShading = /* glsl */ `
   uniform highp sampler2D surfaceDepth;
+  uniform bool historyColor;
   uniform vec2 texel;
   uniform vec2 pixelSlope;
   uniform float logFar;
@@ -114,6 +137,7 @@ class ArchitecturalOutputPass extends OutputPass {
     this.source = source;
     Object.assign(this.uniforms, {
       surfaceDepth: { value: null },
+      historyColor: { value: false },
       texel: { value: new THREE.Vector2() },
       pixelSlope: { value: new THREE.Vector2() },
       logFar: { value: 0 },
@@ -124,7 +148,9 @@ class ArchitecturalOutputPass extends OutputPass {
     if (!shader.includes(sample)) throw new Error("Review contact shading after the Three.js output shader update");
     this.material.fragmentShader = shader
       .replace("void main()", (compact ? "#define COMPACT_CONTACTS\n" : "") + contactShading + "\nvoid main()")
-      .replace(sample, sample + "\n gl_FragColor.rgb *= visibility();");
+      .replace(sample, sample + `
+        if (historyColor) gl_FragColor.a = 1.0;
+        gl_FragColor.rgb *= visibility();`);
   }
 
   render(renderer, writeBuffer, readBuffer, ...args) {
@@ -225,6 +251,10 @@ function createMobilePipeline(renderer, scene, camera) {
 export function createRenderPipeline(renderer, scene, camera, allowTemporal = () => true) {
   if (deviceBudget().mobile) return createMobilePipeline(renderer, scene, camera);
   const composer = new EffectComposer(renderer);
+  // Geometry and contact shading use the scene target's resolved depth.
+  // The two post-processing buffers only ever hold full-screen colour.
+  composer.renderTarget1.depthBuffer = false;
+  composer.renderTarget2.depthBuffer = false;
   const desktopRasterSamples = Math.min(2, renderer.capabilities.maxSamples);
   const scenePass = new ColorManagedRenderPass(scene, camera, desktopRasterSamples);
   const temporalPass = new TemporalAntialiasingPass(scenePass, camera);
@@ -234,12 +264,36 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
     ? new ArchitecturalOutputPass(camera, () => scenePass._sampleRenderTarget) : new OutputPass();
   const antialiasPass = createAntialiasPass();
   // FXAA measures contrast in sRGB, after the existing exposure and tone mapping.
-  composer.addPass(scenePass);
-  composer.addPass(temporalPass);
-  composer.addPass(outputPass);
-  composer.addPass(antialiasPass);
+  const passes = [scenePass, temporalPass, outputPass, antialiasPass];
+  for (const pass of passes) composer.addPass(pass);
   const bufferSize = new THREE.Vector2();
   const still = new ProgressiveStill(scene, camera);
+
+  function renderMotion() {
+    // A caller changing the pass chain or rendering offscreen still gets
+    // EffectComposer's normal buffer swaps and destination handling.
+    if (!composer.renderToScreen || composer.passes.length !== passes.length ||
+        passes.some((pass, i) => composer.passes[i] !== pass || (!pass.enabled && pass !== temporalPass))) {
+      return composer.render();
+    }
+    const previousTarget = renderer.getRenderTarget();
+    try {
+      const { width, height } = composer.readBuffer;
+      const sceneColor = scenePass.renderMotion(renderer, width, height);
+      const linear = temporalPass.enabled ? temporalPass.resolve(renderer, sceneColor) : sceneColor;
+      // Temporal history packs depth in alpha. Restore display alpha while
+      // applying contacts and tone mapping, leaving the history intact.
+      outputPass.uniforms.historyColor.value = temporalPass.enabled;
+      outputPass.renderToScreen = false;
+      outputPass.render(renderer, composer.writeBuffer, linear);
+      antialiasPass.renderToScreen = true;
+      antialiasPass.render(renderer, null, composer.writeBuffer);
+    } finally {
+      outputPass.uniforms.historyColor.value = false;
+      renderer.setRenderTarget(previousTarget);
+    }
+  }
+
   return {
     composer,
     antialiasPass,
@@ -287,7 +341,8 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
       temporalPass.motion = moving;
       temporalPass.frameTime = time;
       if (!temporalPass.enabled || renderer.shadowMap.needsUpdate) temporalPass.reset();
-      composer.render();
+      if (moving === true && wideViewport && camera.isPerspectiveCamera) renderMotion();
+      else composer.render();
       // Always refine the final still, including close-up views without temporal AA.
       // Damping remains on the light budget; the final four-sample frame then stops.
       needsSettle = moving === true || (temporalPass.enabled && temporalPass.moving);
