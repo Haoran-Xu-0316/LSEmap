@@ -10,7 +10,7 @@ export function readStartupTransport(document) {
 
 /** Bound headers and JSON-body loading without requiring newer iOS abort APIs. */
 export async function fetchStartupJson(url, {
-  signal, timeout = 8000, attempts = 2, fetchResource = fetch, allowMissing = false, validate,
+  signal, timeout = 8000, attempts = 2, fetchResource = fetch, allowMissing = false, validate, priority = 'auto',
 } = {}) {
   for (let attempt = 0; attempt < attempts; attempt++) {
     throwIfAborted(signal);
@@ -19,7 +19,7 @@ export async function fetchStartupJson(url, {
     const timer = setTimeout(() => deadline.abort(new Error('Startup request timed out')), timeout);
     try {
       const response = await fetchResource(url, {
-        signal: cancellation.signal, cache: attempt ? 'reload' : 'no-cache',
+        signal: cancellation.signal, cache: attempt ? 'reload' : 'no-cache', priority,
       });
       throwIfAborted(cancellation.signal);
       if (allowMissing && (response.status === 404 ||
@@ -45,11 +45,22 @@ export async function fetchStartupJson(url, {
   }
 }
 
+async function loadCatalogue(signal) {
+  const options = {signal, priority:'high'};
+  if (import.meta.env?.PROD) {
+    // During a rollout an edge may serve the new entry before the compact
+    // catalogue. The authoring register also supports older open tabs.
+    const data = await fetchStartupJson('/runtime/models/catalogue.json', {...options, allowMissing:true});
+    if (data) return data;
+  }
+  return fetchStartupJson('/models/catalogue.json', options);
+}
+
 /** On retry, keep verified metadata but restart any unfinished gallery request. */
 export function loadStartupMetadata({signal, needCatalogue = true, needGallery = true} = {}) {
-  const catalogue = needCatalogue ? fetchStartupJson('/models/catalogue.json', {signal}) : null;
+  const catalogue = needCatalogue ? loadCatalogue(signal) : null;
   const requestGallery = () => fetchStartupJson('/gallery-manifest.json', {
-    signal, timeout: 12000, attempts: 1,
+    signal, timeout: 12000, attempts: 1, priority:'low',
   });
   // One optional retry per startup, consumed only by a landmark or gallery action.
   let retryable = false;
