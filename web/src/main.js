@@ -5,7 +5,7 @@ import {downloadVerifiedModel, startCampusDownload} from "./model-loading.js";
 import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
 import compactCampusUrl from "./campus-low-bandwidth.glb?url";
 import { startReleaseSync } from "./release-sync.js";
-import { detailFor } from "./content.js";
+import { buildingAliases, campusLandmarks, detailFor } from "./content.js";
 import { galleryCaptureFor, galleryCoverIndex, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
 
 // Browser downlink estimates fluctuate even during a single page load.
@@ -30,7 +30,11 @@ const list = $("#building-list");
 const detailPanel = $("#detail-panel");
 const mapToolbar = $(".map-toolbar");
 const northArrow = $("#north svg");
-const mobile = matchMedia("(max-width: 700px)");
+const indexToggle = $("#index-toggle");
+const search = $("#building-search");
+// Short landscape phones use a side panel, leaving the map its full height.
+const sheetLayout = matchMedia("(max-width: 700px) and (min-height: 481px), (max-width: 519px)");
+const compactLayout = matchMedia("(max-width: 700px), (max-height: 480px)");
 const packagedRevision = $('meta[name="lse-campus-revision"]')?.content;
 const earlyRevision = /^[a-f0-9]{64}$/.test(packagedRevision ?? "") ? packagedRevision : null;
 const startupTransport = readStartupTransport(document);
@@ -38,8 +42,11 @@ let buildings = [];
 let modelRevision = "";
 let modelEdition = "";
 let galleryRecords = new Map();
+let galleryPending = true;
+let retryGallery;
 let viewer;
 let current = null;
+let desktopIndexOpen = true;
 let gallery = [];
 let galleryIndex = 0;
 let loadAttempt = 0;
@@ -53,48 +60,78 @@ function element(tag, className, text) {
 }
 
 function setSidebar(open) {
+  if (!current && !compactLayout.matches) desktopIndexOpen = open;
   sidebar.classList.toggle("closed", !open);
-  $("#index-toggle").setAttribute("aria-expanded", String(open));
-  if (!open) sidebar.classList.remove("show-detail");
+  sidebar.classList.toggle("show-detail", open && Boolean(current));
+  indexToggle.setAttribute("aria-expanded", String(open && !current));
   stage.classList.toggle("detail-open", open && Boolean(current));
+  stage.inert = sheetLayout.matches && open && !current;
 }
 
 function syncMobileDetailLayout() {
-  const open = mobile.matches && stage.classList.contains("detail-open");
+  const open = sheetLayout.matches && stage.classList.contains("detail-open");
   const height = open ? Math.ceil(detailPanel.getBoundingClientRect().height) : 0;
-  stage.style.setProperty("--detail-sheet-height", `${height}px`);
+  if (stage.style.getPropertyValue("--detail-sheet-height") !== `${height}px`)
+    stage.style.setProperty("--detail-sheet-height", `${height}px`);
   const inset = open ? stage.getBoundingClientRect().bottom - mapToolbar.getBoundingClientRect().top : 0;
   viewer?.setMobileDetailInset(Math.max(0, inset));
 }
 
-function renderList() {
-  const query = $("#building-search").value.trim().toLocaleLowerCase();
-  const filtered = buildings.filter(
-    (building) =>
-      `${building.code} ${building.name} ${building.address}`
-        .toLocaleLowerCase()
-        .includes(query),
+function searchKey(text) {
+  return text.normalize("NFKC").trim().toLowerCase().replace(/[’‘']/g, "").replace(/\s+/g, " ");
+}
+
+function directoryRow(code, name, onClick) {
+  const row = element("button", "building-row");
+  row.setAttribute("aria-label", `${code} ${name}`);
+  const marker = element("span", "row-arrow", "›");
+  marker.setAttribute("aria-hidden", "true");
+  row.append(
+    element("span", "building-code", code),
+    element("span", "building-name", name),
+    marker,
   );
+  row.addEventListener("click", onClick);
+  return row;
+}
+
+function renderList() {
+  const query = searchKey(search.value);
   list.replaceChildren();
-  for (const building of filtered) {
-    const row = element("button", "building-row");
-    row.dataset.code = building.code;
-    row.setAttribute(
-      "aria-label",
-      `${building.code} ${building.name}`,
-    );
-    row.append(
-      element("span", "building-code", building.code),
-      element("span", "building-name", building.name),
-    );
-    const marker = element("span", "row-arrow", "›");
-    marker.setAttribute("aria-hidden", "true");
-    row.append(marker);
-    row.addEventListener("click", () => selectBuilding(building.code));
+  for (const {code, name, address} of buildings) {
+    const aliases = buildingAliases[code] ?? "";
+    if (query && !searchKey(`${code} ${name} ${address} ${aliases}`).includes(query)) continue;
+    const row = directoryRow(code, name, () => selectBuilding(code));
+    row.dataset.code = code;
+    if (query && (code.toLowerCase() === query || aliases.split(" ").includes(query))) row.dataset.exact = "";
     list.append(row);
   }
-  $("#empty-search").hidden = Boolean(filtered.length);
-
+  // Exact building codes and Chinese building names retain their own results.
+  if (query.length >= 2 && !list.querySelector("[data-exact]")) {
+    for (const {name, image, host, aliases} of campusLandmarks) {
+      const terms = [name, ...aliases].map(searchKey);
+      if (!terms.some(term => term.includes(query))) continue;
+      const source = buildings.find(building => building.code === host);
+      const record = galleryRecords.get(image);
+      const capture = record?.mode === "campus" && galleryCaptureFor(source, record);
+      if (!record && !galleryPending) retryGallery?.();
+      if (!capture && !galleryPending) continue;
+      const row = directoryRow("地标", name, () => {
+        if (!capture || !viewer?.ready || !$("#fallback").hidden) return;
+        search.blur();
+        overview(false, true, capture);
+        $("#view-mode").textContent = name;
+        viewer.canvas.focus({preventScroll: true});
+      });
+      row.dataset.landmark = image;
+      row.disabled = !capture || !viewer?.ready || !$("#fallback").hidden;
+      if (terms.includes(query)) {
+        row.dataset.exact = "";
+        list.prepend(row);
+      } else list.append(row);
+    }
+  }
+  $("#empty-search").hidden = Boolean(list.childElementCount);
 }
 
 function clearGallery() {
@@ -105,6 +142,7 @@ function clearGallery() {
 }
 
 function showGallery(images, index) {
+  retryGallery?.();
   gallery = images;
   galleryIndex = index;
   renderGallery();
@@ -169,14 +207,30 @@ function renderDetail(building) {
   disclosure.setAttribute("aria-expanded", "false");
   disclosure.setAttribute("aria-controls", details.images.length
     ? "detail-address detail-preview detail-information" : "detail-address detail-information");
-  disclosure.addEventListener("click", () => {
-    const expanded = detailPanel.dataset.expanded !== "true";
+  const setExpanded = (expanded) => {
+    if (!sheetLayout.matches || detailPanel.dataset.expanded === String(expanded)) return;
     detailPanel.dataset.expanded = String(expanded);
     disclosure.setAttribute("aria-expanded", String(expanded));
     disclosure.textContent = expanded ? "收起" : "详情";
     detailPanel.scrollTop = 0;
     syncMobileDetailLayout();
+  };
+  disclosure.addEventListener("click", () => setExpanded(detailPanel.dataset.expanded !== "true"));
+  // Keep swipes local to the heading. Map gestures, content scrolling and the
+  // horizontal gallery retain their own touch handling.
+  let swipe;
+  heading.addEventListener("pointerdown", event => {
+    if (!sheetLayout.matches || event.pointerType !== "touch") return;
+    swipe = event.isPrimary && !event.target.closest("button") ? event : null;
+    if (swipe) heading.setPointerCapture(event.pointerId);
   });
+  heading.addEventListener("pointerup", event => {
+    if (swipe?.pointerId !== event.pointerId) return;
+    const dy = event.clientY - swipe.clientY;
+    if (Math.abs(dy) > Math.max(24, Math.abs(event.clientX - swipe.clientX))) setExpanded(dy < 0);
+    swipe = null;
+  });
+  heading.addEventListener("lostpointercapture", () => { swipe = null; });
   heading.append(back, identity, disclosure);
   const address = element("p", "detail-address", building.address);
   address.id = "detail-address";
@@ -193,7 +247,7 @@ function renderDetail(building) {
     image.alt = previewLabel;
     image.width = 500;
     image.height = 360;
-    if (mobile.matches) image.loading = "lazy";
+    if (compactLayout.matches) image.loading = "lazy";
     setGalleryPreview(image, previewName, "card");
     photo.append(image, element("span", "", "查看细节 ↗"));
     photo.addEventListener("click", () => showGallery(details.images, previewIndex));
@@ -207,6 +261,7 @@ function renderDetail(building) {
     exterior.id = "exterior-view";
     exterior.setAttribute("aria-pressed", "true");
     function openExterior(capture, closeup = false) {
+      setExpanded(false);
       requestedInterior = null;
       if (closeup && !capture) viewer.showDetail(building);
       else viewer.select(building, capture);
@@ -234,14 +289,13 @@ function renderDetail(building) {
         return;
       }
       clearGallery();
-      if (mobile.matches && detailPanel.dataset.expanded === "true") disclosure.click();
       if (capture.mode === "interior") {
         await openInterior(capture.spaceId, capture);
         if (building !== current || requestedInterior?.capture !== capture || $("#gallery-dialog").open) return;
       } else {
         openExterior(capture, isEntranceView(building, capture));
       }
-      const focus = mobile.matches ? disclosure : actions.querySelector('[aria-pressed="true"]') ?? exterior;
+      const focus = sheetLayout.matches ? disclosure : actions.querySelector('[aria-pressed="true"]') ?? exterior;
       focus.focus({ preventScroll: true });
     };
     actions.append(exterior);
@@ -249,10 +303,7 @@ function renderDetail(building) {
       const closeup = element("button", "", building.detailView.label);
       closeup.id = "detail-view";
       closeup.setAttribute("aria-pressed", "false");
-      closeup.addEventListener("click", () => {
-        if (mobile.matches && detailPanel.dataset.expanded === "true") disclosure.click();
-        openExterior(null, true);
-      });
+      closeup.addEventListener("click", () => openExterior(null, true));
       actions.append(closeup);
     }
     if (building.interior) {
@@ -261,6 +312,7 @@ function renderDetail(building) {
       interior.id = "interior-view";
       interior.setAttribute("aria-pressed", "false");
       openInterior = async (spaceId = null, capture = null) => {
+        setExpanded(false);
         const request = { spaceId, capture };
         requestedInterior = request;
         const space = building.interiorSpaces?.find(item => item.id === spaceId);
@@ -423,6 +475,8 @@ function syncStartupControls() {
   for (const id of ["zoom-in", "zoom-out", "north"]) $(`#${id}`).disabled = !canNavigate;
   for (const id of ["labels-toggle", "context-toggle"]) $(`#${id}`).disabled = !ready;
   for (const action of detailPanel.querySelectorAll(".detail-actions button")) action.disabled = !ready;
+  for (const row of list.querySelectorAll("[data-landmark]"))
+    row.disabled = !ready || !galleryRecords.has(row.dataset.landmark);
 }
 
 function updateDetailQuality({ code, kind, state }) {
@@ -468,8 +522,6 @@ function selectBuilding(code, updateHash = true) {
   $("#index-panel").hidden = true;
   detailPanel.hidden = false;
   setSidebar(true);
-  sidebar.classList.add("show-detail");
-  stage.classList.add("detail-open");
   stage.classList.remove("interior-view");
   $("#context-toggle").setAttribute("aria-pressed", "false");
   renderDetail(building);
@@ -482,7 +534,7 @@ function selectBuilding(code, updateHash = true) {
   }
   syncStartupControls();
   document.title = `${building.code} ${building.name} — LSEmap`;
-  if (updateHash) history.pushState(null, "", `#${building.code}`);
+  if (updateHash && location.hash !== `#${building.code}`) history.pushState(null, "", `#${building.code}`);
 }
 
 function overview(keepIndex = false, updateHash = true, capture = null) {
@@ -490,16 +542,15 @@ function overview(keepIndex = false, updateHash = true, capture = null) {
   current = null;
   $("#index-panel").hidden = false;
   detailPanel.hidden = true;
-  sidebar.classList.remove("show-detail");
-  stage.classList.remove("detail-open", "interior-view");
-  setSidebar(!mobile.matches || keepIndex);
+  stage.classList.remove("interior-view");
+  setSidebar(keepIndex || (!compactLayout.matches && desktopIndexOpen));
   syncMobileDetailLayout();
   $("#context-toggle").setAttribute("aria-pressed", "true");
   setSceneCopy(null);
   viewer?.home(!capture, capture);
   syncStartupControls();
   document.title = "LSEmap — LSE校园地图";
-  if (updateHash)
+  if (updateHash && location.hash)
     history.pushState(null, "", location.pathname + location.search);
 }
 
@@ -521,6 +572,8 @@ async function start() {
   const startupSignal = startupController.signal;
   const {mobile, decoderWorkers} = deviceBudget();
   const retrying = !$("#fallback").hidden;
+  galleryPending = !galleryRecords.size;
+  retryGallery = null;
   $("#loading-copy").textContent = "加载3D地图…";
   $("#fallback").hidden = true;
   viewer?.dispose();
@@ -548,7 +601,7 @@ async function start() {
     const {signal, dispose} = combineAbortSignals([startupSignal, controller.signal]);
     const packed = import.meta.env.PROD && typeof DecompressionStream === "function";
     const transportUrl = packed ? compactCampusUrl + ".gz" : compactCampusUrl;
-    const refine = signal => startCampusDownload({...options, signal, onProgress:undefined});
+    const refine = signal => startCampusDownload({...options, signal, onProgress:undefined, priority:"low"});
     const promise = downloadVerifiedModel(transportUrl, {
       // The HTTP cache owns this immutable asset. Reserve the one IndexedDB
       // slot for the much larger stationary scene across repeat visits.
@@ -577,7 +630,7 @@ async function start() {
     // Observe an early module failure while the metadata requests are pending.
     viewerModule.catch(() => {});
     if (!buildings.length && earlyRevision) startupDownload = beginDownload(earlyRevision);
-    const {catalogue, gallery} = loadStartupMetadata({
+    const {catalogue, gallery, retryGallery: retry} = loadStartupMetadata({
       signal: startupSignal,
       needCatalogue: !buildings.length,
       needGallery: !galleryRecords.size,
@@ -606,16 +659,30 @@ async function start() {
       const code = decodeURIComponent(location.hash.slice(1));
       if (code) selectBuilding(code, false);
     }
-    void gallery?.then(manifest => {
-      if (attempt !== loadAttempt || manifest?.sourceModelSha256 !== modelRevision ||
-          manifest?.version !== modelEdition) return;
-      galleryRecords = new Map((manifest.images ?? []).filter(image =>
-        image.sourceModelSha256 === modelRevision && image.modelAssetsSha256 === manifest.modelAssetsSha256 &&
-        image.rendererSha256 === manifest.rendererSha256).map(image => [image.name, image]));
-      syncGalleryAction();
-      if (manifest.modelAssetsSha256)
+    function acceptGallery(manifest) {
+      if (attempt !== loadAttempt || startupSignal.aborted) return;
+      galleryPending = false;
+      const digest = /^[a-f0-9]{64}$/;
+      if (manifest?.sourceModelSha256 === modelRevision && manifest.version === modelEdition &&
+          digest.test(manifest.rendererSha256) && digest.test(manifest.modelAssetsSha256) && Array.isArray(manifest.images)) {
+        galleryRecords = new Map(manifest.images.filter(image =>
+          image?.sourceModelSha256 === modelRevision && image.modelAssetsSha256 === manifest.modelAssetsSha256 &&
+          typeof image.name === "string" && digest.test(image.sha256) &&
+          image.rendererSha256 === manifest.rendererSha256).map(image => [image.name, image]));
         document.documentElement.dataset.modelAssetRevision = manifest.modelAssetsSha256;
-    });
+      }
+      if (list.querySelector("[data-landmark]")) renderList();
+      if (!manifest && $("#gallery-dialog").open) retryGallery?.();
+      syncGalleryAction();
+    }
+    retryGallery = () => {
+      if (galleryPending) return;
+      const request = retry();
+      if (!request) return;
+      galleryPending = true;
+      void request.then(acceptGallery);
+    };
+    void gallery?.then(acceptGallery);
     startupDownload ??= beginDownload(modelRevision);
     const [{CampusViewer}, decoder] = await Promise.all([viewerModule, decoderReady]);
     if (attempt !== loadAttempt) return;
@@ -662,18 +729,43 @@ async function start() {
   }
 }
 
-$("#building-search").addEventListener("input", renderList);
-$("#index-toggle").addEventListener("click", () => {
-  if (current) {
-    overview(true);
-    return;
+search.addEventListener("input", renderList);
+search.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  const row = list.childElementCount === 1 ? list.firstElementChild : list.querySelector("[data-exact]");
+  if (row && !row.disabled) {
+    event.preventDefault();
+    row.click();
+    if (row.dataset.code) detailPanel.querySelector(".back-button").focus({preventScroll: true});
   }
-  setSidebar(sidebar.classList.contains("closed"));
-  if (!sidebar.classList.contains("closed")) $("#building-search").focus();
 });
-$(".skip-link").addEventListener("click", () => {
-  overview(true);
-  $("#building-search").focus();
+indexToggle.addEventListener("click", event => {
+  if (current) overview(true);
+  else setSidebar(sidebar.classList.contains("closed"));
+  // Touch users can browse the list without bringing up the software keyboard.
+  if (!sidebar.classList.contains("closed") && (event.detail === 0 || matchMedia("(pointer: fine)").matches))
+    search.focus({preventScroll: true});
+});
+$(".workspace").addEventListener("click", event => {
+  // The inert map retargets an outside tap to the workspace.
+  if (stage.inert && event.target === event.currentTarget) setSidebar(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+  if (event.target === search && search.value) return;
+  if (sheetLayout.matches && detailPanel.dataset.expanded === "true" && current) {
+    $("#detail-disclosure").click();
+    $("#detail-disclosure").focus({preventScroll: true});
+  } else if (stage.inert) {
+    setSidebar(false);
+    indexToggle.focus({preventScroll: true});
+  }
+});
+$(".skip-link").addEventListener("click", event => {
+  event.preventDefault();
+  if (current) overview(true);
+  else setSidebar(true);
+  search.focus({preventScroll: true});
 });
 $(".brand").addEventListener("click", (event) => {
   event.preventDefault();
@@ -732,11 +824,13 @@ window.addEventListener("popstate", () => {
   if (code) selectBuilding(code, false);
   else overview(false, false);
 });
-mobile.addEventListener("change", () => {
+function syncSidebarLayout() {
   // CSS and ResizeObserver adapt layout without rebuilding the selected view.
-  if (!current) setSidebar(!mobile.matches);
+  setSidebar(Boolean(current) || (!compactLayout.matches && desktopIndexOpen));
   syncMobileDetailLayout();
-});
+}
+sheetLayout.addEventListener("change", syncSidebarLayout);
+compactLayout.addEventListener("change", syncSidebarLayout);
 const detailLayout = new ResizeObserver(syncMobileDetailLayout);
 detailLayout.observe(detailPanel);
 detailLayout.observe(mapToolbar);
@@ -751,7 +845,7 @@ window.addEventListener("pageshow", (event) => {
     start();
   }
 });
-setSidebar(!mobile.matches);
+setSidebar(!compactLayout.matches);
 start();
 
 startReleaseSync();
