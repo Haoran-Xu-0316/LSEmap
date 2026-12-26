@@ -13,7 +13,7 @@ export function startReleaseSync() {
     pending = true;
     lastCheck = Date.now();
     try {
-      const response = await fetch('/release.json', { cache: 'no-store' });
+      const response = await fetch('/runtime/release.json', { cache: 'no-cache', priority: 'low' });
       if (!response.ok) return;
       const release = await response.json();
       const next = release.entryScript;
@@ -39,12 +39,15 @@ export function startReleaseSync() {
   }
   const timer = setInterval(check, 60000);
   window.addEventListener('focus', check);
+  window.addEventListener('pageshow', check);
   document.addEventListener('visibilitychange', check);
-  window.addEventListener('pagehide', () => {
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return;
     stopped = true;
     clearInterval(timer);
     window.removeEventListener('focus', check);
+    window.removeEventListener('pageshow', check);
     document.removeEventListener('visibilitychange', check);
-  }, { once: true });
+  });
   check();
 }
