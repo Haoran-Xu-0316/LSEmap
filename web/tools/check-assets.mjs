@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import sharp from "sharp";
 import draco3d from "draco3dgltf";
+import { runtimeCatalogue } from "./runtime-catalogue.mjs";
 import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from "../src/gallery-images.js";
 import { compressedDetailUrl } from "../src/model-loading.js";
 import { verifyApprovedImageMaps } from "./approved_image_maps.mjs";
@@ -101,6 +102,16 @@ for (const asset of Object.values(release.assets)) assert(asset.bytes < 25 * 102
 const catalogue = JSON.parse(
   await readFile(join(output, "models/catalogue.json"), "utf8"),
 );
+for (const [path, data] of [
+  ["runtime/models/catalogue.json", runtimeCatalogue(catalogue)],
+  ["runtime/release.json", {entryScript: release.entryScript,
+    sourceModelSha256: release.sourceModelSha256, modelAssetsSha256: release.modelAssetsSha256}],
+]) {
+  const bytes = await readFile(join(output, path));
+  assert.equal(bytes.toString("utf8"), JSON.stringify(data), path);
+  assert.deepEqual(release.assets["/" + path],
+    {bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex")}, path);
+}
 const authoring = JSON.parse(await readFile("web/tools/building-metadata.json", "utf8"));
 const authoredBuildings = new Map(authoring.buildings.map(building => [building.code, building]));
 assert.equal(authoredBuildings.size, authoring.buildings.length, 'Duplicate authored building identity');
