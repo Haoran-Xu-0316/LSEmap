@@ -109,6 +109,26 @@ test('outer London loads after the campus is usable and follows the context swit
   }
 });
 
+test('the navigation model starts even while the stylesheet blocks script execution', async ({page}) => {
+  let release;
+  const slowStyles = new Promise(resolve => { release = resolve; });
+  await page.route(/\/assets\/index-[\w-]+\.css$/, async route => {
+    await slowStyles;
+    await route.continue();
+  });
+  const paths = [];
+  page.on('request', request => {
+    if (navigationAsset.test(request.url())) paths.push(request.url());
+  });
+  try {
+    await page.goto('/', {waitUntil:'commit'});
+    await expect.poll(() => paths.length).toBe(1);
+    release();
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    expect(paths).toHaveLength(1);
+  } finally { release(); }
+});
+
 test('campus and decoder bytes start while the renderer module is still loading', async ({page}) => {
   let releaseRenderer;
   const holdRenderer = new Promise(resolve => { releaseRenderer = resolve; });
