@@ -98,6 +98,30 @@ for (const [profile, connection, duration] of [
   });
 }
 
+for (const saveData of [true, false]) {
+  test(`the globe upgrades in place on ${saveData ? "a metered connection" : "the full campus"}`, async ({page}) => {
+    await networkProfile(page, {saveData, effectiveType:"4g", downlink:10}, 800);
+    const paths = [];
+    const maps = () => paths.filter(path => /^\/assets\/globe-[a-f0-9]{16}\.png$/.test(path));
+    page.on("request", request => paths.push(new URL(request.url()).pathname));
+    await page.goto("/");
+    const canvas = page.locator("#canvas-container canvas");
+    const layer = saveData ? "navigation" : "full";
+    await expect(canvas).toHaveAttribute("data-campus-quality", layer, {timeout:45000});
+    await expect(canvas).toHaveAttribute("data-globe-ready", "preview");
+    expect(maps()).toHaveLength(0);
+    await page.locator("#building-search").fill("大地球");
+    await page.locator('[data-landmark="saw-globe"]').click();
+    await expect(canvas).toHaveAttribute("data-globe-ready", "full");
+    await expect(canvas).toHaveAttribute("data-campus-quality", layer);
+    expect(maps()).toHaveLength(saveData ? 1 : 0);
+    if (saveData) expect(paths.filter(path => segment.test(path))).toHaveLength(0);
+    await page.locator("#overview").click();
+    await expect(canvas).toHaveAttribute("data-ready", "true");
+    await expect(page.locator("#fallback")).toBeHidden();
+  });
+}
+
 test('browsers without stream decompression preload only the raw overview', async ({page}) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'DecompressionStream', {value:undefined});
