@@ -5,7 +5,7 @@ const releaseIdentity=JSON.parse(await readFile('dist/release.json'));
 const folder='result/web/release'+catalogue.version+'/image-loading';
 
 const campusImage=request=>new URL(request.url()).pathname==='/images/campus.webp';
-const campusSegment=url=>/^\/models\/campus-\d+-[a-f0-9]{12}\.bin(?:\.gz)?$/.test(url.pathname);
+const campusSegment=url=>/^\/(?:assets\/campus-low-bandwidth-[\w-]+\.glb|models\/campus-\d+-[a-f0-9]{12}\.bin)(?:\.gz)?$/.test(url.pathname);
 async function record(name,data){await mkdir(folder,{recursive:true});await writeFile(`${folder}/${name}.json`,JSON.stringify(data,null,2)+'\n');}
 
 test('hidden fallback and gallery images do not compete with the initial model transfer',async({page})=>{
@@ -13,7 +13,7 @@ test('hidden fallback and gallery images do not compete with the initial model t
  let release;const gate=new Promise(resolve=>{release=resolve;});
  await page.route(campusSegment,async route=>{await gate;await route.abort().catch(()=>{});});
  try{
-  await page.goto('/');
+  await page.goto('/',{waitUntil:'domcontentloaded'});
   await expect(page.locator('html')).toHaveAttribute('data-model-revision',/[a-f0-9]{64}/);
   await expect(page.locator('#loading')).toBeVisible();
   await page.waitForTimeout(350);
