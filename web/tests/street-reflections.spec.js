@@ -6,9 +6,78 @@ import { createGroundTextureState } from "../src/ground-textures.js";
 import { applySurfaceDetail, outdoorSurfaceKind, refineMaterialFinish } from "../src/surface-materials.js";
 import { createStreetReflections, disposeStreetReflections, loadStreetReflections, STREET_FRONTS, SIDE_FRONTS, RETURN_FRONTS, STREET_VIEWS, STREET_MAP, STREET_GRID, streetTile } from "../src/street-reflections.js";
 
+async function modelDocument(url) {
+  const bytes = await readFile("web/public" + url);
+  return JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
+}
+
+test("desktop, mobile and detail models agree on exterior finishes", async () => {
+  const catalogue = JSON.parse(await readFile("web/public/models/catalogue.json"));
+  const mobile = JSON.parse(await readFile("web/public/models/mobile-campus.json"));
+  const campus = await modelDocument("/models/campus.glb");
+  const touch = await modelDocument(mobile.url);
+  const state = createStreetReflections();
+
+  function finishes(doc, code) {
+    const front = state.fronts.get(code);
+    const result = {};
+    for (const node of doc.nodes) {
+      if (node.mesh == null || node.extras?.buildingCode !== code) continue;
+      for (const primitive of doc.meshes[node.mesh].primitives) {
+        const {name, extras, pbrMetallicRoughness: pbr, alphaMode} = doc.materials[primitive.material];
+        const key = name.replace(/^WEB_(?:DETAIL_)?/, "");
+        if (extras?.webSurfaceRole !== "glazing" &&
+            !/^(?:CBG194_.*powdercoat|CBG204_teaching_.*shade|MAR314_.*stone|OLD321_Clare_cobalt_steel)/.test(key)) continue;
+        const [r, g, b, opacity] = pbr.baseColorFactor;
+        const pane = new THREE.MeshStandardMaterial({
+          name, color: new THREE.Color(r, g, b), opacity, transparent: alphaMode === "BLEND",
+          roughness: pbr.roughnessFactor ?? 1, metalness: pbr.metallicFactor ?? 1,
+        });
+        pane.userData = {...extras};
+        refineMaterialFinish(pane, null, front);
+        const shader = {uniforms: {}, fragmentShader: "#include <opaque_fragment>"};
+        pane.onBeforeCompile(shader);
+        result[key] = {
+          color: pane.color.toArray(), glow: pane.emissive.toArray(), opacity: pane.opacity,
+          roughness: pane.roughness, street: Boolean(shader.uniforms.streetMap),
+        };
+        pane.dispose();
+      }
+    }
+    return result;
+  }
+
+  const all = {};
+  try {
+    for (const {code, detailedExterior} of catalogue.buildings) {
+      const reference = finishes(campus, code);
+      if (state.fronts.has(code)) expect(Object.keys(reference).length, code).toBeGreaterThan(0);
+      expect(finishes(touch, code), code).toEqual(reference);
+      expect(finishes(await modelDocument(detailedExterior.url), code), code).toEqual(reference);
+      Object.assign(all, reference);
+    }
+    for (const [name, roughness] of [
+      ["OLD325_SSC_frosted_glass_film", .46], ["OLD_LANTERN163_opal", .38],
+      ["PAR296_soft_glass_manifestation", .82], ["POR300_textured_glass_block", .29],
+    ]) {
+      expect(all[name].roughness, name).toBeCloseTo(roughness);
+      expect(all[name].street, name).toBe(false);
+    }
+    const doors = all.MAR314_door_clear_glass;
+    expect(doors.street).toBe(true);
+    expect(doors.opacity).toBeCloseTo(.27);
+    expect(Math.max(...doors.color)).toBeLessThan(.06);
+    expect(all.MAR314_portland_stone.glow[0]).toBeGreaterThan(all.MAR314_stone_recess.glow[0]);
+    const roof = all.CBG203_ROOF_pale_green_screen;
+    expect(roof.color[1]).toBeGreaterThan(roof.color[0]);
+    expect(all["CBG194_red_powdercoat.001"].color[1]).toBeLessThan(all["CBG194_orange_powdercoat.001"].color[1]);
+  } finally {
+    disposeStreetReflections(state);
+  }
+});
+
 test("every glazed building has a street projection and each side uses a distinct tile", async () => {
-  const bytes = await readFile("web/public/models/campus.glb");
-  const doc = JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
+  const doc = await modelDocument("/models/campus.glb");
   const glazed = doc.nodes.filter(n => n.mesh !== undefined && n.extras?.buildingCode &&
     !["CONTEXT", "SITE", "LANDSCAPE"].includes(n.name) &&
     doc.meshes[n.mesh].primitives.some(p=>doc.materials[p.material].extras?.webSurfaceRole==="glazing"));
