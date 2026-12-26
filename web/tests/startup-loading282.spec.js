@@ -1,5 +1,7 @@
 import {test, expect} from '@playwright/test';
 
+const navigationAsset = /\/assets\/campus-low-bandwidth-[\w-]+\.glb(?:\.gz)?$/;
+
 async function hold(page, pattern) {
   let release;
   const gate = new Promise(resolve => {release = resolve;});
@@ -19,6 +21,9 @@ async function withoutPackagedTransport(page) {
 }
 
 async function expectPackagedTransfer(page, profile, modelPath, descriptorPath) {
+  // When both navigation representations fail, the embedded segmented
+  // descriptor must still start before the slower directory request.
+  await page.route(navigationAsset, route => route.fulfill({status:503, body:'Unavailable'}));
   const requested = new Set();
   page.on('request', request => requested.add(new URL(request.url()).pathname));
   let releaseCatalogue;
@@ -38,7 +43,7 @@ async function expectPackagedTransfer(page, profile, modelPath, descriptorPath) 
   } finally { releaseCatalogue(); }
 }
 
-test('desktop launch starts verified segments directly from the packaged HTML', async ({page,request}) => {
+test('desktop fallback starts verified segments directly from the packaged HTML', async ({page,request}) => {
   const {parts} = await (await request.get('/models/campus-parts.json')).json();
   await expectPackagedTransfer(page, 'desktop', parts[0].compressed.path, '/models/campus-parts.json');
 });
@@ -111,7 +116,7 @@ test('campus and decoder bytes start while the renderer module is still loading'
     await holdRenderer;
     await route.continue();
   });
-  const transfer = page.waitForRequest(request => /\/models\/campus-\d+-.*\.bin(?:\.gz)?$/.test(request.url()));
+  const transfer = page.waitForRequest(request => navigationAsset.test(request.url()));
   const decoderRequests = new Map([
     ['/draco/draco_wasm_wrapper.js', 0],
     ['/draco/draco_decoder.wasm', 0],
@@ -170,6 +175,7 @@ test('a previous HTML revision yields to the catalogue before displaying the cam
 });
 
 test('verified campus segments reach Draco while the last segment is still downloading', async ({page, request}) => {
+  await withoutPackagedTransport(page);
   const response = await request.get('/models/campus-parts.json');
   expect(response.ok()).toBe(true);
   const {parts} = await response.json();
@@ -235,7 +241,7 @@ test('desktop startup recovers from a temporary gateway page at the campus index
 test.describe('touch startup', () => {
   test.use({viewport:{width:390, height:844}, hasTouch:true, isMobile:true});
 
-  test('mobile launch starts the verified mobile bytes directly from the packaged HTML', async ({page, request}) => {
+  test('mobile fallback starts the verified mobile bytes directly from the packaged HTML', async ({page, request}) => {
     const {parts} = await (await request.get('/models/mobile-campus.json')).json();
     await expectPackagedTransfer(page, 'mobile', parts[0].compressed.path, '/models/mobile-campus.json');
   });
@@ -255,6 +261,7 @@ test.describe('touch startup', () => {
     await page.goto('/');
     await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
     await expect(page.locator('canvas')).toHaveAttribute('data-resource-profile','mobile');
+    await expect(page.locator('canvas')).toHaveAttribute('data-campus-quality','full', {timeout:45000});
     expect(transfers.sort()).toEqual([...parts.map(part=>part.compressed.path),broken.path].sort());
     await expect(page.locator('#fallback')).toBeHidden();
   });
@@ -293,7 +300,7 @@ test('an unavailable catalogue leaves a bounded recoverable state', async ({page
 async function delayCampus(page) {
   let proceed;
   const waiting = new Promise(resolve => { proceed = resolve; });
-  await page.route(/\/models\/campus-(?:mobile-)?\d+-[a-f0-9]+\.bin(?:\.gz)?$/, async route => {
+  await page.route(navigationAsset, async route => {
     await waiting;
     await route.continue();
   });
