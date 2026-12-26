@@ -19,7 +19,7 @@ test("desktop exploration, search, images, interior and navigation work without 
       failedRequests.push(`${response.status()} ${response.url()}`);
   });
   await ready(page);
-  await expect(page.locator(".building-row")).toHaveCount(31);
+  await expect(page.locator(".building-row")).toHaveCount(32);
   await page.screenshot({ path: "result/web/desktop-overview.png" });
   const canvas = page.locator("canvas");
   const initialView = await canvas.screenshot();
@@ -44,8 +44,8 @@ test("desktop exploration, search, images, interior and navigation work without 
     "Marshall Building",
   );
   await page.locator("#overview").click();
-  await page.locator("#detail-filter").click();
-  await expect(page.locator(".building-row")).toHaveCount(14);
+  await expect(page.locator(".building-row")).toHaveCount(32);
+  await expect(page.locator("#detail-filter")).toHaveCount(0);
   await page.locator("#building-search").fill("zzmissing");
   await expect(page.locator("#empty-search")).toBeVisible();
   await page.locator("#building-search").fill("MAR");
@@ -57,7 +57,8 @@ test("desktop exploration, search, images, interior and navigation work without 
   await page.locator(".detail-photo").click();
   await expect(page.locator("#gallery-dialog")).toBeVisible();
   await page.locator("#gallery-next").click();
-  await expect(page.locator("#gallery-position")).toHaveText("2 / 5");
+  await expect(page.locator("#gallery-position")).toHaveText("2 / 40");
+  await expect(page.locator("#gallery-image")).toHaveAttribute("src", /mar-lse-sign\.webp/);
   await page.keyboard.press("Escape");
   await expect(page.locator("#gallery-dialog")).toBeHidden();
   await page.locator("#interior-view").click();
@@ -71,10 +72,10 @@ test("desktop exploration, search, images, interior and navigation work without 
   await page.locator("#exterior-view").click();
   await expect(page.locator("#view-mode")).toHaveText("建筑外观");
   await page.locator("#overview").click();
-  await page.locator("#detail-filter").click();
   await page.locator("#building-search").fill("49L");
   await page.locator('.building-row[data-code="49L"]').click();
-  await expect(page.locator("#detail-panel")).toContainText("沿街立面研究");
+  await expect(page.locator("#detail-panel h2")).toHaveText("Coopers Restaurant");
+  await expect(page.locator("#detail-address")).toContainText("49 Lincoln");
   await expect(page.locator("canvas")).toHaveAttribute("data-detail-ready", "exterior-49L", { timeout: 45000 });
   await page.locator("#overview").click();
   await page.locator("#labels-toggle").click();
@@ -118,6 +119,7 @@ test("mobile map and detail sheet remain usable without horizontal overflow", as
   const toolbar = await page.locator(".map-toolbar").boundingBox();
   const sheet = await page.locator("#sidebar").boundingBox();
   expect(toolbar.y + toolbar.height).toBeLessThanOrEqual(sheet.y);
+  await page.locator("#detail-disclosure").click();
   await page.locator(".detail-photo").click();
   await expect(page.locator("#gallery-dialog")).toBeVisible();
   await page.locator("#gallery-dialog [data-close]").click();
@@ -129,14 +131,15 @@ test("mobile map and detail sheet remain usable without horizontal overflow", as
 test("model network failure preserves gallery access and retry recovers", async ({
   page,
 }) => {
-  await page.route("**/models/campus.glb*", (route) => route.abort());
+  const campus = /\/(?:assets\/campus-low-bandwidth-[\w-]+\.glb|models\/campus-\d+-[\da-f]+\.bin|models\/campus\.glb)(?:\.gz)?(?:\?.*)?$/;
+  await page.route(campus, route => route.abort());
   await page.goto("/");
   await expect(page.locator("#fallback")).toBeVisible({ timeout: 60000 });
   await page.locator('.building-row[data-code="OCS"]').click();
   await page.locator(".detail-photo").click();
   await expect(page.locator("#gallery-dialog")).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.unroute("**/models/campus.glb*");
+  await page.unroute(campus);
   await page.locator("#retry").click();
   await expect(page.locator('canvas[data-ready="true"]')).toBeVisible({
     timeout: 60000,
