@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {createGroundTextureState,loadGroundTextures,disposeGroundTextures} from '../src/ground-textures.js';
 import {outdoorSurfaceKind,applySurfaceDetail} from '../src/surface-materials.js';
+import {createDistrictMesh} from '../src/district-context.js';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return{promise,resolve};};
@@ -51,6 +52,45 @@ test('terrace and plaza stone reuse captured finish without inventing tile joint
   assert(m.customProgramCacheKey().includes('captured'));const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <color_fragment>'};m.onBeforeCompile(shader);assert(!shader.fragmentShader.includes('slabVisibility'));
  }
  assert.equal(outdoorSurfaceKind('WEB_OLD196_FOYER_neutral_limestone_slabs'),null);
+});
+
+test('district details stay on the original walls and use mapped floor counts when available', async () => {
+  const mesh = await createDistrictMesh({
+    bounds:[-5,-5,25,15],
+    buildings:[
+      ['w3',104,1,[[0,0, 36,0, 36,4, 0,4]]],
+      ['w4',104,0,[[0,12, 36,12, 36,16, 0,16]]],
+    ],
+    roads:[[[0,6, 36,6, 36,10, 0,10]]],
+  });
+  try {
+    const {position, facade} = mesh.geometry.attributes;
+    assert.equal(mesh.geometry.groups.length, 0);
+    assert.equal(mesh.geometry.index.count / 3, 22);
+    assert.equal(position.count, 44);
+    assert(facade.array instanceof Uint8Array && !facade.normalized);
+    assert.equal(facade.array.byteLength, position.count * 2);
+    for (let i = 0; i < mesh.geometry.index.count; i += 3) {
+      const face = mesh.geometry.index.array.subarray(i, i + 3);
+      const horizontal = face.every(j => position.getY(j) === position.getY(face[0]));
+      for (const j of face) {
+        if (horizontal) {
+          assert.equal(facade.getX(j), 0);
+          assert.equal(facade.getY(j), 0);
+        } else {
+          const floors = position.getZ(j) < 4 ? 8 : 7;
+          assert.equal(facade.getY(j), position.getY(j) === 0 ? floors + 1 : 1);
+        }
+      }
+      if (!horizontal) {
+        const narrow = face.every(j => position.getX(j) === position.getX(face[0]));
+        assert.equal(face.every(j => facade.getX(j) === 0), narrow);
+      }
+    }
+  } finally {
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  }
 });
 
 test('source HDR sun agrees with the shared presentation light while retaining an upright horizon',async()=>{
