@@ -1,7 +1,29 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
+import {readFile} from 'node:fs/promises';
 import {compressCampusSegment, mobileSegmentSize} from '../tools/campus_transport.mjs';
+import {packNavigation, verifyNavigation} from '../tools/navigation-transport.mjs';
+import {restoreNavigationGeometry, visitNavigationGeometry} from '../src/navigation-geometry.js';
+
+test('the packed overview preserves every triangle and cannot reference a previous axis', async () => {
+  const source = await readFile(new URL('../src/campus-low-bandwidth.glb', import.meta.url));
+  const {compressed, descriptor} = await packNavigation(source);
+  assert.deepEqual(await verifyNavigation(source, compressed), descriptor);
+  const bytes = new Uint8Array(gunzipSync(compressed)).buffer;
+  // A distance of one is invalid at the first coordinate of the second axis.
+  let changed = false;
+  visitNavigationGeometry(bytes, (points, min, step, indices, repeats) => {
+    if (changed || !repeats) return;
+    const n = points.length / 3;
+    const codes = new Uint8Array(bytes, points.byteOffset, points.byteLength);
+    codes[3*n] = codes[4*n] = codes[5*n] = 0;
+    changed = true;
+  });
+  assert.ok(changed);
+  assert.throws(() => restoreNavigationGeometry(bytes), /coordinate reference/);
+});
+
 test('release gzip keeps exact model bytes and has a reproducible platform-neutral header',()=>{
  const original=Buffer.from(Array.from({length:4096},(_,index)=>index%251));
  const first=compressCampusSegment(original),second=compressCampusSegment(original);
