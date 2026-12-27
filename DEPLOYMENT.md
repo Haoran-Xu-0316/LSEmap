@@ -50,7 +50,9 @@ fallbacks produce the same decoded bytes. A single version-checked file-backed
 browser cache avoids repeat downloads without accumulating model editions.
 The navigation preload runs before the stylesheet can block scripts.
 The build stores position and index differences from the original Draco
-grid in byte planes. The existing campus Worker serves this overview on
+grid in byte planes. Repeated coordinates can reference the previous 256
+integers on the same axis. Older streams and 23-bit grids keep the original
+delta encoding. The existing campus Worker serves this overview on
 HTTPS with Brotli or gzip. The local static preview reads the gzip file
 directly. The build compares the two decoded payloads and checks restored
 attributes at every triangle corner. The original GLB remains available
