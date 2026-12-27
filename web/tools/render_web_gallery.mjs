@@ -29,7 +29,15 @@ viewer.toggleLabels(false);
 window.renderGalleryView=async(job)=>{
  const building=catalogue.buildings.find(b=>b.code===job.code);
  const interior=Boolean(job.spaceId)||job.name.endsWith('-interior')||['mar-hall','mar-stair'].includes(job.name);
- if(job.code==='CAMPUS') viewer.home(false);
+ if(job.code==='CAMPUS'){
+  if(job.cover){
+   const stage=document.querySelector('#canvas');
+   stage.style.width=job.cover.width+'px';
+   stage.style.height=job.cover.height+'px';
+   viewer.resize();
+  }
+  viewer.home(false);
+ }
  else {
   // A framed exterior must use the live camera mode as well as its pose.
   // Merely moving the default isolated camera would suppress the sky.
@@ -59,11 +67,13 @@ window.renderGalleryView=async(job)=>{
  viewer.renderer.shadowMap.needsUpdate=true;
  // Capture the same color-managed and antialiased output as the live map.
  viewer.renderPipeline.resetHistory();
- viewer.renderPipeline.render({moving:false,stabilize:false});
+ // A still can afford the same four samples even at phone dimensions.
+ viewer.renderPipeline.scenePass.sampleLevel=2;
+ viewer.renderPipeline.render({stabilize:false});
  const sceneSamples=2**viewer.renderPipeline.scenePass.sampleLevel;
  if(sceneSamples!==4) throw Error('Gallery capture requires the settled four-sample view');
  const view={position:viewer.camera.position.toArray(),target:viewer.controls.target.toArray(),fov:viewer.camera.fov};
- return {image:viewer.canvas.toDataURL('image/webp',0.95).split(',')[1],view,
+ return {image:viewer.canvas.toDataURL('image/webp',job.cover ? .78 : .95).split(',')[1],view,
   mode:interior?'interior':job.code==='CAMPUS'?'campus':'exterior',
   detail:viewer.canvas.dataset.detailReady??null,sceneSamples};
 };
@@ -105,10 +115,25 @@ try {
       ...(job.context && capture.mode === 'exterior' ? {context:true} : {}), spaceId: job.spaceId ?? null, sectionId: job.sectionId ?? null, detail: capture.detail });
     console.log(`WEB_GALLERY ${records.length}/${jobs.length} ${job.name}`);
   }
+  // Compose for the actual home camera. A cropped 5:4 gallery shot hides
+  // half the campus on a narrow phone and jumps as soon as WebGL takes over.
+  const covers = {};
+  for (const [layout, width, height] of [['portrait', 384, 800], ['wide', 880, 400]]) {
+    const capture = await page.evaluate(cover => window.renderGalleryView({name:'campus',code:'CAMPUS',cover}), {width,height});
+    if (errors.length) throw Error(errors.join('\n'));
+    const bytes = Buffer.from(capture.image, 'base64');
+    if (bytes.length < 1000 || bytes.length > 60000) throw Error('Invalid startup cover: ' + layout);
+    await writeFile(join(output, 'campus-' + layout + '.webp'), bytes);
+    covers[layout] = createHash('sha256').update(bytes).digest('hex');
+  }
   // Publish only after every view has rendered successfully.
+  for (const layout of Object.keys(covers)) {
+    const file = 'campus-' + layout + '.webp';
+    await writeFile(join('web/src', file), await readFile(join(output, file)));
+  }
   for (const record of records) await writeFile(`web/public/images/${record.name}.webp`, await readFile(`${output}/${record.name}.webp`));
   await writeFile('web/public/gallery-manifest.json', JSON.stringify({ version: catalogue.version,
-    sourceModelSha256: catalogue.sourceModelSha256, renderer: 'campus-viewer', rendererSha256, modelAssetsSha256, images: records }, null, 2)+'\n');
+    sourceModelSha256: catalogue.sourceModelSha256, renderer: 'campus-viewer', rendererSha256, modelAssetsSha256, covers, images: records }, null, 2)+'\n');
 } finally {
   try {
     await Promise.all([browser?.close(), server.close()]);
