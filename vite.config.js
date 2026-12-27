@@ -1,11 +1,18 @@
 import { defineConfig } from "vite";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { compressCampusSegment } from "./web/tools/campus_transport.mjs";
 
 // Bind development and production to the same navigation layer. A new
 // campus export cannot silently keep the old overview or a stale byte count.
 const navigation = readFileSync(new URL("./web/src/campus-low-bandwidth.glb", import.meta.url));
 const gltf = JSON.parse(navigation.subarray(20, 20 + navigation.readUInt32LE(12)));
+
+// Radiance scanlines store adjacent channel values. Compress byte differences
+// losslessly and retain the original HDR for browsers without gzip streams.
+const daylight = readFileSync(new URL("./web/public/environment/daylight-1k.hdr", import.meta.url));
+const daylightHash = createHash("sha256").update(daylight).digest("hex");
+const daylightFile = `assets/daylight-${daylightHash.slice(0, 16)}.hdr.delta.gz`;
 
 // Use the approved original for close-ups on metered connections. Keep one
 // source of truth instead of checking a second copy into the repository.
@@ -36,7 +43,7 @@ const startupModules = new Set([
 export default defineConfig({
   root: "web",
   plugins: [{
-    name: "campus-globe",
+    name: "campus-textures",
     configureServer(server) {
       server.middlewares.use("/" + globeFile, (_request, response) => {
         response.setHeader("Content-Type", "image/png");
@@ -45,9 +52,15 @@ export default defineConfig({
     },
     generateBundle() {
       this.emitFile({type: "asset", fileName: globeFile, source: globeBytes()});
+      const delta = Buffer.from(daylight);
+      for (let i = delta.length - 1; i > 0; --i) delta[i] -= delta[i - 1];
+      this.emitFile({type: "asset", fileName: daylightFile, source: compressCampusSegment(delta)});
     },
   }],
   define: {
+    __PACKED_DAYLIGHT__: JSON.stringify({
+      url: "/" + daylightFile, bytes: daylight.length, sha256: daylightHash,
+    }),
     __GLOBE_MAP__: JSON.stringify({
       url: "/" + globeFile,
       integrity: "sha256-" + Buffer.from(globe.sha256, "hex").toString("base64"),
