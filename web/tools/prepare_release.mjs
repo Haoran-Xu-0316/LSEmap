@@ -61,7 +61,8 @@ for (const entry of await readdir(join(root, 'models/details'))) {
 const images = galleryImagesForRelease(catalogue.buildings);
 const previews = [];
 await mkdir(join(root, 'images/previews'), {recursive:true});
-// Use the same Lanczos implementation on the local and Cloudflare build hosts.
+// The WebP decoder's fast resize rounds differently on ARM and x64.
+// Use the same Lanczos path for every thumbnail on both build hosts.
 sharp.simd(false);
 for (const [name, variants] of images) {
   const record = gallery.images.find(image => image.name === name);
@@ -70,7 +71,8 @@ for (const [name, variants] of images) {
   if (createHash('sha256').update(bytes).digest('hex') !== record.sha256) throw new Error(`Stale gallery render: ${name}`);
   for (const variant of variants) {
     const path = galleryPreviewPath(name, variant).slice(1);
-    const thumbnail = await sharp(bytes).resize({width:previewWidths[variant], withoutEnlargement:true})
+    const thumbnail = await sharp(bytes)
+      .resize({width:previewWidths[variant], withoutEnlargement:true, fastShrinkOnLoad:false})
       .webp({quality:86}).toBuffer();
     await writeFile(join(root, path), thumbnail);
     previews.push(path);
@@ -164,11 +166,6 @@ if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</hea
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
 const startupTransport = JSON.stringify({desktop:campusTransport,mobile}).replaceAll('<','\\u003c');
 const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
-// Start the viewer in parallel with the page shell. A small current render
-// covers the network round trip without competing with the real GLB.
-const cover = await sharp(join(root, 'images/campus.webp')).resize({width:840}).webp({quality:76}).toBuffer();
-const coverPath = 'assets/campus-' + createHash('sha256').update(cover).digest('hex').slice(0,12) + '.webp';
-await writeFile(join(root, coverPath), cover);
 const preload = [];
 let navigationPreload;
 for (const file of await readdir(join(root, 'assets'))) {
@@ -197,8 +194,7 @@ const startupTags = [revisionTag, transportTag, ...preload].join('\n    ');
 const entryTag = '<script type="module"';
 if (!navigationPreload || !html.includes(entryTag)) throw Error('Missing campus startup tags');
 await writeFile(htmlPath, html.replace(entryTag, navigationPreload + '\n    ' + entryTag)
-  .replace('</head>', startupTags + '\n  </head>')
-  .replace('src="/images/campus.webp"', 'src="/' + coverPath + '"'));
+  .replace('</head>', startupTags + '\n  </head>'));
 const assets = {};
 for (const path of paths) {
   const data = await readFile(join(root, path));
