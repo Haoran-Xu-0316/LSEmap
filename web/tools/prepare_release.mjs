@@ -10,6 +10,7 @@ import { compressedDetailUrl } from '../src/model-loading.js';
 import { prepareStreetReflections } from './bake-street-reflections.mjs';
 import { galleryRendererSignature, galleryModelSignature } from './gallery_signature.mjs';
 import { runtimeCatalogue } from './runtime-catalogue.mjs';
+import { packNavigation } from './navigation-transport.mjs';
 const root = 'dist';
 const catalogue = JSON.parse(await readFile(join(root, 'models/catalogue.json'), 'utf8'));
 const gallery = JSON.parse(await readFile(join(root, 'gallery-manifest.json'), 'utf8'));
@@ -164,10 +165,8 @@ for (const [path, payload] of [
 if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</head>'))
   throw new Error('Unable to bind the campus revision to the release HTML');
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
-const startupTransport = JSON.stringify({desktop:campusTransport,mobile}).replaceAll('<','\\u003c');
-const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
 const preload = [];
-let navigationPreload;
+let navigationPreload, navigation;
 for (const file of await readdir(join(root, 'assets'))) {
   const asset = `assets/${file}`;
   paths.push(asset);
@@ -175,8 +174,10 @@ for (const file of await readdir(join(root, 'assets'))) {
     preload.push('<link rel="modulepreload" crossorigin href="/' + asset + '" />');
   if (/^campus-low-bandwidth-[\w-]+\.glb$/.test(file)) {
     const bytes = await readFile(join(root, asset));
-    await writeFile(join(root, asset + '.gz'), compressCampusSegment(bytes));
-    paths.push(asset + '.gz');
+    const {compressed, descriptor} = await packNavigation(bytes);
+    navigation = descriptor;
+    await writeFile(join(root, navigation.url), compressed);
+    paths.push(navigation.url.slice(1));
     // Match the loader's transport choice before the application module runs.
     // Browsers without a gzip stream decoder should only download the raw GLB.
     navigationPreload = `<script>{
@@ -184,11 +185,13 @@ for (const file of await readdir(join(root, 'assets'))) {
       link.rel = 'preload';
       link.as = 'fetch';
       link.fetchPriority = 'high';
-      link.href = '/${asset}' + (typeof DecompressionStream === 'function' ? '.gz' : '');
+      link.href = typeof DecompressionStream === 'function' ? '${navigation.url}' : '/${asset}';
       document.head.append(link);
     }</script>`;
   }
 }
+const startupTransport = JSON.stringify({desktop:campusTransport,mobile,navigation}).replaceAll('<','\\u003c');
+const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
 const startupTags = [revisionTag, transportTag, ...preload].join('\n    ');
 // Inline transport selection must run before a stylesheet can block scripts.
 const entryTag = '<script type="module"';
