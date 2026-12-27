@@ -34,8 +34,56 @@ for(const width of [1440,724,390])test(`clean glass interface at ${width}px`,asy
  expect(errors).toEqual([]);
 });
 
+async function checkNavigationKeys(page) {
+  await page.locator('#index-toggle').press('Tab');
+  await expect(page.locator('#help-open')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#help-dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#help-open')).toBeFocused();
+  await page.locator('#zoom-out').press('Tab');
+  await expect(page.locator('#labels-toggle')).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(page.locator('#labels-toggle')).toHaveAttribute('aria-pressed', 'false');
+}
+
+test('reduced transparency keeps desktop navigation solid and keyboard accessible', async ({page, browserName}) => {
+  test.skip(browserName !== 'chromium', 'Transparency emulation requires Chromium CDP');
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setEmulatedMedia', {
+    features: [{name: 'prefers-reduced-transparency', value: 'reduce'}],
+  });
+  await page.goto('/');
+  expect(await page.evaluate(() => matchMedia('(prefers-reduced-transparency: reduce)').matches)).toBe(true);
+  for (const selector of ['.masthead nav', '.map-toolbar']) {
+    await expect(page.locator(selector)).toHaveCSS('backdrop-filter', 'none');
+    await expect(page.locator(selector)).toHaveCSS('background-color', /^rgb\(/);
+  }
+  await expect(page.locator('#labels-toggle')).toBeEnabled();
+  await checkNavigationKeys(page);
+});
+
 test.describe('phone navigation', () => {
   test.use({viewport: {width: 390, height: 664}, hasTouch: true, isMobile: true});
+
+  test('phone navigation controls stay separate and reachable at 320 and 390px', async ({page}) => {
+    await page.goto('/');
+    await expect(page.locator('#labels-toggle')).toBeEnabled();
+    const controls = page.locator('.masthead .brand, .masthead nav button, #north, .map-toolbar button');
+    for (const [width, height] of [[390, 664], [320, 568]]) {
+      await page.setViewportSize({width, height});
+      await expect.poll(() => controls.evaluateAll(nodes => {
+        const boxes = nodes.map(node => node.getBoundingClientRect());
+        return nodes.filter((node, i) => {
+          const r = boxes[i];
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return !node.contains(hit) || r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight ||
+            boxes.some((b, j) => j !== i && b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top);
+        }).map(node => node.id || node.className);
+      })).toEqual([]);
+    }
+    await checkNavigationKeys(page);
+  });
 
   test('a landmark search can recover once from a transient gallery failure', async ({page}) => {
     let requests = 0;
