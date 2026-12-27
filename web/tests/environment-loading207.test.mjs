@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+import {encodeDistrict,decodeDistrict} from '../src/district-data.js';
 import * as THREE from 'three';
 import {createGroundTextureState,loadGroundTextures,disposeGroundTextures} from '../src/ground-textures.js';
 import {outdoorSurfaceKind,applySurfaceDetail} from '../src/surface-materials.js';
-import {createDistrictMesh,prepareContextFrontage} from '../src/district-context.js';
+import {createDistrictMesh,prepareContextFrontage,fetchDistrict,DISTRICT_URL} from '../src/district-context.js';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return{promise,resolve};};
@@ -52,6 +56,54 @@ test('terrace and plaza stone reuse captured finish without inventing tile joint
   assert(m.customProgramCacheKey().includes('captured'));const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <color_fragment>'};m.onBeforeCompile(shader);assert(!shader.fragmentShader.includes('slabVisibility'));
  }
  assert.equal(outdoorSurfaceKind('WEB_OLD196_FOYER_neutral_limestone_slabs'),null);
+});
+
+test('district transport restores every mapped wall, window, street and roof', async () => {
+  const original = JSON.parse(await readFile(new URL('../public' + DISTRICT_URL, import.meta.url)));
+  const encoded = encodeDistrict(original);
+  const decoded = decodeDistrict(encoded);
+  assert.deepEqual(decoded, original);
+  assert.throws(() => decodeDistrict(encoded.subarray(0, -1)));
+  const meshes = await Promise.all([original, decoded].map(data => createDistrictMesh(data)));
+  try {
+    const [a,b] = meshes.map(mesh => mesh.geometry);
+    for (const key of ['position','color','facade']) assert.deepEqual(a.attributes[key].array,b.attributes[key].array);
+    assert.deepEqual(a.index.array,b.index.array);
+    assert.deepEqual(a.boundingBox,b.boundingBox);
+    assert.deepEqual(a.boundingSphere,b.boundingSphere);
+  } finally {
+    for (const mesh of meshes) {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    }
+  }
+});
+
+test('the district handles signed steps, integrity failures and cancellation', async () => {
+  const data = {
+    bounds:[-180,-50,280,190],
+    buildings:[['r4294967300',84,1,[[0,0,-128,127,-255,128,0,0]]], ['r56',80,2,[[0,0,128,-2,1,12]]]],
+    roads:[[[0,0,209,0,209,3,0,3]]],
+  };
+  const encoded = encodeDistrict(data);
+  const pack = {url:'/packed', bytes:encoded.length, sha256:createHash('sha256').update(encoded).digest('hex')};
+  const calls = [], controller = new AbortController();
+  const request = async url => {
+    calls.push(url);
+    return url === pack.url ? new Response(gzipSync(encoded)) : Response.json(data);
+  };
+  assert.deepEqual(await fetchDistrict(controller.signal, pack, request), data);
+  assert.deepEqual(calls.splice(0), [pack.url]);
+  encoded[encoded.length - 1] ^= 1;
+  assert.deepEqual(await fetchDistrict(controller.signal, pack, request), data);
+  assert.deepEqual(calls.splice(0), [pack.url,DISTRICT_URL]);
+  assert.deepEqual(await fetchDistrict(controller.signal, null, request), data);
+  assert.deepEqual(calls.splice(0), [DISTRICT_URL]);
+  await assert.rejects(fetchDistrict(controller.signal, pack, async url => {
+    controller.abort();
+    return request(url);
+  }), {name:'AbortError'});
+  assert.deepEqual(calls, [pack.url]);
 });
 
 test('district details stay on the original walls and use mapped floor counts when available', async () => {
