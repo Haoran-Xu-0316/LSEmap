@@ -224,16 +224,32 @@ test('mobile building details keep the map and view actions available', async ({
   await expect(page.locator('#building-search')).toBeVisible();
 });
 
-test('leaving a loading page does not show a failed-model state',async({page})=>{
- const applicationErrors=[];page.on('console',message=>{if(message.text().startsWith('Campus viewer could not load:'))applicationErrors.push(message.text());});
- let abandoned=false;
- await page.route('**/models/campus*',async route=>{
-  if(!abandoned){abandoned=true;await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));}
-  await route.abort();
- });
- await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/`);
- await expect.poll(()=>abandoned).toBe(true);await page.waitForTimeout(50);
- await expect(page.locator('#fallback')).toBeHidden();expect(applicationErrors).toEqual([]);
+test('leaving a loading page does not show a failed-model state', async ({page}) => {
+  const errors = [];
+  page.on('console', message => {
+    if (message.text().startsWith('Campus viewer could not load:')) errors.push(message.text());
+  });
+  // The preload can precede the pagehide handler. Hold the actual overview
+  // response until startup has subscribed, then cancel it before any fallback.
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const overview = /\/assets\/campus-low-bandwidth-[\w-]+\.glb(?:\.gz)?$/;
+  await page.route(overview, async route => {
+    await gate;
+    await route.abort().catch(() => {});
+  });
+  const requested = page.waitForRequest(overview);
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await requested;
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.locator('#loading')).toBeVisible();
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', {persisted:false})));
+    release();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await expect(page.locator('#fallback')).toBeHidden();
+    expect(errors).toEqual([]);
+  } finally { release(); }
 });
 
 test.afterEach(async({page})=>{await page.evaluate(()=>window.viewer?.dispose());});
