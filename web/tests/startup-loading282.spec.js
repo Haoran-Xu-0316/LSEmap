@@ -352,10 +352,10 @@ test('an unavailable catalogue leaves a bounded recoverable state', async ({page
   } finally {await page.goto('about:blank'); release();}
 });
 
-async function delayCampus(page) {
+async function delayRequest(page, pattern = navigationAsset) {
   let proceed;
   const waiting = new Promise(resolve => { proceed = resolve; });
-  await page.route(navigationAsset, async route => {
+  await page.route(pattern, async route => {
     await waiting;
     await route.continue();
   });
@@ -366,7 +366,7 @@ for (const profile of ['desktop', 'mobile']) {
   test.describe(profile + ' direct exterior', () => {
     if (profile === 'mobile') test.use({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
     test('a cover label can open a facade while the campus is still downloading', async ({page}) => {
-      const release = await delayCampus(page);
+      const release = await delayRequest(page);
       try {
         await page.goto('/', {waitUntil:'domcontentloaded'});
         const label = page.locator('#labels [data-code="MAR"]');
@@ -390,7 +390,7 @@ for (const profile of ['desktop', 'mobile']) {
     });
 
     test('the real facade works before the street and keeps the camera on arrival', async ({page}) => {
-      const release = await delayCampus(page);
+      const release = await delayRequest(page);
       const errors = [], requests = [];
       page.on('pageerror', error => errors.push(error.message));
       page.on('request', request => {
@@ -447,7 +447,8 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
     test.use({viewport:{width, height}, hasTouch:touch, isMobile:touch});
 
     test('the first 3D frame keeps the visible preview labels in place', async ({page}) => {
-      const release = await delayCampus(page);
+      const release = await delayRequest(page);
+      const releaseFont = await delayRequest(page, /\/Roboto-latin-variable-[\w-]+\.woff2$/);
       try {
         await page.goto('/', {waitUntil:'domcontentloaded'});
         await expect(page.locator('#labels button:visible').first()).toBeVisible();
@@ -460,7 +461,7 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
             if (!box.width || !box.height || getComputedStyle(button).visibility !== 'visible') return [];
             const overStatus = box.left < status.right && box.right > status.left &&
               box.top < status.bottom && box.bottom > status.top;
-            return [{name:button.innerText, x:box.x, y:box.y, overStatus}];
+            return [{name:button.innerText, x:box.x, y:box.y, width:box.width, overStatus}];
           }).sort((a, b) => a.name.localeCompare(b.name));
 
           // The viewer queues its first render before marking the canvas ready.
@@ -474,6 +475,12 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
           });
           return labels();
         });
+        // Exercise a cold start with visible fallback text before the font arrives.
+        expect(await page.evaluate(() => document.fonts.check('700 11px Roboto', 'MAR'))).toBe(false);
+        releaseFont();
+        const loaded = await page.evaluate(async () =>
+          (await document.fonts.load('700 11px Roboto', 'MAR')).length);
+        expect(loaded).toBeGreaterThan(0);
         release();
         await expect(canvas).toHaveAttribute('data-ready', 'true');
         const firstFrame = await page.evaluate(() => window.firstFrameLabels);
@@ -485,8 +492,9 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
         for (const [i, label] of visible.entries()) {
           const shift = Math.hypot(label.x - preview[i].x, label.y - preview[i].y);
           expect(shift, label.name).toBeLessThanOrEqual(1);
+          expect(label.width, label.name).toBe(preview[i].width);
         }
-      } finally { release(); }
+      } finally { releaseFont(); release(); }
     });
   });
 }
@@ -495,7 +503,7 @@ test('a touch starting on the portrait image selects its building exactly once a
   test.skip(browserName !== 'chromium', 'Separate touch start and end require the Chromium input protocol');
   const context = await browser.newContext({baseURL,viewport:{width:384,height:800}, hasTouch:true, isMobile:true});
   const page = await context.newPage();
-  const release = await delayCampus(page);
+  const release = await delayRequest(page);
   try {
     await page.goto('/', {waitUntil:'domcontentloaded'});
     const label = page.locator('#labels [data-code="MAR"]');
@@ -517,7 +525,7 @@ test('a touch starting on the portrait image selects its building exactly once a
 });
 
 test('the first 3D frame keeps focus on the same building after rotating the preview', async ({page}) => {
-  const release = await delayCampus(page);
+  const release = await delayRequest(page);
   try {
     await page.setViewportSize({width:390,height:844});
     await page.goto('/', {waitUntil:'domcontentloaded'});
@@ -538,7 +546,7 @@ test('the first 3D frame keeps focus on the same building after rotating the pre
 });
 
 test('navigation during startup cancels the obsolete detail and retains the final selection', async ({page}) => {
-  const release = await delayCampus(page);
+  const release = await delayRequest(page);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   let releaseOld;
@@ -573,7 +581,7 @@ test('navigation during startup cancels the obsolete detail and retains the fina
 });
 
 test('a failed early detail leaves a usable base building and a genuine retry', async ({page}) => {
-  const release = await delayCampus(page);
+  const release = await delayRequest(page);
   let broken = true;
   await page.route(/\/models\/details\/sar-exterior-/, route => broken ? route.abort() : route.continue());
   try {
