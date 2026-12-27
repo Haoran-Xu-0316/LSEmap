@@ -365,6 +365,30 @@ async function delayCampus(page) {
 for (const profile of ['desktop', 'mobile']) {
   test.describe(profile + ' direct exterior', () => {
     if (profile === 'mobile') test.use({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
+    test('a cover label can open a facade while the campus is still downloading', async ({page}) => {
+      const release = await delayCampus(page);
+      try {
+        await page.goto('/', {waitUntil:'domcontentloaded'});
+        const label = page.locator('#labels [data-code="MAR"]');
+        await expect(label).toBeVisible();
+        await expect(page.locator('#loading')).toBeVisible();
+        await expect(page.locator('#zoom-in')).toBeDisabled();
+        if (profile === 'mobile') await label.tap();
+        else await label.click();
+        await expect(page).toHaveURL(/#MAR$/);
+        const canvas = page.locator('canvas');
+        await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-MAR');
+        await expect(canvas).not.toHaveAttribute('data-ready','true');
+        await expect(page.locator('#loading')).toBeHidden();
+        await expect(page.locator('#gallery-dialog')).toBeHidden();
+        release();
+        await expect(canvas).toHaveAttribute('data-ready','true');
+        await expect(canvas).toHaveAttribute('data-campus-details','MAR');
+        await expect(label).toHaveCount(1);
+        await expect(page).toHaveURL(/#MAR$/);
+      } finally { release(); }
+    });
+
     test('the real facade works before the street and keeps the camera on arrival', async ({page}) => {
       const release = await delayCampus(page);
       const errors = [], requests = [];
@@ -417,6 +441,52 @@ for (const profile of ['desktop', 'mobile']) {
     });
   });
 }
+
+test('a touch starting on the portrait image selects its building exactly once after 3D takes over', async ({browser,browserName,baseURL}) => {
+  test.skip(browserName !== 'chromium', 'Separate touch start and end require the Chromium input protocol');
+  const context = await browser.newContext({baseURL,viewport:{width:384,height:800}, hasTouch:true, isMobile:true});
+  const page = await context.newPage();
+  const release = await delayCampus(page);
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    const label = page.locator('#labels [data-code="MAR"]');
+    await expect(label).toBeVisible();
+    const {x,y,width,height} = await label.boundingBox();
+    await page.evaluate(() => {
+      window.selections = 0;
+      document.querySelector('#labels').addEventListener('click', () => {window.selections++;});
+    });
+    const touch = await context.newCDPSession(page);
+    await touch.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[{x:x+width/2,y:y+height/2}]});
+    release();
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
+    await touch.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
+    await expect(page).toHaveURL(/#MAR$/);
+    await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-MAR');
+    expect(await page.evaluate(() => window.selections)).toBe(1);
+  } finally { release(); await context.close(); }
+});
+
+test('the first 3D frame keeps focus on the same building after rotating the preview', async ({page}) => {
+  const release = await delayCampus(page);
+  try {
+    await page.setViewportSize({width:390,height:844});
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    const label = page.locator('#labels [data-code="MAR"]');
+    await expect(label).toBeVisible();
+    const narrow = await label.boundingBox();
+    await page.setViewportSize({width:1440,height:900});
+    await expect.poll(() => label.evaluate(button => button.getBoundingClientRect().x)).toBeGreaterThan(narrow.x + 250);
+    await label.focus();
+    release();
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
+    await expect(label).toHaveCount(1);
+    await expect(label).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#MAR$/);
+    await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', 'exterior-MAR');
+  } finally { release(); }
+});
 
 test('navigation during startup cancels the obsolete detail and retains the final selection', async ({page}) => {
   const release = await delayCampus(page);
