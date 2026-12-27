@@ -9,6 +9,14 @@ import {createHash} from 'node:crypto';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
+// Keep the normal and UV seams around reveals, slab returns and glass.
+// Match exact batches: CBG has several unrelated white powdercoat meshes.
+const facadeMaterials = {
+  SAW: ['WEB_D2_brick_palette26_SAW'],
+  MAR: ['WEB_MAR_D3_concrete', 'WEB_MAR314_precast_panels'],
+  CBG: ['WEB_CBG194_white_powdercoat.002', 'WEB_CBG326_square_end_clear_glass'],
+};
+
 export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={}) {
   const source=join(publicRoot,'models/campus.glb');
   const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -63,7 +71,8 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
     if(p.getAttribute('POSITION').getCount()<=1200)continue;
     // Pruning at the default tolerance removes entire pickets, sash bars
     // and keystones. Only tighten the error on those material batches.
-    const material=(p.getMaterial()?.getName()??'').replace(/\.\d+$/, '');
+    const name=p.getMaterial()?.getName()??'';
+    const material=name.replace(/\.\d+$/, '');
     let error=.008;
     // The six window seats share a batch with the precast fins. At the
     // campus tolerance they collapse into the glass behind the seat.
@@ -72,6 +81,9 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
     // canopy legs. The campus tolerance moves the back wall through its trim.
     if(code==='SAW' && ['WEB_SAW_V82_seal','WEB_SAW_V82_jatoba',
        'WEB_SAW_NEXT_D2_steel_red','WEB_SAW292_jatoba_screen_brown'].includes(material))error=.00035;
+    // Standard seam-aware simplification still opens a gap in the
+    // Clare Market ashlar. Retain the original joints here.
+    if (code==='OLD' && name==='WEB_OLD313_limestone_ashlar') continue;
     // A collapsed centre bar or blind makes the old three-light pattern
     // reappear. The new folded profiles already use fewer faces than before.
     if (code==='OLD' && /^WEB_OLD371_(?:steel|lining|glass|portland)$/.test(material)) continue;
@@ -106,14 +118,18 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
     weldPrimitive(p);
     const vestibule = code==='LRB' && (material==='WEB_LRB196_FINISH_LRB_NEXT_LRB_V35_graphite_frames'
       || material==='WEB_ATRIA_aluminium');
-    simplifyPrimitive(p,{simplifier:vestibule ? libraryEntrance : overviewSimplifier,ratio:.12,error,lockBorder:false});
+    const facade = facadeMaterials[code]?.includes(name);
+    const simplifier = facade ? MeshoptSimplifier : vestibule ? libraryEntrance : overviewSimplifier;
+    simplifyPrimitive(p,{simplifier,ratio:.12,error,lockBorder:false});
    }
   }
   await document.transform(prune({keepExtras:true,keepAttributes:true,keepSolidTextures:true}));
   // Configure Draco directly: its convenience transform would also weld the
   // protected public setting. Keep those original primitives and indices intact.
+  // Decode speed 10 forces sequential encoding. Level 7 lets Edgebreaker
+  // compress connectivity without changing the quantized vertex attributes.
   document.createExtension(KHRDracoMeshCompression).setRequired(true).setEncoderOptions({
-   method:KHRDracoMeshCompression.EncoderMethod.EDGEBREAKER,encodeSpeed:5,decodeSpeed:10,
+   method:KHRDracoMeshCompression.EncoderMethod.EDGEBREAKER,encodeSpeed:5,decodeSpeed:7,
    quantizationBits:{POSITION:20,NORMAL:10,TEX_COORD:12,COLOR:8,GENERIC:12}});
   const bytes=await io.writeBinary(document),reopened=await io.readBinary(bytes),after=stats(reopened);
   for(const mesh of reopened.getRoot().listMeshes())for(const primitive of mesh.listPrimitives()){
