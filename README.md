@@ -307,8 +307,10 @@ checked against model and renderer signatures.
 
 Left drag and one-finger drag orbit the campus, buildings and rooms. Right drag,
 Shift-drag and two-finger drag pan. Wheel and pinch zoom toward the visible surface.
-The first campus model begins downloading alongside the WebGL module. Gallery
-metadata arrives independently of the interactive model.
+The initial cover uses the home camera and adapts to portrait and wide screens.
+The campus model downloads alongside the WebGL module. The gallery index waits
+for the model bytes unless you search, select a building or open a direct link.
+The sky photo can appear while the browser prepares the reflection lighting.
 Foreground models request high network priority. On a fast desktop connection,
 up to four nearby facades load at low priority once the camera settles.
 The selected landmark's building takes precedence if it is visible and nearby.
