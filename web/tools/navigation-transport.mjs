@@ -13,7 +13,7 @@ const io = new NodeIO().registerExtensions([KHRDracoMeshCompression])
   .registerDependencies({'draco3d.decoder': draco}).setVertexLayout(VertexLayout.SEPARATE);
 
 // Read the original grid from Draco rather than quantizing the model again.
-function positionStep(bytes, extension) {
+function positionGrid(bytes, extension) {
   const decoder = new draco.Decoder();
   const mesh = new draco.Mesh();
   const grid = new draco.AttributeQuantizationTransform();
@@ -22,7 +22,12 @@ function positionStep(bytes, extension) {
     if (!decoder.DecodeArrayToMesh(bytes, bytes.length, mesh).ok() ||
         !grid.InitFromAttribute(decoder.GetAttributeByUniqueId(mesh, extension.attributes.POSITION)) ||
         grid.quantization_bits() > 23) throw Error('Unsupported navigation grid');
-    return Math.fround(grid.range() / (2 ** grid.quantization_bits() - 1));
+    const bits = grid.quantization_bits();
+    return {
+      navigationStep: Math.fround(grid.range() / (2 ** bits - 1)),
+      // Leave all 24 bits available for signed deltas at the maximum precision.
+      navigationWindow: bits < 23 ? 256 : 0,
+    };
   } finally {
     for (const object of [grid, mesh, decoder]) draco.destroy(object);
   }
@@ -47,15 +52,20 @@ function orderByFirstUse(primitive) {
   for (let i = 0; i < indices.length; ++i) indices[i] = order[indices[i]];
 }
 
-function encodeGeometry(points, min, step, indices) {
+function encodeGeometry(points, min, step, indices, repeats) {
   const n = points.length / 3;
   const xyz = new Uint8Array(points.byteLength);
   for (let axis = 0; axis < 3; ++axis) {
+    const lastIndex = new Map();
     let previous = 0;
     for (let i = 0; i < n; ++i) {
       const q = Math.round((points[i*3 + axis] - min[axis]) / step);
       const delta = q - previous;
-      const value = (delta << 1) ^ (delta >> 31);
+      const last = lastIndex.get(q);
+      const value = last !== undefined && i - last <= repeats
+        ? i - last - 1
+        : repeats + ((delta << 1) ^ (delta >> 31));
+      lastIndex.set(q, i);
       for (let k = 0; k < 3; ++k) xyz[(3*axis + k)*n + i] = value >>> (8*k);
       previous = q;
     }
@@ -79,9 +89,9 @@ export async function packNavigation(source) {
       const extension = json.meshes[i].primitives[j].extensions.KHR_draco_mesh_compression;
       const view = json.bufferViews[extension.bufferView];
       const start = view.byteOffset ?? 0;
-      const step = positionStep(binary.subarray(start, start + view.byteLength), extension);
+      const grid = positionGrid(binary.subarray(start, start + view.byteLength), extension);
       const position = primitive.getAttribute('POSITION');
-      position.setExtras({...position.getExtras(), navigationStep:step});
+      position.setExtras({...position.getExtras(), ...grid});
       orderByFirstUse(primitive);
     }
   }
