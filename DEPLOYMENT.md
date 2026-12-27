@@ -48,13 +48,19 @@ The existing campus Worker route serves precompressed Brotli for the desktop
 segments and mobile overview when the browser accepts it. Gzip and raw
 fallbacks produce the same decoded bytes. A single version-checked file-backed
 browser cache avoids repeat downloads without accumulating model editions.
-The navigation preload runs before the stylesheet can block scripts. Draco
-loads alongside the renderer. On the overview the gallery manifest waits for
-the model download. A building link, search or selection starts it immediately.
+The navigation preload runs before the stylesheet can block scripts.
+The build derives a gzip transport from the original Draco grid, storing
+position and index differences in byte planes. It checks the restored
+attributes at every triangle corner and preserves the original GLB as a
+fallback. On metered or 3G links the packed overview starts without Draco.
+Selecting a building or falling back to the original GLB loads it on demand.
+The overview requests the gallery manifest after the model transfer.
+A building link, search or selection starts it immediately.
 Background geometry waits for a free worker
 before copying its verified byte range. A stalled or failed refinement leaves
 the interactive navigation model in place. Tests for these paths are in
-`web/tests/startup-loading282.spec.js` and `web/tests/parallel-campus-loading.test.mjs`.
+`web/tests/startup-loading282.spec.js`, `web/tests/parallel-campus-page.spec.js`
+and `web/tests/parallel-campus-loading.test.mjs`.
 The ODbL district file `environment/london-district.json` is verified with
 the release and loads at low priority after the campus is ready.
 
@@ -66,7 +72,8 @@ An unsuccessful directory promotion restores the prior set. Regenerate the
 gallery and build after promotion. Keep the
 original detailed exteriors and public interiors for on-demand selection. iOS
 acceptance uses WebKit with touch emulation and missing AbortSignal APIs in
-`web/tests/ios-webkit266.mjs`; a narrow Chrome viewport alone is insufficient.
+`web/tests/ios-webkit266.mjs`. Check the production pack separately in WebKit
+because the development server serves the original GLB.
 
 Mobile antialiasing is checked independently by `web/tests/mobile-antialias268.mjs`
 against matched-pose spatial references in WebKit. Record actual renderbuffer
