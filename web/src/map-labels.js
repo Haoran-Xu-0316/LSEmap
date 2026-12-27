@@ -1,3 +1,5 @@
+import {cameraFrame, campusBounds, roofPosition} from "./camera-framing.js";
+
 const landscapeLayout = matchMedia("(min-width: 520px) and (max-height: 480px)");
 
 export function isOverviewBuilding(building) {
@@ -52,11 +54,14 @@ export function labelLayout(width, height, {expanded, sheetTop, loading = false}
   };
 }
 
-// The gallery records the projected rooftops in the two cover images.
-// Mirror object-fit:cover, including the portion cropped on narrow screens.
-export function labelCover(layer, image, anchors, buildings, onPick) {
-  const labels = buildings.filter(isOverviewBuilding)
-    .map(building => ({code: building.code, button: mapLabel(layer, building, onPick)}));
+// Project the same world-space points as the first live frame. Even a
+// subpixel crop difference can change which of two nearby labels fits.
+export function labelCover(layer, image, buildings, onPick) {
+  const bounds = campusBounds(buildings);
+  const labels = buildings.filter(isOverviewBuilding).map(building => ({
+    code: building.code, point: roofPosition(building.bounds),
+    button: mapLabel(layer, building, onPick),
+  }));
   function update() {
     const w = image.naturalWidth, h = image.naturalHeight;
     const width = layer.clientWidth, height = layer.clientHeight;
@@ -64,12 +69,18 @@ export function labelCover(layer, image, anchors, buildings, onPick) {
       for (const {button} of labels) button.hidden = true;
       return;
     }
-    const points = w < h ? anchors.portrait : anchors.wide;
-    const scale = Math.max(width / w, height / h);
+    const frame = cameraFrame(bounds, width, height);
+    // Match scale at the orbit pivot. Leave the skyline and peripheral
+    // buildings to the static photo until the real perspective arrives.
+    const scale = height / h * cameraFrame(bounds, w, h).distance / frame.distance;
+    image.style.width = w * scale + "px";
+    image.style.height = h * scale + "px";
+    image.classList.toggle("inset-width", w * scale < width - .5);
+    image.classList.toggle("inset-height", h * scale < height - .5);
     const place = labelLayout(width, height, {loading:true});
     for (const label of labels) {
-      const [x,y] = points[label.code];
-      place(label, width / 2 + (x - w / 2) * scale, height / 2 + (y - h / 2) * scale, true);
+      const [x,y] = frame.project(label.point);
+      place(label, x, y, true);
     }
   }
   const observer = new ResizeObserver(update);
