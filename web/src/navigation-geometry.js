@@ -15,7 +15,7 @@ export function visitNavigationGeometry(buffer, visit) {
     const index = scene.accessors[primitive.indices];
     const step = position.extras?.navigationStep;
     const repeats = position.extras?.navigationWindow ?? 0;
-    if (repeats !== 0 && repeats !== 256) throw Error("Unknown navigation coordinate format");
+    if (repeats !== 0 && repeats !== 256 && repeats !== 255) throw Error("Unknown navigation coordinate format");
     if (!(step > 0) || position.componentType !== 5126 || ![5123, 5125].includes(index.componentType))
       throw Error("Unexpected navigation geometry");
     visit(array(position, Float32Array, 3), position.min, step,
@@ -23,9 +23,9 @@ export function visitNavigationGeometry(buffer, visit) {
   }
 }
 
-// A facade repeats many coordinates. Codes 0..255 can point to one of the
-// previous 256 integers on the same axis, before any float rounding. Older
-// packs have a zero window and store only signed coordinate differences.
+// A 255-entry window uses one reference byte per coordinate. Marker 255
+// consumes a signed difference from three separate byte planes. The earlier
+// 256-entry and zero-window formats stored each code in three bytes.
 export function restoreNavigationGeometry(buffer) {
   let scratch = new Uint8Array(0);
   const recent = new Int32Array(256);
@@ -37,17 +37,22 @@ export function restoreNavigationGeometry(buffer) {
   visitNavigationGeometry(buffer, (points, min, step, indices, repeats) => {
     const n = points.length / 3;
     const xyz = copy(points);
+    const split = repeats === 255;
     for (let axis = 0; axis < 3; ++axis) {
       let q = 0;
-      const base = 3 * axis * n;
+      const base = (split ? 4 : 3) * axis * n;
+      let literal = base + n;
       for (let i = 0; i < n; ++i) {
         const j = base + i;
-        const value = xyz[j] | (xyz[j + n] << 8) | (xyz[j + 2*n] << 16);
+        const value = split ? xyz[j] : xyz[j] | (xyz[j + n] << 8) | (xyz[j + 2*n] << 16);
         if (value < repeats) {
           if (value >= i) throw Error("Invalid navigation coordinate reference");
           q = recent[(i - value - 1) & 255];
         } else {
-          const delta = value - repeats;
+          const delta = split
+            ? xyz[literal] | (xyz[literal + n] << 8) | (xyz[literal + 2*n] << 16)
+            : value - repeats;
+          ++literal;
           q += (delta >>> 1) ^ -(delta & 1);
         }
         recent[i & 255] = q;
@@ -60,6 +65,7 @@ export function restoreNavigationGeometry(buffer) {
       let delta = 0;
       for (let k = 0; k < indices.BYTES_PER_ELEMENT; ++k)
         delta |= faces[k*indices.length + i] << (k * 8);
+      if (split) delta = (delta >>> 1) ^ -(delta & 1);
       indices[i] = previous + delta;
       previous = indices[i];
     }
