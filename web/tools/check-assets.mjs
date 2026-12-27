@@ -104,15 +104,30 @@ assert(html.includes(`'/models/campus.glb?overview=${overviewTransport.sha256.sl
   'HTTPS preload refers to a different overview');
 assert.deepEqual(JSON.parse(inlineTransport), {desktop:transport,mobile,navigation:overviewTransport},
   'Startup transport differs from the verified release files');
+// A CORS preload cannot satisfy WebKit's same-origin catalogue fetch.
+const catalogueLinks = html.match(/<link\b[^>]*href="\/runtime\/models\/catalogue\.json"[^>]*>/g) ?? [];
+assert.equal(catalogueLinks.length, 1, 'Expected one catalogue preload');
+assert.match(catalogueLinks[0], /\brel="preload"/);
+assert.match(catalogueLinks[0], /\bas="fetch"/);
+assert.doesNotMatch(catalogueLinks[0], /\bcrossorigin\b/i);
 assert.equal(transport.sourceModelSha256, release.sourceModelSha256);
 assert(!release.assets['/models/campus.glb']);
-const {covers} = JSON.parse(await readFile(join(output, 'gallery-manifest.json'), 'utf8'));
+const {covers, coverLabels} = JSON.parse(await readFile(join(output, 'gallery-manifest.json'), 'utf8'));
+const catalogue = JSON.parse(await readFile(join(output, 'models/catalogue.json'), 'utf8'));
+const labelledCodes = catalogue.buildings.filter(b => b.bounds && (b.status === 'detailed' || b.code === 'CON'))
+  .map(b => b.code).sort();
 for (const layout of ['wide', 'portrait']) {
   const path = Object.keys(release.assets).find(name => name.startsWith('/assets/campus-' + layout + '-') && name.endsWith('.webp'));
   assert(path && html.includes(path), 'Missing startup cover: ' + layout);
   assert.equal(release.assets[path].sha256, covers[layout], 'Cover differs from the latest gallery');
   assert(release.assets[path].bytes <= 60000, 'Oversized startup cover: ' + layout);
   const {width, height} = await sharp(join(output, path)).metadata();
+  const anchors = coverLabels[layout];
+  assert.deepEqual(Object.keys(anchors).sort(), labelledCodes, 'Incorrect cover buildings: ' + layout);
+  for (const [code, [x, y]] of Object.entries(anchors)) {
+    assert(Number.isInteger(x) && x > 0 && x < width && Number.isInteger(y) && y > 0 && y < height,
+      'Invalid cover coordinates: ' + layout + ' ' + code);
+  }
   assert(layout === 'portrait' ? height >= 2 * width : width >= 2 * height, 'Incorrect cover composition: ' + layout);
 }
 const declaredFiles = new Set([
@@ -122,9 +137,6 @@ const unlistedFiles = files.map(file => '/' + relative(output, file).split(sep).
   .filter(path => !declaredFiles.has(path));
 assert(!unlistedFiles.length, `Files outside the release manifest: ${unlistedFiles.sort().slice(0, 8).join(', ')}`);
 for (const asset of Object.values(release.assets)) assert(asset.bytes < 25 * 1024 * 1024);
-const catalogue = JSON.parse(
-  await readFile(join(output, "models/catalogue.json"), "utf8"),
-);
 for (const [path, data] of [
   ["runtime/models/catalogue.json", runtimeCatalogue(catalogue)],
   ["runtime/release.json", {entryScript: release.entryScript,
