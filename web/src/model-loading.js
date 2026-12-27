@@ -216,6 +216,7 @@ async function decodedModelStream(response, signal) {
 /** Validate complete GLB bytes before decoding and retain one verified mobile overview. */
 export async function downloadVerifiedModel(url, {
   signal, onProgress, expectedSha256, expectedBytes, fallbackUrl, fallbackUrls = fallbackUrl ? [fallbackUrl] : [],
+  preferred,
   fetchModel = fetch, priority = "auto",
   fallbackIdleTimeout = preferredTransportIdleTimeout,
   mobile = /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb(?:\.gz)?$/.test(url),
@@ -223,28 +224,31 @@ export async function downloadVerifiedModel(url, {
 } = {}) {
   const digest = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
     .map(n => n.toString(16).padStart(2, '0')).join('');
-  const validHeader = buffer => {
+  const validHeader = (buffer, length) => {
     if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < 20) return false;
     const header = new DataView(buffer);
     return header.getUint32(0,true) === 0x46546c67 && header.getUint32(4,true) === 2 &&
-      header.getUint32(8,true) === buffer.byteLength && (!expectedBytes || buffer.byteLength === expectedBytes);
+      header.getUint32(8,true) === buffer.byteLength && (!length || buffer.byteLength === length);
   };
-  const knownLength = Number.isSafeInteger(expectedBytes) && expectedBytes > 0 && expectedBytes < 128*1024*1024;
   const cacheHash = /^[a-f0-9]{64}$/i.test(expectedSha256 || '') ? expectedSha256.toLowerCase() : null;
   throwIfAborted(signal);
   if (byteCache && cacheHash) {
     let cached;
     try { cached = await byteCache.read(cacheHash); } catch { /* Storage is optional. */ }
     throwIfAborted(signal);
-    if (validHeader(cached) && await digest(cached) === cacheHash) {
+    if (validHeader(cached, expectedBytes) && await digest(cached) === cacheHash) {
       throwIfAborted(signal);
       onProgress?.({loaded:cached.byteLength,total:cached.byteLength,lengthComputable:true});
       return cached;
     }
   }
   const integrityError = () => Object.assign(new Error('Model download failed integrity validation'),{name:'ModelIntegrityError'});
-  const attempts = [url,...(fallbackUrls.length ? fallbackUrls : [url])];
+  // A preferred representation has its own byte count and digest. Always
+  // keep the independent original available if transfer or unpacking fails.
+  const attempts = preferred ? [preferred.url, url, ...fallbackUrls] : [url,...(fallbackUrls.length ? fallbackUrls : [url])];
   for (const [attempt,requestUrl] of attempts.entries()) {
+    const pack = attempt === 0 ? preferred : null;
+    const length = pack?.bytes ?? expectedBytes;
     // A direct GLB also has one retry with a fresh request. A silent socket
     // should not cost the full final-attempt timeout before that retry.
     const canSwitch = attempt + 1 < attempts.length;
@@ -261,10 +265,11 @@ export async function downloadVerifiedModel(url, {
       }
       if (brotliRoute.test(requestUrl)) requireBrotliResponse(response);
       // The catalogue length is the decoded GLB size, even for HTTP gzip.
-      let bytes = knownLength ? new Uint8Array(expectedBytes) : null;
+      const knownLength = Number.isSafeInteger(length) && length > 0 && length < 128*1024*1024;
+      let bytes = knownLength ? new Uint8Array(length) : null;
       const chunks = bytes ? null : [];
       let loaded = 0;
-      const total = expectedBytes || Number(response.headers.get('Content-Length')) || 0;
+      const total = length || Number(response.headers.get('Content-Length')) || 0;
       const append = value => {
         throwIfAborted(requestSignal);
         if (bytes) {
@@ -294,10 +299,11 @@ export async function downloadVerifiedModel(url, {
         for (const chunk of chunks) {bytes.set(chunk,offset);offset+=chunk.byteLength;}
       }
       const etag=response.headers.get('ETag')?.replace(/^W\//,'').replaceAll('"','');
-      const expected=expectedSha256 || (/^[a-f0-9]{64}$/i.test(etag||'')?etag:null);
-      if (loaded !== bytes.byteLength || !validHeader(bytes.buffer) || (expected && await digest(bytes)!==expected.toLowerCase()))
+      const expected=pack?.sha256 || expectedSha256 || (/^[a-f0-9]{64}$/i.test(etag||'')?etag:null);
+      if (loaded !== bytes.byteLength || !validHeader(bytes.buffer, length) || (expected && await digest(bytes)!==expected.toLowerCase()))
         throw integrityError();
       throwIfAborted(requestSignal);
+      if (pack) return pack.restore(bytes.buffer);
       if (byteCache && cacheHash) persistCampusBytes(byteCache, cacheHash, bytes.buffer, signal, {mobile});
       return bytes.buffer;
     } catch (error) {
@@ -306,7 +312,7 @@ export async function downloadVerifiedModel(url, {
       // per-request signal here is an idle timeout, including WebKit AbortError.
       const retryable = requestSignal.aborted || error.retryable ||
         error.name === 'TypeError' || error.name === 'ModelIntegrityError';
-      if (!canSwitch || (!fallbackUrls.length && !retryable)) throw error;
+      if (!canSwitch || (!pack && !fallbackUrls.length && !retryable)) throw error;
     } finally {
       transfer.dispose();
     }
