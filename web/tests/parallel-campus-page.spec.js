@@ -24,6 +24,10 @@ test('navigate before the full campus arrives, then restore the full still witho
   const requests = [], errors = [];
   page.on('request', r => requests.push(new URL(r.url()).pathname));
   page.on('pageerror', e => errors.push(e.message));
+  page.on('console', message => {
+    if (message.type() === 'error' && /Shader Error|VALIDATE_STATUS false/.test(message.text()))
+      errors.push(message.text());
+  });
   let release;
   const gate = new Promise(resolve => { release = resolve; });
   await page.route(url => segment.test(url.pathname), async route => {
