@@ -98,6 +98,68 @@ test('desktop motion preserves composer pixels while skipping redundant full-scr
   } finally { await server.close(); }
 });
 
+test('only sustained slow overview drags use smaller targets and the final still is unchanged', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const server = await pageFor(page, `
+    import * as THREE from '/@fs/${process.cwd()}/node_modules/three/build/three.module.js';
+    import { createRenderPipeline } from '/src/rendering-quality.js';
+    const renderer = new THREE.WebGLRenderer({logarithmicDepthBuffer:true});
+    renderer.setPixelRatio(1.5);
+    renderer.setSize(1128, 900);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 1128 / 900, .02, 6000);
+    camera.position.z = 8;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 1), new THREE.MeshBasicMaterial({color:0x912812}));
+    box.rotation.z = .22;
+    scene.add(box);
+    const pipeline = createRenderPipeline(renderer, scene, camera);
+    const gl = renderer.getContext();
+    const {temporalPass: history, antialiasPass: aa} = pipeline;
+    pipeline.resize(1128,900);
+    function still() {
+      for (let i = 0; i < 4; i++)
+        pipeline.render({moving:false, progressive:true, restart:i === 0});
+      const pixels = new Uint8Array(800 * 400 * 4);
+      gl.readPixels(700, 600, 800, 400, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      return pixels;
+    }
+    const original = still();
+    let time = 100;
+    function drag(step, orbit = true) {
+      time += step;
+      pipeline.render({moving:true, orbit, time});
+      return history.size.toArray();
+    }
+    drag(300);
+    for (let i = 0; i < 7; i++) drag(17);
+    const fast = drag(40);
+    for (let i = 0; i < 8; i++) drag(34);
+    const cut = history.uniforms.historyWeight.value;
+    const reduced = drag(16);
+    const depth = history.uniforms.currentDepth.value.image;
+    const weight = history.uniforms.historyWeight.value;
+    const canvas = [gl.drawingBufferWidth,gl.drawingBufferHeight];
+    const recovered = still();
+    const equal = recovered.every((value, i) => value === original[i]);
+    const close = drag(16,false);
+    const resume = drag(13000);
+    const filter = aa.uniforms.resolution.value.toArray();
+    const error = gl.getError();
+    window.proof = {fast,reduced,cut,weight,depth:[depth.width,depth.height],canvas,equal,close,resume,filter,error};
+    pipeline.dispose();box.geometry.dispose();box.material.dispose();renderer.dispose();
+  `);
+  try {
+    await page.waitForFunction(() => window.proof);
+    expect(errors).toEqual([]);
+    const full = [1692,1350];
+    expect(await page.evaluate(() => window.proof)).toEqual({
+      fast:full, reduced:[1269,1013], cut:0, weight:.7, depth:[1269,1013],
+      canvas:full, equal:true, close:full, resume:full, filter:[1/1692,1/1350], error:0,
+    });
+  } finally { await server.close(); }
+});
+
 test('campus gestures keep a stable raster grid and resize updates the filter',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const server=await pageFor(page,`
