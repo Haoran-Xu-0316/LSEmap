@@ -449,12 +449,9 @@ canvas {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: opacity 160ms ease-out, display 160ms allow-discrete;
-}
-.loading[hidden] {
-  opacity: 0;
 }
 .loading-preview {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
