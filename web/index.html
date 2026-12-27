@@ -114,11 +114,14 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           <div class="index-heading">
             <h1>LSE校园地图</h1>
           </div>
-          <label class="search-box"
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6.5" />
-              <path d="m16 16 5 5" /></svg
-            ><input
+          <div class="search-box">
+            <label for="building-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 5 5" />
+              </svg>
+            </label>
+            <input
               id="building-search"
               aria-label="搜索楼名、代码或地址，也可搜索地标"
               type="search"
@@ -128,7 +131,14 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
               autocapitalize="none"
               spellcheck="false"
               enterkeyhint="search"
-          /></label>
+            />
+            <button id="clear-search" type="button" aria-label="清空搜索">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" fill="currentColor" stroke="none" />
+                <path d="m7 7 6 6m0-6-6 6" stroke="white" stroke-width="1.8" />
+              </svg>
+            </button>
+          </div>
           <div
             id="building-list"
             class="building-list"
