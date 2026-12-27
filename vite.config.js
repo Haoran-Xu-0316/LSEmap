@@ -17,6 +17,13 @@ const daylightFile = `assets/daylight-${daylightHash.slice(0, 16)}.hdr.delta.gz`
 // Use the approved original for close-ups on metered connections. Keep one
 // source of truth instead of checking a second copy into the repository.
 const catalogue = JSON.parse(readFileSync(new URL("./web/public/models/catalogue.json", import.meta.url)));
+const gallery = JSON.parse(readFileSync(new URL("./web/public/gallery-manifest.json", import.meta.url)));
+// Only expose anchors for the two exact images that the capture used.
+const coverLabels = gallery.sourceModelSha256 === gltf.scenes[0].extras.sourceModelSha256 &&
+  ["portrait", "wide"].every(layout => {
+    const bytes = readFileSync(new URL(`./web/src/campus-${layout}.webp`, import.meta.url));
+    return createHash("sha256").update(bytes).digest("hex") === gallery.covers?.[layout];
+  }) ? gallery.coverLabels : null;
 const globe = catalogue.generatedTextures.find(image => image.kind === "cartography");
 const globeFile = `assets/globe-${globe.sha256.slice(0, 16)}.png`;
 function globeBytes() {
@@ -67,6 +74,7 @@ export default defineConfig({
     }),
     __NAVIGATION_MODEL__: JSON.stringify({
       source: gltf.scenes[0].extras.sourceModelSha256,
+      coverLabels,
       bytes: navigation.length,
       sha256: createHash("sha256").update(navigation).digest("hex"),
     }),
