@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import draco3d from 'draco3dgltf';
 import * as THREE from 'three';
 import {createGroundTextureState} from '../src/ground-textures.js';
-import {outdoorSurfaceKind,refineMaterialFinish,applySurfaceDetail} from '../src/surface-materials.js';
+import {outdoorSurfaceKind,refineMaterialFinish,applySurfaceDetail,applyNavigationBoundary} from '../src/surface-materials.js';
 
 function compileFinish(name, {textures = null, detail, front = null} = {}) {
   const material = new THREE.MeshStandardMaterial({name});
@@ -12,10 +12,28 @@ function compileFinish(name, {textures = null, detail, front = null} = {}) {
   refineMaterialFinish(material, null, front);
   applySurfaceDetail(material, textures, front);
   const shader = {uniforms: {}, vertexShader: '#include <project_vertex>',
-    fragmentShader: '#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <opaque_fragment>'};
+    fragmentShader: '#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <opaque_fragment>\n#include <colorspace_fragment>'};
   material.onBeforeCompile(shader);
   return {...shader, key: material.customProgramCacheKey()};
 }
+
+test('the navigation base and full streets meet the horizon at the same boundary', () => {
+  for (const name of ['WEB_Pale campus paving.002', 'WEB_Road asphalt.002', 'WEB_SITE213_SITE_V47_slab_footway_courses']) {
+    const material = new THREE.MeshStandardMaterial({name});
+    applyNavigationBoundary(material);
+    const shader = {uniforms:{}, vertexShader:'#include <project_vertex>', fragmentShader:'#include <colorspace_fragment>'};
+    material.onBeforeCompile(shader);
+    const full = compileFinish(name);
+    const blend = source => source.match(/float mapMargin[^]*?#include <colorspace_fragment>/)?.[0];
+    assert.ok(blend(shader.fragmentShader), name);
+    assert.equal(blend(shader.fragmentShader), blend(full.fragmentShader), name);
+    assert.match(shader.vertexShader, /modelMatrix/);
+    assert.doesNotMatch(shader.fragmentShader, /groundReady|surfaceNoise/);
+  }
+  const roof = new THREE.MeshStandardMaterial({name:'WEB_CLM_V73_asphalt'});
+  applyNavigationBoundary(roof);
+  assert.equal(roof.onBeforeCompile, THREE.Material.prototype.onBeforeCompile);
+});
 
 test('Old Building keeps its carved stone courses and the same filtered finish in both layers', () => {
   const campus = compileFinish('WEB_OLD313_limestone_1');
