@@ -12,19 +12,32 @@ export const statusNames = {
 // carries the original camera, not a building to isolate when a match opens.
 export const campusLandmarks = [
   { image: "saw-globe", host: "SAW", name: "大地球", aliases: ["Globe", "The World Turned Upside Down", "世界颠倒", "颠倒的世界", "地球仪"] },
-  { image: "LIF-park-public", host: "MAR", name: "Lincoln’s Inn Fields", aliases: ["林肯公园", "Lincoln Inn Fields"] },
+  { image: "LIF-park-public", host: "MAR", name: "Lincoln’s Inn Fields", aliases: ["林肯公园", "Lincoln Inn Fields", "LIF"] },
+  { image: "lincoln-northwest-gate", host: "MAR", name: "林肯公园西北入口", aliases: ["林肯公园入口", "林肯公园西北门", "LIF Northwest Gate"] },
+  { image: "lincoln-southwest-crossing", host: "MAR", name: "林肯公园西南门斑马线", aliases: ["林肯公园西南入口", "LIF Southwest Crossing"] },
+  { image: "LIF-bandstand", host: "MAR", name: "林肯公园八角亭", aliases: ["Bandstand"] },
+  { image: "LIF-courts", host: "MAR", name: "林肯公园球场", aliases: ["球场", "LIF Courts"] },
+  { image: "LIF-court-entry", host: "MAR", name: "林肯公园球场入口", aliases: ["球场入口", "LIF Court Entrance"] },
   { image: "houghton-aldwych-gateway", host: "COL", name: "Houghton Street", aliases: ["霍顿街", "豪顿街"] },
+  { image: "portsmouth-street", host: "MAR", name: "Portsmouth Street", aliases: ["朴茨茅斯街", "朴次茅斯街"] },
+  { image: "portugal-serle-roadway", host: "CLM", name: "Portugal Street与Serle Street街角", aliases: ["葡萄牙街", "Portugal Street", "Serle Street"] },
+  { image: "sheffield-street", host: "SAW", name: "Sheffield Street", aliases: ["谢菲尔德街"] },
+  { image: "carey-telephone-kiosks", host: "LRB", name: "Carey Street红色电话亭", aliases: ["Carey Street", "红色电话亭"] },
+  { image: "clements-inn-gateway", host: "PEL", name: "Clement’s Inn南口", aliases: ["Clement’s Inn", "克莱门特巷南口"] },
   { image: "watkins-plaza", host: "LRB", name: "John Watkins Plaza", aliases: ["沃特金斯广场", "图书馆广场", "John Watkins广场"] },
   { image: "lse-square-paving", host: "CBG", name: "LSE Square", aliases: ["LSE广场", "校园广场"] },
 ];
 
 export const buildingAliases = {
-  CBG: "中心楼 中心大楼",
-  LRB: "图书馆",
-  MAR: "马歇尔楼 马歇尔大楼",
-  OLD: "老楼 老教学楼",
-  SAW: "学生中心",
-  PEA: "孔雀剧院",
+  CBG: ["中心楼", "中心大楼"],
+  GIV: ["乔治四世", "乔治四世酒吧"],
+  LCH: ["志愿者中心", "LSE Shop"],
+  LRB: ["图书馆"],
+  MAR: ["马歇尔楼", "马歇尔大楼"],
+  OCS: ["老古玩店"],
+  OLD: ["老楼", "老教学楼"],
+  SAW: ["学生中心"],
+  PEA: ["孔雀剧院"],
 };
 
 export const buildingDetails = {
