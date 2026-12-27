@@ -14,23 +14,27 @@ export function visitNavigationGeometry(buffer, visit) {
     const position = scene.accessors[primitive.attributes.POSITION];
     const index = scene.accessors[primitive.indices];
     const step = position.extras?.navigationStep;
+    const repeats = position.extras?.navigationWindow ?? 0;
+    if (repeats !== 0 && repeats !== 256) throw Error("Unknown navigation coordinate format");
     if (!(step > 0) || position.componentType !== 5126 || ![5123, 5125].includes(index.componentType))
       throw Error("Unexpected navigation geometry");
     visit(array(position, Float32Array, 3), position.min, step,
-      array(index, index.componentType === 5123 ? Uint16Array : Uint32Array, 1));
+      array(index, index.componentType === 5123 ? Uint16Array : Uint32Array, 1), repeats);
   }
 }
 
-// Adjacent vertices share many high bits. The transport stores signed coordinate
-// differences by axis and byte, followed by index differences at native width.
+// A facade repeats many coordinates. Codes 0..255 can point to one of the
+// previous 256 integers on the same axis, before any float rounding. Older
+// packs have a zero window and store only signed coordinate differences.
 export function restoreNavigationGeometry(buffer) {
   let scratch = new Uint8Array(0);
+  const recent = new Int32Array(256);
   function copy(array) {
     if (scratch.length < array.byteLength) scratch = new Uint8Array(array.byteLength);
     scratch.set(new Uint8Array(buffer, array.byteOffset, array.byteLength));
     return scratch;
   }
-  visitNavigationGeometry(buffer, (points, min, step, indices) => {
+  visitNavigationGeometry(buffer, (points, min, step, indices, repeats) => {
     const n = points.length / 3;
     const xyz = copy(points);
     for (let axis = 0; axis < 3; ++axis) {
@@ -39,7 +43,14 @@ export function restoreNavigationGeometry(buffer) {
       for (let i = 0; i < n; ++i) {
         const j = base + i;
         const value = xyz[j] | (xyz[j + n] << 8) | (xyz[j + 2*n] << 16);
-        q += (value >>> 1) ^ -(value & 1);
+        if (value < repeats) {
+          if (value >= i) throw Error("Invalid navigation coordinate reference");
+          q = recent[(i - value - 1) & 255];
+        } else {
+          const delta = value - repeats;
+          q += (delta >>> 1) ^ -(delta & 1);
+        }
+        recent[i & 255] = q;
         // Match Draco's two float32 rounding steps, even at stone joints.
         points[3*i + axis] = Math.fround(q * step) + min[axis];
       }
