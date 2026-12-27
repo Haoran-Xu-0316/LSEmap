@@ -8,6 +8,101 @@ const ROOFS = [0x9ba4aa, 0xa5aca8, 0xa29e94].map(value => new THREE.Color(value)
 const ROAD = new THREE.Color(0xb7b7b0);
 const BAY_SPACING = [3.1, 3.6, 2.85];
 
+// Only these two mapped height groups are separate from authored facades.
+// The navigation export retains them in one shared vertex-coloured batch.
+export function isContextFrontage(name) {
+  return name === 'WEB_CONTEXT199_wall_silver' || name === 'WEB_CONTEXT199_wall_brown_brick';
+}
+
+const streetWallGLSL = `
+// Estimated stone trim and recessed glazing, all on the existing walls.
+// Integrate the thin shelf and shadow separately as their widths shrink.
+vec3 streetWall(vec2 footprint, vec2 wall, vec3 districtColour, float height) {
+  vec2 aa = max(.65 * footprint, vec2(.004));
+  float down = wall.y - 1.0;
+  float coping = 1.0 - smoothstep(.063 - aa.y, .063 + aa.y, down);
+  float shadow = 1.0 - smoothstep(.108 - aa.y, .108 + aa.y, down) - coping;
+  float foot = 1.0 - smoothstep(0.0, 3.0, height);
+  vec3 stone = districtColour * (1.0 - .14 * foot + .10 * coping - .19 * shadow);
+
+  vec2 bay = fract(wall) - .5;
+  // Cooler office fronts have wider panes than the warm masonry blocks.
+  float office = smoothstep(-.012, .014, districtColour.b - districtColour.r);
+  float width = mix(.208, .318, office);
+  vec2 aperture = smoothstep(-aa, aa, vec2(width, .30) - abs(bay));
+  vec2 pane = smoothstep(-aa, aa, vec2(width - .025, .265) - abs(bay - vec2(.008, .013)));
+  // Keep variation fixed to the bay as the camera moves. Filter the
+  // window rails and stone sill away before they become subpixel lines.
+  float fine = 1. - smoothstep(.028, .125, max(footprint.x, footprint.y));
+  float shade = fract(dot(floor(wall), vec2(.437, .659)) + districtColour.r * 4.);
+  vec3 reflection = mix(stone, vec3(dot(stone, vec3(.32, .50, .18))), .8);
+  vec3 glass = reflection * vec3(.34, .45, .56) * (.81 + .42 * shade - .53 * bay.y);
+  glass += vec3(.1, .082, .048) * smoothstep(.83, .98, shade);
+  vec2 rails = 1. - smoothstep(-aa, aa, abs(bay + vec2(.0, .077)) - vec2(.010, .014));
+  glass = mix(glass, stone * .84, fine * max(rails.x, rails.y));
+  vec3 inset = mix(stone * .26, glass, pane.x * pane.y);
+  float sill = 1. - smoothstep(width + .024 - aa.x, width + .024 + aa.x, abs(bay.x));
+  float ledge = 1. - smoothstep(.021 - aa.y, .021 + aa.y, abs(bay.y - .31));
+  float under = 1. - smoothstep(.024 - aa.y, .024 + aa.y, abs(bay.y - .355));
+  stone *= 1. + fine * sill * (.20 * ledge - .30 * under);
+  return mix(stone, inset, aperture.x * aperture.y);
+}
+`;
+
+// The archive records 8 and 5 floors. Bay spacing is illustrative and fades
+// at street level. A separate corner per triangle keeps the two elevations
+// at a welded corner independent, without introducing another surface.
+export function prepareContextFrontage(object, material) {
+  if (!isContextFrontage(material.name) && material.name !== 'Context walls') return;
+  const geometry = object.geometry.index ? object.geometry.toNonIndexed() : object.geometry;
+  const positions = geometry.getAttribute('position');
+  const uv = new THREE.BufferAttribute(new Uint8Array(positions.count * 2), 2);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let i = 0; i < positions.count; i += 3) {
+    a.fromBufferAttribute(positions, i);
+    b.fromBufferAttribute(positions, i + 1);
+    c.fromBufferAttribute(positions, i + 2);
+    const base = Math.min(a.y, b.y, c.y);
+    const top = Math.max(a.y, b.y, c.y);
+    const floors = Math.round((top - base) / 3.4);
+    if (Math.abs(base) > .03 || ![5, 8].includes(floors) || Math.abs(top - floors * 3.4) > .03) continue;
+    const dx = Math.max(a.x, b.x, c.x) - Math.min(a.x, b.x, c.x);
+    const dz = Math.max(a.z, b.z, c.z) - Math.min(a.z, b.z, c.z);
+    const length = Math.hypot(dx, dz);
+    if (length < 8) continue;
+    const bays = Math.round(length / (floors === 8 ? 3.6 : 2.85));
+    const axis = dx > dz ? 'x' : 'z';
+    const mid = (Math.max(a[axis], b[axis], c[axis]) + Math.min(a[axis], b[axis], c[axis])) / 2;
+    for (const [j, point] of [a, b, c].entries())
+      uv.setXY(i + j, point[axis] > mid ? bays : 0, point.y === top ? 1 : floors + 1);
+  }
+  object.geometry = geometry.setAttribute('contextFacade', uv);
+  const previous = material.onBeforeCompile;
+  const key = material.customProgramCacheKey();
+  material.customProgramCacheKey = () => key + '-context-facade';
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
+    const varying = 'varying vec3 vContextFacade;\n';
+    shader.vertexShader = varying + 'attribute vec2 contextFacade;\n' + shader.vertexShader
+      .replace('#include <project_vertex>', 'vContextFacade = vec3(contextFacade, position.y);\n#include <project_vertex>');
+    // Seed each bay from the untextured wall. Brick grain must not change
+    // which lights are on. Composite the result after the brick finish.
+    shader.fragmentShader = varying + streetWallGLSL + '\n' + shader.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\nvec3 bayColour = diffuseColor.rgb;')
+      .replace('#include <alphamap_fragment>', `
+        vec2 bayFootprint = fwidth(vContextFacade.xy);
+        if (vContextFacade.y > .5) {
+          float range = length(vViewPosition);
+          float weight = .69 * smoothstep(28., 70., range) * (1. - smoothstep(320., 900., range));
+          weight *= 1. - smoothstep(.17, .58, max(bayFootprint.x, bayFootprint.y));
+          diffuseColor.rgb = mix(diffuseColor.rgb,
+            streetWall(bayFootprint, vContextFacade.xy, bayColour, vContextFacade.z), weight);
+        }
+        #include <alphamap_fragment>
+      `);
+  };
+}
+
 function unpackRings(rings) {
   return rings.map(ring => {
     const points = [];
@@ -132,37 +227,7 @@ export async function createDistrictMesh(data, waitForIdle = async () => true) {
       uniform vec3 horizon, ground, zenith;
       #include <logdepthbuf_pars_fragment>
       ${DISTANT_GROUND_GLSL}
-      // Estimated stone trim and recessed glazing, all on the existing walls.
-      // Integrate the thin shelf and shadow separately as their widths shrink.
-      vec3 streetWall(vec2 footprint) {
-        vec2 aa = max(.65 * footprint, vec2(.004));
-        float down = wall.y - 1.0;
-        float coping = 1.0 - smoothstep(.063 - aa.y, .063 + aa.y, down);
-        float shadow = 1.0 - smoothstep(.108 - aa.y, .108 + aa.y, down) - coping;
-        float foot = 1.0 - smoothstep(0.0, 3.0, districtPosition.y);
-        vec3 stone = districtColour * (1.0 - .14 * foot + .10 * coping - .19 * shadow);
-
-        vec2 bay = fract(wall) - .5;
-        // Cooler office fronts have wider panes than the warm masonry blocks.
-        float office = smoothstep(-.012, .014, districtColour.b - districtColour.r);
-        float width = mix(.208, .318, office);
-        vec2 aperture = smoothstep(-aa, aa, vec2(width, .30) - abs(bay));
-        vec2 pane = smoothstep(-aa, aa, vec2(width - .025, .265) - abs(bay - vec2(.008, .013)));
-        // Keep variation fixed to the bay as the camera moves. Filter the
-        // window rails and stone sill away before they become subpixel lines.
-        float fine = 1. - smoothstep(.028, .125, max(footprint.x, footprint.y));
-        float shade = fract(dot(floor(wall), vec2(.437, .659)) + stone.r * 4.);
-        vec3 glass = stone * vec3(.34, .45, .56) * (.81 + .42 * shade - .53 * bay.y);
-        glass += vec3(.1, .082, .048) * smoothstep(.83, .98, shade);
-        vec2 rails = 1. - smoothstep(-aa, aa, abs(bay + vec2(.0, .077)) - vec2(.010, .014));
-        glass = mix(glass, stone * .84, fine * max(rails.x, rails.y));
-        vec3 inset = mix(stone * .26, glass, pane.x * pane.y);
-        float sill = 1. - smoothstep(width + .024 - aa.x, width + .024 + aa.x, abs(bay.x));
-        float ledge = 1. - smoothstep(.021 - aa.y, .021 + aa.y, abs(bay.y - .31));
-        float under = 1. - smoothstep(.024 - aa.y, .024 + aa.y, abs(bay.y - .355));
-        stone *= 1. + fine * sill * (.20 * ledge - .30 * under);
-        return mix(stone, inset, aperture.x * aperture.y);
-      }
+      ${streetWallGLSL}
       void main() {
         #include <logdepthbuf_fragment>
         vec3 look = districtPosition - cameraPosition;
@@ -179,7 +244,7 @@ export async function createDistrictMesh(data, waitForIdle = async () => true) {
         if (wall.y > .5 && range < 220.0) {
           float visibility = (1.0 - smoothstep(85.0, 220.0, range)) *
                              (1.0 - smoothstep(.085, .26, max(footprint.x, footprint.y)));
-          colour = mix(colour, streetWall(footprint), visibility * horizonFade);
+          colour = mix(colour, streetWall(footprint, wall, districtColour, districtPosition.y), visibility * horizonFade);
         }
         gl_FragColor = vec4(mix(surroundings, colour, horizonFade * distanceFade), 1.0);
         #include <tonemapping_fragment>
