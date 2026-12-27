@@ -202,6 +202,7 @@ export async function createDistrictMesh(data, waitForIdle = async () => true) {
     vertexColors: true,
     uniforms: {
       edge: { value: new THREE.Vector4(...data.bounds) },
+      reveal: { value: 1 },
       horizon: { value: new THREE.Color(OUTDOOR_ATMOSPHERE.horizon) },
       ground: { value: new THREE.Color(OUTDOOR_ATMOSPHERE.ground) },
       zenith: { value: new THREE.Color(OUTDOOR_ATMOSPHERE.zenith) },
@@ -224,6 +225,7 @@ export async function createDistrictMesh(data, waitForIdle = async () => true) {
       varying vec2 wall;
       varying vec3 districtPosition, districtColour;
       uniform vec4 edge;
+      uniform float reveal;
       uniform vec3 horizon, ground, zenith;
       #include <logdepthbuf_pars_fragment>
       ${DISTANT_GROUND_GLSL}
@@ -246,7 +248,7 @@ export async function createDistrictMesh(data, waitForIdle = async () => true) {
                              (1.0 - smoothstep(.085, .26, max(footprint.x, footprint.y)));
           colour = mix(colour, streetWall(footprint, wall, districtColour, districtPosition.y), visibility * horizonFade);
         }
-        gl_FragColor = vec4(mix(surroundings, colour, horizonFade * distanceFade), 1.0);
+        gl_FragColor = vec4(mix(surroundings, colour, horizonFade * distanceFade * reveal), 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
@@ -271,12 +273,19 @@ export async function loadDistrictContext(viewer) {
       district.material.dispose();
       return;
     }
-    district.visible = viewer.contextVisible && viewer.mode !== "interior";
+    district.visible = viewer.ready && viewer.contextVisible && viewer.mode !== "interior";
     viewer.districtContext = district;
     viewer.scene.add(district);
+    viewer.canvas.dataset.districtReady = "true";
+    // The campus will show an early district in its first frame. If the data
+    // arrived late, blend from the existing haze without transparent faces.
+    if (!district.visible) return;
+    if (viewer.canvas.dataset.campusQuality === "navigation" && !viewer.activeCode &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      viewer.districtArrival = performance.now();
+    }
     viewer.renderPipeline.resetHistory();
     viewer.needsRender = true;
-    viewer.canvas.dataset.districtReady = "true";
   } catch {
     if (!viewer.disposed) viewer.canvas.dataset.districtReady = "fallback";
   }
