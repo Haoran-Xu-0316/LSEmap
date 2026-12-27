@@ -4,15 +4,28 @@ import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
 import {downloadVerifiedModel, startCampusDownload} from "./model-loading.js";
 import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
 import compactCampusUrl from "./campus-low-bandwidth.glb?url";
+import {restoreNavigationGeometry} from "./navigation-geometry.js";
 import { startReleaseSync } from "./release-sync.js";
 import { buildingAliases, campusLandmarks, detailFor } from "./content.js";
 import { galleryCaptureFor, galleryCoverIndex, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
+
+function isMetered() {
+  const connection = navigator.connection;
+  return connection?.saveData || /2g|3g/.test(connection?.effectiveType);
+}
+
+function navigationTransport(pack, source) {
+  if (typeof DecompressionStream !== "function" || !pack || pack.sourceSha256 !== source ||
+      !/^[a-f0-9]{64}$/.test(pack.sha256) || pack.url !== `/assets/campus-low-bandwidth-delta-${pack.sha256.slice(0,16)}.glb.gz` ||
+      !Number.isSafeInteger(pack.bytes) || pack.bytes <= 0 || pack.bytes > 16*1024*1024) return null;
+  return {...pack, restore:restoreNavigationGeometry};
+}
 
 // Browser downlink estimates fluctuate even during a single page load.
 // Prefer the actual overview transfer, leaving metered and 3G links alone.
 function canRefineCampus(url) {
   const connection = navigator.connection;
-  if (connection?.saveData || /2g|3g/.test(connection?.effectiveType)) return false;
+  if (isMetered()) return false;
   const resource = performance.getEntriesByName(new URL(url, location.href).href, "resource").at(-1);
   const minimumMbps = 2;
   if (resource?.transferSize > 0 && resource.encodedBodySize > 0 && resource.duration > 0) {
@@ -32,12 +45,21 @@ const mapToolbar = $(".map-toolbar");
 const northArrow = $("#north svg");
 const indexToggle = $("#index-toggle");
 const search = $("#building-search");
+const coverSource = $("#loading source");
+const coverMedia = coverSource.media;
+const galleryStage = $(".gallery-stage");
+const galleryImage = $("#gallery-image");
+const galleryPreview = $("#gallery-preview");
+const galleryRetry = $("#gallery-retry");
 // Short landscape phones use a side panel, leaving the map its full height.
 const sheetLayout = matchMedia("(max-width: 700px) and (min-height: 481px), (max-width: 519px)");
 const compactLayout = matchMedia("(max-width: 700px), (max-height: 480px)");
 const packagedRevision = $('meta[name="lse-campus-revision"]')?.content;
 const earlyRevision = /^[a-f0-9]{64}$/.test(packagedRevision ?? "") ? packagedRevision : null;
 const startupTransport = readStartupTransport(document);
+const navigation = __NAVIGATION_MODEL__;
+const preferred = navigationTransport(startupTransport?.navigation, navigation.sha256);
+const supportsDraco = typeof WebAssembly === "object";
 let buildings = [];
 let modelRevision = "";
 let modelEdition = "";
@@ -154,13 +176,20 @@ function showGallery(images, index) {
   $("#gallery-dialog").showModal();
 }
 
+// An image opened before the manifest arrives must keep its cache key for
+// this page. Other sizes and later visits still use their published digests.
+const earlyImageUrls = new Map();
 function galleryImageUrl(name, variant) {
-  const revision = galleryRecords.get(name)?.sha256 ?? modelRevision;
   const path = variant ? galleryPreviewPath(name, variant) : `/images/${name}.webp`;
-  return `${path}?v=${modelEdition}-${revision.slice(0, 12)}`;
+  if (earlyImageUrls.has(path)) return earlyImageUrls.get(path);
+  const digest = galleryRecords.get(name)?.sha256;
+  const url = `${path}?v=${modelEdition}-${(digest ?? modelRevision).slice(0, 12)}`;
+  if (!digest) earlyImageUrls.set(path, url);
+  return url;
 }
 
 function setGalleryPreview(image, name, variant) {
+  image.dataset.galleryName = name;
   image.decoding = "async";
   if (import.meta.env.PROD) {
     image.addEventListener("error", () => { image.src = galleryImageUrl(name); }, { once: true });
@@ -179,11 +208,44 @@ function syncGalleryAction() {
   $("#gallery-explore").hidden = !galleryCapture();
 }
 
+function loadGalleryImage(name) {
+  const url = galleryImageUrl(name);
+  if (galleryImage.getAttribute("src") === url && galleryRetry.hidden) return;
+  galleryStage.setAttribute("aria-busy", "true");
+  galleryRetry.hidden = true;
+  galleryImage.hidden = true;
+  galleryPreview.hidden = true;
+  // Reuse the decoded card or strip and never leave the previous view
+  // visible underneath the new caption.
+  for (const preview of detailPanel.querySelectorAll("img[data-gallery-name]")) {
+    if (preview.dataset.galleryName !== name || !preview.complete || !preview.naturalWidth) continue;
+    galleryPreview.src = preview.currentSrc;
+    galleryPreview.hidden = false;
+    break;
+  }
+  galleryImage.src = url;
+}
+
+function settleGalleryImage() {
+  if (!galleryImage.complete) return;
+  const loaded = galleryImage.naturalWidth > 0;
+  galleryStage.setAttribute("aria-busy", "false");
+  galleryRetry.hidden = loaded;
+  galleryImage.hidden = !loaded;
+  if (loaded) {
+    galleryPreview.hidden = true;
+    galleryPreview.removeAttribute("src");
+  }
+}
+galleryImage.addEventListener("load", settleGalleryImage);
+galleryImage.addEventListener("error", settleGalleryImage);
+galleryRetry.addEventListener("click", () => loadGalleryImage(gallery[galleryIndex][0]));
+
 function renderGallery() {
   syncGalleryAction();
   const [name, caption] = gallery[galleryIndex];
-  $("#gallery-image").src = galleryImageUrl(name);
-  $("#gallery-image").alt = caption;
+  galleryImage.alt = caption;
+  loadGalleryImage(name);
   $("#gallery-title").textContent = caption;
   $("#gallery-position").textContent =
     `${galleryIndex + 1} / ${gallery.length}`;
@@ -482,7 +544,14 @@ function syncStartupControls() {
   const failed = !$("#fallback").hidden;
   const ready = !failed && Boolean(viewer?.ready);
   const canNavigate = !failed && Boolean(viewer?.canNavigate);
-  $("#loading").hidden = failed || canNavigate;
+  const loading = $("#loading");
+  const hideCover = failed || canNavigate;
+  if (loading.hidden !== hideCover) {
+    // A hidden picture still reacts to rotation. Pin its current choice
+    // until a retry actually needs a responsive cover again.
+    coverSource.media = hideCover ? (matchMedia(coverMedia).matches ? "all" : "not all") : coverMedia;
+    loading.hidden = hideCover;
+  }
   for (const id of ["zoom-in", "zoom-out", "north"]) $(`#${id}`).disabled = !canNavigate;
   for (const id of ["labels-toggle", "context-toggle"]) $(`#${id}`).disabled = !ready;
   for (const action of detailPanel.querySelectorAll(".detail-actions button")) action.disabled = !ready;
@@ -626,24 +695,25 @@ async function start() {
   };
   const beginDownload = revision => {
     const options = {mobile, sourceModelSha256:revision, signal:startupSignal, onProgress, startupTransport};
-    const navigation = __NAVIGATION_MODEL__;
     if (revision !== navigation.source || (import.meta.env.PROD && startupTransport?.desktop?.sourceModelSha256 !== revision))
       return startCampusDownload(options);
     const controller = new AbortController();
     const {signal, dispose} = combineAbortSignals([startupSignal, controller.signal]);
-    const packed = import.meta.env.PROD && typeof DecompressionStream === "function";
-    const transportUrl = packed ? compactCampusUrl + ".gz" : compactCampusUrl;
+    let transportUrl = preferred?.url ?? compactCampusUrl;
     const refine = signal => startCampusDownload({...options, signal, onProgress:undefined, priority:"low"});
-    const promise = downloadVerifiedModel(transportUrl, {
+    const promise = downloadVerifiedModel(compactCampusUrl, {
       // This local, hashed asset uses a preload without crossorigin. WebKit
       // matches its mode and Chromium also matches the credentials flag.
       fetchModel: (url, options) => fetch(url, {...options, mode:"no-cors", credentials:"include"}),
       // The HTTP cache owns this immutable asset. Reserve the one IndexedDB
       // slot for the much larger stationary scene across repeat visits.
       signal, onProgress, priority:"high", byteCache:null, fallbackIdleTimeout:5000,
-      fallbackUrl:packed ? compactCampusUrl : undefined,
+      preferred,
       expectedBytes:navigation.bytes, expectedSha256:navigation.sha256,
-    }).then(bytes => ({url:compactCampusUrl, bytes})).catch(() => {
+    }).then(bytes => {
+      if (bytes.byteLength === navigation.bytes) transportUrl = compactCampusUrl;
+      return {url:compactCampusUrl, bytes};
+    }).catch(() => {
       throwIfAborted(signal);
       return startCampusDownload({...options, signal}).promise;
     }).finally(dispose);
@@ -651,12 +721,15 @@ async function start() {
     return {
       promise, cancel:() => controller.abort(), navigationUrl:compactCampusUrl,
       // Read timing only after navigation bytes are available and decoded.
-      get refine() { return canRefineCampus(transportUrl) ? refine : null; },
+      get refine() { return supportsDraco && canRefineCampus(transportUrl) ? refine : null; },
     };
   };
   const decoderReady = import("./campus-decoder.js").then(({createCampusDecoder, disposeCampusDecoder}) => {
     if (startupSignal.aborted) return null;
-    const loader = createCampusDecoder(decoderWorkers);
+    // The packed overview has no Draco dependencies. On metered links a
+    // building selection or the raw fallback can start the decoder on demand.
+    const lazy = !supportsDraco || preferred && isMetered() && !location.hash && !current;
+    const loader = createCampusDecoder(decoderWorkers, {preload:!lazy});
     return {loader, dispose: () => disposeCampusDecoder(loader)};
   });
   void decoderReady.catch(() => {});
