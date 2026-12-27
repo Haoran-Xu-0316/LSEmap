@@ -7,7 +7,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { useTimeBasedDamping, stopControlInertia } from "./control-timing.js";
 import { createBuildingPicker } from "./building-picking.js";
 import { SurfaceRaycasts } from "./surface-raycasts.js";
-import { LocalSceneContext, createStartupGround, installStreetCulling } from "./scene-context.js";
+import { LocalSceneContext, createStartupGround, installStreetCulling, prepareStreetMargin } from "./scene-context.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createCampusDecoder, disposeCampusDecoder } from "./campus-decoder.js";
 
@@ -514,6 +514,9 @@ export class CampusViewer {
           if (contextMeshes.has(object)) prepareContextFrontage(object, copy);
           return copy;
         });
+        if (owner?.userData.buildingCode === "SITE" || owner?.userData.buildingCode === "LANDSCAPE") {
+          for (const surface of object.material) prepareStreetMargin(surface, this.streetBounds, this.scene.background);
+        }
         if (object.material.length === 1) object.material = object.material[0];
       }
     });
