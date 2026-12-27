@@ -763,11 +763,32 @@ dialog::backdrop {
 .gallery-dialog figure {
   margin: 0;
 }
-.gallery-dialog figure > img {
+.gallery-stage {
+  position: relative;
+  height: min(70dvh, 760px);
+}
+.gallery-stage img {
   display: block;
   width: 100%;
-  height: min(70dvh, 760px);
+  height: 100%;
   object-fit: contain;
+}
+.gallery-stage .loading-indicator,
+#gallery-retry {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  box-shadow: var(--control-shadow);
+}
+.gallery-stage:not([aria-busy="true"]) .loading-indicator {
+  display: none;
+}
+#gallery-retry {
+  padding: 0 16px;
+  min-height: 44px;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 14px;
 }
 .gallery-dialog figcaption {
   display: flex;
@@ -1110,7 +1131,7 @@ dialog::backdrop {
   .gallery-dialog figcaption {
     padding: 16px;
   }
-  .gallery-dialog figure > img {
+  .gallery-stage {
     height: 60dvh;
   }
   .fallback > div {
@@ -1198,7 +1219,7 @@ dialog::backdrop {
   .attribution { bottom: var(--safe-bottom); right: 4px; }
   .fallback > div { padding: 12px; }
   .fallback h2 { margin: 0; font-size: 16px; }
-  .gallery-dialog figure > img { height: max(130px, calc(100dvh - 152px - var(--safe-bottom))); }
+  .gallery-stage { height: max(130px, calc(100dvh - 152px - var(--safe-bottom))); }
   .gallery-dialog figcaption { padding: 8px 16px; }
 }
 @container (max-width: 319px) {
