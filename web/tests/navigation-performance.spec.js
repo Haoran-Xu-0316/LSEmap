@@ -5,8 +5,16 @@ test('map heading and toolbar buttons remain separated on phone and desktop',asy
   if(width<=700)await page.locator('#index-toggle').click();
   await expect(page.locator('h1')).toHaveText('LSE校园地图');
   if(width<=700)await page.locator('#index-toggle').click();
-  const a=await page.locator('#labels-toggle').boundingBox(),b=await page.locator('#context-toggle').boundingBox();
-  expect(b.x-a.x-a.width).toBeGreaterThanOrEqual(3.9);
+  await expect(page.locator('#pan-toggle,#rotate-toggle')).toHaveCount(0);
+  const buttons=await page.locator('.map-toolbar button:visible').evaluateAll(nodes =>
+    nodes.map(button => { const {left,right} = button.getBoundingClientRect(); return {left,right}; }));
+  expect(buttons.length).toBeGreaterThanOrEqual(5);
+  for (const [i,button] of buttons.entries()) {
+    expect(button.left).toBeGreaterThanOrEqual(0);
+    expect(button.right).toBeLessThanOrEqual(width);
+    if (i) expect(button.left-buttons[i-1].right).toBeGreaterThanOrEqual(3.9);
+  }
+  await expect(page.locator('canvas')).toHaveAttribute('data-sky-backdrop-ready','true');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
 });
