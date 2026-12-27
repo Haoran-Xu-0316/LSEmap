@@ -15,6 +15,40 @@ export function stablePixelRatio(width, height) {
   return Math.max(1, Math.min(deviceBudget().pixelRatio, Math.sqrt(3_000_000 / area)));
 }
 
+function sceneTarget(width, height, samples) {
+  return new THREE.WebGLRenderTarget(width, height, {
+    type: THREE.HalfFloatType, samples,
+    depthTexture: new THREE.DepthTexture(width, height),
+  });
+}
+
+// Detect sustained pressure on a wide orbit. A single shader compilation,
+// paused pointer or camera cut must not change sampling. Hold the choice
+// through inertia and nearby gestures so the image never pulses mid-drag.
+class OrbitBudget {
+  last = -Infinity;
+  frames = 0;
+  missed = 0;
+  limited = false;
+
+  sample(time) {
+    if (!Number.isFinite(time)) return false;
+    const elapsed = time - this.last;
+    this.last = time;
+    if (elapsed <= 0 || elapsed > 12000) this.limited = false;
+    if (elapsed <= 0 || elapsed > 100) {
+      this.frames = this.missed = 0;
+    } else if (!this.limited) {
+      if (elapsed > 23) this.missed++;
+      if (++this.frames === 8) {
+        this.limited = this.missed >= 4;
+        this.frames = this.missed = 0;
+      }
+    }
+    return this.limited;
+  }
+}
+
 // The sampling pass clears before WebGLBackground updates its color space.
 // Bind the scene buffer before computing that clear, avoiding a second sRGB encode.
 class ColorManagedRenderPass extends SSAARenderPass {
@@ -37,18 +71,13 @@ class ColorManagedRenderPass extends SSAARenderPass {
     // Thin stone joints and railings need coverage samples while the camera moves.
     // Resolve MSAA in the scene buffer, keeping one scene draw per moving frame.
     // The default framebuffer remains single-sampled for section/clipping stability.
-    if (!this._sampleRenderTarget) this._sampleRenderTarget = new THREE.WebGLRenderTarget(
-      width, height, {
-        type: THREE.HalfFloatType, samples: this.rasterSamples,
-        depthTexture: new THREE.DepthTexture(width, height),
-      });
+    this._sampleRenderTarget ??= sceneTarget(width, height, this.rasterSamples);
     return this._sampleRenderTarget;
   }
 
   // Level zero has one centred sample at unit weight. Keep its original
   // projection and MSAA resolve, without adding it to an empty HDR buffer.
-  renderMotion(renderer, width, height) {
-    const sample = this.sampleTarget(width, height);
+  renderMotion(renderer, width, height, sample = this.sampleTarget(width, height)) {
     const { camera } = this;
     const hasView = camera.view?.enabled;
     const autoClear = renderer.autoClear;
@@ -258,10 +287,12 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
   const desktopRasterSamples = Math.min(2, renderer.capabilities.maxSamples);
   const scenePass = new ColorManagedRenderPass(scene, camera, desktopRasterSamples);
   const temporalPass = new TemporalAntialiasingPass(scenePass, camera);
+  let orbitBudget = new OrbitBudget();
+  let orbitSample, orbitDisplay, motionSource;
   let wideViewport = false;
   let needsSettle = false;
   const outputPass = camera.isPerspectiveCamera
-    ? new ArchitecturalOutputPass(camera, () => scenePass._sampleRenderTarget) : new OutputPass();
+    ? new ArchitecturalOutputPass(camera, () => motionSource ?? scenePass._sampleRenderTarget) : new OutputPass();
   const antialiasPass = createAntialiasPass();
   // FXAA measures contrast in sRGB, after the existing exposure and tone mapping.
   const passes = [scenePass, temporalPass, outputPass, antialiasPass];
@@ -269,7 +300,13 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
   const bufferSize = new THREE.Vector2();
   const still = new ProgressiveStill(scene, camera);
 
-  function renderMotion() {
+  function releaseOrbitTargets() {
+    orbitSample?.dispose();
+    orbitDisplay?.dispose();
+    orbitSample = orbitDisplay = undefined;
+  }
+
+  function renderMotion(orbit, time) {
     // A caller changing the pass chain or rendering offscreen still gets
     // EffectComposer's normal buffer swaps and destination handling.
     if (!composer.renderToScreen || composer.passes.length !== passes.length ||
@@ -279,16 +316,34 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
     const previousTarget = renderer.getRenderTarget();
     try {
       const { width, height } = composer.readBuffer;
-      const sceneColor = scenePass.renderMotion(renderer, width, height);
+      const ratio = renderer.getPixelRatio();
+      const adapt = orbit && temporalPass.enabled && ratio >= 1.2 &&
+        width * height >= 1_600_000 && orbitBudget.sample(time);
+      if (adapt && !orbitSample) {
+        // Keep native CSS coverage, the camera projection and both AA passes.
+        // Reuse the two targets across gestures, never resize the canvas.
+        const scale = Math.max(.75, 1 / ratio);
+        const w = Math.ceil(width * scale), h = Math.ceil(height * scale);
+        orbitSample = sceneTarget(w, h, scenePass.rasterSamples);
+        orbitDisplay = new THREE.WebGLRenderTarget(w, h, {
+          type: THREE.HalfFloatType, depthBuffer: false,
+        });
+      }
+      const display = adapt ? orbitDisplay : composer.writeBuffer;
+      const sceneColor = scenePass.renderMotion(renderer, width, height, adapt ? orbitSample : undefined);
+      motionSource = sceneColor;
       const linear = temporalPass.enabled ? temporalPass.resolve(renderer, sceneColor) : sceneColor;
       // Temporal history packs depth in alpha. Restore display alpha while
       // applying contacts and tone mapping, leaving the history intact.
       outputPass.uniforms.historyColor.value = temporalPass.enabled;
       outputPass.renderToScreen = false;
-      outputPass.render(renderer, composer.writeBuffer, linear);
+      outputPass.render(renderer, display, linear);
+      antialiasPass.uniforms.resolution.value.set(1 / display.width, 1 / display.height);
       antialiasPass.renderToScreen = true;
-      antialiasPass.render(renderer, null, composer.writeBuffer);
+      antialiasPass.render(renderer, null, display);
     } finally {
+      motionSource = undefined;
+      antialiasPass.uniforms.resolution.value.set(1 / bufferSize.x, 1 / bufferSize.y);
       outputPass.uniforms.historyColor.value = false;
       renderer.setRenderTarget(previousTarget);
     }
@@ -302,6 +357,8 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
     get needsSettle() { return needsSettle; },
     resetHistory() { temporalPass.reset(); still.reset(); },
     resize(width, height) {
+      releaseOrbitTargets();
+      orbitBudget = new OrbitBudget();
       // Keep narrow views on their existing light sampling budget.
       wideViewport = width > 640;
       scenePass.rasterSamples = wideViewport ? desktopRasterSamples : 0;
@@ -317,7 +374,7 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
       if (still.accumulation) still.setSize(composer.readBuffer.width, composer.readBuffer.height);
       antialiasPass.uniforms.resolution.value.set(1 / bufferSize.x, 1 / bufferSize.y);
     },
-    render({ stabilize = true, moving, time, progressive = false, restart = false } = {}) {
+    render({ stabilize = true, moving, time, progressive = false, restart = false, orbit = false } = {}) {
       scenePass.stillTexture = null;
       if (progressive && moving === false && wideViewport) {
         const { width, height } = composer.readBuffer;
@@ -341,13 +398,14 @@ export function createRenderPipeline(renderer, scene, camera, allowTemporal = ()
       temporalPass.motion = moving;
       temporalPass.frameTime = time;
       if (!temporalPass.enabled || renderer.shadowMap.needsUpdate) temporalPass.reset();
-      if (moving === true && wideViewport && camera.isPerspectiveCamera) renderMotion();
+      if (moving === true && wideViewport && camera.isPerspectiveCamera) renderMotion(orbit, time);
       else composer.render();
       // Always refine the final still, including close-up views without temporal AA.
       // Damping remains on the light budget; the final four-sample frame then stops.
       needsSettle = moving === true || (temporalPass.enabled && temporalPass.moving);
     },
     dispose() {
+      releaseOrbitTargets();
       scenePass.dispose();
       temporalPass.dispose();
       outputPass.dispose();
