@@ -715,23 +715,34 @@ async function start() {
   galleryPending = !galleryRecords.size;
   retryGallery = null;
   northArrow.style.transform = `rotate(${homeBearing}deg)`;
-  $("#loading-copy").textContent = "加载3D地图…";
+  const status = $(".loading-status");
+  const arc = $("#loading-arc");
+  const copy = $("#loading-copy");
+  let lastPercent;
+  const onProgress = ({loaded, total}) => {
+    if (attempt !== loadAttempt) return;
+    const percent = total > 0 ? Math.min(100, Math.floor(loaded / total * 100)) : null;
+    // A decoder can emit many small chunks in one frame. Update only on a
+    // visible step and leave unknown-length transfers indeterminate.
+    if (percent === lastPercent) return;
+    lastPercent = percent;
+    if (percent === null) {
+      status.removeAttribute("aria-valuenow");
+      arc.setAttribute("stroke-dashoffset", "75");
+      copy.textContent = "加载3D地图…";
+    } else {
+      status.setAttribute("aria-valuenow", percent);
+      arc.setAttribute("stroke-dashoffset", 100 - percent);
+      copy.textContent = percent === 100 ? "准备显示…" : `加载3D地图 ${percent}%`;
+    }
+  };
+  onProgress({});
   $("#fallback").hidden = true;
   viewer?.dispose();
   viewer = null;
   syncStartupControls();
   syncGalleryAction();
   let candidate, startupDownload;
-  const onProgress = event => {
-    if (attempt !== loadAttempt) return;
-    const text = event.total
-      ? event.loaded >= event.total
-        ? "准备显示…"
-        : `加载3D地图 ${Math.round(event.loaded / event.total * 100)}%`
-      : "加载3D地图…";
-    const copy = $("#loading-copy");
-    if (copy.textContent !== text) copy.textContent = text;
-  };
   const beginDownload = revision => {
     const options = {mobile, sourceModelSha256:revision, signal:startupSignal, onProgress, startupTransport};
     if (revision !== navigation.source || (import.meta.env.PROD && startupTransport?.desktop?.sourceModelSha256 !== revision))
