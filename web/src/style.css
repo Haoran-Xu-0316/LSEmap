@@ -522,6 +522,26 @@ canvas {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.loading-status svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke: var(--line);
+  stroke-width: 2.25;
+}
+#loading-arc {
+  stroke: var(--accent);
+}
+.loading-status:not([aria-valuenow]) svg {
+  animation: spin 1s linear infinite;
+}
+.loading-status[aria-valuenow] #loading-arc {
+  transition: stroke-dashoffset 130ms linear;
+}
+#loading-copy {
+  min-width: 7.8em;
+  text-align: center;
+}
 .loading-indicator {
   display: inline-block;
   width: 16px;
