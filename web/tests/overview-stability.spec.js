@@ -160,6 +160,58 @@ test('only sustained slow overview drags use smaller targets and the final still
   } finally { await server.close(); }
 });
 
+test('a distant orbit substitutes cached exteriors only during drawing, including a failed frame', async ({page}) => {
+  const server = await pageFor(page, `
+    import {CampusViewer} from '/src/viewer.js';
+    const catalogue = await (await fetch('/models/catalogue.json')).json();
+    const viewer = new CampusViewer(document.querySelector('#stage'), document.querySelector('#labels'),
+      catalogue.buildings, () => {}, () => {}, () => {}, catalogue.sourceModelSha256);
+    const url = '/src/campus-low-bandwidth.glb';
+    const bytes = await (await fetch(url)).arrayBuffer();
+    await viewer.load(undefined,{startupDownload:{navigationUrl:url, promise:Promise.resolve({url,bytes})}});
+    const saw = catalogue.buildings.find(b => b.code === 'SAW');
+    viewer.select(saw);
+    await viewer.upgradeModel(saw,'exterior');
+    viewer.home(false);
+    window.viewer = viewer;
+  `);
+  try {
+    await page.waitForFunction(() => window.viewer, null, {timeout:60000});
+    const result = await page.evaluate(() => {
+      const base = viewer.groups.get('SAW'), detail = viewer.exteriors.get('SAW');
+      const visibility = () => [base.visible,detail.visible];
+      const observations = [];
+      const frame = (fail = false) => {
+        viewer.needsRender = true;
+        viewer.renderPipeline.render = () => {
+          observations.push(visibility());
+          if (fail) throw Error('interrupted');
+        };
+        viewer.drawFrame(performance.now());
+      };
+      try {
+        viewer.interacting = true;
+        frame();
+        const afterDrag = visibility();
+        try { frame(true); } catch (error) { if (error.message !== 'interrupted') throw error; }
+        const afterError = visibility();
+        viewer.interacting = false;
+        viewer.lastNavigationAt = -Infinity;
+        frame();
+        // A pivot across the campus must not swap a building beside the eye.
+        viewer.interacting = true;
+        const near = viewer.exteriorFrames.get('SAW').bounds.max.clone().addScalar(5);
+        const far = near.clone(); far.z -= 220;
+        viewer.moveCamera(near,far,false);
+        frame();
+        return {observations, afterDrag, afterError, cached:viewer.exteriors.get('SAW') === detail};
+      } finally { viewer.dispose(); }
+    });
+    expect(result).toEqual({observations:[[true,false],[true,false],[false,true],[false,true]],
+      afterDrag:[false,true], afterError:[false,true], cached:true});
+  } finally { await server.close(); }
+});
+
 test('campus gestures keep a stable raster grid and resize updates the filter',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const server=await pageFor(page,`
