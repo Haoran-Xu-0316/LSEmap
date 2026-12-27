@@ -6,6 +6,7 @@ import {KHRDracoMeshCompression} from '@gltf-transform/extensions';
 import draco3d from 'draco3dgltf';
 import * as THREE from 'three';
 import {outdoorSurfaceKind,refineMaterialFinish,applySurfaceDetail} from '../src/surface-materials.js';
+import {installOutdoorBackdrop} from '../src/outdoor-environment.js';
 import {createGroundTextureState} from '../src/ground-textures.js';
 
 test('mapped hardcourt reuses the asphalt finish without darkening its authored grey',()=>{
@@ -38,13 +39,15 @@ test('navigation preserves the court opening and renders the fence as filtered w
     group.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({name, userData:source.getExtras()})));
   }
   const matchMedia = globalThis.matchMedia;
+  const viewer = {
+    scene:new THREE.Scene(), streetReflections:{fronts:new Map()},
+    environmentTarget:{texture:null}, groundTextures:createGroundTextureState(),
+  };
+  const sky = installOutdoorBackdrop(viewer);
   try {
     globalThis.matchMedia ??= () => ({matches:false});
     const {CampusViewer} = await import('../src/viewer.js');
-    CampusViewer.prototype.prepareCampus.call({
-      streetReflections:{fronts:new Map()}, environmentTarget:{texture:null},
-      groundTextures:createGroundTextureState(),
-    }, group, true);
+    CampusViewer.prototype.prepareCampus.call(viewer, group, true);
     const wire = group.children.find(m => m.material.userData.wireMesh);
     const posts = group.children.find(m => m.material.name.endsWith('_posts'));
     assert.equal(posts.geometry.index.count / 3, 60 * 12);
@@ -64,6 +67,11 @@ test('navigation preserves the court opening and renders the fence as filtered w
     }
   } finally {
     if (matchMedia === undefined) delete globalThis.matchMedia;
-    for (const mesh of group.children) { mesh.geometry.dispose(); mesh.material.dispose(); }
+    sky.geometry.dispose();
+    sky.material.dispose();
+    for (const mesh of group.children) {
+      mesh.geometry.dispose();
+      for (const material of [mesh.material].flat()) material.dispose();
+    }
   }
 });
