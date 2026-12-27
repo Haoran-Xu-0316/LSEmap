@@ -16,19 +16,32 @@ export function seatGlobe(site) {
   if (!globe) return;
   globe.castShadow = true;
   globe.geometry.computeBoundingSphere();
+  // Approximate the photographed alignment of the Indian Ocean with the
+  // Sheffield Street entrance. Turn the static mesh about its own centre
+  // so the texture, the inverted poles and the mounting point stay intact.
+  const pivot = globe.geometry.boundingSphere.center;
+  const turn = new Matrix4().makeRotationY(-Math.PI / 3);
+  turn.setPosition(pivot.clone().sub(pivot.clone().applyMatrix4(turn)));
+  globe.matrix.multiply(turn);
+  globe.updateMatrixWorld(true);
   const bounds = globe.geometry.boundingSphere.clone().applyMatrix4(globe.matrixWorld);
   const {center, radius} = bounds;
   const shade = new Mesh(new PlaneGeometry(radius * 2.5, radius * 2.5), new ShaderMaterial({
     transparent: true, depthWrite: false,
     vertexShader: `
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
       varying vec2 offset;
       void main() {
         offset = uv * 2. - 1.;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+        #include <logdepthbuf_vertex>
       }`,
     fragmentShader: `
+      #include <logdepthbuf_pars_fragment>
       varying vec2 offset;
       void main() {
+        #include <logdepthbuf_fragment>
         float d = dot(offset, offset);
         float shade = .53 * exp(-14. * d) + .24 * exp(-3.8 * d);
         gl_FragColor = vec4(.018, .023, .029, shade * (1. - smoothstep(.60, 1., d)));
