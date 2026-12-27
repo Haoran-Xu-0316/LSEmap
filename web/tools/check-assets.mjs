@@ -27,6 +27,13 @@ const rawOverview = await readFile(overview);
 const packedOverview = await readFile(overview + '.gz');
 assert(packedOverview.length < rawOverview.length, 'Overview transport must reduce transfer size');
 assert(gunzipSync(packedOverview).equals(rawOverview), 'Overview transport changed the model');
+const daylight = await readFile(join(output, 'environment/daylight-1k.hdr'));
+const daylightId = createHash('sha256').update(daylight).digest('hex').slice(0, 16);
+const daylightPack = await readFile(join(output, `assets/daylight-${daylightId}.hdr.delta.gz`));
+assert(daylightPack.length < daylight.length * .65, 'Daylight transfer exceeds budget');
+const unpacked = gunzipSync(daylightPack, {maxOutputLength: daylight.length});
+for (let i = 1; i < unpacked.length; i++) unpacked[i] += unpacked[i - 1];
+assert(unpacked.equals(daylight), 'Daylight transport changed the HDR');
 for (const file of files) {
   assert(
     relative(output, file) === 'models/campus.glb' || (await stat(file)).size < 25 * 1024 * 1024,
@@ -90,8 +97,15 @@ assert.deepEqual(JSON.parse(inlineTransport), {desktop:transport,mobile},
   'Startup transport differs from the verified release files');
 assert.equal(transport.sourceModelSha256, release.sourceModelSha256);
 assert(!release.assets['/models/campus.glb']);
-const coverPath = html.match(/src="(\/assets\/campus-[a-f0-9]+\.webp)"/)?.[1];
-assert(coverPath && release.assets[coverPath]?.bytes < 100000, 'Missing or oversized first paint');
+const {covers} = JSON.parse(await readFile(join(output, 'gallery-manifest.json'), 'utf8'));
+for (const layout of ['wide', 'portrait']) {
+  const path = Object.keys(release.assets).find(name => name.startsWith('/assets/campus-' + layout + '-') && name.endsWith('.webp'));
+  assert(path && html.includes(path), 'Missing startup cover: ' + layout);
+  assert.equal(release.assets[path].sha256, covers[layout], 'Cover differs from the latest gallery');
+  assert(release.assets[path].bytes <= 60000, 'Oversized startup cover: ' + layout);
+  const {width, height} = await sharp(join(output, path)).metadata();
+  assert(layout === 'portrait' ? height >= 2 * width : width >= 2 * height, 'Incorrect cover composition: ' + layout);
+}
 const declaredFiles = new Set([
   '/release.json', '/.assetsignore', '/models/campus.glb', ...Object.keys(release.assets),
 ]);
