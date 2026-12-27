@@ -6,6 +6,7 @@ const GROUND_LEVEL = -.06;
 // may omit the tree directly in front of its portal.
 const PORTAL_TREES = new Map([
   ['KSW', [-83.62, 59.47]],
+  ['MAR', [-34.43, -88.72]],
   ['SAR', [-85.20, -54.85]],
 ]);
 // Bounds of the exposed Strand Underpass in the v345 Kingsway survey, in
@@ -62,6 +63,38 @@ function isVegetation(material) {
 function isGround(material, box) {
   return box.max.y < .26 && !/planter/i.test(material.name) &&
     /asphalt|tarmac|paving|kerb|slab|yorkstone|grout|grass|gravel|_edge_/i.test(material.name);
+}
+
+// The local crop reuses campus materials. Its vertices are already in world
+// space. Fade furniture and paving together over the outer six metres.
+// Depth, cast shadows and raycasts are unchanged. A zero extent disables it.
+export function prepareStreetMargin(material, extent, background) {
+  const vegetation = isVegetation(material);
+  // Only the local geometry needs tree centres. The campus has no fade.
+  if (vegetation) material.defaultAttributeValues = {...material.defaultAttributeValues, streetAnchor:[0,0]};
+  // A crown reads as one object. Keep it solid until its trunk nears the edge.
+  const falloff = vegetation ? MARGIN / 3 : MARGIN / 2;
+  const compile = material.onBeforeCompile;
+  const key = material.customProgramCacheKey();
+  material.customProgramCacheKey = () => key + (vegetation ? ':street-tree' : ':street-margin');
+  material.onBeforeCompile = (shader, renderer) => {
+    compile.call(material, shader, renderer);
+    shader.uniforms.streetBounds = {value:extent};
+    shader.uniforms.streetBackground = {value:background};
+    const varying = 'varying vec2 vStreetPosition;\n';
+    const anchor = vegetation ? 'attribute vec2 streetAnchor;\n' : '';
+    shader.vertexShader = anchor + varying + shader.vertexShader.replace('#include <project_vertex>',
+      `vStreetPosition = ${vegetation ? 'streetAnchor' : 'transformed.xz'};\n#include <project_vertex>`);
+    shader.fragmentShader = varying + 'uniform vec4 streetBounds; uniform vec3 streetBackground;\n' +
+      shader.fragmentShader.replace('#include <colorspace_fragment>', `
+        if (streetBounds.z > streetBounds.x) {
+          vec2 distanceToEdge = min(vStreetPosition - streetBounds.xy, streetBounds.zw - vStreetPosition);
+          vec2 weight = smoothstep(vec2(.15), vec2(${falloff.toFixed(1)}), distanceToEdge);
+          gl_FragColor.rgb = mix(streetBackground, gl_FragColor.rgb, weight.x * weight.y);
+        }
+        #include <colorspace_fragment>
+      `);
+  };
 }
 
 // Public park buildings belong to the full surroundings, not to a street crop.
@@ -310,6 +343,7 @@ export class LocalSceneContext {
     const cutting = this.cutting.has(object) && overlaps(region, STRAND_CUT) && data.box.intersectsBox(STRAND_CUT);
     if (!overlaps(data.box, region) || (!cutting && data.box.max.y < GROUND_LEVEL)) return;
     const kept = [], clipped = [];
+    const trees = isVegetation(material) ? [] : null;
     let visited = 0;
     if (isGround(material, data.box) || (cutting && data.box.max.y <= STRAND_CUT.max.y)) {
       await cropGround(data, region, job, kept, clipped, { cutting });
@@ -327,7 +361,7 @@ export class LocalSceneContext {
       if (!island.owner) {
         const centre = island.box.getCenter(new THREE.Vector3());
         island.owner = centre;
-        if (isVegetation(material)) {
+        if (trees) {
           let nearest = 36;
           for (const anchor of anchors) {
             const dx = anchor.x - centre.x, dz = anchor.z - centre.z;
@@ -339,21 +373,35 @@ export class LocalSceneContext {
       const owner = island.owner;
       if (owner === foregroundTree) continue;
       if (island.box.min.y >= GROUND_LEVEL && contains(region, owner.x, owner.z)) {
+        if (trees) trees.push({start:kept.length, owner});
         let copied = 0;
         for (const index of island.indices) { kept.push(index); if ((copied++ & 1023) === 0) await job.checkpoint(); }
       }
     }
     const geometry = await copyGeometry(data, kept, clipped, job);
     if (!geometry) return;
+    if (trees?.length) {
+      // A trunk and its entire canopy must soften together, including any
+      // branches reaching beyond the crop. Each island has disjoint vertices.
+      const centres = new THREE.BufferAttribute(new Float32Array(geometry.attributes.position.count * 2), 2);
+      const indices = geometry.index.array;
+      for (let i = 0; i < trees.length; i++) {
+        const {start, owner} = trees[i];
+        const end = trees[i + 1]?.start ?? kept.length;
+        for (let j = start; j < end; j++) {
+          if ((j & 4095) === 0) await job.checkpoint();
+          centres.setXY(indices[j], owner.x, owner.z);
+        }
+      }
+      geometry.setAttribute('streetAnchor', centres);
+    }
     const mesh = new THREE.Mesh(geometry, object.material);
     mesh.name = object.name; mesh.castShadow = object.castShadow; mesh.receiveShadow = object.receiveShadow;
     mesh.matrixAutoUpdate = false;
     job.meshes.set(object, mesh);
   }
 
-  async build(code, bounds, job) {
-    const region = bounds.clone();
-    region.min.x -= MARGIN; region.max.x += MARGIN; region.min.z -= MARGIN; region.max.z += MARGIN;
+  async build(code, region, job) {
     const paving = overlaps(region, STRAND_CUT) ? new Set([...this.paving, ...this.cutting]) : this.paving;
     for (const object of paving) await this.crop(object, region, [], job);
     if (job.cancelled) throw CANCELLED;
@@ -412,13 +460,16 @@ export class LocalSceneContext {
     if (!code || !bounds) { this.hide(); return Promise.resolve(null); }
     if (this.pending?.code === code) return this.pending.promise;
     this.hide();
+    const region = bounds.clone();
+    region.min.x -= MARGIN; region.max.x += MARGIN; region.min.z -= MARGIN; region.max.z += MARGIN;
+    this.region = region;
     const cached = this.cache.get(code);
     if (cached) { this.show(code, cached); return Promise.resolve(cached); }
     const job = new BuildJob(), pending = { code, job, promise: null };
     this.pending = pending;
     pending.promise = (async () => {
       try {
-        const group = await this.build(code, bounds, job);
+        const group = await this.build(code, region, job);
         if (job.cancelled || this.pending !== pending) throw CANCELLED;
         this.show(code, group); this.pending = null;
         return group;
