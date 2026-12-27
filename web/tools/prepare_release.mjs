@@ -169,12 +169,17 @@ const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourc
 // The directory unlocks building selection on the cover. Request it beside
 // the renderer so a late script does not hold up the first usable controls.
 const preload = ['<link rel="preload" as="fetch" href="/runtime/models/catalogue.json" fetchpriority="high" />'];
+// Use the picture's own media query and Vite URLs. Only preload the initial
+// orientation, so rotating a hidden cover never downloads a second image.
+const portrait = html.match(/<source\b[^>]*media="([^"]+)"[^>]*srcset="(\/assets\/campus-portrait-[\w-]+\.webp)"/);
+const wide = html.match(/<img\b[^>]*src="(\/assets\/campus-wide-[\w-]+\.webp)"/);
+if (!portrait || !wide) throw Error('Missing responsive campus covers');
 let navigationPreload, navigation;
 for (const file of await readdir(join(root, 'assets'))) {
   const asset = `assets/${file}`;
   paths.push(asset);
   if (/^(viewer|three|campus-decoder)-[\w-]+\.js$/.test(file))
-    preload.push('<link rel="modulepreload" crossorigin href="/' + asset + '" />');
+    preload.push('<link rel="modulepreload" fetchpriority="low" crossorigin href="/' + asset + '" />');
   if (/^campus-low-bandwidth-[\w-]+\.glb$/.test(file)) {
     const bytes = await readFile(join(root, asset));
     const {compressed, descriptor} = await packNavigation(bytes);
@@ -186,6 +191,12 @@ for (const file of await readdir(join(root, 'assets'))) {
     // Match the loader's transport choice before the application module runs.
     // Browsers without a gzip stream decoder should only download the raw GLB.
     navigationPreload = `<script>{
+      const cover = document.createElement('link');
+      cover.rel = 'preload';
+      cover.as = 'image';
+      cover.fetchPriority = 'high';
+      cover.href = matchMedia(${JSON.stringify(portrait[1])}).matches ? '${portrait[2]}' : '${wide[1]}';
+      document.head.append(cover);
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'fetch';
