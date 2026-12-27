@@ -52,6 +52,7 @@ async function loadSkyBackdrop(viewer) {
     if (viewer.disposed) { bitmap.close(); return null; }
     const texture = new THREE.Texture(bitmap);
     texture.mapping = THREE.EquirectangularReflectionMapping;
+    texture.wrapS = THREE.RepeatWrapping;
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.magFilter = THREE.LinearFilter;
@@ -95,9 +96,15 @@ export function createSkySurround(texture = null) {
                           zenith, smoothstep(.02, .66, ray.y));
         float weight = photoStrength * smoothstep(.075 + aerialView * .16,
                                                     .24 + aerialView * .29, ray.y);
+        vec2 uv = vec2(0.);
+        if (weight > 0.) uv = skyCoordinates(ray, rotation);
+        // Across the longitude seam, use the short difference around the
+        // panorama for mip selection. Keep derivatives outside divergent flow.
+        vec2 dx = dFdx(uv), dy = dFdy(uv);
+        dx.x -= round(dx.x);
+        dy.x -= round(dy.x);
         if (weight > 0.001) {
-          vec2 uv = skyCoordinates(ray, rotation);
-          colour = mix(colour, texture2D(sky, uv).rgb, weight);
+          colour = mix(colour, textureGrad(sky, uv, dx, dy).rgb, weight);
         }
         gl_FragColor = vec4(colour, 1.0);
         #include <colorspace_fragment>
