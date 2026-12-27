@@ -5,6 +5,7 @@ import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 
 export const SKY_BACKDROP_URL = '/environment/daylight-sky-2k.webp';
 export const SKY_URL = '/environment/daylight-1k.hdr';
+const daylightPack = import.meta.env?.PROD ? __PACKED_DAYLIGHT__ : null;
 export const OUTDOOR_ATMOSPHERE = Object.freeze({
   horizon: 0xf1f7f7, ground: 0xede9df, zenith: 0x9bc7e7,
 });
@@ -130,16 +131,67 @@ export function installOutdoorBackdrop(viewer) {
   return sky;
 }
 
-/** Upgrade the lightweight startup lighting after the model becomes usable. */
-export async function loadOutdoorEnvironment(viewer) {
-  let texture, target, backdrop, backdropPending, committed = false;
+// Restore the original Radiance file, including its header and scanline runs.
+// A missing or damaged pack must not cost the viewer its exterior lighting.
+export async function fetchDaylightBytes(signal, pack = daylightPack, request = fetch) {
+  const options = {signal, priority:'low'};
+  throwIfAborted(signal);
+  if (pack && typeof DecompressionStream === 'function' && globalThis.crypto?.subtle) {
+    try {
+      const response = await request(pack.url, options);
+      if (!response.ok) throw Error('Daylight pack unavailable');
+      const body = response.headers.get('Content-Encoding') === 'gzip'
+        ? response : new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
+      const data = new Uint8Array(await body.arrayBuffer());
+      throwIfAborted(signal);
+      if (data.length !== pack.bytes) throw Error('Invalid daylight length');
+      for (let i = 1; i < data.length; i++) data[i] += data[i - 1];
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+      throwIfAborted(signal);
+      if (Array.from(digest, n => n.toString(16).padStart(2, '0')).join('') === pack.sha256)
+        return data.buffer;
+    } catch {
+      throwIfAborted(signal);
+    }
+  }
+  const response = await request(SKY_URL, options);
+  if (!response.ok) throw Error('Daylight unavailable');
+  return response.arrayBuffer();
+}
+
+async function installSkyPhoto(viewer) {
+  const backdrop = await loadSkyBackdrop(viewer);
+  let committed = false;
   try {
-    if (viewer.disposed) return false;
-    // The tiny sky and independent HDR can transfer together after first frame.
-    backdropPending = loadSkyBackdrop(viewer);
-    const response = await fetch(SKY_URL, {signal:viewer.loadController.signal});
-    if (!response.ok) throw new Error('Sky asset unavailable');
-    const bytes = await response.arrayBuffer();
+    if (!backdrop || viewer.disposed) return;
+    if (viewer.waitForBackgroundFrame && !await viewer.waitForBackgroundFrame()) return;
+    throwIfAborted(viewer.loadController.signal);
+    if (viewer.disposed) return;
+    viewer.renderer.initTexture?.(backdrop);
+    const previous = viewer.skyBackdrop;
+    viewer.skySurround.material.uniforms.sky.value = backdrop;
+    if (viewer.streetReflections) viewer.streetReflections.skyReady.value = 1;
+    viewer.skyBackdrop = backdrop;
+    committed = true;
+    previous?.dispose();
+    previous?.image.close();
+    viewer.renderPipeline.resetHistory();
+    viewer.needsRender = true;
+  } catch {
+    // Keep the existing panorama or procedural sky if upload failed.
+  } finally {
+    if (!committed && backdrop) {
+      backdrop.dispose();
+      backdrop.image.close();
+    }
+    if (!viewer.disposed) viewer.canvas.dataset.skyBackdropReady = viewer.skyBackdrop ? 'true' : 'fallback';
+  }
+}
+
+async function installDaylight(viewer) {
+  let texture, target, committed = false;
+  try {
+    const bytes = await fetchDaylightBytes(viewer.loadController.signal);
     throwIfAborted(viewer.loadController.signal);
     if (viewer.disposed) return false;
     if (viewer.waitForBackgroundFrame && !await viewer.waitForBackgroundFrame()) return false;
@@ -156,24 +208,13 @@ export async function loadOutdoorEnvironment(viewer) {
     finally { generator.dispose(); }
     throwIfAborted(viewer.loadController.signal);
     if (viewer.disposed) return false;
-    backdrop = await backdropPending;
-    throwIfAborted(viewer.loadController.signal);
-    if (viewer.disposed) return false;
-    if (backdrop && viewer.renderer.initTexture) {
-      if (!await viewer.waitForBackgroundFrame()) return false;
-      viewer.renderer.initTexture(backdrop);
-    }
-    const previousBackdrop = viewer.skyBackdrop;
     const previous = viewer.environmentTarget;
     const previousSky = viewer.skyTexture;
     viewer.environmentTarget = target;
     viewer.skyTexture = texture;
-    viewer.skyBackdrop = backdrop;
     viewer.scene.environment = target.texture;
     viewer.scene.environmentRotation.copy(SKY_ROTATION);
     setOutdoorEnvironmentIntensity(viewer, 0.25);
-    viewer.skySurround.material.uniforms.sky.value = backdrop;
-    if (viewer.streetReflections) viewer.streetReflections.skyReady.value = backdrop ? 1 : 0;
     viewer.scene.traverse(object => {
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
         if (material?.envMap === previous?.texture) {
@@ -185,12 +226,10 @@ export async function loadOutdoorEnvironment(viewer) {
     });
     previous?.dispose();
     previousSky?.dispose();
-    previousBackdrop?.dispose();previousBackdrop?.image.close();
     committed = true;
     viewer.renderPipeline.resetHistory();
     viewer.needsRender = true;
     viewer.canvas.dataset.skyReady = 'true';
-    viewer.canvas.dataset.skyBackdropReady = backdrop ? 'true' : 'fallback';
     return true;
   } catch (error) {
     // Offline/aborted optional lighting retains the startup environment.
@@ -200,9 +239,13 @@ export async function loadOutdoorEnvironment(viewer) {
     if (!committed) {
       target?.dispose();
       texture?.dispose();
-      const unusedBackdrop = backdrop ?? await backdropPending;
-      unusedBackdrop?.dispose();
-      unusedBackdrop?.image.close();
     }
   }
+}
+
+/** Show the photograph as soon as it arrives, even if lighting is still loading. */
+export async function loadOutdoorEnvironment(viewer) {
+  if (viewer.disposed) return false;
+  const [, lit] = await Promise.all([installSkyPhoto(viewer), installDaylight(viewer)]);
+  return lit;
 }
