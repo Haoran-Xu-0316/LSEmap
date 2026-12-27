@@ -10,6 +10,7 @@ import { runtimeCatalogue } from "./runtime-catalogue.mjs";
 import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from "../src/gallery-images.js";
 import { compressedDetailUrl } from "../src/model-loading.js";
 import { verifyApprovedImageMaps } from "./approved_image_maps.mjs";
+import { verifyNavigation } from "./navigation-transport.mjs";
 
 const output = resolve("dist");
 const files = [];
@@ -24,9 +25,11 @@ await walk(output);
 const overview = files.find(file => /campus-low-bandwidth-[\w-]+\.glb$/.test(file));
 assert(overview, 'Missing low-bandwidth overview');
 const rawOverview = await readFile(overview);
-const packedOverview = await readFile(overview + '.gz');
-assert(packedOverview.length < rawOverview.length, 'Overview transport must reduce transfer size');
-assert(gunzipSync(packedOverview).equals(rawOverview), 'Overview transport changed the model');
+const packedFile = files.find(file => /campus-low-bandwidth-delta-[a-f0-9]{16}\.glb\.gz$/.test(file));
+const packedOverview = await readFile(packedFile);
+assert(packedOverview.length < rawOverview.length * .65, 'Overview transport exceeds transfer budget');
+const overviewTransport = await verifyNavigation(rawOverview, packedOverview);
+assert.equal(packedFile, join(output, overviewTransport.url));
 const daylight = await readFile(join(output, 'environment/daylight-1k.hdr'));
 const daylightId = createHash('sha256').update(daylight).digest('hex').slice(0, 16);
 const daylightPack = await readFile(join(output, `assets/daylight-${daylightId}.hdr.delta.gz`));
@@ -93,7 +96,7 @@ assert.equal(html.match(/<meta name="lse-campus-revision" content="([a-f0-9]{64}
   release.sourceModelSha256, 'Startup HTML refers to a different campus release');
 const inlineTransport = html.match(/<script id="campus-transport" type="application\/json">([^<]*)<\/script>/)?.[1];
 assert(inlineTransport, 'Startup HTML is missing the verified transport descriptors');
-assert.deepEqual(JSON.parse(inlineTransport), {desktop:transport,mobile},
+assert.deepEqual(JSON.parse(inlineTransport), {desktop:transport,mobile,navigation:overviewTransport},
   'Startup transport differs from the verified release files');
 assert.equal(transport.sourceModelSha256, release.sourceModelSha256);
 assert(!release.assets['/models/campus.glb']);
