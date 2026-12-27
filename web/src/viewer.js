@@ -14,8 +14,8 @@ import { createCampusDecoder, disposeCampusDecoder } from "./campus-decoder.js";
 import { createRenderPipeline, stablePixelRatio } from "./rendering-quality.js";
 import { applyInteriorLighting, disposeInteriorLighting, interiorDaylight } from "./interior-lighting.js";
 
-import { loadOutdoorEnvironment, installOutdoorBackdrop, DAYLIGHT_DIRECTION } from "./outdoor-environment.js";
-import {loadDistrictContext} from "./district-context.js";
+import { compileCampusShaders, warmNavigationShaders, loadOutdoorEnvironment, installOutdoorBackdrop, DAYLIGHT_DIRECTION } from "./outdoor-environment.js";
+import {loadDistrictContext, prepareContextFrontage} from "./district-context.js";
 import { createGroundTextureState, loadGroundTextures, disposeGroundTextures } from "./ground-textures.js";
 import { ModelCache, recentModel, trimModels } from "./model-cache.js";
 import { compressedDetailUrl, loadModelInStages, downloadVerifiedModel, downloadCampusModel, startCampusDownload } from "./model-loading.js";
@@ -299,6 +299,11 @@ export class CampusViewer {
     this.labelLayer.addEventListener('pointerdown', event => {
       const button = event.target.closest('button');
       if (!button) return;
+      // OrbitControls captures the first finger. Move the browser's implicit
+      // capture for the other fingers off the label too, so their release or
+      // cancellation reaches the same canvas as the forwarded press.
+      if (event.isTrusted && event.pointerType === 'touch' && !event.isPrimary)
+        this.canvas.setPointerCapture(event.pointerId);
       this.labelPointer = event.isPrimary ? { id: event.pointerId, button } : null;
       this.canvas.dispatchEvent(new PointerEvent('pointerdown', {
         pointerId: event.pointerId, pointerType: event.pointerType,
@@ -481,6 +486,7 @@ export class CampusViewer {
           // coverage shader or it obscures the entire court.
           if (navigation && !copy.userData.wireMesh) {
             if (owner?.userData.buildingCode === "SITE") applyNavigationBoundary(copy);
+            if (contextMeshes.has(object)) prepareContextFrontage(object, copy);
             // Rebuild smooth crown normals once on the small welded mesh.
             if (isFoliageMaterial(copy)) {
               if (!object.geometry.getAttribute("normal")) object.geometry.computeVertexNormals();
@@ -501,6 +507,7 @@ export class CampusViewer {
             copy.metalness = roof ? .2 : 0;
           }
           applySurfaceDetail(copy, this.groundTextures, front);
+          if (contextMeshes.has(object)) prepareContextFrontage(object, copy);
           return copy;
         });
         if (object.material.length === 1) object.material = object.material[0];
@@ -553,16 +560,7 @@ export class CampusViewer {
     const target = new THREE.WebGLRenderTarget(1, 1, {depthBuffer:false});
     let environment = this.environmentTarget.texture;
     try {
-      // Match the linear offscreen pass, not the screen's colour conversion.
-      if (renderer.extensions.has("KHR_parallel_shader_compile")) {
-        const previous = renderer.getRenderTarget();
-        let compiling;
-        try {
-          renderer.setRenderTarget(target);
-          compiling = renderer.compileAsync(campus, camera, this.scene);
-        } finally { renderer.setRenderTarget(previous); }
-        await compiling;
-      }
+      await compileCampusShaders(this, campus, {target});
       const limit = (this.budget.mobile ? 3 : 6) * 1024 * 1024;
       // The first few batches tend to contain many distinct shader variants.
       let batchSize = 16;
@@ -659,7 +657,15 @@ export class CampusViewer {
       mobile:this.budget.mobile, sourceModelSha256, onProgress, signal:this.loadController.signal,
     });
     const {campus, navigation} = await this.readCampus(transfer);
-    this.attachCampus(campus, this.prepareCampus(campus, navigation), navigation);
+    const groups = this.prepareCampus(campus, navigation);
+    if (navigation) {
+      await warmNavigationShaders(this, campus);
+      if (this.loadController.signal.aborted) {
+        disposeDetailedModel(campus);
+        throwIfAborted(this.loadController.signal);
+      }
+    }
+    this.attachCampus(campus, groups, navigation);
     this.canvas.dataset.campusQuality = navigation ? "navigation" : "full";
     // Present one real frame immediately before the four still samples.
     if (navigation) this.lastNavigationAt = performance.now();
