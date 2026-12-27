@@ -21,7 +21,7 @@ import { ModelCache, recentModel, trimModels } from "./model-cache.js";
 import { compressedDetailUrl, loadModelInStages, downloadVerifiedModel, downloadCampusModel, startCampusDownload } from "./model-loading.js";
 import {parseSegmentedCampus} from "./segmented-campus.js";
 import {CampusGlobe, seatGlobe} from "./campus-globe.js";
-import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDetail, refineMaterialFinish, prepareMeshShadows, prepareGlazingSides, isGlazingMaterial } from "./surface-materials.js";
+import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDetail, applyNavigationBoundary, refineMaterialFinish, prepareMeshShadows, prepareGlazingSides, isGlazingMaterial } from "./surface-materials.js";
 
 const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
 const COMPANION_CODES = {PAN: "FAW", FAW: "PAN"};
@@ -480,6 +480,7 @@ export class CampusViewer {
           // Use baked colours at startup. The wire fence needs the full
           // coverage shader or it obscures the entire court.
           if (navigation && !copy.userData.wireMesh) {
+            if (owner?.userData.buildingCode === "SITE") applyNavigationBoundary(copy);
             // Rebuild smooth crown normals once on the small welded mesh.
             if (isFoliageMaterial(copy)) {
               if (!object.geometry.getAttribute("normal")) object.geometry.computeVertexNormals();
