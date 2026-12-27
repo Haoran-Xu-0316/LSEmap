@@ -8,6 +8,36 @@ const campusImage=request=>new URL(request.url()).pathname==='/images/campus.web
 const campusSegment=url=>/^\/(?:assets\/campus-low-bandwidth-[\w-]+\.glb|models\/campus-\d+-[a-f0-9]{12}\.bin)(?:\.gz)?$/.test(url.pathname);
 async function record(name,data){await mkdir(folder,{recursive:true});await writeFile(`${folder}/${name}.json`,JSON.stringify(data,null,2)+'\n');}
 
+for(const [layout,width,height] of [['portrait',390,844],['wide',1440,900]]) {
+ test('only the '+layout+' campus cover loads before the model',async({page})=>{
+  await page.setViewportSize({width,height});
+  const images=[];
+  page.on('request',request=>{
+   const path=new URL(request.url()).pathname;
+   if(/^\/assets\/campus-.*\.webp$/.test(path)||campusImage(request))images.push(path);
+  });
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  await page.route(campusSegment,async route=>{await gate;await route.continue().catch(()=>{});});
+  try{
+   await page.goto('/',{waitUntil:'domcontentloaded'});
+   const preview=page.locator('.loading-preview');
+   await expect(preview).toBeVisible();
+   const cover=await preview.evaluate(async img=>{
+    await img.decode();
+    return {path:new URL(img.currentSrc).pathname,ratio:img.naturalWidth/img.naturalHeight};
+   });
+   expect(cover.path).toContain('/assets/campus-'+layout+'-');
+   expect(images).toEqual([cover.path]);
+   expect(layout==='portrait'?1/cover.ratio:cover.ratio).toBeGreaterThan(2);
+   release();
+   await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
+   await expect(preview).toBeHidden();
+   expect(images).toEqual([cover.path]);
+  }finally{release();}
+ });
+}
+
 test('hidden fallback and gallery images do not compete with the initial model transfer',async({page})=>{
  const images=[];page.on('request',request=>{if(campusImage(request))images.push(request.url());});
  let release;const gate=new Promise(resolve=>{release=resolve;});
