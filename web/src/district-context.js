@@ -1,8 +1,11 @@
 import * as THREE from "three";
 
-import { DAYLIGHT_DIRECTION, DISTANT_GROUND_GLSL, OUTDOOR_ATMOSPHERE } from "./outdoor-environment.js";
+import { throwIfAborted } from "./abort-utils.js";
+import { decodeDistrict } from "./district-data.js";
+import { fetchEnvironmentPack, DAYLIGHT_DIRECTION, DISTANT_GROUND_GLSL, OUTDOOR_ATMOSPHERE } from "./outdoor-environment.js";
 
 export const DISTRICT_URL = "/environment/london-district.json";
+const districtPack = import.meta.env?.PROD ? __PACKED_DISTRICT__ : null;
 const WALLS = [0xc6c3bc, 0xc5ccca, 0xc5b9aa].map(value => new THREE.Color(value));
 const ROOFS = [0x9ba4aa, 0xa5aca8, 0xa29e94].map(value => new THREE.Color(value));
 const ROAD = new THREE.Color(0xb7b7b0);
@@ -259,12 +262,19 @@ export async function createDistrictMesh(data, waitForIdle = async () => true) {
   return mesh;
 }
 
+export async function fetchDistrict(signal, pack = districtPack, request = fetch) {
+  const bytes = await fetchEnvironmentPack(pack, signal, request);
+  throwIfAborted(signal);
+  if (bytes) return decodeDistrict(bytes);
+  const response = await request(DISTRICT_URL, {signal, priority:"low"});
+  if (!response.ok) throw new Error("London district asset unavailable");
+  return response.json();
+}
+
 export async function loadDistrictContext(viewer) {
   const signal = viewer.loadController.signal;
   try {
-    const response = await fetch(DISTRICT_URL, { signal, priority: "low" });
-    if (!response.ok) throw new Error("London district asset unavailable");
-    const data = await response.json();
+    const data = await fetchDistrict(signal);
     if (!await viewer.waitForBackgroundFrame()) return;
     const district = await createDistrictMesh(data, () => viewer.waitForBackgroundFrame());
     if (!district) return;
