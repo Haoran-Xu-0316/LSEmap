@@ -1,4 +1,5 @@
 import "./style.css";
+import {labelCover} from "./map-labels.js";
 import {deviceBudget} from "./device-budget.js";
 import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
 import {downloadVerifiedModel, startCampusDownload} from "./model-loading.js";
@@ -79,6 +80,7 @@ let gallery = [];
 let galleryIndex = 0;
 let loadAttempt = 0;
 let startupController;
+let removeCoverLabels;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -570,11 +572,23 @@ function syncStartupControls() {
   const canNavigate = !failed && Boolean(viewer?.canNavigate);
   const loading = $("#loading");
   const hideCover = failed || canNavigate;
+  // A fresh catalogue may arrive before the rest of its release. Do not
+  // assign its buildings to an older image, even for the loading frame.
+  const canPickCover = !hideCover && !current && buildings.length &&
+    modelRevision === navigation.source && navigation.coverLabels;
+  if (removeCoverLabels && !canPickCover) {
+    removeCoverLabels(ready);
+    removeCoverLabels = null;
+  }
   if (loading.hidden !== hideCover) {
     // A hidden picture still reacts to rotation. Pin its current choice
     // until a retry actually needs a responsive cover again.
     coverSource.media = hideCover ? (matchMedia(coverMedia).matches ? "all" : "not all") : coverMedia;
     loading.hidden = hideCover;
+  }
+  if (canPickCover && !removeCoverLabels) {
+    removeCoverLabels = labelCover($("#labels"), $(".loading-preview"),
+      navigation.coverLabels, buildings, selectBuilding);
   }
   for (const id of ["zoom-in", "zoom-out", "north"]) $(`#${id}`).disabled = !canNavigate;
   for (const id of ["labels-toggle", "context-toggle"]) $(`#${id}`).disabled = !ready;
@@ -680,12 +694,14 @@ function galleryOpportunity(download, signal) {
     const resume = () => {
       sidebar.removeEventListener("input", resume);
       sidebar.removeEventListener("click", resume);
+      $("#labels").removeEventListener("click", resume, true);
       window.removeEventListener("hashchange", resume);
       signal.removeEventListener("abort", resume);
       resolve();
     };
     sidebar.addEventListener("input", resume);
     sidebar.addEventListener("click", resume);
+    $("#labels").addEventListener("click", resume, true);
     window.addEventListener("hashchange", resume);
     signal.addEventListener("abort", resume);
     download.promise.then(resume, resume);
@@ -791,6 +807,7 @@ async function start() {
       renderList();
       const code = buildingCodeFromHash(location.hash);
       if (code) selectBuilding(code, false);
+      else syncStartupControls();
     }
     function acceptGallery(manifest) {
       if (attempt !== loadAttempt || startupSignal.aborted) return;
@@ -972,6 +989,7 @@ window.addEventListener("pagehide", event => {
   // Safari may freeze the whole page and resume it without restarting JS.
   if (event.persisted) return;
   startupController?.abort();
+  removeCoverLabels?.(false);
   viewer?.dispose();
 });
 window.addEventListener("pageshow", event => {
