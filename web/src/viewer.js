@@ -660,6 +660,9 @@ export class CampusViewer {
     const transfer = startupDownload ?? startCampusDownload({
       mobile:this.budget.mobile, sourceModelSha256, onProgress, signal:this.loadController.signal,
     });
+    // The cover already shows the streets around campus. Use idle slices during
+    // the transfer to prepare them. A slow district must never gate navigation.
+    const district = transfer.navigationUrl && !this.activeCode ? loadDistrictContext(this) : null;
     const {campus, navigation} = await this.readCampus(transfer);
     const groups = this.prepareCampus(campus, navigation);
     if (navigation) {
@@ -694,7 +697,7 @@ export class CampusViewer {
       if (ready) this.surfaceRaycasts.prepare(this.campus);
     });
     this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this),
-      loadDistrictContext(this), loadStreetReflections(this)]);
+      district ?? loadDistrictContext(this), loadStreetReflections(this)]);
     const refine = navigation && transfer.refine;
     // Keep the same measured network budget for the nearby facade queue.
     // Explicitly selected buildings always load, even on a metered link.
@@ -1785,7 +1788,15 @@ export class CampusViewer {
     const switchLayer = this.navigationCampus && this.navigationCampus.visible !== useNavigation;
     const finalStill = (this.renderPipeline.needsSettle && !moving) || switchLayer;
     const changed = this.needsRender;
-    if (changed || finalStill) {
+    const revealing = this.districtArrival != null;
+    if (revealing) {
+      const district = this.districtContext;
+      const amount = district.visible && !cameraMoving
+        ? THREE.MathUtils.smoothstep(time - this.districtArrival, 0, 240) : 1;
+      district.material.uniforms.reveal.value = amount;
+      if (amount === 1) this.districtArrival = null;
+    }
+    if (changed || finalStill || revealing) {
       this.needsRender = false;
       // A phone can finish a camera cut in this one frame. The 200 ms
       // navigation grace period does not guarantee another render.
@@ -1810,7 +1821,7 @@ export class CampusViewer {
           this.navigationShadows = false;
         }
         this.renderPipeline.render({
-          moving, time, progressive: true, restart: changed,
+          moving: moving || this.districtArrival != null, time, progressive: true, restart: changed || revealing,
           orbit: useNavigation && !this.transition,
         });
       } finally {
@@ -1834,7 +1845,7 @@ export class CampusViewer {
         }
       }
     }
-    return this.needsRender || Boolean(this.transition) || this.inertiaMoving ||
+    return this.needsRender || this.districtArrival != null || Boolean(this.transition) || this.inertiaMoving ||
       (!this.interacting && (useNavigation || this.renderPipeline.needsSettle || this.needsNearbyExteriors));
   }
 
