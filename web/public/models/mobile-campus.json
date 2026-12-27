@@ -1,9 +1,9 @@
 {
   "version": "371",
-  "url": "/models/details/campus-mobile-e015e0a0f491.glb",
-  "sha256": "e015e0a0f4915d97234cb92acb63fc36794e273ff956489af081061a8195873e",
-  "bytes": 19108048,
-  "decodedBytes": 85915994,
+  "url": "/models/details/campus-mobile-fc95e9167de6.glb",
+  "sha256": "fc95e9167de60daa91a27e5b5a94e64f326027daeef168cea0f2ebf456b2fe18",
+  "bytes": 18024060,
+  "decodedBytes": 90694898,
   "sourceModelSha256": "015ae13b69bb4f64ca59e09fe16c3cee8e775fad21c08452c154959088b1eb26",
   "sourceCampusSha256": "834784f91951a0a9ec3ac74750997b9f6ec616ff854b60e7252de7ed64489ae4",
   "buildingCodes": [
