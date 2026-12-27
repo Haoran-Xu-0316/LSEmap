@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
-import {outdoorSkyVisible,loadOutdoorEnvironment,SKY_URL} from '../src/outdoor-environment.js';
+import {outdoorSkyVisible,loadOutdoorEnvironment,fetchDaylightBytes,SKY_URL,SKY_BACKDROP_URL} from '../src/outdoor-environment.js';
 
 test('outdoor navigation keeps its sky while rooms and isolated elevations stay neutral',()=>{
  for (const y of [-1,-.65,-.387,-.27,-.22,0,.4,1]) {
@@ -49,4 +50,50 @@ test('an abort during response decoding cannot replace the startup environment',
   assert.equal(await loadOutdoorEnvironment(viewer),false);
   assert.equal(scene.environment,sentinel.texture);assert.equal(viewer.environmentTarget,sentinel);assert.equal(viewer.skyTexture,undefined);
  }finally{globalThis.fetch=previousFetch;}
+});
+
+test('daylight transfer restores the exact HDR and retries only damaged packs',async()=>{
+ const original=Buffer.from([35,63,82,65,68,73,65,78,67,69,0,255,0,1]);
+ const pack={url:'/packed',bytes:original.length,sha256:createHash('sha256').update(original).digest('hex')};
+ const delta=original.map((n,i)=>n-(original[i-1]??0));
+ for(const kind of ['gzip','decoded','corrupt','missing','raw']){
+  const calls=[];
+  const bytes=await fetchDaylightBytes(new AbortController().signal,kind==='raw'?null:pack,async url=>{
+   calls.push(url);
+   if(url===SKY_URL)return new Response(original);
+   if(kind==='missing')return new Response(null,{status:404});
+   if(kind==='decoded')return new Response(delta,{headers:{'Content-Encoding':'gzip'}});
+   return new Response(gzipSync(kind==='corrupt'?original:delta));
+  });
+  assert.deepEqual(Buffer.from(bytes),original);
+  assert.deepEqual(calls,kind==='raw'?[SKY_URL]:['missing','corrupt'].includes(kind)?[pack.url,SKY_URL]:[pack.url]);
+ }
+ const controller=new AbortController();
+ const calls=[];
+ await assert.rejects(fetchDaylightBytes(controller.signal,pack,async url=>{
+  calls.push(url);controller.abort();return new Response(gzipSync(delta));
+ }),{name:'AbortError'});
+ assert.deepEqual(calls,[pack.url]);
+});
+
+test('the sky photo can be displayed before the HDR arrives and survives a lighting failure',async t=>{
+ let release;
+ const pending=new Promise(resolve=>{release=resolve;});
+ t.mock.method(globalThis,'fetch',async url=>url===SKY_BACKDROP_URL?new Response('sky'):pending);
+ const oldBitmap=globalThis.createImageBitmap;
+ globalThis.createImageBitmap=async()=>({close(){}});
+ t.after(()=>{if(oldBitmap)globalThis.createImageBitmap=oldBitmap;else delete globalThis.createImageBitmap;});
+ const viewer={loadController:new AbortController(),canvas:{dataset:{}},renderer:{},
+  skySurround:{material:{uniforms:{sky:{value:null}}}},streetReflections:{skyReady:{value:0}},
+  renderPipeline:{resetHistory(){}}};
+ const ready=loadOutdoorEnvironment(viewer);
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(viewer.canvas.dataset.skyBackdropReady,'true');
+ assert.equal(viewer.canvas.dataset.skyReady,undefined);
+ assert.equal(viewer.streetReflections.skyReady.value,1);
+ release(new Response(null,{status:503}));
+ assert.equal(await ready,false);
+ assert.equal(viewer.canvas.dataset.skyReady,'fallback');
+ assert.equal(viewer.skySurround.material.uniforms.sky.value,viewer.skyBackdrop);
+ viewer.skyBackdrop.dispose();
 });
