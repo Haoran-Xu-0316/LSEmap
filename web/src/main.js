@@ -706,6 +706,43 @@ function galleryOpportunity(signal) {
   });
 }
 
+// Backdrop blur forces the browser to composite the WebGL canvas again on
+// every frame. Keep the glass rim and tint during continuous camera changes.
+// A tap or an isolated camera cut leaves the material alone.
+function trackCameraMotion({controls, canvas}, signal) {
+  const quietTime = 180;
+  let previous = -Infinity;
+  let timer;
+  function restore() {
+    clearTimeout(timer);
+    timer = undefined;
+    previous = -Infinity;
+    document.body.classList.remove("camera-moving");
+  }
+  function settle() {
+    const remaining = previous + quietTime - performance.now();
+    if (remaining > 0) timer = setTimeout(settle, remaining);
+    else restore();
+  }
+  function changed() {
+    if (document.hidden) return;
+    const now = performance.now();
+    if (timer === undefined && now - previous < quietTime) {
+      document.body.classList.add("camera-moving");
+      timer = setTimeout(settle, quietTime);
+    }
+    previous = now;
+  }
+  function disconnect() {
+    controls.removeEventListener("change", changed);
+    restore();
+  }
+  controls.addEventListener("change", changed);
+  document.addEventListener("visibilitychange", restore, {signal});
+  canvas.addEventListener("webglcontextlost", disconnect, {signal, once:true});
+  signal.addEventListener("abort", disconnect, {once:true});
+}
+
 async function start() {
   const attempt = ++loadAttempt;
   startupController?.abort();
@@ -869,6 +906,7 @@ async function start() {
     }
     await candidate.load(onProgress, {sourceModelSha256:modelRevision, startupDownload});
     if (attempt !== loadAttempt) return;
+    trackCameraMotion(candidate, startupSignal);
     // Keep the open sheet, keyboard focus and already loaded previews intact.
     syncStartupControls();
     viewer.toggleLabels($("#labels-toggle").getAttribute("aria-pressed") === "true");
@@ -896,19 +934,68 @@ async function start() {
   }
 }
 
-search.addEventListener("input", () => {
+// Link the existing controls without moving the camera, scrolling the list
+// or revealing a label that was hidden to avoid a collision.
+function linkBuildings(source, destination) {
+  let highlighted;
+  function point(event) {
+    if (event.pointerType === "touch") return;
+    const row = event.target.closest("button[data-code]");
+    if (!row || row.contains(event.relatedTarget)) return;
+    highlighted?.classList.remove("is-linked");
+    highlighted = destination.querySelector(`button[data-code="${CSS.escape(row.dataset.code)}"]`);
+    highlighted?.classList.add("is-linked");
+  }
+  function clear(event) {
+    if (event.target.closest("button[data-code]")?.contains(event.relatedTarget)) return;
+    highlighted?.classList.remove("is-linked");
+    highlighted = null;
+  }
+  source.addEventListener("pointerover", point);
+  source.addEventListener("pointerout", clear);
+  source.addEventListener("focusin", point);
+  source.addEventListener("focusout", clear);
+}
+linkBuildings(list, $("#labels"));
+linkBuildings($("#labels"), list);
+
+function updateSearch() {
   resumeGallery?.();
   list.scrollTop = 0;
   renderList();
-});
+}
+function clearSearch() {
+  search.value = "";
+  updateSearch();
+  search.focus({preventScroll: true});
+}
+$("#clear-search").addEventListener("click", clearSearch);
+search.addEventListener("input", updateSearch);
 search.addEventListener("keydown", event => {
-  if (event.key !== "Enter" || event.isComposing) return;
+  if (event.isComposing) return;
+  if (event.key === "ArrowDown") {
+    const first = list.querySelector("button:enabled");
+    if (first) {
+      event.preventDefault();
+      first.focus();
+    }
+    return;
+  }
+  if (event.key !== "Enter") return;
   const row = list.childElementCount === 1 ? list.firstElementChild : list.querySelector("[data-exact]");
   if (row && !row.disabled) {
     event.preventDefault();
     row.click();
     if (row.dataset.code) detailPanel.querySelector(".back-button").focus({preventScroll: true});
   }
+});
+list.addEventListener("keydown", event => {
+  if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+  const rows = [search, ...list.querySelectorAll("button:enabled")];
+  const index = rows.indexOf(event.target);
+  if (index < 1) return;
+  event.preventDefault();
+  rows[index + (event.key === "ArrowUp" ? -1 : 1)]?.focus();
 });
 indexToggle.addEventListener("click", event => {
   if (current) overview(true);
@@ -923,7 +1010,12 @@ $(".workspace").addEventListener("click", event => {
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
-  if (event.target === search && search.value) return;
+  if (event.isComposing || event.defaultPrevented) return;
+  if (event.target === search && search.value) {
+    event.preventDefault();
+    clearSearch();
+    return;
+  }
   if (sheetLayout.matches && detailPanel.dataset.expanded === "true" && current) {
     $("#detail-disclosure").click();
     $("#detail-disclosure").focus({preventScroll: true});
