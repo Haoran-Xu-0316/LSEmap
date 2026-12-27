@@ -477,6 +477,8 @@ canvas {
 .loading {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  background: var(--canvas);
   pointer-events: none;
 }
 /* Let the first real frame come through the poster without holding input. */
@@ -485,10 +487,19 @@ canvas {
   transition: opacity 110ms var(--motion-ease), display 110ms allow-discrete;
 }
 .loading-preview {
-  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.loading-preview.inset-width {
+  mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent);
+}
+.loading-preview.inset-height {
+  mask-image: linear-gradient(to bottom, transparent, black 6% 94%, transparent);
 }
 .loading-status {
   position: absolute;
