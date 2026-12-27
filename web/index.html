@@ -153,13 +153,16 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           <h2 id="scene-title"></h2>
           <p id="scene-subtitle" hidden>拖动旋转，右键平移，点击建筑探索</p>
         </div>
-        <div id="loading" class="loading" role="status">
+        <div id="loading" class="loading">
           <picture>
             <source media="(orientation: portrait), (min-width: 701px) and (max-aspect-ratio: 6/5)" srcset="/src/campus-portrait.webp" />
             <img class="loading-preview" alt="" decoding="async" fetchpriority="high" src="/src/campus-wide.webp" />
           </picture>
-          <div class="loading-status">
-            <span class="loading-indicator" aria-hidden="true"></span>
+          <div class="loading-status" role="progressbar" aria-label="加载3D地图">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" />
+              <circle id="loading-arc" cx="10" cy="10" r="8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="75" transform="rotate(-90 10 10)" />
+            </svg>
             <span id="loading-copy">加载3D地图…</span>
           </div>
         </div>
