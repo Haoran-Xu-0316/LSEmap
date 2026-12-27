@@ -575,7 +575,7 @@ function syncStartupControls() {
   // A fresh catalogue may arrive before the rest of its release. Do not
   // assign its buildings to an older image, even for the loading frame.
   const canPickCover = !hideCover && !current && buildings.length &&
-    modelRevision === navigation.source && navigation.coverLabels;
+    modelRevision === navigation.source && navigation.coversCurrent;
   if (removeCoverLabels && !canPickCover) {
     removeCoverLabels(ready);
     removeCoverLabels = null;
@@ -587,8 +587,7 @@ function syncStartupControls() {
     loading.hidden = hideCover;
   }
   if (canPickCover && !removeCoverLabels) {
-    removeCoverLabels = labelCover($("#labels"), $(".loading-preview"),
-      navigation.coverLabels, buildings, selectBuilding);
+    removeCoverLabels = labelCover($("#labels"), $(".loading-preview"), buildings, selectBuilding);
   }
   for (const id of ["zoom-in", "zoom-out", "north"]) $(`#${id}`).disabled = !canNavigate;
   for (const id of ["labels-toggle", "context-toggle"]) $(`#${id}`).disabled = !ready;
