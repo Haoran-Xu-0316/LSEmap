@@ -31,18 +31,31 @@ test('surface focus uses visible unclipped geometry without moving the camera', 
   }
   root.updateMatrixWorld(true);
   const target = new THREE.Vector3(0, 0, -10);
-  const viewer = {
-    ready: true, activeCode: 'CBG', activeDetail: { group: root }, camera,
-    surfaceAt: prototype.surfaceAt, pickSurface: createBuildingPicker(),
+  // Use the real navigation gate and surface query, including the case
+  // where a facade is available before the rest of the map.
+  const viewer = Object.assign(Object.create(prototype), {
+    ready: false, mode: 'campus', activeCode: 'CBG', activeDetail: { group: root }, camera,
+    pickSurface: createBuildingPicker(),
     canvas: { getBoundingClientRect: () => ({left:0, top:0, width:100, height:100}) },
     pointer: new THREE.Vector2(), raycaster: new THREE.Raycaster(),
     renderer: {clippingPlanes:[new THREE.Plane(new THREE.Vector3(0,0,-1),-5)]},
     controls: {target, minDistance:0.25, update(){camera.lookAt(target);}}, transition: {},
-  };
-  prototype.focusSurface.call(viewer, {button:0, clientX:50, clientY:50});
-  expect(target.toArray()).toEqual([0,0,-6]);
-  expect(camera.position.toArray()).toEqual([0,0,0]);
-  expect(viewer.transition).toBeNull();
+  });
+  const click = {button:0, clientX:50, clientY:50};
+  for (const ready of [false, true]) {
+    viewer.ready = ready;
+    viewer.transition = {};
+    target.set(0,0,-10);
+    viewer.focusSurface(click);
+    expect(target.toArray()).toEqual([0,0,-6]);
+    expect(camera.position.toArray()).toEqual([0,0,0]);
+    expect(viewer.transition).toBeNull();
+    expect(viewer.needsRender).toBe(true);
+  }
+  viewer.disposed = true;
+  target.set(0,0,-10);
+  viewer.focusSurface(click);
+  expect(target.toArray()).toEqual([0,0,-10]);
 });
 
 test('resizing preserves the entrance view and long titles clear the compass', async ({page}) => {
