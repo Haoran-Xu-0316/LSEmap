@@ -124,8 +124,12 @@ export function installOutdoorBackdrop(viewer) {
   const campusCentre = new THREE.Vector3();
   viewer.scene.add(sky);
   viewer.scene.background = MAP_BACKGROUND;
+  viewer.streetBounds = new THREE.Vector4(0, 0, 0, 0);
   viewer.scene.onBeforeRender = () => {
     const isolated = Boolean(viewer.activeCode) && viewer.mode === 'campus' && !viewer.contextVisible;
+    const region = isolated && viewer.localContext?.root.visible && viewer.localContext.region;
+    if (region) viewer.streetBounds.set(region.min.x, region.min.z, region.max.x, region.max.z);
+    else viewer.streetBounds.set(0, 0, 0, 0);
     sky.visible = outdoorSkyVisible(viewer.mode, 0, false, isolated);
     if (!sky.visible) return;
     const centre = viewer.campusBounds?.getCenter(campusCentre) ?? viewer.controls.target;
@@ -138,30 +142,36 @@ export function installOutdoorBackdrop(viewer) {
   return sky;
 }
 
-// Restore the original Radiance file, including its header and scanline runs.
-// A missing or damaged pack must not cost the viewer its exterior lighting.
-export async function fetchDaylightBytes(signal, pack = daylightPack, request = fetch) {
-  const options = {signal, priority:'low'};
+// An optional pack can fail independently of the source asset. A cancelled
+// request, however, must never trigger a second download.
+export async function fetchEnvironmentPack(pack, signal, request = fetch, restore) {
   throwIfAborted(signal);
-  if (pack && typeof DecompressionStream === 'function' && globalThis.crypto?.subtle) {
-    try {
-      const response = await request(pack.url, options);
-      if (!response.ok) throw Error('Daylight pack unavailable');
-      const body = response.headers.get('Content-Encoding') === 'gzip'
-        ? response : new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
-      const data = new Uint8Array(await body.arrayBuffer());
-      throwIfAborted(signal);
-      if (data.length !== pack.bytes) throw Error('Invalid daylight length');
-      for (let i = 1; i < data.length; i++) data[i] += data[i - 1];
-      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
-      throwIfAborted(signal);
-      if (Array.from(digest, n => n.toString(16).padStart(2, '0')).join('') === pack.sha256)
-        return data.buffer;
-    } catch {
-      throwIfAborted(signal);
-    }
+  if (!pack || typeof DecompressionStream !== 'function' || !globalThis.crypto?.subtle) return null;
+  try {
+    const response = await request(pack.url, {signal, priority:'low'});
+    if (!response.ok) return null;
+    const body = response.headers.get('Content-Encoding') === 'gzip'
+      ? response : new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
+    const data = new Uint8Array(await body.arrayBuffer());
+    throwIfAborted(signal);
+    if (data.length !== pack.bytes) return null;
+    restore?.(data);
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+    throwIfAborted(signal);
+    return Array.from(digest, n => n.toString(16).padStart(2, '0')).join('') === pack.sha256 ? data : null;
+  } catch {
+    throwIfAborted(signal);
+    return null;
   }
-  const response = await request(SKY_URL, options);
+}
+
+export async function fetchDaylightBytes(signal, pack = daylightPack, request = fetch) {
+  const bytes = await fetchEnvironmentPack(pack, signal, request, data => {
+    for (let i = 1; i < data.length; i++) data[i] += data[i - 1];
+  });
+  throwIfAborted(signal);
+  if (bytes) return bytes.buffer;
+  const response = await request(SKY_URL, {signal, priority:'low'});
   if (!response.ok) throw Error('Daylight unavailable');
   return response.arrayBuffer();
 }
