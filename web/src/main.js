@@ -579,6 +579,26 @@ function showFailure(message) {
   syncGalleryAction();
 }
 
+// On an unselected overview the 395 gallery poses can wait for the model
+// bytes. Searching, picking a building or following a link needs them now.
+function galleryOpportunity(download, signal) {
+  if (!download || location.hash || current || search.value || galleryRecords.size) return;
+  return new Promise(resolve => {
+    const resume = () => {
+      sidebar.removeEventListener("input", resume);
+      sidebar.removeEventListener("click", resume);
+      window.removeEventListener("hashchange", resume);
+      signal.removeEventListener("abort", resume);
+      resolve();
+    };
+    sidebar.addEventListener("input", resume);
+    sidebar.addEventListener("click", resume);
+    window.addEventListener("hashchange", resume);
+    signal.addEventListener("abort", resume);
+    download.promise.then(resume, resume);
+  });
+}
+
 async function start() {
   const attempt = ++loadAttempt;
   startupController?.abort();
@@ -649,6 +669,7 @@ async function start() {
       signal: startupSignal,
       needCatalogue: !buildings.length,
       needGallery: !galleryRecords.size,
+      galleryAfter: galleryOpportunity(startupDownload, startupSignal),
     });
     if (catalogue) {
       const data = await catalogue;
