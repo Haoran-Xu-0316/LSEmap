@@ -18,7 +18,12 @@ function navigationTransport(pack, source) {
   if (typeof DecompressionStream !== "function" || !pack || pack.sourceSha256 !== source ||
       !/^[a-f0-9]{64}$/.test(pack.sha256) || pack.url !== `/assets/campus-low-bandwidth-delta-${pack.sha256.slice(0,16)}.glb.gz` ||
       !Number.isSafeInteger(pack.bytes) || pack.bytes <= 0 || pack.bytes > 16*1024*1024) return null;
-  return {...pack, restore:restoreNavigationGeometry};
+  // Reuse the precise preload on HTTPS. A plain static preview keeps the
+  // gzip file, and both representations have the same decoded digest.
+  const endpoint = `/models/campus.glb?overview=${pack.sha256.slice(0,16)}`;
+  const preload = document.getElementById('campus-preload')?.getAttribute('href');
+  const url = preload === endpoint ? endpoint : pack.url;
+  return {...pack, url, restore:restoreNavigationGeometry};
 }
 
 // Browser downlink estimates fluctuate even during a single page load.
@@ -108,6 +113,26 @@ function searchKey(text) {
   return text.normalize("NFKC").trim().toLowerCase().replace(/[’‘']/g, "").replace(/\s+/g, " ");
 }
 
+const landmarkIndex = campusLandmarks.map(({name, image, host, aliases}) => ({
+  name, image, host, terms: [name, ...aliases].map(searchKey),
+}));
+
+function matchingLandmarks(query) {
+  const exact = landmarkIndex.find(({terms}) => terms.includes(query));
+  if (exact) return [exact];
+  return landmarkIndex.filter(({terms}) => terms.some(term => term.includes(query)));
+}
+
+function buildingCodeFromHash(hash) {
+  let code;
+  try {
+    code = decodeURIComponent(hash.slice(1)).trim().toUpperCase();
+  } catch {
+    return null;
+  }
+  return buildings.some(building => building.code === code) ? code : null;
+}
+
 function directoryRow(code, name, onClick) {
   const row = element("button", "building-row");
   row.setAttribute("aria-label", `${code} ${name}`);
@@ -126,18 +151,17 @@ function renderList() {
   const query = searchKey(search.value);
   list.replaceChildren();
   for (const {code, name, address} of buildings) {
-    const aliases = buildingAliases[code] ?? "";
-    if (query && !searchKey(`${code} ${name} ${address} ${aliases}`).includes(query)) continue;
+    const aliases = (buildingAliases[code] ?? []).map(searchKey);
+    if (query && !searchKey(`${code} ${name} ${address}`).includes(query) &&
+        !aliases.some(alias => alias.includes(query))) continue;
     const row = directoryRow(code, name, () => selectBuilding(code));
     row.dataset.code = code;
-    if (query && (code.toLowerCase() === query || aliases.split(" ").includes(query))) row.dataset.exact = "";
+    if (query && (code.toLowerCase() === query || aliases.includes(query))) row.dataset.exact = "";
     list.append(row);
   }
-  // Exact building codes and Chinese building names retain their own results.
+  // Keep the address matches even when the street itself has a camera.
   if (query.length >= 2 && !list.querySelector("[data-exact]")) {
-    for (const {name, image, host, aliases} of campusLandmarks) {
-      const terms = [name, ...aliases].map(searchKey);
-      if (!terms.some(term => term.includes(query))) continue;
+    for (const {name, image, host, terms} of matchingLandmarks(query)) {
       const source = buildings.find(building => building.code === host);
       const record = galleryRecords.get(image);
       const capture = record?.mode === "campus" && galleryCaptureFor(source, record);
@@ -765,7 +789,7 @@ async function start() {
       const interiorCount = buildings.filter(building => building.interior).length;
       $("#coverage-summary").textContent = `收录${buildings.length}个楼宇条目，${exteriorCount}栋提供外观模型，${interiorCount}栋提供局部内部。35L保留示意施工围挡，61A模型边界仍待校准；均非整栋内外完整复原。`;
       renderList();
-      const code = decodeURIComponent(location.hash.slice(1));
+      const code = buildingCodeFromHash(location.hash);
       if (code) selectBuilding(code, false);
     }
     function acceptGallery(manifest) {
@@ -932,9 +956,7 @@ $("#gallery-dialog").addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") $("#gallery-next").click();
 });
 window.addEventListener("popstate", () => {
-  const code = decodeURIComponent(location.hash.slice(1));
-  if (code) selectBuilding(code, false);
-  else overview(false, false);
+  selectBuilding(buildingCodeFromHash(location.hash), false);
 });
 function syncSidebarLayout() {
   // CSS and ResizeObserver adapt layout without rebuilding the selected view.
