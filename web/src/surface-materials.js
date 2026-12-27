@@ -480,6 +480,41 @@ function lightEntranceFloor(material, entrance) {
   material.needsUpdate = true;
 }
 
+// Both campus layers meet the same horizon before the surrounding blocks arrive.
+function blendMapBoundary(shader) {
+  shader.uniforms.surfaceHorizon = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.horizon) };
+  shader.uniforms.surfaceGround = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.ground) };
+  shader.fragmentShader = `uniform vec3 surfaceHorizon, surfaceGround;\n${DISTANT_GROUND_GLSL}\n` + shader.fragmentShader;
+  shader.fragmentShader = shader.fragmentShader.replace('#include <colorspace_fragment>', `
+    // Blend the outer district after tone mapping and before output
+    // encoding, in the same space as the unlit background.
+    // Keep the mapped campus, park, thresholds and raised furniture intact.
+    if (vSurfacePosition.y < .03) {
+      float mapMargin = min(min(vSurfacePosition.x + 375.0, 350.0 - vSurfacePosition.x),
+                            min(vSurfacePosition.z + 415.0, 375.0 - vSurfacePosition.z));
+      float edgeHaze = 1.0 - smoothstep(12.0, 135.0, mapMargin);
+      vec3 viewRay = normalize(vSurfacePosition - cameraPosition);
+      vec3 surround = distantGround(viewRay.y, surfaceHorizon, surfaceGround);
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, surround, edgeHaze);
+    }
+    #include <colorspace_fragment>
+  `);
+}
+
+// Navigation has baked colours and no surface texture pass. Keep only the
+// distance blend so orbiting or a delayed district never exposes a square base.
+export function applyNavigationBoundary(material) {
+  const kind = outdoorSurfaceKind(material.name);
+  if (kind !== 'paving-grid' && kind !== 'stone' && kind !== 'asphalt') return;
+  material.onBeforeCompile = shader => {
+    const varying = 'varying vec3 vSurfacePosition;\n';
+    shader.vertexShader = varying + shader.vertexShader.replace('#include <project_vertex>',
+      'vSurfacePosition = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#include <project_vertex>');
+    shader.fragmentShader = varying + shader.fragmentShader;
+    blendMapBoundary(shader);
+  };
+}
+
 // Apply after the surface finish so a textured floor retains its grain.
 export function applySurfaceDetail(material, groundTextures = null, streetFront = null) {
   if (detailedMaterials.has(material)) return;
@@ -755,25 +790,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
         #include <opaque_fragment>
       `);
     }
-    if (pavingGrid || kind === 'stone' || asphalt) {
-      shader.uniforms.surfaceHorizon = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.horizon) };
-      shader.uniforms.surfaceGround = { value: new THREE.Color(OUTDOOR_ATMOSPHERE.ground) };
-      shader.fragmentShader = `uniform vec3 surfaceHorizon, surfaceGround;\n${DISTANT_GROUND_GLSL}\n` + shader.fragmentShader;
-      shader.fragmentShader = shader.fragmentShader.replace('#include <colorspace_fragment>', `
-        // Blend the outer district after tone mapping and before output
-        // encoding, in the same space as the unlit background.
-        // Keep the mapped campus, park, thresholds and raised furniture intact.
-        if (vSurfacePosition.y < .03) {
-          float mapMargin = min(min(vSurfacePosition.x + 375.0, 350.0 - vSurfacePosition.x),
-                                min(vSurfacePosition.z + 415.0, 375.0 - vSurfacePosition.z));
-          float edgeHaze = 1.0 - smoothstep(12.0, 135.0, mapMargin);
-          vec3 viewRay = normalize(vSurfacePosition - cameraPosition);
-          vec3 surround = distantGround(viewRay.y, surfaceHorizon, surfaceGround);
-          gl_FragColor.rgb = mix(gl_FragColor.rgb, surround, edgeHaze);
-        }
-        #include <colorspace_fragment>
-      `);
-    }
+    if (pavingGrid || kind === 'stone' || asphalt) blendMapBoundary(shader);
     shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
       #include <color_fragment>
       ${pattern}
