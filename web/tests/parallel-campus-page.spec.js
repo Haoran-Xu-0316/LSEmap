@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import {gzipSync, gunzipSync} from 'node:zlib';
 
 const segment = /^\/models\/campus-\d+-[a-f0-9]+\.bin\.gz$/;
 const overview = /^\/assets\/campus-low-bandwidth-[\w-]+\.glb\.gz$/;
@@ -93,8 +94,11 @@ for (const [profile, connection, duration] of [
     await expect(page.locator('canvas')).toHaveAttribute('data-campus-quality','navigation');
     await expect(page.locator('canvas')).toHaveAttribute('data-district-ready','true');
     await expect(page.locator('#zoom-in')).toBeEnabled();
+    const decoder = () => paths.filter(path => path.startsWith('/draco/')).sort();
+    if (connection.saveData || connection.effectiveType === '3g') expect(decoder()).toEqual([]);
     await page.locator('.building-row[data-code="OLD"]').click();
     await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD');
+    expect(decoder()).toEqual(['/draco/draco_decoder.wasm','/draco/draco_wasm_wrapper.js']);
     expect(paths.filter(path => segment.test(path))).toHaveLength(0);
   });
 }
@@ -163,6 +167,52 @@ test.describe('phone landmark navigation', () => {
       expect(maps).toHaveLength(saveData ? 1 : 0);
     });
   }
+});
+
+for (const route of ['/', '/#OLD']) {
+  test('the packed overview stays interactive without WebAssembly at ' + route, async ({page}) => {
+    const paths = [], errors = [];
+    await page.addInitScript(() => Object.defineProperty(window, 'WebAssembly', {value:undefined}));
+    page.on('request', request => paths.push(new URL(request.url()).pathname));
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(route);
+    const canvas = page.locator('#canvas-container canvas');
+    await expect(canvas).toHaveAttribute('data-ready', 'true');
+    await expect(canvas).toHaveAttribute('data-campus-quality', 'navigation');
+    await expect(page.locator('#fallback')).toBeHidden();
+    if (route.includes('OLD')) await expect(page.locator('.detail-code')).toHaveText('OLD');
+    await page.locator('#zoom-in').click();
+    await expect(canvas).toHaveAttribute('data-district-ready','true');
+    expect(paths.filter(path => overview.test(path))).toHaveLength(1);
+    expect(paths.filter(path => segment.test(path) || path.startsWith('/draco/'))).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('a damaged overview on a metered link uses the original GLB and loads its decoder once', async ({page}) => {
+  await networkProfile(page, {saveData:true});
+  const paths = [];
+  page.on('request', request => paths.push(new URL(request.url()).pathname));
+  await page.route(url => overview.test(url.pathname), async route => {
+    const response = await route.fetch();
+    const body = await response.body();
+    const filtered = body.readUInt16LE(0) === 0x8b1f ? gunzipSync(body) : body;
+    expect(filtered.toString('ascii',0,4)).toBe('glTF');
+    filtered[filtered.length - 1] ^= 1;
+    await route.fulfill({contentType:'application/gzip', body:gzipSync(filtered)});
+  });
+  await page.goto('/');
+  const canvas = page.locator('#canvas-container canvas');
+  await expect(canvas).toHaveAttribute('data-campus-quality','navigation');
+  await expect(page.locator('#zoom-in')).toBeEnabled();
+  expect(paths.filter(path => path.includes('campus-low-bandwidth-'))).toEqual([
+    expect.stringMatching(overview),
+    expect.stringMatching(/^\/assets\/campus-low-bandwidth-[\w-]+\.glb$/),
+  ]);
+  expect(paths.filter(path => path.startsWith('/draco/')).sort()).toEqual([
+    '/draco/draco_decoder.wasm','/draco/draco_wasm_wrapper.js',
+  ]);
+  expect(paths.filter(path => segment.test(path))).toHaveLength(0);
 });
 
 test('browsers without stream decompression preload only the raw overview', async ({page}) => {
