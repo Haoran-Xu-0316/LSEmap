@@ -1,0 +1,197 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import draco3d from 'draco3dgltf';
+import {validateBinaryGltf} from '../tools/publish-model-staging.mjs';
+
+const json = async path => JSON.parse(await readFile(path, 'utf8'));
+const catalogue = await json('web/public/models/catalogue.json');
+const draco = await draco3d.createDecoderModule();
+
+async function model(url) {
+  const bytes = await readFile('web/public' + url);
+  const gltf = validateBinaryGltf(bytes, url);
+  return {bytes, ...gltf};
+}
+
+function surfaces(asset, code) {
+  const node = asset.nodes.find(n => n.extras?.buildingCode === code);
+  assert(node, code);
+  return asset.meshes[node.mesh].primitives.map(p => ({...p, material:asset.materials[p.material]}));
+}
+
+// Decode just the selected primitive. The campus also contains thousands of unrelated primitives.
+function triangles(asset, primitive) {
+  const compressed = primitive.extensions.KHR_draco_mesh_compression;
+  const view = asset.bufferViews[compressed.bufferView];
+  const offset = 28 + asset.bytes.readUInt32LE(12) + (view.byteOffset ?? 0);
+  const data = asset.bytes.subarray(offset, offset + view.byteLength);
+  const decoder = new draco.Decoder(), mesh = new draco.Mesh();
+  const points = new draco.DracoFloat32Array(), face = new draco.DracoInt32Array();
+  try {
+    assert(decoder.DecodeArrayToMesh(data, data.length, mesh).ok(), primitive.material.name);
+    const position = decoder.GetAttributeByUniqueId(mesh, compressed.attributes.POSITION);
+    assert(decoder.GetAttributeFloatForAllPoints(mesh, position, points));
+    assert.equal(mesh.num_faces() * 3, asset.accessors[primitive.indices].count);
+    return Array.from({length:mesh.num_faces()}, (_, i) => {
+      decoder.GetFaceFromMesh(mesh, i, face);
+      return [0, 1, 2].map(j => [0, 1, 2].map(k => points.GetValue(3 * face.GetValue(j) + k)));
+    });
+  } finally {
+    for (const object of [points, face, mesh, decoder]) draco.destroy(object);
+  }
+}
+
+// Vertex and face indices differ after welding. Rotate each triangle to a
+// common starting vertex without reversing its winding.
+function triangleKey(face) {
+  const vertices = face.map(point => point.join(','));
+  const first = vertices.indexOf([...vertices].sort()[0]);
+  return [...vertices.slice(first), ...vertices.slice(0, first)].join('/');
+}
+
+function projectedArea([[x,,z], [bx,,bz], [cx,,cz]]) {
+  return ((bz - z) * (cx - x) - (bx - x) * (cz - z)) / 2;
+}
+
+// Each seat top comprises two triangles sharing a diagonal. Its midpoint identifies
+// the chair even when rotated. MAR also has a separate chair at the lectern.
+function seatCenters(faces, height, area) {
+  const centers = new Map();
+  for (const f of faces) {
+    if (!f.every(([,y]) => Math.abs(y - height) < .001) || Math.abs(projectedArea(f) * 2 - area) > .001) continue;
+    const edges = f.map((a, i) => [a, f[(i + 1) % 3]]);
+    const length = ([a,b]) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+    const [a,b] = edges.sort((u,v) => length(v) - length(u))[0];
+    const center = [0,2].map(i => ((a[i] + b[i]) / 2).toFixed(3)).join(',');
+    centers.set(center, (centers.get(center) ?? 0) + 1);
+  }
+  for (const [center, count] of centers) assert.equal(count, 2, 'Incomplete or overlapping seat at ' + center);
+  return centers;
+}
+
+for (const [id, seats, material, height, area, limit] of [
+  ['faw-401', 30, '_mustard_yellow_upholstery', .4925, .46 * .44, 500_000],
+  ['clm-502', 120, '_seat', .4775, .415 * .41, 500_000],
+  ['old-321', 32, '_dark', .49, .46 * .43, 1_000_000],
+  ['mar-107', 20, '_dark', .4775, .46 * .43, 1_000_000],
+]) test(id + ' retains its historical student capacity and independent room view', async () => {
+  const code = id.slice(0, 3).toUpperCase();
+  const room = catalogue.buildings.find(b => b.code === code).interiorSpaces.find(r => r.id === id);
+  assert.equal(room.interiorStudy.kind, 'room-sample');
+  assert.match(room.scope, /历史.*估计.*不代表2026/);
+  assert.equal(Number(room.scope.match(/(\d+)座/)[1]), seats);
+  assert.equal(room.gallery, id + '-interior');
+  const {position, target, fov} = room.interiorView;
+  const {min, max} = room.interiorBounds;
+  for (const vector of [position, target]) assert(vector.length === 3 && vector.every(Number.isFinite));
+  assert(target.every((v, i) => min[i] <= v && v <= max[i]));
+  assert(position.some((v, i) => v < min[i] || v > max[i]));
+  assert(fov > 0 && fov < 180);
+
+  const detail = room.detailedInterior;
+  assert.equal(room.interiorAsset, detail.url);
+  const asset = await model(detail.url);
+  assert(asset.bytes.length < limit);
+  assert.equal(createHash('sha256').update(asset.bytes).digest('hex'), detail.sha256);
+  assert.deepEqual(asset.nodes.map(n => n.extras.buildingCode), [id]);
+  const parts = surfaces(asset, id);
+  let count = 0;
+  for (const part of parts) {
+    const uv = asset.accessors[part.attributes.TEXCOORD_0];
+    assert.equal(uv.type, 'VEC2');
+    assert.equal(uv.count, asset.accessors[part.attributes.POSITION].count);
+    count += asset.accessors[part.indices].count / 3;
+  }
+  assert.equal(count, detail.triangles);
+  assert(count > 0 && count < 40_000);
+  const chairs = parts.find(p => p.material.name.replace(/\.\d+$/, '').endsWith(material));
+  const centers = seatCenters(triangles(asset, chairs), height, area);
+  if (id === 'mar-107') assert(centers.delete('2.424,2.496'), 'Missing lecturer chair');
+  assert.equal(centers.size, seats);
+});
+
+const campus = await model('/models/campus.glb');
+
+test('mobile retains every road and park triangle including openings and winding', async () => {
+  const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
+  for (const [code, name, area] of [
+    ['SITE', 'WEB_Road asphalt.002', 46482.71],
+    ['SITE', 'WEB_Road asphalt', 262.08],
+    ['LANDSCAPE', 'WEB_SITE209_GIS_green_way_30613392_path_openings_Lincoln Inn Fields grass.001', 26446.03],
+  ]) {
+    function geometry(asset) {
+      const part = surfaces(asset, code).find(p => p.material.name === name);
+      // Welding discards degenerate faces. Compare the remaining coordinates
+      // independent of indexing, preserving the sign of each projected area.
+      const faces = triangles(asset, part).filter(f => projectedArea(f) !== 0);
+      const actual = faces.reduce((sum, f) => sum + projectedArea(f), 0);
+      assert(Math.abs(actual - area) < .01, name + ' projected area ' + actual);
+      const keys = faces.map(triangleKey);
+      assert.equal(new Set(keys).size, keys.length, name + ' has duplicate faces');
+      return keys.sort();
+    }
+    assert.deepEqual(geometry(mobile), geometry(campus), name);
+  }
+});
+
+test('context masonry and opaque tree crowns stay outside the building meshes', () => {
+  const finishes = new Set(), brick = new Set(), canopy = new Set();
+  let foliageTriangles = 0;
+  for (const {extras:{buildingCode:code}} of campus.nodes) {
+    for (const p of surfaces(campus, code)) {
+      const {name, extras, alphaMode, pbrMetallicRoughness} = p.material;
+      if (!/CONTEXT199_|LANDSCAPE199_/.test(name)) continue;
+      assert.equal(alphaMode ?? 'OPAQUE', 'OPAQUE');
+      assert.equal(pbrMetallicRoughness?.baseColorTexture, undefined);
+      if (name.includes('CONTEXT199_')) {
+        assert.equal(code, 'CONTEXT');
+        finishes.add(name);
+        if (name.endsWith('_brick')) {
+          assert.equal(extras.surfaceDetail.kind, 'brick');
+          assert.notEqual(p.attributes.TEXCOORD_0, undefined);
+          brick.add(name);
+        }
+      } else {
+        assert(['CONTEXT', 'LANDSCAPE'].includes(code));
+        if (code === 'LANDSCAPE') canopy.add(name);
+        foliageTriangles += campus.accessors[p.indices].count / 3;
+      }
+    }
+  }
+  assert.equal(finishes.size, 11);
+  assert.equal(brick.size, 3);
+  assert.equal(canopy.size, 2);
+  assert(foliageTriangles > 100_000 && foliageTriangles < 200_000);
+});
+
+test('Clare Market entrance retains matching frames and glazing in the campus and OLD detail', async () => {
+  const detail = await model(catalogue.buildings.find(b => b.code === 'OLD').detailedExterior.url);
+  for (const [suffix, indices, role] of [
+    ['OLD321_Clare_cobalt_steel', 30204, 'opaque'],
+    ['OLD292_CLARE_charcoal_metal', 216, 'opaque'],
+    ['OLD292_CLARE_door_glass', 24, 'glazing'],
+  ]) {
+    function portal(asset) {
+      const p = surfaces(asset, 'OLD').find(p => p.material.name.endsWith(suffix));
+      assert.equal(p.material.extras.webSurfaceRole, role);
+      assert.equal(p.material.alphaMode ?? 'OPAQUE', role === 'glazing' ? 'BLEND' : 'OPAQUE');
+      assert.equal(asset.accessors[p.indices].count, indices);
+      return triangles(asset, p).map(triangleKey).sort();
+    }
+    assert.deepEqual(portal(campus), portal(detail), suffix);
+  }
+});
+
+test('CBG design evidence keeps the inherited six bays distinct from the seven bays in the plans and photographs', async () => {
+  const {cbgGridReview200:plan, cbgBuiltGridReview201:survey} = await json('web/tools/building-metadata.json');
+  assert.equal(plan.designGridSpansMetres.length, 7);
+  assert(plan.designGridSpansMetres.every(x => x > 5.8 && x < 6.3));
+  assert.deepEqual([survey.majorAxisCount, survey.majorBayCount], [8, 7]);
+  assert.deepEqual([survey.nativeAxes, survey.nativeBays], [7, 6]);
+  assert(survey.nativeGridPitchMetres > 8.1 && survey.nativeGridPitchMetres < 8.2);
+  assert.equal(plan.inheritedModelSpanMetres, survey.nativeGridPitchMetres);
+  assert.deepEqual(survey.engineerGridMetres, [6, 9]);
+  assert.equal(survey.roofCandidateMerged, false);
+});
