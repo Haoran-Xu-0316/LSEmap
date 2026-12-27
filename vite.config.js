@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { encodeDistrict } from "./web/src/district-data.js";
 import { compressCampusSegment } from "./web/tools/campus_transport.mjs";
 
 // Bind development and production to the same navigation layer. A new
@@ -13,6 +14,10 @@ const gltf = JSON.parse(navigation.subarray(20, 20 + navigation.readUInt32LE(12)
 const daylight = readFileSync(new URL("./web/public/environment/daylight-1k.hdr", import.meta.url));
 const daylightHash = createHash("sha256").update(daylight).digest("hex");
 const daylightFile = `assets/daylight-${daylightHash.slice(0, 16)}.hdr.delta.gz`;
+
+const district = encodeDistrict(JSON.parse(readFileSync(new URL("./web/public/environment/london-district.json", import.meta.url))));
+const districtHash = createHash("sha256").update(district).digest("hex");
+const districtFile = `assets/district-${districtHash.slice(0, 16)}.bin.gz`;
 
 // Use the approved original for close-ups on metered connections. Keep one
 // source of truth instead of checking a second copy into the repository.
@@ -50,7 +55,7 @@ const startupModules = new Set([
 export default defineConfig({
   root: "web",
   plugins: [{
-    name: "campus-textures",
+    name: "campus-environment",
     configureServer(server) {
       server.middlewares.use("/" + globeFile, (_request, response) => {
         response.setHeader("Content-Type", "image/png");
@@ -59,12 +64,16 @@ export default defineConfig({
     },
     generateBundle() {
       this.emitFile({type: "asset", fileName: globeFile, source: globeBytes()});
+      this.emitFile({type: "asset", fileName: districtFile, source: compressCampusSegment(district)});
       const delta = Buffer.from(daylight);
       for (let i = delta.length - 1; i > 0; --i) delta[i] -= delta[i - 1];
       this.emitFile({type: "asset", fileName: daylightFile, source: compressCampusSegment(delta)});
     },
   }],
   define: {
+    __PACKED_DISTRICT__: JSON.stringify({
+      url: "/" + districtFile, bytes: district.length, sha256: districtHash,
+    }),
     __PACKED_DAYLIGHT__: JSON.stringify({
       url: "/" + daylightFile, bytes: daylight.length, sha256: daylightHash,
     }),
