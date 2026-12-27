@@ -1,6 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadStartupMetadata} from '../src/startup-metadata.js';
+import {fetchStartupJson, loadStartupMetadata} from '../src/startup-metadata.js';
+
+test('reuse a same-origin preload once but bypass it on retry', async () => {
+  const requests = [];
+  const result = await fetchStartupJson('/runtime/models/catalogue.json', {
+    preloaded: true,
+    priority: 'high',
+    fetchResource: async (_, {signal, ...options}) => {
+      assert.equal(signal.aborted, false);
+      requests.push(options);
+      if (requests.length === 1) return new Response(null, {status: 503});
+      return Response.json({buildings: []});
+    },
+  });
+  assert.deepEqual(requests, [
+    {mode: 'no-cors', credentials: 'include', priority: 'high'},
+    {cache: 'reload', priority: 'high'},
+  ]);
+  assert.deepEqual(result, {buildings: []});
+});
 
 test('the catalogue is usable before a slow gallery response', async t => {
   t.mock.timers.enable({apis: ['setTimeout']});
