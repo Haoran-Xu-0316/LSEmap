@@ -166,7 +166,9 @@ for (const [path, payload] of [
 if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</head>'))
   throw new Error('Unable to bind the campus revision to the release HTML');
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
-const preload = [];
+// The directory unlocks building selection on the cover. Request it beside
+// the renderer so a late script does not hold up the first usable controls.
+const preload = ['<link rel="preload" as="fetch" href="/runtime/models/catalogue.json" fetchpriority="high" />'];
 let navigationPreload, navigation;
 for (const file of await readdir(join(root, 'assets'))) {
   const asset = `assets/${file}`;
