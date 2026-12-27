@@ -142,6 +142,8 @@ function append(batch, p, rgb, code) {
     // Body and border are separate batches. Keep both within half the
     // 14 cm flush border width so the paths survive a wide moving view.
     let metres = tolerance[code] ?? .20;
+    // Keep the shallow returns around SAW's windows behind the Globe.
+    if (code === 'SAW' && name === 'WEB_D2_brick_palette26_SAW') metres = .02;
     if (code === 'SITE' && footway.test(name)) metres = .07;
     if (code === 'LANDSCAPE' && /foliage/i.test(name)) metres = .52;
     const [simple] = MeshoptSimplifier.simplify(faces, points, 3, 0,
