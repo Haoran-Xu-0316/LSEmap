@@ -57,14 +57,15 @@ async function loadCatalogue(signal) {
 }
 
 /** On retry, keep verified metadata but restart any unfinished gallery request. */
-export function loadStartupMetadata({signal, needCatalogue = true, needGallery = true} = {}) {
+export function loadStartupMetadata({signal, needCatalogue = true, needGallery = true, galleryAfter} = {}) {
   const catalogue = needCatalogue ? loadCatalogue(signal) : null;
   const requestGallery = () => fetchStartupJson('/gallery-manifest.json', {
     signal, timeout: 12000, attempts: 1, priority:'low',
   });
   // One optional retry per startup, consumed only by a landmark or gallery action.
   let retryable = false;
-  const gallery = needGallery ? requestGallery().catch(error => {
+  const initial = () => galleryAfter ? galleryAfter.then(requestGallery) : requestGallery();
+  const gallery = needGallery ? initial().catch(error => {
     retryable = error?.retryable !== false && !(error instanceof SyntaxError);
     return null;
   }) : null;
