@@ -8,7 +8,7 @@ export async function galleryRendererSignature() {
     'web/public/environment/asphalt-relief-512.webp', 'web/public/environment/stone-relief-512.webp',
     'web/src/street-reflections.js', 'web/public/environment/street-reflections.webp',
     'web/src/ground-textures.js', 'web/public/environment/asphalt-finish-512.webp', 'web/public/environment/stone-finish-512.webp', 'web/public/environment/sources.json',
-    'web/src/viewer.js', 'web/src/map-labels.js', 'web/src/device-budget.js', 'web/src/abort-utils.js', 'web/src/scene-context.js', 'web/src/building-picking.js', 'web/src/control-timing.js', 'web/src/outdoor-environment.js', 'web/src/surface-materials.js', 'web/src/model-cache.js',
+    'web/src/viewer.js', 'web/src/camera-framing.js', 'web/src/map-labels.js', 'web/src/device-budget.js', 'web/src/abort-utils.js', 'web/src/scene-context.js', 'web/src/building-picking.js', 'web/src/control-timing.js', 'web/src/outdoor-environment.js', 'web/src/surface-materials.js', 'web/src/model-cache.js',
     'web/src/interior-lighting.js', 'web/src/wire-grid-materials.js', 'web/src/foliage-materials.js',
     'web/public/environment/daylight-1k.hdr', 'web/public/environment/daylight-sky-2k.webp',
     'web/public/environment/london-district.json', 'web/src/district-context.js',
