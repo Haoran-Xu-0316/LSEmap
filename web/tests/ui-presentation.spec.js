@@ -47,6 +47,21 @@ async function checkNavigationKeys(page) {
   await expect(page.locator('#labels-toggle')).toHaveAttribute('aria-pressed', 'false');
 }
 
+test('the interface font covers campus names and loads extended characters on demand', async ({page}) => {
+  await page.goto('/', {waitUntil:'domcontentloaded'});
+  const resources = await page.evaluate(async () => {
+    const requested = () => performance.getEntriesByType('resource')
+      .filter(entry => entry.name.includes('/Roboto-')).map(entry => new URL(entry.name).pathname);
+    const labels = 'Plaza Café 49L 12m² × – — ‘Lincoln’s Inn’ … ‹ › −';
+    for (const weight of [400, 500, 600, 700]) await document.fonts.load(weight + ' 14px Roboto', labels);
+    const before = requested();
+    await document.fonts.load('600 14px Roboto', 'Łódź Αθήνα');
+    return {before, after:requested()};
+  });
+  expect(resources.before).toEqual([expect.stringMatching(/\/Roboto-latin-variable(?:-[\w-]+)?\.woff2$/)]);
+  expect(resources.after).toEqual([...resources.before, expect.stringMatching(/\/Roboto-variable(?:-[\w-]+)?\.woff2$/)]);
+});
+
 test('reduced transparency keeps desktop navigation solid and keyboard accessible', async ({page, browserName}) => {
   test.skip(browserName !== 'chromium', 'Transparency emulation requires Chromium CDP');
   const session = await page.context().newCDPSession(page);
