@@ -4,9 +4,13 @@ import { readFile } from 'node:fs/promises';
 
 const { buildings } = JSON.parse(await readFile('web/public/models/catalogue.json', 'utf8'));
 
+// The viewer captures these queries at import time. Reset the shared object
+// after portrait checks so the next desktop test sees a desktop viewport.
+const media = {matches:false};
+test.afterEach(() => { media.matches = false; });
+
 // Measure the actual projected corners, including the space occupied by the mobile panel.
 test('street, vertical and authored building views fit the visible canvas', async () => {
-  const media = { matches: false };
   globalThis.matchMedia = () => media;
   const { CampusViewer } = await import('../src/viewer.js');
   const sample = { code: 'COL', bounds: { min: [2.9, 0, 98.3], max: [23.4, 29, 128.2] } };
