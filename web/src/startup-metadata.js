@@ -10,7 +10,7 @@ export function readStartupTransport(document) {
 
 /** Bound headers and JSON-body loading without requiring newer iOS abort APIs. */
 export async function fetchStartupJson(url, {
-  signal, timeout = 8000, attempts = 2, fetchResource = fetch, allowMissing = false, validate, priority = 'auto',
+  signal, timeout = 8000, attempts = 2, fetchResource = fetch, allowMissing = false, validate, priority = 'auto', preloaded = false,
 } = {}) {
   for (let attempt = 0; attempt < attempts; attempt++) {
     throwIfAborted(signal);
@@ -18,9 +18,14 @@ export async function fetchStartupJson(url, {
     const cancellation = combineAbortSignals([signal, deadline.signal]);
     const timer = setTimeout(() => deadline.abort(new Error('Startup request timed out')), timeout);
     try {
-      const response = await fetchResource(url, {
-        signal: cancellation.signal, cache: attempt ? 'reload' : 'no-cache', priority,
-      });
+      // The same-origin catalogue preload uses no-cors with credentials.
+      // WebKit refetches it if the consumer overrides cache policy. The
+      // server already revalidates /runtime/* on every new page load.
+      const request = {signal: cancellation.signal, priority};
+      if (attempt) request.cache = 'reload';
+      else if (preloaded) Object.assign(request, {mode: 'no-cors', credentials: 'include'});
+      else request.cache = 'no-cache';
+      const response = await fetchResource(url, request);
       throwIfAborted(cancellation.signal);
       if (allowMissing && (response.status === 404 ||
           (response.ok && response.headers.get('Content-Type')?.includes('text/html')))) {
@@ -50,7 +55,7 @@ async function loadCatalogue(signal) {
   if (import.meta.env?.PROD) {
     // During a rollout an edge may serve the new entry before the compact
     // catalogue. The authoring register also supports older open tabs.
-    const data = await fetchStartupJson('/runtime/models/catalogue.json', {...options, allowMissing:true});
+    const data = await fetchStartupJson('/runtime/models/catalogue.json', {...options, allowMissing:true, preloaded:true});
     if (data) return data;
   }
   return fetchStartupJson('/models/catalogue.json', options);
