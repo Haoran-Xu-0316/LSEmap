@@ -5,16 +5,18 @@ colors:
   canvas: "#e9e8e3"
   surface: "#ffffff"
   ink: "#172c38"
-  muted: "#526671"
-  accent: "#a92332"
-  line: "#d4dde2"
+  muted: "#405766"
+  accent: "#ae162b"
+  action: "#203c4c"
+  line: "rgb(33 55 70 / 12%)"
 typography:
   body:
     fontFamily: "Roboto, PingFang SC, Microsoft YaHei, sans-serif"
     fontSize: "14px"
     lineHeight: 1.5
 rounded:
-  control: "6px"
+  control: "999px"
+  panel: "24px"
 spacing:
   small: "8px"
   medium: "16px"
@@ -29,30 +31,35 @@ This is a digital architectural model table, not a promotional landing page.
 
 ## Colors
 
-Warm neutral canvas and white control surfaces. Blue-black text, muted slate
-secondary text. Deep red marks current selection and the primary action.
+Light neutral canvas, blue-black text and slate secondary text. Deep blue
+distinguishes active controls. Use red for focus, the building code and north.
 
 ## Typography
 
-Compact neutral sans-serif interface; 38px index heading, 24px building names,
-14px controls, 12px captions. Codes are navigation labels, not decorative numbers.
+Use Roboto with Chinese system fallbacks. The desktop directory pairs a 25px
+heading with 14px building names and compact codes. On phones, keep form text
+at 16px so search and room selection leave the viewport scale unchanged.
 
 ## Layout
 
-Desktop: 64px masthead, 292px left index, remaining space for the scene. Closing
-the index expands the model. Mobile: 56px masthead, full-width scene; the index
-opens over the map and building detail uses a compact bottom sheet. No page scroll
-or horizontal overflow; the index itself scrolls.
+On desktop, keep the mark at upper left and navigation at upper right. The space
+between accepts map gestures. A 292px directory can retract to expand the scene.
+On portrait phones, the campus fills the screen. The directory floats over the
+map and building details open in a bottom sheet. Keep scrolling inside the panel.
 
 ## Elevation & Depth
 
-The model supplies depth. Controls use white surfaces and one subtle offset shadow.
-No decorative blur, gradients, card grids or marketing metrics.
+Use translucent surfaces with a light rim on the navigation, compass and toolbar.
+Keep the moving labels free of blur. Respect reduced transparency, increased
+contrast and reduced motion. The canvas accepts input through the poster fade.
+On high-density displays, a sustained slow orbit can reduce offscreen sampling
+to 75% per axis while retaining at least one sample per CSS pixel. Close views
+and the final four-sample still retain their normal resolution.
 
 ## Shapes
 
-Rectangular index rows, thin separators and 6px control corners. Labels sit near
-building roofs and are culled when overlapping. The selected code stays visible.
+Align directory separators with names. Keep controls rounded and give toolbar
+buttons separate 44px targets. Cull overlapping labels and leave the compass clear.
 
 ## Components
 
@@ -63,10 +70,9 @@ project attribution. Preserve the supplied logo artwork and its original red.
 Searchable building list. Selection panel with model render and plain-language
 scope. Exterior/interior toggle appears only when an interior study exists. Selection
 opens an isolated building view, with a toolbar action to restore its surroundings.
-A quiet status line reports detail loading and offers retry on failure; the base
-model stays interactive during loading. Desktop caches at most three detailed
-models and mobile at most two. Bottom
-map toolbar controls camera, labels and surrounding context. Native dialogs hold
+A quiet status line reports detail loading and offers retry on failure. The base
+model stays interactive during loading. The bottom toolbar controls the camera,
+labels and surrounding context. Native dialogs hold
 large render images and concise usage/about content. Keyboard actions and visible
 focus remain available when canvas interaction is unavailable.
 
