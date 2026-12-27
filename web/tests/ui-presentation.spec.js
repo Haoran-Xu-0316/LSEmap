@@ -45,6 +45,8 @@ test("camera motion keeps the controls legible and restores the glass after iner
   const box = await canvas.boundingBox();
   const sizes = () => canvas.evaluate(node => [node.width, node.height]);
   const original = await sizes();
+  const movingParts = page.locator('.map-label:not([hidden]), .north svg');
+  const layerHints = () => movingParts.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).willChange));
   const start = box.x + box.width * .38;
   await page.mouse.move(start, box.height * .67);
   await page.mouse.down();
@@ -59,12 +61,21 @@ test("camera motion keeps the controls legible and restores the glass after iner
         clientX:rect.x + rect.width * .38 + frame * 9, clientY:rect.height * .67,
       }));
     }
-    return Array.from(document.querySelectorAll('.brand, .masthead nav, .map-toolbar, .north'),
-      node => getComputedStyle(node).backdropFilter);
+    const styles = (selector, property) =>
+      Array.from(document.querySelectorAll(selector), node => getComputedStyle(node)[property]);
+    return {
+      glass: styles('.brand, .masthead nav, .map-toolbar, .north', 'backdropFilter'),
+      compass: styles('.north svg', 'willChange'),
+      labels: styles('.map-label:not([hidden])', 'willChange'),
+    };
   });
   await page.mouse.up();
-  expect(during).toEqual(Array(4).fill('none'));
+  expect(during.glass).toEqual(Array(4).fill('none'));
+  expect(during.compass).toEqual(['transform']);
+  expect(during.labels.length).toBeGreaterThan(0);
+  expect(new Set(during.labels)).toEqual(new Set(['transform']));
   await expect.poll(filters).toEqual(glass);
+  expect(new Set(await layerHints())).toEqual(new Set(['auto']));
   expect(await sizes()).toEqual(original);
 });
 
