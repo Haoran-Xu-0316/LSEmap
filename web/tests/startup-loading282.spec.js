@@ -454,6 +454,9 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
         await expect(page.locator('#labels button:visible').first()).toBeVisible();
         await expect(page.locator('.loading-status')).toBeVisible();
         const canvas = page.locator('#canvas-container canvas');
+        const heading = () => page.locator('#north svg').evaluate(svg => svg.style.transform);
+        const initialBearing = await heading();
+        expect(initialBearing).toMatch(/^rotate\(-[0-9.]+deg\)$/);
         const preview = await canvas.evaluate(canvas => {
           const status = document.querySelector('.loading-status').getBoundingClientRect();
           const labels = () => [...document.querySelectorAll('#labels button[data-code]')].flatMap(button => {
@@ -484,6 +487,7 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
         release();
         await expect(canvas).toHaveAttribute('data-ready', 'true');
         const firstFrame = await page.evaluate(() => window.firstFrameLabels);
+        expect(await heading()).toBe(initialBearing);
         // A label previously covered by the loading status may now appear.
         const names = preview.map(label => label.name);
         const visible = firstFrame.filter(label => !label.overStatus || names.includes(label.name));
@@ -498,6 +502,78 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
     });
   });
 }
+
+test.describe('phone overview', () => {
+  test.use({viewport:{width:390, height:844}, hasTouch:true, isMobile:true});
+
+  test('a partially downloaded cover never shows floating labels', async ({page}) => {
+    const resumeMap = await delayRequest(page);
+    const resumeCover = await delayRequest(page, /\/assets\/campus-portrait-[\w-]+\.webp$/);
+    // Browsers may learn a WebP's dimensions after reading just its header.
+    await page.addInitScript(() => {
+      for (const [key, value] of Object.entries({naturalWidth:384, naturalHeight:800})) {
+        const get = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, key).get;
+        Object.defineProperty(HTMLImageElement.prototype, key, {get() {
+          return this.classList.contains('loading-preview') && !this.complete ? value : get.call(this);
+        }});
+      }
+    });
+    try {
+      await page.goto('/', {waitUntil:'domcontentloaded'});
+      await expect(page.locator('html')).toHaveAttribute('data-model-revision', /[a-f0-9]{64}/);
+      await expect(page.locator('.loading-preview')).toHaveJSProperty('complete', false);
+      await expect(page.locator('#labels button:visible')).toHaveCount(0);
+      resumeCover();
+      await expect(page.locator('#labels [data-code="MAR"]')).toBeVisible();
+      await expect(page.locator('.loading-preview')).toHaveJSProperty('complete', true);
+    } finally { resumeCover(); resumeMap(); }
+  });
+
+  test('the first view can include the district without downloading detail decoders', async ({page}) => {
+    const release = await delayRequest(page);
+    const paths = [];
+    page.on('request', request => paths.push(new URL(request.url()).pathname));
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'connection', {value:{effectiveType:'4g', downlink:10}});
+      const fetchResource = window.fetch;
+      window.fetch = function(input, options) {
+        if (input === '/gallery-manifest.json')
+          window.galleryAfterFrame = Boolean(document.querySelector('canvas[data-ready="true"]'));
+        return fetchResource.call(this, input, options);
+      };
+    });
+    try {
+      await page.goto('/', {waitUntil:'domcontentloaded'});
+      const canvas = page.locator('canvas');
+      await expect(canvas).toHaveAttribute('data-district-ready', 'true');
+      await expect(canvas).not.toHaveAttribute('data-ready', 'true');
+      await expect(page.locator('#labels [data-code="MAR"]')).toBeVisible();
+      expect(paths.filter(path => path.startsWith('/draco/') || path === '/gallery-manifest.json')).toEqual([]);
+      release();
+      await expect(canvas).toHaveAttribute('data-ready', 'true');
+      await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision', /[a-f0-9]{64}/);
+      expect(await page.evaluate(() => window.galleryAfterFrame)).toBe(true);
+      expect(paths.filter(path => path === '/environment/london-district.json')).toHaveLength(1);
+      expect(paths.filter(path => path === '/gallery-manifest.json')).toHaveLength(1);
+      await page.locator('#labels [data-code="MAR"]').tap();
+      await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-MAR');
+      expect(paths.filter(path => path.startsWith('/draco/')).sort()).toEqual([
+        '/draco/draco_decoder.wasm', '/draco/draco_wasm_wrapper.js',
+      ]);
+    } finally { release(); }
+  });
+
+  test('an unavailable district still leaves the campus and its controls usable', async ({page}) => {
+    await page.route('**/london-district.json', route => route.abort());
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    const canvas = page.locator('canvas');
+    await expect(canvas).toHaveAttribute('data-district-ready', 'fallback');
+    await expect(canvas).toHaveAttribute('data-ready', 'true');
+    await page.locator('#context-toggle').tap();
+    await expect(page.locator('#context-toggle')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#fallback')).toBeHidden();
+  });
+});
 
 test('a touch starting on the portrait image selects its building exactly once after 3D takes over', async ({browser,browserName,baseURL}) => {
   test.skip(browserName !== 'chromium', 'Separate touch start and end require the Chromium input protocol');
