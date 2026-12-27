@@ -11,6 +11,7 @@ import { LocalSceneContext, createStartupGround, installStreetCulling } from "./
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createCampusDecoder, disposeCampusDecoder } from "./campus-decoder.js";
 
+import { isOverviewBuilding, mapLabel, labelLayout } from "./map-labels.js";
 import { createRenderPipeline, stablePixelRatio } from "./rendering-quality.js";
 import { applyInteriorLighting, disposeInteriorLighting, interiorDaylight } from "./interior-lighting.js";
 
@@ -31,6 +32,7 @@ const PUBLIC_INTERIOR_CONTEXT = {
 };
 const NEARBY_EXTERIOR_LIMIT = 4;
 const EXTERIOR_DETAIL_SCALE_METRES = 0.06;
+const OVERVIEW_DISTANCE_METRES = 130;
 const STREET_CAMERA_CLEARANCE_METRES = 0.25;
 const disposeDetailedModel = group => disposeModel(group, true);
 
@@ -88,7 +90,6 @@ function createDaylightTexture() {
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // Match the CSS bottom-sheet breakpoint, not the canvas narrowed by a desktop sidebar.
 const mobileLayout = matchMedia("(max-width: 700px) and (min-height: 481px), (max-width: 519px)");
-const landscapeLayout = matchMedia("(min-width: 520px) and (max-height: 480px)");
 const boxFromData = ({ min, max }) =>
   new THREE.Box3(new THREE.Vector3(...min), new THREE.Vector3(...max));
 
@@ -114,6 +115,7 @@ export class CampusViewer {
     this.interiorLoads = new Map();
     this.activeInterior = null;
     this.exteriors = new Map();
+    this.orbitExteriors = [];
     this.exteriorLoads = new Map();
     this.nearbyExteriors = new Set();
     this.preloadedExteriors = new Set();
@@ -297,6 +299,7 @@ export class CampusViewer {
     this.labelLayer.addEventListener('contextmenu', event => event.preventDefault(),
       { signal: this.loadController.signal });
     this.labelLayer.addEventListener('pointerdown', event => {
+      if (!this.ready) return;
       const button = event.target.closest('button');
       if (!button) return;
       // OrbitControls captures the first finger. Move the browser's implicit
@@ -673,11 +676,7 @@ export class CampusViewer {
     for (const building of this.buildings) {
       if (building.bounds)
         this.campusBounds.union(boxFromData(building.bounds));
-      if (
-        building.bounds &&
-        (building.status === "detailed" || building.code === "CON")
-      )
-        this.addLabel(building);
+      if (isOverviewBuilding(building)) this.addLabel(building);
     }
     this.ready = true;
     this.renderer.shadowMap.needsUpdate = true;
@@ -814,6 +813,11 @@ export class CampusViewer {
     });
   }
 
+  get exteriorDetailDistance() {
+    const focalLength = this.viewportHeight / (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)));
+    return focalLength * EXTERIOR_DETAIL_SCALE_METRES;
+  }
+
   async loadCampusExteriors() {
     if (!this.needsNearbyExteriors) return;
     this.exteriorViewChanged = false;
@@ -824,8 +828,7 @@ export class CampusViewer {
       const frustum = new THREE.Frustum().setFromProjectionMatrix(projection);
       // Near views can resolve fine trim. Distant buildings already use the
       // detailed facade and materials carried by the campus asset.
-      const focalLength = this.viewportHeight / (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)));
-      const detailDistance = focalLength * EXTERIOR_DETAIL_SCALE_METRES;
+      const detailDistance = this.exteriorDetailDistance;
       const nearby = this.exteriorBounds.map(({building, bounds}) => ({
         building, bounds, distance: bounds.distanceToPoint(this.camera.position),
       })).filter(({bounds, distance}) => distance <= detailDistance && frustum.intersectsBox(bounds))
@@ -854,19 +857,25 @@ export class CampusViewer {
       this.allowNearbyExteriors && !this.activeCode && this.mode === "campus";
   }
 
+  // A previously visited facade is a separate scene root. At a distance it
+  // would otherwise draw over the orbit layer even when the campus is hidden.
+  // Keep nearby buildings at full detail if the orbit pivot is across a street.
+  useDistantFacades(groups) {
+    if (!this.exteriors.size) return;
+    const near = Math.max(OVERVIEW_DISTANCE_METRES, this.exteriorDetailDistance);
+    for (const [code, detail] of this.exteriors) {
+      if (!detail.visible) continue;
+      const base = groups.get(code);
+      const bounds = this.exteriorFrames.get(code)?.bounds;
+      if (!base || base.visible || !bounds || bounds.distanceToPoint(this.camera.position) <= near) continue;
+      this.orbitExteriors.push(detail, base);
+      detail.visible = false;
+      base.visible = true;
+    }
+  }
+
   addLabel(building) {
-    const button = document.createElement("button");
-    button.className = "map-label";
-    button.dataset.code = building.code;
-    button.setAttribute("aria-label", `${building.code} ${building.name}`);
-    const code = document.createElement("b");
-    code.textContent = building.code;
-    const name = document.createElement("span");
-    name.className = "label-name";
-    name.textContent = building.name;
-    button.append(code, name);
-    button.addEventListener("click", () => this.onPick(building.code));
-    this.labelLayer.append(button);
+    const button = mapLabel(this.labelLayer, building, this.onPick);
     const box = boxFromData(building.bounds);
     const position = box.getCenter(new THREE.Vector3());
     position.y = box.max.y + 1;
@@ -1723,55 +1732,21 @@ export class CampusViewer {
   updateLabels() {
     const width = this.viewportWidth;
     const height = this.viewportHeight;
-    const occupied = [];
-    const mobileDetail = mobileLayout.matches && this.activeCode;
-    // Keep the compass tappable without layout reads during a drag.
-    const landscape = landscapeLayout.matches;
-    const compassInset = landscape ? 52 : 72;
-    const compassBottom = landscape ? 84 : 150;
-    const minY = landscape ? 36 : 105;
-    const maxY = mobileDetail ? height * this.mobileDetailFraction() - 16 : height - (landscape ? 16 : 115);
+    const place = labelLayout(width, height, {
+      expanded: mobileLayout.matches ? null : this.activeCode,
+      sheetTop: mobileLayout.matches && this.activeCode ? height * this.mobileDetailFraction() : null,
+    });
     const projected = new THREE.Vector3();
-    const ordered = [...this.labels].sort(
-      (a, b) =>
-        Number(b.code === this.activeCode) - Number(a.code === this.activeCode),
+    const ordered = !this.activeCode ? this.labels : [...this.labels].sort(
+      (a, b) => Number(b.code === this.activeCode) - Number(a.code === this.activeCode),
     );
     for (const label of ordered) {
       projected.copy(label.position).project(this.camera);
-      const x = ((projected.x + 1) * width) / 2;
-      const y = ((-projected.y + 1) * height) / 2;
-      const expanded = label.code === this.activeCode && !mobileLayout.matches && !landscape && width >= 320;
-      const labelWidth = expanded ? 210 : 50;
-      const halfWidth = labelWidth / 2;
-      let visible =
-        this.labelsVisible &&
-        (this.groups.get(label.code)?.visible || this.exteriors.get(label.code)?.visible || this.activeDetail?.code === label.code) &&
-        this.mode === "campus" &&
-        projected.z > -1 &&
-        projected.z < 1 &&
-        x > halfWidth &&
-        x < width - halfWidth &&
-        y > minY &&
-        y < maxY &&
-        !(x + halfWidth > width - compassInset && y < compassBottom);
-      if (
-        visible &&
-        occupied.some(
-          (other) =>
-            Math.abs(x - other.x) < (labelWidth + other.width) / 2 &&
-            Math.abs(y - other.y) < 33,
-        )
-      )
-        visible = false;
-      if (label.button.hidden === visible) label.button.hidden = !visible;
-      if (visible) {
-        occupied.push({ x, y, width: labelWidth });
-        const transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
-        if (label.transform !== transform) {
-          label.button.style.transform = transform;
-          label.transform = transform;
-        }
-      }
+      const visible = this.labelsVisible && this.mode === "campus" &&
+        projected.z > -1 && projected.z < 1 &&
+        (this.groups.get(label.code)?.visible || this.exteriors.get(label.code)?.visible ||
+          this.activeDetail?.code === label.code);
+      place(label, (projected.x + 1) * width / 2, (1 - projected.y) * height / 2, visible);
     }
   }
 
@@ -1829,8 +1804,9 @@ export class CampusViewer {
     }
     // At street scale keep the real facade, even in motion. A wide orbit can
     // use the resident navigation layer without changing the raycast scene.
-    const useNavigation = Boolean(this.navigationCampus && moving && distance > 130 &&
-      this.mode === "campus" && !this.activeCode);
+    const wideOrbit = moving && distance > OVERVIEW_DISTANCE_METRES &&
+      this.mode === "campus" && !this.activeCode;
+    const useNavigation = wideOrbit && Boolean(this.navigationCampus);
     const switchLayer = this.navigationCampus && this.navigationCampus.visible !== useNavigation;
     const finalStill = (this.renderPipeline.needsSettle && !moving) || switchLayer;
     const changed = this.needsRender;
@@ -1842,25 +1818,33 @@ export class CampusViewer {
       if (switchLayer) {
         this.navigationCampus.visible = useNavigation;
         this.renderPipeline.resetHistory();
-        if (!useNavigation && this.navigationShadows) {
-          this.renderer.shadowMap.needsUpdate = true;
-          this.navigationShadows = false;
-        }
       }
       const showCampus = this.campus?.visible;
       if (useNavigation) {
-        // Only rebuild a still shadow if an orbit frame replaced its casters.
-        if (this.renderer.shadowMap.needsUpdate) this.navigationShadows = true;
         this.campus.visible = false;
         for (const [code, group] of this.navigationGroups)
           group.visible = this.groups.get(code).visible;
       }
       try {
+        // On metered links the navigation groups are the campus itself.
+        if (wideOrbit) this.useDistantFacades(useNavigation ? this.navigationGroups : this.groups);
+        if (useNavigation || this.orbitExteriors.length) {
+          if (this.renderer.shadowMap.needsUpdate) this.navigationShadows = true;
+        } else if (this.navigationShadows) {
+          this.renderer.shadowMap.needsUpdate = true;
+          this.navigationShadows = false;
+        }
         this.renderPipeline.render({
           moving, time, progressive: true, restart: changed,
           orbit: useNavigation && !this.transition,
         });
       } finally {
+        // Picking, label placement and the next still see the original roots.
+        for (let i = 0; i < this.orbitExteriors.length; i += 2) {
+          this.orbitExteriors[i].visible = true;
+          this.orbitExteriors[i + 1].visible = false;
+        }
+        this.orbitExteriors.length = 0;
         if (useNavigation) this.campus.visible = showCampus;
         // A WebGL failure can bypass the scene's normal after-render hook.
         this.restoreStreetMeshes();
