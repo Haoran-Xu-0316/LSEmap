@@ -230,7 +230,12 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
     >
       <button class="dialog-close" data-close aria-label="关闭图片">×</button>
       <figure>
-        <img id="gallery-image" decoding="async" alt="校园总览模型" />
+        <div class="gallery-stage">
+          <img id="gallery-preview" alt="" hidden />
+          <img id="gallery-image" decoding="async" alt="" />
+          <span class="loading-indicator" aria-hidden="true"></span>
+          <button id="gallery-retry" type="button" hidden>重新加载图片</button>
+        </div>
         <figcaption>
           <h2 id="gallery-title"></h2>
           <button id="gallery-explore" type="button" hidden>
