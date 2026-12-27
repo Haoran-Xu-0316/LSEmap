@@ -1,5 +1,6 @@
 import {test, expect} from '@playwright/test';
 
+const districtAsset = /\/assets\/district-[a-f0-9]{16}\.bin\.gz$/;
 const navigationAsset = /\/assets\/campus-low-bandwidth-[\w-]+\.glb(?:\.gz)?$/;
 
 async function hold(page, pattern) {
@@ -118,7 +119,7 @@ test('outer London loads after the campus is usable and follows the context swit
     const path = new URL(request.url()).pathname;
     if (/\.hdr(?:\.delta\.gz)?$/.test(path)) transfers.push(path);
   });
-  await page.route(/\/(london-district\.json|daylight-[a-f0-9]+\.hdr\.delta\.gz)$/, async route => {
+  await page.route(/\/(london-district\.json|district-[a-f0-9]+\.bin\.gz|daylight-[a-f0-9]+\.hdr\.delta\.gz)$/, async route => {
     await gate;
     await route.continue();
   });
@@ -352,6 +353,48 @@ test('an unavailable catalogue leaves a bounded recoverable state', async ({page
   } finally {await page.goto('about:blank'); release();}
 });
 
+test('download feedback follows received bytes without moving the loading pill', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(() => {
+    const original = window.fetch;
+    window.fetch = async (input, options) => {
+      const response = await original(input, options);
+      if (!String(input).endsWith('.glb.gz') || !String(input).includes('campus-low-bandwidth-')) return response;
+      // Vite may decode the gzip envelope through HTTP before fetch resolves.
+      const decoded = response.headers.get('Content-Encoding') === 'gzip'
+        ? response : new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
+      const data = new Uint8Array(await decoded.arrayBuffer());
+      let start = 0;
+      return new Response(new ReadableStream({
+        start(controller) {
+          window.sendOverview = fraction => {
+            const end = Math.ceil(fraction * data.length);
+            controller.enqueue(data.subarray(start, end));
+            start = end;
+            if (end === data.length) controller.close();
+          };
+        },
+      }));
+    };
+  });
+  await page.goto('/', {waitUntil:'domcontentloaded'});
+  const progress = page.getByRole('progressbar', {name:'加载3D地图'});
+  await page.waitForFunction(() => typeof window.sendOverview === 'function');
+  await expect(progress).not.toHaveAttribute('aria-valuenow', /.+/);
+  await page.evaluate(() => document.fonts.ready);
+  const initial = await progress.boundingBox();
+  for (const percent of [7,52,99]) {
+    await page.evaluate(value => window.sendOverview(value / 100), percent);
+    await expect(progress).toHaveAttribute('aria-valuenow', String(percent));
+    await expect(progress).toContainText(percent + '%');
+    await expect(page.locator('#loading-arc')).toHaveAttribute('stroke-dashoffset', String(100 - percent));
+    expect(await progress.boundingBox()).toEqual(initial);
+  }
+  await page.evaluate(() => window.sendOverview(1));
+  await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
+  await expect(progress).toBeHidden();
+});
+
 async function delayRequest(page, pattern = navigationAsset) {
   let proceed;
   const waiting = new Promise(resolve => { proceed = resolve; });
@@ -553,7 +596,8 @@ test.describe('phone overview', () => {
       await expect(canvas).toHaveAttribute('data-ready', 'true');
       await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision', /[a-f0-9]{64}/);
       expect(await page.evaluate(() => window.galleryAfterFrame)).toBe(true);
-      expect(paths.filter(path => path === '/environment/london-district.json')).toHaveLength(1);
+      expect(paths.filter(path => districtAsset.test(path))).toHaveLength(1);
+      expect(paths).not.toContain('/environment/london-district.json');
       expect(paths.filter(path => path === '/gallery-manifest.json')).toHaveLength(1);
       await page.locator('#labels [data-code="MAR"]').tap();
       await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-MAR');
@@ -563,7 +607,21 @@ test.describe('phone overview', () => {
     } finally { release(); }
   });
 
+  test('a damaged district pack falls back to the original streets once', async ({page}) => {
+    const paths = [];
+    page.on('request', request => paths.push(new URL(request.url()).pathname));
+    await page.route(districtAsset, route => route.fulfill({body:'truncated'}));
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    const canvas = page.locator('canvas');
+    await expect(canvas).toHaveAttribute('data-district-ready', 'true');
+    await expect(canvas).toHaveAttribute('data-ready', 'true');
+    expect(paths.filter(path => districtAsset.test(path))).toHaveLength(1);
+    expect(paths.filter(path => path === '/environment/london-district.json')).toHaveLength(1);
+    await expect(page.locator('#fallback')).toBeHidden();
+  });
+
   test('an unavailable district still leaves the campus and its controls usable', async ({page}) => {
+    await page.route(districtAsset, route => route.abort());
     await page.route('**/london-district.json', route => route.abort());
     await page.goto('/', {waitUntil:'domcontentloaded'});
     const canvas = page.locator('canvas');
