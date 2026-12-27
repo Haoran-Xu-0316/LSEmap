@@ -482,7 +482,7 @@ canvas {
 /* Let the first real frame come through the poster without holding input. */
 #canvas-container:has(canvas[data-ready="true"]) ~ .loading[hidden] {
   opacity: 0;
-  transition: opacity 180ms ease-out, display 180ms allow-discrete;
+  transition: opacity 110ms var(--motion-ease), display 110ms allow-discrete;
 }
 .loading-preview {
   display: block;
@@ -1273,7 +1273,8 @@ dialog::backdrop {
   .detail-photo img { height: 120px; }
   .detail-interior-controls .interior-sections { margin: 0 0 8px; }
   .stage { --toolbar-bottom: calc(22px + var(--safe-bottom)); }
-  #canvas-container, .labels { bottom: calc(var(--toolbar-bottom) + 52px); }
+  #canvas-container, .labels, .loading { bottom: calc(var(--toolbar-bottom) + 52px); }
+  .loading-status { bottom: 8px; }
   .map-toolbar { padding: 4px; gap: 4px; }
   .map-toolbar button { padding: 6px; gap: 4px; }
   .north { top: 4px; right: 4px; }
