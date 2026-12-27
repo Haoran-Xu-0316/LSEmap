@@ -10,9 +10,14 @@ The public `.assetsignore` excludes the oversized complete campus GLB.
 The Worker serves its verified segments. Keep all 29 default interior models
 required by the build and viewer fallback alongside the named rooms.
 
-A successful push does not guarantee a successful build. Verify the GitHub branch SHA and
-the online `/release.json`, then compare changed asset checksums and open the
-updated buildings on desktop and mobile before reporting release completion.
+Verify the GitHub branch SHA and the `Workers Builds: lsemap` result for that
+commit. A queued Cloudflare check suite with no check run is still pending.
+Compare the live `/release.json` entry script, renderer digest and model
+identities with the build. Fetch the root page to verify the active script,
+then check changed assets against the published hashes. If a compressed
+segment differs across platforms, verify the decoded bytes and the full
+reassembled model against the source. Open the public map on desktop and
+mobile before reporting release completion.
 Keep the existing Worker name, URL and self-hosted runtime dependencies.
 
 The browser uses `/runtime/models/catalogue.json` and `/runtime/release.json`.
@@ -29,8 +34,13 @@ build, `node web/tools/deploy_release.mjs` checks each file against
 
 Gallery capture waits for the sky, lighting and ground textures. Run `npm run gallery`
 after renderer changes and keep the portrait and wide covers in `web/src` with
-the gallery manifest. The build checks their hashes and size limits. A fresh
-load should fetch one cover for the current viewport.
+the gallery manifest. The build checks their hashes, sizes and projected
+roof coordinates. A cold start should fetch one cover and one runtime
+catalogue. Delay the overview transfer to check that the cover accepts
+building selections. On handoff, the visible roof labels should retain
+their identities and stay within one CSS pixel at the same viewport size.
+Test portrait, short landscape and desktop layouts. Time the first usable
+label, first interactive 3D frame and background refinement separately.
 
 The 2048px sky photograph can appear while reflection lighting is still loading.
 The browser reverses the compressed byte differences and checks the HDR hash
