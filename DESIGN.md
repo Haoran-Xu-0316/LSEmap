@@ -51,9 +51,10 @@ map and building details open in a bottom sheet. Keep scrolling inside the panel
 
 Use translucent surfaces with a light rim on the navigation, compass and toolbar.
 Keep the moving labels free of blur. Respect reduced transparency, increased
-contrast and reduced motion. The portrait and wide covers record the actual
-roof positions from the gallery camera. As soon as the building catalogue is
-available, users can select a visible building on the image. Reuse those same
+contrast and reduced motion. Project the roof positions with the same camera
+and viewport dimensions used for the first 3D frame. Check this calculation
+against both rendered covers at build time. As soon as the building catalogue
+is available, users can select a building on the image. Reuse those same
 buttons for the live map to preserve focus and taps during the brief fade.
 On high-density displays, a sustained slow orbit can reduce offscreen sampling
 to 75% per axis while retaining at least one sample per CSS pixel. Close views
