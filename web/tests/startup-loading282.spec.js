@@ -442,6 +442,55 @@ for (const profile of ['desktop', 'mobile']) {
   });
 }
 
+for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440, 900, false]]) {
+  test.describe(`overview at ${width}x${height}`, () => {
+    test.use({viewport:{width, height}, hasTouch:touch, isMobile:touch});
+
+    test('the first 3D frame keeps the visible preview labels in place', async ({page}) => {
+      const release = await delayCampus(page);
+      try {
+        await page.goto('/', {waitUntil:'domcontentloaded'});
+        await expect(page.locator('#labels button:visible').first()).toBeVisible();
+        await expect(page.locator('.loading-status')).toBeVisible();
+        const canvas = page.locator('#canvas-container canvas');
+        const preview = await canvas.evaluate(canvas => {
+          const status = document.querySelector('.loading-status').getBoundingClientRect();
+          const labels = () => [...document.querySelectorAll('#labels button[data-code]')].flatMap(button => {
+            const box = button.getBoundingClientRect();
+            if (!box.width || !box.height || getComputedStyle(button).visibility !== 'visible') return [];
+            const overStatus = box.left < status.right && box.right > status.left &&
+              box.top < status.bottom && box.bottom > status.top;
+            return [{name:button.innerText, x:box.x, y:box.y, overStatus}];
+          }).sort((a, b) => a.name.localeCompare(b.name));
+
+          // The viewer queues its first render before marking the canvas ready.
+          window.firstFrameLabels = new Promise(resolve => {
+            const observer = new MutationObserver(() => {
+              if (canvas.dataset.ready !== 'true') return;
+              observer.disconnect();
+              requestAnimationFrame(() => resolve(labels()));
+            });
+            observer.observe(canvas, {attributes:true, attributeFilter:['data-ready']});
+          });
+          return labels();
+        });
+        release();
+        await expect(canvas).toHaveAttribute('data-ready', 'true');
+        const firstFrame = await page.evaluate(() => window.firstFrameLabels);
+        // A label previously covered by the loading status may now appear.
+        const names = preview.map(label => label.name);
+        const visible = firstFrame.filter(label => !label.overStatus || names.includes(label.name));
+        expect(names.length).toBeGreaterThan(1);
+        expect(visible.map(label => label.name)).toEqual(names);
+        for (const [i, label] of visible.entries()) {
+          const shift = Math.hypot(label.x - preview[i].x, label.y - preview[i].y);
+          expect(shift, label.name).toBeLessThanOrEqual(1);
+        }
+      } finally { release(); }
+    });
+  });
+}
+
 test('a touch starting on the portrait image selects its building exactly once after 3D takes over', async ({browser,browserName,baseURL}) => {
   test.skip(browserName !== 'chromium', 'Separate touch start and end require the Chromium input protocol');
   const context = await browser.newContext({baseURL,viewport:{width:384,height:800}, hasTouch:true, isMobile:true});
