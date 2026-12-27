@@ -25,8 +25,8 @@ function positionGrid(bytes, extension) {
     const bits = grid.quantization_bits();
     return {
       navigationStep: Math.fround(grid.range() / (2 ** bits - 1)),
-      // Leave all 24 bits available for signed deltas at the maximum precision.
-      navigationWindow: bits < 23 ? 256 : 0,
+      // A single byte stores a recent coordinate reference or a literal marker.
+      navigationWindow: 255,
     };
   } finally {
     for (const object of [grid, mesh, decoder]) draco.destroy(object);
@@ -57,25 +57,35 @@ function encodeGeometry(points, min, step, indices, repeats) {
   const xyz = new Uint8Array(points.byteLength);
   for (let axis = 0; axis < 3; ++axis) {
     const lastIndex = new Map();
-    let previous = 0;
+    const base = 4 * axis * n;
+    let literals = 0, previous = 0;
     for (let i = 0; i < n; ++i) {
       const q = Math.round((points[i*3 + axis] - min[axis]) / step);
       const delta = q - previous;
       const last = lastIndex.get(q);
-      const value = last !== undefined && i - last <= repeats
-        ? i - last - 1
-        : repeats + ((delta << 1) ^ (delta >> 31));
+      if (last !== undefined && i - last <= repeats) {
+        xyz[base + i] = i - last - 1;
+      } else {
+        xyz[base + i] = repeats;
+        const value = (delta << 1) ^ (delta >> 31);
+        for (let k = 0; k < 3; ++k)
+          xyz[base + (k + 1)*n + literals] = value >>> (8*k);
+        ++literals;
+      }
       lastIndex.set(q, i);
-      for (let k = 0; k < 3; ++k) xyz[(3*axis + k)*n + i] = value >>> (8*k);
       previous = q;
     }
   }
   new Uint8Array(points.buffer, points.byteOffset, points.byteLength).set(xyz);
   const faces = new Uint8Array(indices.byteLength);
+  // Sign-extend the wrapped difference before zigzag encoding. This also
+  // handles jumps across the midpoint of the unsigned index range.
+  const shift = 32 - 8 * indices.BYTES_PER_ELEMENT;
   for (let i = 0; i < indices.length; ++i) {
-    const delta = indices[i] - (i ? indices[i-1] : 0);
+    const delta = ((indices[i] - (i ? indices[i-1] : 0)) << shift) >> shift;
+    const value = (delta << 1) ^ (delta >> 31);
     for (let k = 0; k < indices.BYTES_PER_ELEMENT; ++k)
-      faces[k*indices.length + i] = delta >>> (8*k);
+      faces[k*indices.length + i] = value >>> (8*k);
   }
   new Uint8Array(indices.buffer, indices.byteOffset, indices.byteLength).set(faces);
 }
