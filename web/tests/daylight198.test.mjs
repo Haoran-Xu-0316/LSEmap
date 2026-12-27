@@ -4,7 +4,61 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
-import {outdoorSkyVisible,loadOutdoorEnvironment,fetchDaylightBytes,SKY_URL,SKY_BACKDROP_URL} from '../src/outdoor-environment.js';
+import {compileCampusShaders,warmNavigationShaders,outdoorSkyVisible,loadOutdoorEnvironment,fetchDaylightBytes,SKY_URL,SKY_BACKDROP_URL} from '../src/outdoor-environment.js';
+
+test('lighting compilation restores scene state before yielding and on failure',async()=>{
+ const camera={}, campus={}, oldLight={}, newLight={}, screen={}, pass={};
+ const scene={environment:oldLight};
+ let active=screen, finish, temporary;
+ const renderer={
+  extensions:{has:name=>name==='KHR_parallel_shader_compile'},
+  getRenderTarget:()=>active, setRenderTarget:value=>{active=value;},
+  compileAsync(root,lens,lighting){
+   assert.equal(root,campus);
+   assert.equal(lens,camera);
+   assert.equal(lighting.environment,newLight);
+   assert.equal(active,pass);
+   return new Promise(resolve=>{finish=resolve;});
+  },
+ };
+ const viewer={renderer,camera,scene};
+ const pending=compileCampusShaders(viewer,campus,{target:pass,environment:newLight});
+ assert.equal(active,screen);
+ assert.equal(scene.environment,oldLight);
+ finish();
+ await pending;
+ renderer.compileAsync=()=>{
+  active.addEventListener('dispose',()=>{temporary='disposed';});
+  throw Error('driver rejected program');
+ };
+ assert.throws(()=>compileCampusShaders(viewer,campus,{environment:newLight}),/driver rejected/);
+ assert.equal(temporary,'disposed');
+ assert.equal(active,screen);
+ assert.equal(scene.environment,oldLight);
+ renderer.extensions.has=()=>false;
+ assert.equal(compileCampusShaders(viewer,campus,{environment:newLight}),undefined);
+ assert.equal(active,screen);
+});
+
+test('navigation can still draw when background compilation rejects or never reports ready', {timeout:1500}, async()=>{
+ const scene={environment:{}}, screen={}, old=scene.environment;
+ let active=screen, calls=0;
+ const renderer={
+  extensions:{has:()=>true},
+  getRenderTarget:()=>active, setRenderTarget:value=>{active=value;},
+  compileAsync(){
+   calls++;
+   if (calls===1) return Promise.reject(Error('driver error'));
+   return new Promise(()=>{});
+  },
+ };
+ for (const environment of [undefined,{}]) {
+  await warmNavigationShaders({renderer,scene}, {}, environment);
+  assert.equal(scene.environment,old);
+  assert.equal(active,screen);
+ }
+ assert.equal(calls,2);
+});
 
 test('outdoor navigation keeps its sky while rooms and isolated elevations stay neutral',()=>{
  for (const y of [-1,-.65,-.387,-.27,-.22,0,.4,1]) {
