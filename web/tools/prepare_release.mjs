@@ -1,6 +1,7 @@
 /** Package only current runtime assets; archived local model variants stay untouched. */
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { compressCampusBrotli, compressCampusSegment, mobileSegmentSize } from './campus_transport.mjs';
@@ -177,7 +178,9 @@ for (const file of await readdir(join(root, 'assets'))) {
     const {compressed, descriptor} = await packNavigation(bytes);
     navigation = descriptor;
     await writeFile(join(root, navigation.url), compressed);
-    paths.push(navigation.url.slice(1));
+    const brPath = navigation.url.slice(1, -2) + 'br';
+    await writeFile(join(root, brPath), await compressCampusBrotli(gunzipSync(compressed)));
+    paths.push(navigation.url.slice(1), brPath);
     // Match the loader's transport choice before the application module runs.
     // Browsers without a gzip stream decoder should only download the raw GLB.
     navigationPreload = `<script>{
@@ -185,7 +188,9 @@ for (const file of await readdir(join(root, 'assets'))) {
       link.rel = 'preload';
       link.as = 'fetch';
       link.fetchPriority = 'high';
-      link.href = typeof DecompressionStream === 'function' ? '${navigation.url}' : '/${asset}';
+      link.id = 'campus-preload';
+      link.href = typeof DecompressionStream !== 'function' ? '/${asset}' :
+        location.protocol === 'https:' ? '/models/campus.glb?overview=${navigation.sha256.slice(0,16)}' : '${navigation.url}';
       document.head.append(link);
     }</script>`;
   }
