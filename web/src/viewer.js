@@ -12,6 +12,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createCampusDecoder, disposeCampusDecoder } from "./campus-decoder.js";
 
 import { isOverviewBuilding, mapLabel, labelLayout } from "./map-labels.js";
+import { cameraFrame, campusBounds, homeDirection, homeFov, maxCameraDistance, roofPosition } from "./camera-framing.js";
 import { createRenderPipeline, stablePixelRatio } from "./rendering-quality.js";
 import { applyInteriorLighting, disposeInteriorLighting, interiorDaylight } from "./interior-lighting.js";
 
@@ -24,7 +25,7 @@ import {parseSegmentedCampus} from "./segmented-campus.js";
 import {CampusGlobe, seatGlobe} from "./campus-globe.js";
 import { prepareDetailedModel, prepareStaticModel, disposeModel, applySurfaceDetail, applyNavigationBoundary, refineMaterialFinish, prepareMeshShadows, prepareGlazingSides, isGlazingMaterial } from "./surface-materials.js";
 
-const HOME_DIRECTION = new THREE.Vector3(-0.7, 0.9, 1).normalize();
+const HOME_DIRECTION = new THREE.Vector3(...homeDirection);
 const COMPANION_CODES = {PAN: "FAW", FAW: "PAN"};
 const PUBLIC_INTERIOR_CONTEXT = {
   SAL: new Set(["SITE", "LANDSCAPE", "CKK", "MAR", "LAK", "LRB"]),
@@ -157,7 +158,7 @@ export class CampusViewer {
     this.scene = new THREE.Scene();
     // This root stays at identity; lights and model parents still update normally.
     this.scene.matrixAutoUpdate = false;
-    this.camera = new THREE.PerspectiveCamera(38, 1, 0.02, 6000);
+    this.camera = new THREE.PerspectiveCamera(homeFov, 1, 0.02, 6000);
     this.camera.position.set(-280, 330, 370);
     this.renderPipeline = createRenderPipeline(this.renderer, this.scene, this.camera,
       () => this.mode === "campus" && !this.activeCode &&
@@ -207,7 +208,7 @@ export class CampusViewer {
       return changed;
     };
     this.controls.minDistance = 0.25;
-    this.controls.maxDistance = 2400;
+    this.controls.maxDistance = maxCameraDistance;
     this.controls.zoomToCursor = true;
     this.controls.zoomSpeed = 1.25;
     // Labels sit above the canvas, so their wheel events cannot reach controls.
@@ -672,10 +673,8 @@ export class CampusViewer {
     this.canvas.dataset.campusQuality = navigation ? "navigation" : "full";
     // Present one real frame immediately before the four still samples.
     if (navigation) this.lastNavigationAt = performance.now();
-    this.campusBounds = new THREE.Box3();
+    this.campusBounds = boxFromData(campusBounds(this.buildings));
     for (const building of this.buildings) {
-      if (building.bounds)
-        this.campusBounds.union(boxFromData(building.bounds));
       if (isOverviewBuilding(building)) this.addLabel(building);
     }
     this.ready = true;
@@ -876,9 +875,7 @@ export class CampusViewer {
 
   addLabel(building) {
     const button = mapLabel(this.labelLayer, building, this.onPick);
-    const box = boxFromData(building.bounds);
-    const position = box.getCenter(new THREE.Vector3());
-    position.y = box.max.y + 1;
+    const position = new THREE.Vector3(...roofPosition(building.bounds));
     this.labels.push({ code: building.code, button, position });
   }
 
@@ -930,36 +927,14 @@ export class CampusViewer {
   }
 
   fit(bounds, animate = true, direction = HOME_DIRECTION, framingCorners = null) {
-    const box = bounds instanceof THREE.Box3 ? bounds : boxFromData(bounds);
-    const corners = framingCorners
-      ? framingCorners.map(point => new THREE.Vector3(...point))
-      : [box.min.x, box.max.x].flatMap(x => [box.min.y, box.max.y].flatMap(y =>
-          [box.min.z, box.max.z].map(z => new THREE.Vector3(x, y, z))));
-    const center = framingCorners
-      ? corners.reduce((sum, point) => sum.add(point), new THREE.Vector3()).divideScalar(corners.length)
-      : box.getCenter(new THREE.Vector3());
-    // Fit the visible canvas once. The map has additional toolbar clearance,
-    // while cutaways and facades can use most of the vertical field.
-    const subject = this.activeCode || this.mode === "interior";
-    const verticalFrame = (subject ? .80 : 2 / 3) * this.mobileDetailFraction();
-    const horizontalFrame = subject ? .86 : 1 / 1.2;
-    direction = direction.clone().normalize();
-    const up = new THREE.Vector3(0, 1, 0);
-    const right = new THREE.Vector3().crossVectors(up, direction);
-    // An exactly vertical view still needs a horizontal frame for fitting bounds.
-    if (right.lengthSq() < 1e-8) right.set(1, 0, 0);
-    else right.normalize();
-    const cameraUp = new THREE.Vector3().crossVectors(direction, right).normalize();
-    const tangent = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    let distance = subject ? .5 : 14;
-    for (const point of corners) {
-      const corner = point.clone().sub(center);
-      const horizontal = Math.abs(corner.dot(right)) / (tangent * this.camera.aspect * horizontalFrame);
-      const vertical = Math.abs(corner.dot(cameraUp)) / (tangent * verticalFrame);
-      distance = Math.max(distance, corner.dot(direction) + Math.max(horizontal, vertical));
-    }
-    const position = center.clone().addScaledVector(direction, distance);
-    this.moveCamera(position, center, animate);
+    const box = bounds instanceof THREE.Box3
+      ? {min: bounds.min.toArray(), max: bounds.max.toArray()} : bounds;
+    const frame = cameraFrame(box, this.viewportWidth, this.viewportHeight, {
+      direction: direction.toArray(), fov: this.camera.fov, corners: framingCorners,
+      subject: Boolean(this.activeCode) || this.mode === "interior",
+      fraction: this.mobileDetailFraction(),
+    });
+    this.moveCamera(new THREE.Vector3(...frame.position), new THREE.Vector3(...frame.target), animate);
   }
 
   moveCamera(position, target, animate = true) {
@@ -1055,7 +1030,7 @@ export class CampusViewer {
     this.controls.maxPolarAngle = Math.PI;
     this.controls.minDistance = 0.25;
     this.galleryFov = null;
-    this.camera.fov = 38;
+    this.camera.fov = homeFov;
     this.mode = "campus";
     this.setInteriorLighting(false);
     this.updateCameraProjection();
