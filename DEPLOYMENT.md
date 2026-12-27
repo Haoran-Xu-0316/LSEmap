@@ -27,9 +27,17 @@ uploads checked files from an isolated temporary directory. For an existing
 build, `node web/tools/deploy_release.mjs` checks each file against
 `dist/release.json` before upload. Both paths remove the temporary directory.
 
-The optional HDR sky, compact2048px sky backdrop, four512px ground colour/data textures and their source/license record belong to the verified release
-asset set. Gallery capture waits for optional sky and ground loading and records its renderer signature.
-After renderer changes, regenerate all current gallery views before building.
+Gallery capture waits for the sky, lighting and ground textures. Run `npm run gallery`
+after renderer changes and keep the portrait and wide covers in `web/src` with
+the gallery manifest. The build checks their hashes and size limits. A fresh
+load should fetch one cover for the current viewport.
+
+The 2048px sky photograph can appear while reflection lighting is still loading.
+The browser reverses the compressed byte differences and checks the HDR hash
+before parsing. Keep the original HDR in the release for fallbacks. The build
+verifies both representations alongside the four 512px ground textures and
+their source and licence records.
+
 Room glazing can opt into a single-sided export with an explicit material opacity.
 The exporter checks exclusive room membership, manifold winding and outward-facing
 closed panes before applying it. The browser uses the existing glazing path.
@@ -41,7 +49,9 @@ segments and mobile overview when the browser accepts it. Gzip and raw
 fallbacks produce the same decoded bytes. A single version-checked file-backed
 browser cache avoids repeat downloads without accumulating model editions.
 The navigation preload runs before the stylesheet can block scripts. Draco
-loads alongside the renderer. Background geometry waits for a free worker
+loads alongside the renderer. On the overview the gallery manifest waits for
+the model download. A building link, search or selection starts it immediately.
+Background geometry waits for a free worker
 before copying its verified byte range. A stalled or failed refinement leaves
 the interactive navigation model in place. Tests for these paths are in
 `web/tests/startup-loading282.spec.js` and `web/tests/parallel-campus-loading.test.mjs`.
