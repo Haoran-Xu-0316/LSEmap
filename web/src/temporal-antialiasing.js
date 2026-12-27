@@ -32,8 +32,7 @@ export class TemporalAntialiasingPass extends Pass {
       currentColor: { value: null }, currentDepth: { value: null },
       previousColor: { value: null }, pixelSize: { value: new THREE.Vector2() },
       inverseProjection: { value: new THREE.Matrix4() },
-      cameraWorld: { value: new THREE.Matrix4() },
-      previousView: { value: this.previousView },
+      currentToPreviousView: { value: new THREE.Matrix4() },
       previousProjection: { value: this.previousProjection },
       logFar: { value: 1 }, logarithmicDepth: { value: true },
       historyWeight: { value: 0 },
@@ -44,7 +43,7 @@ export class TemporalAntialiasingPass extends Pass {
         varying vec2 vUv;
         uniform sampler2D currentColor, currentDepth, previousColor;
         uniform vec2 pixelSize;
-        uniform mat4 inverseProjection, cameraWorld, previousView, previousProjection;
+        uniform mat4 inverseProjection, currentToPreviousView, previousProjection;
         uniform float logFar, historyWeight;
         uniform bool logarithmicDepth;
         // Cubic reconstruction avoids repeatedly blurring history during rotation
@@ -74,16 +73,20 @@ export class TemporalAntialiasingPass extends Pass {
         void main() {
           vec3 current = texture2D(currentColor, vUv).rgb;
           float depth = texture2D(currentDepth, vUv).r;
+          // Log depth is already in the format stored in history alpha.
+          bool skipHistory = historyWeight == 0.0 || depth > 0.99999;
+          gl_FragColor = vec4(current, depth);
+          if (logarithmicDepth && skipHistory) return;
           vec4 view = inverseProjection * vec4(vUv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
           view /= view.w;
           if (logarithmicDepth) {
             float distance = exp2(depth * logFar) - 1.0;
             view.xyz *= -distance / view.z;
+          } else {
+            gl_FragColor.a = log2(1.0 - view.z) / logFar;
+            if (skipHistory) return;
           }
-          // Even a rejected pixel seeds depth and colour for the next frame.
-          gl_FragColor = vec4(current, log2(1.0 - view.z) / logFar);
-          if (historyWeight == 0.0 || depth > 0.99999) return;
-          vec4 oldView = previousView * cameraWorld * view;
+          vec4 oldView = currentToPreviousView * view;
           vec4 projected = previousProjection * oldView;
           if (projected.w <= 0.0) return;
           vec2 oldUv = projected.xy / projected.w * 0.5 + 0.5;
@@ -138,6 +141,8 @@ export class TemporalAntialiasingPass extends Pass {
   // The motion pipeline consumes the resolved HDR target directly. Its alpha
   // is reprojected depth, so only the display pass should make it opaque.
   resolve(renderer, readBuffer) {
+    const { width, height } = readBuffer;
+    if (width !== this.size.x || height !== this.size.y) this.setSize(width, height);
     if (!this.history) this.history = [0, 1].map(() =>
       new THREE.WebGLRenderTarget(this.size.x, this.size.y, {
         type: THREE.HalfFloatType, depthBuffer: false,
@@ -156,10 +161,10 @@ export class TemporalAntialiasingPass extends Pass {
       distance < Math.max(2, this.position.length() * 0.05);
     const uniforms = this.uniforms;
     uniforms.currentColor.value = readBuffer.texture;
-    uniforms.currentDepth.value = this.scenePass._sampleRenderTarget.depthTexture;
+    uniforms.currentDepth.value = readBuffer.depthTexture ?? this.scenePass._sampleRenderTarget.depthTexture;
     uniforms.previousColor.value = this.history[(this.frame + 1) % 2].texture;
     uniforms.inverseProjection.value.copy(camera.projectionMatrixInverse);
-    uniforms.cameraWorld.value.copy(camera.matrixWorld);
+    uniforms.currentToPreviousView.value.multiplyMatrices(this.previousView, camera.matrixWorld);
     uniforms.logFar.value = Math.log2(camera.far + 1);
     uniforms.logarithmicDepth.value = renderer.capabilities.logarithmicDepthBuffer;
     uniforms.historyWeight.value = reusable ? 0.7 : 0;
