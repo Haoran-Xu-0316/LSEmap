@@ -72,6 +72,30 @@ for (const broken of [false, true]) {
     });
 }
 
+test('overview bandwidth goes to the model until the visitor searches', async ({page}) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  let requests = 0;
+  page.on('request', request => {
+    if (new URL(request.url()).pathname === '/gallery-manifest.json') requests++;
+  });
+  await page.route(navigationAsset, async route => {
+    await gate;
+    await route.continue().catch(() => {});
+  });
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await expect(page.locator('.building-row[data-code="OLD"]')).toBeVisible();
+    expect(requests).toBe(0);
+    await page.locator('#building-search').fill('Globe');
+    await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision', /[a-f0-9]{64}/);
+    await expect(page.locator('[data-landmark="saw-globe"]')).toBeDisabled();
+    release();
+    await expect(page.locator('[data-landmark="saw-globe"]')).toBeEnabled();
+    expect(requests).toBe(1);
+  } finally { release(); }
+});
+
 test('a stalled gallery manifest does not block the interactive campus', async ({page}) => {
   const release = await hold(page, '**/gallery-manifest.json');
   try {
@@ -89,17 +113,26 @@ test('outer London loads after the campus is usable and follows the context swit
   page.on('pageerror', error => errors.push(error.message));
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route('**/environment/london-district.json', async route => {
+  const transfers = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (/\.hdr(?:\.delta\.gz)?$/.test(path)) transfers.push(path);
+  });
+  await page.route(/\/(london-district\.json|daylight-[a-f0-9]+\.hdr\.delta\.gz)$/, async route => {
     await gate;
     await route.continue();
   });
   try {
     await page.goto('/', {waitUntil:'domcontentloaded'});
     await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('canvas')).toHaveAttribute('data-sky-backdrop-ready', 'true');
+    await expect(page.locator('canvas')).not.toHaveAttribute('data-sky-ready', 'true');
     await expect(page.locator('canvas')).not.toHaveAttribute('data-district-ready', 'true');
     await expect(page.locator('#context-toggle')).toBeEnabled();
     release();
     await expect(page.locator('canvas')).toHaveAttribute('data-district-ready', 'true');
+    await expect(page.locator('canvas')).toHaveAttribute('data-sky-ready', 'true');
+    expect(transfers).toEqual([expect.stringMatching(/\.hdr\.delta\.gz$/)]);
     await page.locator('#context-toggle').click();
     await expect(page.locator('#context-toggle')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#fallback')).toBeHidden();
