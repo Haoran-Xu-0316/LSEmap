@@ -70,6 +70,39 @@ test('cursor zoom approaches the actual facade without passing it or drifting on
   await save('surface-zoom',result);
 });
 
+test('double click approaches a visible facade and a single click still selects it', async ({page}) => {
+  await openFixture(page);
+  const point = await page.evaluate(() => {
+    // The fixture usually inspects raw input without drawing. The approach
+    // animation must be able to request new frames after that initial pause.
+    viewer.cancelFrame();
+    const group = viewer.groups.get('MAR');
+    group.userData.buildingCode = 'MAR';
+    viewer.pickable = [group];
+    window.picks = [];
+    viewer.onPick = code => window.picks.push(code);
+    const face = new THREE.Vector3(4,7,48.5).project(viewer.camera);
+    const x = Math.round((face.x+1)*400), y = Math.round((1-face.y)*300);
+    const hit = viewer.surfaceAt({clientX:x, clientY:y});
+    return {x, y, distance:hit.distance, anchor:hit.point.toArray()};
+  });
+  await page.mouse.dblclick(point.x,point.y);
+  await expect.poll(() => page.evaluate(() => viewer.transition === null)).toBe(true);
+  const result = await page.evaluate(anchor => ({
+    distance:viewer.camera.position.distanceTo(new THREE.Vector3(...anchor)),
+    drift:viewer.controls.target.distanceTo(new THREE.Vector3(...anchor)),
+    orbit:viewer.controls.touches.ONE === THREE.TOUCH.ROTATE,
+    picks:window.picks,
+  }), point.anchor);
+  expect(result.drift).toBeLessThan(.001);
+  expect(result.distance).toBeCloseTo(point.distance * .45, 4);
+  expect(result.orbit).toBe(true);
+  expect(result.picks).toEqual([]);
+  // The hit is the new orbit pivot at the centre of the canvas.
+  await page.mouse.click(400,300);
+  await expect.poll(() => page.evaluate(() => window.picks)).toEqual(['MAR']);
+});
+
 test('a label can start a drag while a stationary label tap activates exactly once',async({page})=>{
   await openFixture(page);
   const before=await page.evaluate(()=>viewer.controls.getAzimuthalAngle());
