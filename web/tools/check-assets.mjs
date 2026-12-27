@@ -11,6 +11,7 @@ import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from "../s
 import { compressedDetailUrl } from "../src/model-loading.js";
 import { verifyApprovedImageMaps } from "./approved_image_maps.mjs";
 import { verifyNavigation } from "./navigation-transport.mjs";
+import { cameraFrame, campusBounds, roofPosition } from "../src/camera-framing.js";
 
 const output = resolve("dist");
 const files = [];
@@ -123,10 +124,14 @@ for (const layout of ['wide', 'portrait']) {
   assert(release.assets[path].bytes <= 60000, 'Oversized startup cover: ' + layout);
   const {width, height} = await sharp(join(output, path)).metadata();
   const anchors = coverLabels[layout];
+  const frame = cameraFrame(campusBounds(catalogue.buildings), width, height);
   assert.deepEqual(Object.keys(anchors).sort(), labelledCodes, 'Incorrect cover buildings: ' + layout);
   for (const [code, [x, y]] of Object.entries(anchors)) {
     assert(Number.isInteger(x) && x > 0 && x < width && Number.isInteger(y) && y > 0 && y < height,
       'Invalid cover coordinates: ' + layout + ' ' + code);
+    const building = catalogue.buildings.find(b => b.code === code);
+    assert.deepEqual(frame.project(roofPosition(building.bounds)).map(Math.round), [x, y],
+      'First-frame projection differs from the rendered cover: ' + layout + ' ' + code);
   }
   assert(layout === 'portrait' ? height >= 2 * width : width >= 2 * height, 'Incorrect cover composition: ' + layout);
 }
