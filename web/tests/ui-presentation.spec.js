@@ -34,6 +34,70 @@ for(const width of [1440,724,390])test(`clean glass interface at ${width}px`,asy
  expect(errors).toEqual([]);
 });
 
+test("camera motion keeps the controls legible and restores the glass after inertia", async ({page}) => {
+  await page.goto('/');
+  await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+  const controls = page.locator('.brand, .masthead nav, .map-toolbar, .north');
+  const filters = () => controls.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backdropFilter));
+  await expect.poll(filters).toEqual(Array(4).fill(expect.stringContaining('blur(')));
+  const glass = await filters();
+  const canvas = page.locator('canvas');
+  const box = await canvas.boundingBox();
+  const sizes = () => canvas.evaluate(node => [node.width, node.height]);
+  const original = await sizes();
+  const start = box.x + box.width * .38;
+  await page.mouse.move(start, box.height * .67);
+  await page.mouse.down();
+  await expect.poll(filters).toEqual(glass);
+  const during = await page.evaluate(async () => {
+    const canvas = document.querySelector('canvas');
+    const rect = canvas.getBoundingClientRect();
+    for (let frame = 1; frame <= 10; frame++) {
+      await new Promise(requestAnimationFrame);
+      canvas.dispatchEvent(new PointerEvent('pointermove', {
+        pointerId:1, pointerType:'mouse', isPrimary:true, bubbles:true, buttons:1, button:-1,
+        clientX:rect.x + rect.width * .38 + frame * 9, clientY:rect.height * .67,
+      }));
+    }
+    return Array.from(document.querySelectorAll('.brand, .masthead nav, .map-toolbar, .north'),
+      node => getComputedStyle(node).backdropFilter);
+  });
+  await page.mouse.up();
+  expect(during).toEqual(Array(4).fill('none'));
+  await expect.poll(filters).toEqual(glass);
+  expect(await sizes()).toEqual(original);
+});
+
+test("directory focus and pointer highlight matching labels without selecting a building", async ({page}) => {
+  await page.goto('/');
+  await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+  const marker = page.locator('.map-label[data-code="MAR"]');
+  const row = page.locator('.building-row[data-code="MAR"]');
+  const search = page.getByRole('searchbox');
+  const clear = page.getByRole('button', {name:'清空搜索'});
+  await expect(marker).toBeVisible();
+  await expect(clear).toBeHidden();
+  await search.fill('MAR');
+  await search.press('ArrowDown');
+  await expect(row).toBeFocused();
+  await expect(marker).toHaveClass(/is-linked/);
+  await row.press('ArrowUp');
+  await expect(search).toBeFocused();
+  await expect(marker).not.toHaveClass(/is-linked/);
+  await marker.hover();
+  await expect(row).toHaveClass(/is-linked/);
+  await clear.click();
+  await expect(search).toHaveValue('');
+  await expect(search).toBeFocused();
+  await expect(clear).toBeHidden();
+  await expect(page.locator('.building-row')).toHaveCount(buildings.length);
+  await search.fill('OLD');
+  await search.press('Escape');
+  await expect(search).toHaveValue('');
+  await expect(page.locator('.is-linked')).toHaveCount(0);
+  expect(new URL(page.url()).hash).toBe('');
+});
+
 async function checkNavigationKeys(page) {
   await page.locator('#index-toggle').press('Tab');
   await expect(page.locator('#help-open')).toBeFocused();
@@ -98,6 +162,22 @@ test.describe('phone navigation', () => {
       })).toEqual([]);
     }
     await checkNavigationKeys(page);
+  });
+
+  test('clearing the search keeps the phone directory open and restores the full list', async ({page}) => {
+    await page.goto('/');
+    await page.locator('#index-toggle').tap();
+    const search = page.getByRole('searchbox');
+    const clear = page.getByRole('button', {name:'清空搜索'});
+    await search.fill('OLD');
+    await expect(page.locator('.building-row[data-code="OLD"]')).toBeVisible();
+    const rect = await clear.boundingBox();
+    expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(44);
+    await clear.tap();
+    await expect(search).toBeFocused();
+    await expect(search).toHaveValue('');
+    await expect(clear).toBeHidden();
+    await expect(page.locator('.building-row')).toHaveCount(buildings.length);
   });
 
   test('a landmark search can recover once from a transient gallery failure', async ({page}) => {
