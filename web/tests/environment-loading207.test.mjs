@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {createGroundTextureState,loadGroundTextures,disposeGroundTextures} from '../src/ground-textures.js';
 import {outdoorSurfaceKind,applySurfaceDetail} from '../src/surface-materials.js';
-import {createDistrictMesh} from '../src/district-context.js';
+import {createDistrictMesh,prepareContextFrontage} from '../src/district-context.js';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return{promise,resolve};};
@@ -91,6 +91,60 @@ test('district details stay on the original walls and use mapped floor counts wh
     mesh.geometry.dispose();
     mesh.material.dispose();
   }
+});
+
+test('mapped fronts keep the same floor and bay alignment across welded corners and navigation', () => {
+  for (const [floors, finish] of [[5, 'brown_brick'], [8, 'silver']]) {
+    const height = floors * 3.4;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute([
+      0,0,0, 12,0,0, 0,height,0, 12,height,0, 12,0,18, 12,height,18, 13,0,18,
+    ], 3));
+    geometry.setIndex([0,1,2, 2,1,3, 1,4,3, 3,4,5, 2,3,5, 4,6,5]);
+    const material = new THREE.MeshStandardMaterial();
+    const object = new THREE.Mesh(geometry, material);
+    material.name = 'WEB_CONTEXT199_wall_white';
+    prepareContextFrontage(object, material);
+    assert.equal(object.geometry, geometry);
+    assert.equal(geometry.hasAttribute('contextFacade'), false);
+    for (const name of ['Context walls', 'WEB_CONTEXT199_wall_' + finish]) {
+      const wall = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({name}));
+      prepareContextFrontage(wall, wall.material);
+      const uv = wall.geometry.getAttribute('contextFacade');
+      const bays = floors === 5 ? 4 : 3;
+      const side = floors === 5 ? 6 : 5;
+      const base = floors + 1;
+      assert.equal(uv.count, geometry.index.count);
+      assert.deepEqual(Array.from(uv.array.slice(0, 24)), [
+        0,base, bays,base, 0,1, 0,1, bays,base, bays,1,
+        0,base, side,base, 0,1, 0,1, side,base, side,1,
+      ]);
+      assert(uv.array.slice(24).every(value => value === 0), 'roof and narrow returns remain untouched');
+      wall.geometry.dispose();
+      wall.material.dispose();
+    }
+    geometry.dispose();
+    material.dispose();
+  }
+});
+
+test('brick grain cannot seed the window lights or overpaint the bays', () => {
+  const material = new THREE.MeshStandardMaterial({name:'WEB_CONTEXT199_wall_brown_brick'});
+  material.userData.surfaceDetail = {kind:'brick', scale:1};
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(12, 17, 10).translate(0, 8.5, 0), material);
+  const source = wall.geometry;
+  applySurfaceDetail(material);
+  prepareContextFrontage(wall, material);
+  const shader = {...THREE.ShaderLib.standard, uniforms:{}};
+  material.onBeforeCompile(shader);
+  const fragment = shader.fragmentShader;
+  const base = fragment.indexOf('vec3 bayColour = diffuseColor.rgb');
+  const finish = fragment.indexOf('diffuseColor.rgb = surfaceColor');
+  const glazing = fragment.indexOf('streetWall(bayFootprint');
+  assert(base > 0 && base < finish && finish < glazing);
+  source.dispose();
+  wall.geometry.dispose();
+  material.dispose();
 });
 
 test('source HDR sun agrees with the shared presentation light while retaining an upright horizon',async()=>{
