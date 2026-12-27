@@ -75,7 +75,7 @@ window.renderGalleryView=async(job)=>{
  if(sceneSamples!==4) throw Error('Gallery capture requires the settled four-sample view');
  const view={position:viewer.camera.position.toArray(),target:viewer.controls.target.toArray(),fov:viewer.camera.fov};
  // Bake roof anchors with the exact cover lens. These are pixel coordinates
- // in the source picture, before the browser's responsive centre crop.
+ // in the source image for verifying the responsive camera projection.
  const anchors = {};
  if(job.cover){
   // The device budget can render more than one pixel per layout unit.
@@ -95,7 +95,8 @@ window.renderGalleryView=async(job)=>{
 window.galleryReady=true;
 </script>`;
 const server = await createServer({
-  server: { host: '127.0.0.1', port: 0 }, logLevel: 'error',
+  // Capture is a one-shot job. Do not watch the output images for changes.
+  server: { host: '127.0.0.1', port: 0, watch: null, hmr: false }, logLevel: 'error',
   plugins: [{ name: 'gallery-capture-page', configureServer(server) {
     server.middlewares.use('/__gallery-render', (_request, response) => {
       response.setHeader('Content-Type', 'text/html'); response.end(html);
