@@ -11,7 +11,7 @@ export async function galleryRendererSignature() {
     'web/src/viewer.js', 'web/src/camera-framing.js', 'web/src/map-labels.js', 'web/src/device-budget.js', 'web/src/abort-utils.js', 'web/src/scene-context.js', 'web/src/building-picking.js', 'web/src/control-timing.js', 'web/src/outdoor-environment.js', 'web/src/surface-materials.js', 'web/src/model-cache.js',
     'web/src/interior-lighting.js', 'web/src/wire-grid-materials.js', 'web/src/foliage-materials.js',
     'web/public/environment/daylight-1k.hdr', 'web/public/environment/daylight-sky-2k.webp',
-    'web/public/environment/london-district.json', 'web/src/district-context.js',
+    'web/public/environment/london-district.json', 'web/src/district-data.js', 'web/src/district-context.js',
     'web/src/surface-raycasts.js', 'web/src/surface-index-worker.js', 'web/src/campus-globe.js',
     'web/src/model-loading.js', 'web/src/campus-decoder.js', 'web/src/segmented-campus.js', 'web/src/model-byte-cache.js', 'web/src/rendering-quality.js', 'web/src/temporal-antialiasing.js', 'web/src/progressive-still.js',
     'web/tools/gallery-views.json', 'web/tools/render_web_gallery.mjs',
