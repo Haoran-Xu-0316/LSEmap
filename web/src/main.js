@@ -1,4 +1,5 @@
 import "./style.css";
+import {homeDirection} from "./camera-framing.js";
 import {labelCover} from "./map-labels.js";
 import {deviceBudget} from "./device-budget.js";
 import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
@@ -49,9 +50,11 @@ const list = $("#building-list");
 const detailPanel = $("#detail-panel");
 const mapToolbar = $(".map-toolbar");
 const northArrow = $("#north svg");
+const homeBearing = Math.round(Math.atan2(homeDirection[0], homeDirection[2]) * 1800 / Math.PI) / 10;
 const indexToggle = $("#index-toggle");
 const search = $("#building-search");
 const coverSource = $("#loading source");
+const coverImage = $(".loading-preview");
 const coverMedia = coverSource.media;
 const galleryStage = $(".gallery-stage");
 const galleryImage = $("#gallery-image");
@@ -72,6 +75,7 @@ let modelEdition = "";
 let galleryRecords = new Map();
 let galleryPending = true;
 let retryGallery;
+let resumeGallery;
 let viewer;
 let current = null;
 let desktopIndexOpen = true;
@@ -586,8 +590,9 @@ function syncStartupControls() {
     coverSource.media = hideCover ? (matchMedia(coverMedia).matches ? "all" : "not all") : coverMedia;
     loading.hidden = hideCover;
   }
-  if (canPickCover && !removeCoverLabels) {
-    removeCoverLabels = labelCover($("#labels"), $(".loading-preview"), buildings, selectBuilding);
+  // Image headers expose dimensions before the street map can be painted.
+  if (canPickCover && !removeCoverLabels && coverImage.complete && coverImage.naturalWidth) {
+    removeCoverLabels = labelCover($("#labels"), coverImage, buildings, selectBuilding);
   }
   for (const id of ["zoom-in", "zoom-out", "north"]) $(`#${id}`).disabled = !canNavigate;
   for (const id of ["labels-toggle", "context-toggle"]) $(`#${id}`).disabled = !ready;
@@ -634,6 +639,7 @@ function selectBuilding(code, updateHash = true) {
   }
   const building = buildings.find((item) => item.code === code);
   if (!building) return;
+  resumeGallery?.();
   if (current?.code !== code) clearGallery();
   current = building;
   $("#index-panel").hidden = true;
@@ -685,25 +691,18 @@ function showFailure(message) {
   syncGalleryAction();
 }
 
-// On an unselected overview the 395 gallery poses can wait for the model
-// bytes. Searching, picking a building or following a link needs them now.
-function galleryOpportunity(download, signal) {
-  if (!download || location.hash || current || search.value || galleryRecords.size) return;
+// Search and selection need the gallery immediately, including selections
+// made with pushState. An untouched overview can present its first frame first.
+function galleryOpportunity(signal) {
+  if (location.hash || current || search.value || galleryRecords.size) return;
   return new Promise(resolve => {
-    const resume = () => {
-      sidebar.removeEventListener("input", resume);
-      sidebar.removeEventListener("click", resume);
-      $("#labels").removeEventListener("click", resume, true);
-      window.removeEventListener("hashchange", resume);
+    function resume() {
       signal.removeEventListener("abort", resume);
+      if (resumeGallery === resume) resumeGallery = undefined;
       resolve();
-    };
-    sidebar.addEventListener("input", resume);
-    sidebar.addEventListener("click", resume);
-    $("#labels").addEventListener("click", resume, true);
-    window.addEventListener("hashchange", resume);
-    signal.addEventListener("abort", resume);
-    download.promise.then(resume, resume);
+    }
+    resumeGallery = resume;
+    signal.addEventListener("abort", resume, {once:true});
   });
 }
 
@@ -715,6 +714,7 @@ async function start() {
   const {mobile, decoderWorkers} = deviceBudget();
   galleryPending = !galleryRecords.size;
   retryGallery = null;
+  northArrow.style.transform = `rotate(${homeBearing}deg)`;
   $("#loading-copy").textContent = "加载3D地图…";
   $("#fallback").hidden = true;
   viewer?.dispose();
@@ -765,9 +765,9 @@ async function start() {
   };
   const decoderReady = import("./campus-decoder.js").then(({createCampusDecoder, disposeCampusDecoder}) => {
     if (startupSignal.aborted) return null;
-    // The packed overview has no Draco dependencies. On metered links a
-    // building selection or the raw fallback can start the decoder on demand.
-    const lazy = !supportsDraco || preferred && isMetered() && !location.hash && !current;
+    // The packed overview has no Draco dependency. On phones and metered
+    // connections the first detailed model or raw fallback starts the decoder.
+    const lazy = !supportsDraco || preferred && (mobile || isMetered()) && !location.hash && !current;
     const loader = createCampusDecoder(decoderWorkers, {preload:!lazy});
     return {loader, dispose: () => disposeCampusDecoder(loader)};
   });
@@ -781,7 +781,7 @@ async function start() {
       signal: startupSignal,
       needCatalogue: !buildings.length,
       needGallery: !galleryRecords.size,
-      galleryAfter: galleryOpportunity(startupDownload, startupSignal),
+      galleryAfter: galleryOpportunity(startupSignal),
     });
     if (catalogue) {
       const data = await catalogue;
@@ -846,7 +846,9 @@ async function start() {
       },
       updateDetailQuality,
       modelRevision,
-      (bearing) => { northArrow.style.transform = `rotate(${bearing}deg)`; },
+      (bearing) => {
+        if (candidate?.canNavigate) northArrow.style.transform = `rotate(${bearing}deg)`;
+      },
       decoder?.loader,
     );
     viewer = candidate;
@@ -875,10 +877,16 @@ async function start() {
     );
   } finally {
     if (!candidate) void decoderReady.then(decoder => decoder?.dispose(), () => {});
+    if (attempt === loadAttempt && resumeGallery) {
+      const resume = resumeGallery;
+      if (candidate?.ready) requestAnimationFrame(() => requestAnimationFrame(resume));
+      else resume();
+    }
   }
 }
 
 search.addEventListener("input", () => {
+  resumeGallery?.();
   list.scrollTop = 0;
   renderList();
 });
@@ -996,6 +1004,9 @@ window.addEventListener("pageshow", event => {
     viewer.resize();
     viewer.needsRender = true;
   }
+});
+coverImage.addEventListener("load", () => {
+  if (!$("#loading").hidden) syncStartupControls();
 });
 setSidebar(!compactLayout.matches);
 start();
