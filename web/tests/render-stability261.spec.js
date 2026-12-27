@@ -43,6 +43,7 @@ test('stone joints stay resolved in first and moving frames without changing set
       const read = () => { context.drawImage(renderer.domElement, 0, 0, 1000, 800); return context.getImageData(0, 0, 1000, 800).data; };
       const image = () => capture.toDataURL('image/png').split(',')[1];
       const position = camera.position.clone(), target = v.controls.target.clone();
+      const rotation = camera.quaternion.clone(), projection = camera.projectionMatrix.clone();
       const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
       const frames = {}, images = {};
       const sceneTarget = pipeline.scenePass._sampleRenderTarget;
@@ -108,7 +109,12 @@ test('stone joints stay resolved in first and moving frames without changing set
         const percentile = (values, p) => values.slice().sort((a, b) => a - b)[Math.ceil(values.length * p) - 1];
         timing = timings.map((values, i) => ({ requestedSamples: [0, 2, 4][i], actualSamples: actualSamples[i], cpuSubmissionP50Ms: percentile(values, .5), cpuSubmissionP95Ms: percentile(values, .95), gpuP50Ms: gpuValid ? percentile(gpuTimes[i], .5) : null, gpuP95Ms: gpuValid ? percentile(gpuTimes[i], .95) : null, frames: values.length }));
       }
-      camera.position.copy(position); v.controls.target.copy(target); v.controls.update(); camera.updateMatrixWorld();
+      // Restore the exact pose. OrbitControls.update() would convert it through
+      // spherical coordinates and round it before the frame under test.
+      camera.position.copy(position);
+      camera.quaternion.copy(rotation);
+      v.controls.target.copy(target);
+      camera.updateMatrixWorld();
       sceneTarget.dispose(); sceneTarget.samples = candidateSamples;
       let sceneRenders = 0;
       const originalRender = renderer.render;
@@ -119,7 +125,8 @@ test('stone joints stay resolved in first and moving frames without changing set
       const settledSceneRenders = sceneRenders; renderer.render = originalRender;
       const settled = read(); images['coverage-settled'] = image();
       const rgb = data => Array.from(data.slice(0, 3));
-      const retainedCamera = position.equals(camera.position) && target.equals(v.controls.target);
+      const retainedCamera = position.equals(camera.position) && target.equals(v.controls.target) &&
+        rotation.equals(camera.quaternion) && projection.equals(camera.projectionMatrix);
       // Bright-pixel rays distinguish real 3cm stone joints from coplanar skins.
       v.scene.updateMatrixWorld(true);
       const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(359.5 / 1000 * 2 - 1, 1 - 434.5 / 800 * 2), camera);
