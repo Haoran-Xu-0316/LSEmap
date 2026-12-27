@@ -33,6 +33,13 @@ for(const [layout,width,height] of [['portrait',390,844],['wide',1440,900]]) {
    release();
    await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
    await expect(preview).toBeHidden();
+   await page.setViewportSize({width:height,height:width});
+   const afterRotation=await preview.evaluate(async img=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    await img.decode();
+    return new URL(img.currentSrc).pathname;
+   });
+   expect(afterRotation).toBe(cover.path);
    expect(images).toEqual([cover.path]);
   }finally{release();}
  });
@@ -64,6 +71,60 @@ test('model failure loads one current fallback image and the building gallery re
  await expect.poll(()=>page.locator('#gallery-image').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
  expect(await page.locator('#gallery-image').getAttribute('src')).toMatch(/old-exterior\.webp\?v=/);
  await record('fallback-and-gallery',{images,gallery:await page.locator('#gallery-image').getAttribute('src')});
+});
+
+test('a late manifest keeps the gallery URL and a slow or failed view keeps its own preview',async({page})=>{
+ const requests=[];
+ let releaseManifest,failRoof;
+ const manifest=new Promise(resolve=>{releaseManifest=resolve;});
+ const firstRoof=new Promise(resolve=>{failRoof=resolve;});
+ let roofRequests=0;
+ await page.route('**/gallery-manifest.json',async route=>{
+  await manifest;
+  await route.continue().catch(()=>{});
+ });
+ await page.route(url=>url.pathname==='/images/old-roof.webp',async route=>{
+  if(++roofRequests>1)return route.continue();
+  await firstRoof;
+  await route.fulfill({status:503,body:'Unavailable'}).catch(()=>{});
+ });
+ page.on('request',request=>{
+  if(new URL(request.url()).pathname==='/images/old-exterior.webp')requests.push(request.url());
+ });
+ try{
+  await page.goto('/#OLD',{waitUntil:'domcontentloaded'});
+  const photo=page.locator('.detail-photo');
+  const full=page.locator('#gallery-image');
+  const preview=page.locator('#gallery-preview');
+  const retry=page.locator('#gallery-retry');
+  const roof=page.locator('.detail-gallery img[data-gallery-name="old-roof"]');
+  await roof.scrollIntoViewIfNeeded();
+  await roof.evaluate(img=>img.decode());
+  await photo.click();
+  await expect(full).toBeVisible();
+  const initial=await full.getAttribute('src');
+  await page.keyboard.press('Escape');
+  releaseManifest();
+  await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision',/[a-f0-9]{64}/);
+  await photo.click();
+  await expect(full).toHaveAttribute('src',initial);
+  await expect(full).toBeVisible();
+  expect(requests).toHaveLength(1);
+  await page.locator('#gallery-next').click();
+  await expect(preview).toBeVisible();
+  await expect(full).toBeHidden();
+  expect(await preview.evaluate(async img=>{await img.decode();return img.currentSrc;}))
+   .toBe(await roof.evaluate(img=>img.currentSrc));
+  failRoof();
+  await expect(retry).toBeVisible();
+  await expect(preview).toBeVisible();
+  await retry.click();
+  await expect(full).toBeVisible();
+  await expect(full).toHaveAttribute('src',/old-roof\.webp\?v=/);
+  await expect(preview).toBeHidden();
+  await expect(retry).toBeHidden();
+  expect(roofRequests).toBe(2);
+ }finally{releaseManifest();failRoof();}
 });
 
 test('an unavailable catalogue still has a usable unversioned fallback image',async({page})=>{
