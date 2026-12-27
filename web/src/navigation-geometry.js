@@ -1,0 +1,57 @@
+// The overview uses separate tightly packed positions and triangle indices.
+// Descend only into the release's verified, single-buffer GLB.
+export function visitNavigationGeometry(buffer, visit) {
+  const length = new DataView(buffer).getUint32(12, true);
+  const scene = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, length)));
+  function array(accessor, Type, components) {
+    const view = scene.bufferViews[accessor.bufferView];
+    const start = 28 + length + (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0);
+    if (view.buffer !== 0 || view.byteStride && view.byteStride !== Type.BYTES_PER_ELEMENT * components)
+      throw Error("Unexpected navigation buffer layout");
+    return new Type(buffer, start, components * accessor.count);
+  }
+  for (const mesh of scene.meshes) for (const primitive of mesh.primitives) {
+    const position = scene.accessors[primitive.attributes.POSITION];
+    const index = scene.accessors[primitive.indices];
+    const step = position.extras?.navigationStep;
+    if (!(step > 0) || position.componentType !== 5126 || ![5123, 5125].includes(index.componentType))
+      throw Error("Unexpected navigation geometry");
+    visit(array(position, Float32Array, 3), position.min, step,
+      array(index, index.componentType === 5123 ? Uint16Array : Uint32Array, 1));
+  }
+}
+
+// Adjacent vertices share many high bits. The transport stores signed coordinate
+// differences by axis and byte, followed by index differences at native width.
+export function restoreNavigationGeometry(buffer) {
+  let scratch = new Uint8Array(0);
+  function copy(array) {
+    if (scratch.length < array.byteLength) scratch = new Uint8Array(array.byteLength);
+    scratch.set(new Uint8Array(buffer, array.byteOffset, array.byteLength));
+    return scratch;
+  }
+  visitNavigationGeometry(buffer, (points, min, step, indices) => {
+    const n = points.length / 3;
+    const xyz = copy(points);
+    for (let axis = 0; axis < 3; ++axis) {
+      let q = 0;
+      const base = 3 * axis * n;
+      for (let i = 0; i < n; ++i) {
+        const j = base + i;
+        const value = xyz[j] | (xyz[j + n] << 8) | (xyz[j + 2*n] << 16);
+        q += (value >>> 1) ^ -(value & 1);
+        // Match Draco's two float32 rounding steps, even at stone joints.
+        points[3*i + axis] = Math.fround(q * step) + min[axis];
+      }
+    }
+    const faces = copy(indices);
+    for (let i = 0, previous = 0; i < indices.length; ++i) {
+      let delta = 0;
+      for (let k = 0; k < indices.BYTES_PER_ELEMENT; ++k)
+        delta |= faces[k*indices.length + i] << (k * 8);
+      indices[i] = previous + delta;
+      previous = indices[i];
+    }
+  });
+  return buffer;
+}
