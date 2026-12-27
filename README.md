@@ -20,7 +20,11 @@ The [Centre Building](https://rshp.com/projects/education/lse-centre-building/) 
 
 Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes one overview, 187 exterior views, 44 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level.
 
-Search for 大地球, Lincoln’s Inn Fields, Houghton Street, John Watkins Plaza or LSE Square to open a street or park view. At the globe, the map resolves as you approach. In the park, the moving view retains the lawn edges, trees, pavilion supports and wire court entrance. Beyond the campus, nearby blocks use mapped footprints with estimated window spacing and stone trim.
+Search for 大地球 to see the sculpture from Sheffield Street. The position of the camera and the orientation of the globe follow a street photograph and are approximate. The map on the sphere sharpens as you approach.
+
+The directory opens 15 campus views. Search for 林肯公园入口 to visit the north-west gate or 球场入口 to see the courts. A street search such as Portsmouth Street keeps the buildings on that street in the results. Building codes also work in lower-case links such as `/#old`.
+
+Beyond campus, the model uses mapped footprints and floor counts where available. The spacing of windows and the stone trim on neighbouring blocks are estimates. The new window rows on the five- and eight-storey blocks fade at close range.
 
 Use 周边 to include or hide the surrounding street in an entrance close-up. At 49L, 50L, CBG, COW, GIV, KGS, LAK, LCH, LRB, OCS, PEL, POR, SAL, SAR, SHF and STC it starts on. At narrower entrances it starts off to keep the view clear. The same setting carries over from the corresponding gallery image.
 
