@@ -1422,6 +1422,13 @@ dialog::backdrop {
   }
   .map-label:hover { color: white; background: var(--control-active); }
 }
+/* Only the small, visible controls move every frame. Let desktop browsers
+   reuse their pixels while orbiting, then release the temporary layers. */
+@media (min-width: 701px) and (min-height: 481px) and (hover: hover) and (pointer: fine) {
+  .camera-moving .map-label:not([hidden]), .camera-moving .north svg {
+    will-change: transform;
+  }
+}
 /* Keep highlights and a legible tint without sampling the moving map.
    Low specificity lets reduced transparency and contrast preferences win. */
 :where(.camera-moving) .brand, :where(.camera-moving) .masthead nav,
