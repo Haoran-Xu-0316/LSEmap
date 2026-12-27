@@ -135,6 +135,43 @@ test('surface anchoring skips hidden meshes and clipped front intersections',asy
   expect(result).toEqual({visibleWasFront:true,clippedWasBack:true});await save('surface-visibility',result);
 });
 
+test('a pinch ending on a map label preserves the next single-finger orbit', async ({page, browserName}) => {
+  test.skip(browserName !== 'chromium', 'Multiple native touch contacts require the DevTools input protocol.');
+  await openFixture(page);
+  await page.evaluate(() => {
+    document.querySelector('#labels button').style.touchAction = 'none';
+    const prepare = viewer.prepareSurfaceZoom.bind(viewer);
+    window.pinchStarts = 0;
+    viewer.prepareSurfaceZoom = event => {
+      window.pinchStarts++;
+      return prepare(event);
+    };
+  });
+  // Dispatch through the browser so the second finger gets implicit button
+  // capture. DOM-synthesised events miss that part of the gesture.
+  const session = await page.context().newCDPSession(page);
+  const touch = (type, ...positions) => session.send('Input.dispatchTouchEvent', {
+    type, touchPoints:positions.map((x, i) => ({x, y:238, id:i + 1})),
+  });
+  try {
+    for (const [index, end] of ['touchEnd', 'touchCancel'].entries()) {
+      await touch('touchStart', 350);
+      await touch('touchStart', 350, 450);
+      await touch('touchMove', 335, 465);
+      await touch(end);
+      expect(await page.evaluate(() => viewer.zoomTouches.size)).toBe(0);
+      const before = await page.evaluate(() => viewer.controls.getAzimuthalAngle());
+      await touch('touchStart', 290);
+      await touch('touchMove', 260);
+      await touch('touchEnd');
+      expect(await page.evaluate(() => viewer.controls.getAzimuthalAngle())).not.toBeCloseTo(before, 5);
+      expect(await page.evaluate(() => [pinchStarts, labelClicks, viewer.zoomTouches.size])).toEqual([index + 1, 0, 0]);
+    }
+  } finally {
+    await session.detach();
+  }
+});
+
 test('the background index keeps clipped ray hits and the original draw buffers', async ({page}) => {
   await openFixture(page);
   await page.evaluate(() => {
