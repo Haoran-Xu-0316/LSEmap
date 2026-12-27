@@ -49,10 +49,12 @@ segments and mobile overview when the browser accepts it. Gzip and raw
 fallbacks produce the same decoded bytes. A single version-checked file-backed
 browser cache avoids repeat downloads without accumulating model editions.
 The navigation preload runs before the stylesheet can block scripts.
-The build derives a gzip transport from the original Draco grid, storing
-position and index differences in byte planes. It checks the restored
-attributes at every triangle corner and preserves the original GLB as a
-fallback. On metered or 3G links the packed overview starts without Draco.
+The build stores position and index differences from the original Draco
+grid in byte planes. The existing campus Worker serves this overview on
+HTTPS with Brotli or gzip. The local static preview reads the gzip file
+directly. The build compares the two decoded payloads and checks restored
+attributes at every triangle corner. The original GLB remains available
+on failure. On metered or 3G links the packed overview starts without Draco.
 Selecting a building or falling back to the original GLB loads it on demand.
 The overview requests the gallery manifest after the model transfer.
 A building link, search or selection starts it immediately.
