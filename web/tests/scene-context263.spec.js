@@ -44,6 +44,16 @@ test('local crops interpolate ground attributes, retain whole trees, cancel stal
   const localCrown = group.children.find(mesh => mesh.material === crowns[0].material);
   expect(localCrown.geometry.index.count).toBe(crowns[0].geometry.index.count);
   expect(localCrown.geometry.boundingBox.max.x).toBeGreaterThan(14);
+  for (const original of [trunks[0],crowns[0]]) {
+    const mesh = group.children.find(item => item.material === original.material);
+    const {streetAnchor,position} = mesh.geometry.attributes;
+    expect(original.geometry.getAttribute('streetAnchor')).toBeUndefined();
+    expect(streetAnchor.count).toBe(position.count);
+    for (let i = 0; i < streetAnchor.count; i++) {
+      expect(streetAnchor.getX(i)).toBeCloseTo(13.5,4);
+      expect(streetAnchor.getY(i)).toBeCloseTo(0,4);
+    }
+  }
   expect(group.children.some(mesh => mesh.material === crowns[1].material)).toBe(false);
   let sourceGeometryDisposed = 0, sourceMaterialDisposed = 0, copiedGeometryDisposed = 0;
   source.traverse(object => { object.geometry?.addEventListener('dispose', () => sourceGeometryDisposed++); object.material?.addEventListener('dispose', () => sourceMaterialDisposed++); });
@@ -58,7 +68,7 @@ test('local crops interpolate ground attributes, retain whole trees, cancel stal
   source.traverse(object => { object.geometry?.dispose(); object.material?.dispose(); });
 });
 
-for (const [code, x0, z] of [['KSW', -83.62, 59.47], ['SAR', -85.20, -54.85]]) {
+for (const [code, x0, z] of [['KSW', -83.62, 59.47], ['MAR', -34.43, -88.72], ['SAR', -85.20, -54.85]]) {
   test(code + ' elevation clears one tree without changing the public street', async () => {
     const source = new THREE.Group();
     const trunk = new THREE.MeshStandardMaterial({ name: 'bark' });
