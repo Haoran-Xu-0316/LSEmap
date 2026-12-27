@@ -445,7 +445,10 @@ canvas {
   left: 0;
   pointer-events: auto;
   white-space: nowrap;
-  padding: 5px 8px;
+  /* Reserve the full tap width while Roboto replaces the fallback face. */
+  min-width: 44px;
+  justify-content: center;
+  padding: 5px 6px;
   color: var(--ink);
   background: rgb(255 255 255 / 94%);
   box-shadow: 0 1px 2px #11283521, 0 3px 8px #10283916;
@@ -1154,7 +1157,6 @@ dialog::backdrop {
     font-size: 9px;
   }
   .map-label {
-    padding: 5px 7px;
     min-height: 28px;
   }
   .map-label.is-selected .label-name {
