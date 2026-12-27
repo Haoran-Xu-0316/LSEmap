@@ -1725,9 +1725,10 @@ export class CampusViewer {
     const height = this.viewportHeight;
     const occupied = [];
     const mobileDetail = mobileLayout.matches && this.activeCode;
-    // Landscape phones reserve a separate strip for the toolbar, outside
-    // this canvas. Keep the labels clear of the compass in its top corner.
+    // Keep the compass tappable without layout reads during a drag.
     const landscape = landscapeLayout.matches;
+    const compassInset = landscape ? 52 : 72;
+    const compassBottom = landscape ? 84 : 150;
     const minY = landscape ? 36 : 105;
     const maxY = mobileDetail ? height * this.mobileDetailFraction() - 16 : height - (landscape ? 16 : 115);
     const projected = new THREE.Vector3();
@@ -1752,7 +1753,7 @@ export class CampusViewer {
         x < width - halfWidth &&
         y > minY &&
         y < maxY &&
-        !(landscape && x + halfWidth > width - 52 && y < 84);
+        !(x + halfWidth > width - compassInset && y < compassBottom);
       if (
         visible &&
         occupied.some(
@@ -1855,7 +1856,10 @@ export class CampusViewer {
           group.visible = this.groups.get(code).visible;
       }
       try {
-        this.renderPipeline.render({ moving, time, progressive: true, restart: changed });
+        this.renderPipeline.render({
+          moving, time, progressive: true, restart: changed,
+          orbit: useNavigation && !this.transition,
+        });
       } finally {
         if (useNavigation) this.campus.visible = showCampus;
         // A WebGL failure can bypass the scene's normal after-render hook.
