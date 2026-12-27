@@ -259,6 +259,7 @@ h1 {
   color: var(--muted);
   flex-shrink: 0;
 }
+.search-box label { display: flex; }
 .search-box input {
   min-width: 0;
   width: 100%;
@@ -268,6 +269,18 @@ h1 {
   font-size: 13px;
   color: var(--ink);
 }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-box input:placeholder-shown + #clear-search { display: none; }
+#clear-search {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  margin: 0 -12px 0 -8px;
+  border-radius: 50%;
+  outline-offset: -4px;
+}
+#clear-search:hover svg { color: var(--ink); }
 input::placeholder {
   color: var(--muted);
   opacity: 1;
@@ -301,7 +314,7 @@ input::placeholder {
   background-color: var(--line);
 }
 .building-row:focus-visible { outline-offset: -3px; }
-.building-row:hover {
+.building-row:is(:hover, .is-linked) {
   background: var(--surface-soft);
   color: var(--ink);
 }
@@ -467,10 +480,13 @@ canvas {
 .map-label b {
   font-weight: 700;
 }
-.map-label.is-selected {
+.map-label:is(.is-selected, .is-linked) {
   background: var(--control-active);
   color: white;
   z-index: 3;
+}
+.map-label.is-linked {
+  box-shadow: 0 0 0 2px #fff, 0 4px 14px #122b3d59;
 }
 .map-label .label-name {
   display: none;
@@ -1286,7 +1302,7 @@ dialog::backdrop {
     padding: 8px 12px max(8px, var(--safe-bottom));
   }
   .index-heading { display: none; }
-  .search-box svg { display: none; }
+  .search-box label { display: none; }
   .building-list { margin-top: 6px; }
   .building-row { min-height: 48px; padding-block: 8px; }
   .detail-panel {
@@ -1405,6 +1421,21 @@ dialog::backdrop {
     color: var(--ink);
   }
   .map-label:hover { color: white; background: var(--control-active); }
+}
+/* Keep highlights and a legible tint without sampling the moving map.
+   Low specificity lets reduced transparency and contrast preferences win. */
+:where(.camera-moving) .brand, :where(.camera-moving) .masthead nav,
+:where(.camera-moving) .map-toolbar, :where(.camera-moving) .north {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: rgb(245 248 251 / 89%);
+}
+@media (max-width: 700px) {
+  :where(.camera-moving) .sidebar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgb(249 251 252 / 96%);
+  }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .brand, .masthead nav, .sidebar, .map-toolbar, .north { background: #f5f7f8; }
