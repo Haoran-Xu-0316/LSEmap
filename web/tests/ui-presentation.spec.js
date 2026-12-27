@@ -81,12 +81,16 @@ test.describe('phone navigation', () => {
     for (const [query, image] of [
       ['世界颠倒', 'saw-globe'], ['大地球', 'saw-globe'], ['林肯公园', 'LIF-park-public'],
       ["Lincoln's Inn Fields", 'LIF-park-public'], ['Houghton Street', 'houghton-aldwych-gateway'],
+      ['林肯公园入口', 'lincoln-northwest-gate'], ['球场入口', 'LIF-court-entry'],
+      ['葡萄牙街', 'portugal-serle-roadway'], ['谢菲尔德街', 'sheffield-street'],
+      ['Portsmouth Street', 'portsmouth-street'],
       ['John Watkins Plaza', 'watkins-plaza'], ['LSE Square', 'lse-square-paving'],
     ]) {
       if (!(await search.isVisible())) await toggle.tap();
       await search.fill(query);
       await expect(match).toHaveAttribute('data-landmark', image);
       if (query === 'Houghton Street') await expect(page.locator('[data-code="OLD"].building-row')).toHaveCount(1);
+      if (query === 'Portsmouth Street') await expect(page.locator('.building-row[data-code]')).toHaveCount(3);
       if (query === '大地球') await match.tap();
       else await search.press('Enter');
       await expect(page.locator('#sidebar')).toBeHidden();
@@ -102,9 +106,30 @@ test.describe('phone navigation', () => {
     await toggle.tap();
     await search.fill('图书馆');
     await expect(page.locator('.building-row')).toHaveAttribute('data-code', 'LRB');
+    for (const [alias, code] of [['志愿者中心', 'LCH'], ['lse  SHOP', 'LCH'], ['老古玩店', 'OCS'], ['乔治四世', 'GIV']]) {
+      await search.fill(alias);
+      await expect(page.locator('.building-row[data-exact]')).toHaveAttribute('data-code', code);
+    }
     await search.fill('');
     await expect(page.locator('.building-row')).toHaveCount(buildings.length);
     await expect(match).toHaveCount(0);
+  });
+
+  test('malformed fragments keep the map usable and lowercase codes survive history navigation', async ({page}) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto('/#%');
+    await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('#fallback')).toBeHidden();
+    await page.evaluate(() => { location.hash = 'old'; });
+    await expect(page.locator('.detail-code')).toHaveText('OLD');
+    await page.goBack();
+    await expect(page.locator('#detail-panel')).toBeHidden();
+    await expect(page.locator('#view-mode')).toHaveText('校园全景');
+    await page.goForward();
+    await expect(page.locator('#detail-panel')).toBeVisible();
+    await expect(page.locator('.detail-code')).toHaveText('OLD');
+    expect(errors).toEqual([]);
   });
 
   test('a malformed street camera never opens and #OLD remains accessible', async ({page}) => {
