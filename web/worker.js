@@ -1,12 +1,47 @@
 /** Serve the unchanged campus GLB from bounded static asset segments. */
-function acceptsBrotli(request) {
+function acceptsEncoding(request, name) {
   // Cloudflare can normalize Accept-Encoding before the request reaches us.
   const header = request.cf?.clientAcceptEncoding ?? request.headers.get('Accept-Encoding') ?? '';
   return header.split(',').some(value => {
     const [encoding, ...parameters] = value.trim().split(';');
-    return encoding.trim().toLowerCase() === 'br' &&
+    return encoding.trim().toLowerCase() === name &&
       !parameters.some(parameter => /^q\s*=\s*0(?:\.0*)?$/i.test(parameter.trim()));
   });
+}
+
+// The same content-addressed overview is available in two encodings. Read
+// the selected asset directly so startup never waits on another manifest.
+async function serveOverview(request, env, url) {
+  const id = url.searchParams.get('overview');
+  if (!/^[a-f0-9]{16}$/.test(id ?? '')) return new Response(null, {status:404});
+  let status = 406;
+  for (const encoding of ['br', 'gzip']) {
+    if (!acceptsEncoding(request, encoding)) continue;
+    const suffix = encoding === 'br' ? 'br' : 'gz';
+    const path = `/assets/campus-low-bandwidth-delta-${id}.glb.${suffix}`;
+    const asset = await env.ASSETS.fetch(new Request(new URL(path, url), {
+      method:request.method, headers:{'Accept-Encoding':'identity'},
+    }));
+    const wrapped = asset.headers.get('Content-Encoding');
+    if (asset.status !== 200 || (wrapped && wrapped !== 'identity') || (!asset.body && request.method === 'GET')) {
+      await asset.body?.cancel();
+      status = 503;
+      continue;
+    }
+    const headers = new Headers({
+      'Content-Type':'application/octet-stream', 'Content-Encoding':encoding,
+      'Cache-Control':'public, max-age=31536000, immutable', Vary:'Accept-Encoding',
+      ETag:`W/"${id}-${encoding}"`, 'X-Content-Type-Options':'nosniff',
+    });
+    if (request.headers.get('If-None-Match') === headers.get('ETag')) {
+      await asset.body?.cancel();
+      return new Response(null, {status:304, headers});
+    }
+    const length = asset.headers.get('Content-Length');
+    if (length) headers.set('Content-Length', length);
+    return new Response(request.method === 'HEAD' ? null : asset.body, {headers, encodeBody:'manual'});
+  }
+  return new Response(null, {status, headers:{Vary:'Accept-Encoding', 'Cache-Control':'no-store'}});
 }
 
 async function serveBrotli(request, env, url) {
@@ -17,7 +52,7 @@ async function serveBrotli(request, env, url) {
   // builds of the same native model. A pinned URL identifies its wire bytes.
   if (!/^[a-f0-9]{64}$/.test(revision ?? '') || !/^(?:(?:mobile-)?[0-3]|mobile)$/.test(selection))
     return new Response(null,{status:404});
-  if (!acceptsBrotli(request))
+  if (!acceptsEncoding(request, 'br'))
     return new Response(null,{status:406,headers:{Vary:'Accept-Encoding','Cache-Control':'no-store'}});
 
   const wholeMobile = selection === 'mobile';
@@ -62,6 +97,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname !== '/models/campus.glb') return env.ASSETS.fetch(request);
     if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, {status:405});
+    if (url.searchParams.has('overview')) return serveOverview(request, env, url);
     if (url.searchParams.has('br')) return serveBrotli(request,env,url);
     const manifestUrl = new URL('/models/campus-parts.json', url);
     const manifestResponse = await env.ASSETS.fetch(new Request(manifestUrl));
