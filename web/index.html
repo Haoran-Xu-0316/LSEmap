@@ -19,7 +19,8 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           if (!entryMissing) return;
           // Without the entry module there is no application click handler.
           const show = () => {
-            document.querySelector("#fallback img").src = document.querySelector(".loading-preview").src;
+            const preview = document.querySelector(".loading-preview");
+            document.querySelector("#fallback img").src = preview.currentSrc || preview.src;
             document.getElementById("loading").hidden = true;
             document.getElementById("fallback-message").textContent = "地图资源未能加载，请检查网络后重试。";
             document.getElementById("fallback").hidden = false;
@@ -138,7 +139,10 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           <p id="scene-subtitle" hidden>拖动旋转，右键平移，点击建筑探索</p>
         </div>
         <div id="loading" class="loading" role="status">
-          <img class="loading-preview" alt="" decoding="async" fetchpriority="high" src="/images/campus.webp" />
+          <picture>
+            <source media="(orientation: portrait), (min-width: 701px) and (max-aspect-ratio: 6/5)" srcset="/src/campus-portrait.webp" />
+            <img class="loading-preview" alt="" decoding="async" fetchpriority="high" src="/src/campus-wide.webp" />
+          </picture>
           <div class="loading-status">
             <span class="loading-indicator" aria-hidden="true"></span>
             <span id="loading-copy">加载3D地图…</span>
