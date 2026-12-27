@@ -188,6 +188,43 @@ async function installSkyPhoto(viewer) {
   }
 }
 
+// The environment atlas height is part of Three's shader key. Start the
+// corresponding programs with linear output, then restore both live bindings
+// synchronously so that every frame during compilation keeps the old light.
+export function compileCampusShaders(viewer, campus, {target, environment} = {}) {
+  const {renderer, camera, scene} = viewer;
+  if (!renderer.extensions.has('KHR_parallel_shader_compile')) return;
+  const previousTarget = renderer.getRenderTarget();
+  const previousEnvironment = scene.environment;
+  const pass = target ?? new THREE.WebGLRenderTarget(1, 1, {depthBuffer:false});
+  try {
+    renderer.setRenderTarget(pass);
+    scene.environment = environment ?? previousEnvironment;
+    return renderer.compileAsync(campus, camera, scene);
+  } finally {
+    scene.environment = previousEnvironment;
+    renderer.setRenderTarget(previousTarget);
+    if (!target) pass.dispose();
+  }
+}
+
+// Bound the wait for the first frame and daylight swap. A late driver
+// completion can fall back to the usual draw without stalling startup.
+export async function warmNavigationShaders(viewer, campus, environment) {
+  let timeout;
+  try {
+    const ready = compileCampusShaders(viewer, campus, {environment});
+    if (ready) await Promise.race([
+      ready,
+      new Promise(resolve => { timeout = setTimeout(resolve, 90); }),
+    ]);
+  } catch {
+    // Rendering can still compile the required programs synchronously.
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function installDaylight(viewer) {
   let texture, target, committed = false;
   try {
@@ -206,6 +243,11 @@ async function installDaylight(viewer) {
     const generator = new THREE.PMREMGenerator(viewer.renderer);
     try { target = generator.fromEquirectangular(texture); }
     finally { generator.dispose(); }
+    if (viewer.canvas.dataset.campusQuality === 'navigation' && viewer.campus) {
+      if (!await viewer.waitForBackgroundFrame()) return false;
+      await warmNavigationShaders(viewer, viewer.campus, target.texture);
+      if (!await viewer.waitForBackgroundFrame()) return false;
+    }
     throwIfAborted(viewer.loadController.signal);
     if (viewer.disposed) return false;
     const previous = viewer.environmentTarget;
