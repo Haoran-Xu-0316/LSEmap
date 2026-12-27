@@ -170,76 +170,56 @@ test('a mobile Brotli request without headers switches to the verified gzip asse
   assert.equal(stalledSignal.aborted, true);
 });
 
-test('a stalled desktop Brotli body switches only that segment to gzip', async () => {
-  const f = withBrotli(fixture());
-  const requests = [];
-  let stalledSignal;
-  const received = await downloadCampusModel('/models/campus.glb', {
-    signal: AbortSignal.timeout(500),
-    fallbackIdleTimeout: 20,
-    byteCache: null,
-    fetchModel(url, {signal}) {
-      requests.push(url);
-      if (url.includes('parts.json')) return Response.json(f.manifest);
-      if (!url.includes('?br=')) {
-        const part = f.parts.find(item => item.compressed.path === url);
-        return new Response(part.gzip);
-      }
-      const index = Number(new URL(url, 'https://campus.test').searchParams.get('br'));
-      const raw = f.parts[index].raw;
-      const headers = {'Content-Encoding':'br','X-LSE-Model-Transport':'brotli'};
-      if (index !== 1) return new Response(raw, {headers});
-      stalledSignal = signal;
-      return new Response(new ReadableStream({start(controller) {
-        controller.enqueue(raw.subarray(0, 12));
-        signal.addEventListener('abort', () => controller.error(signal.reason), {once:true});
-      }}), {headers});
-    },
+for (const mobile of [false, true]) {
+  const profile = mobile ? 'mobile' : 'desktop';
+  test(`a stalled ${profile} segment retries alone and verified siblings stay readable`, async t => {
+    t.mock.timers.enable({apis:['setTimeout']});
+    const f = withBrotli(fixture(mobile));
+    const raw = mobile ? `/models/details/campus-mobile-${f.manifest.sha256.slice(0,12)}.glb` : '/models/campus.glb';
+    const requests = [];
+    let publish, stalledSignal;
+    const ready = new Promise(resolve => { publish = resolve; });
+    const transfer = downloadCampusModel(raw, {
+      mobile, expectedSourceModel:f.manifest.sourceModelSha256, embeddedManifest:mobile ? f.manifest : undefined,
+      signal:AbortSignal.timeout(500), fallbackIdleTimeout:20, byteCache:null, onSegments:publish,
+      fetchModel(url, {signal}) {
+        requests.push(url);
+        if (!mobile && url.includes('parts.json')) return Response.json(f.manifest);
+        const selection = new URL(url,'https://campus.test').searchParams.get('br');
+        if (!selection) {
+          assert.equal(url,f.parts[1].compressed.path);
+          assert(stalledSignal.aborted);
+          return new Response(f.parts[1].gzip);
+        }
+        const index = Number(selection.at(-1));
+        assert.equal(selection, mobile ? 'mobile-' + index : String(index));
+        const {raw:bytes} = f.parts[index];
+        const headers = {'Content-Encoding':'br','X-LSE-Model-Transport':'brotli'};
+        if (index !== 1) return new Response(bytes,{headers});
+        stalledSignal = signal;
+        return new Response(new ReadableStream({start(controller) {
+          controller.enqueue(bytes.subarray(0,12));
+          signal.addEventListener('abort', () => controller.error(signal.reason), {once:true});
+        }}),{headers});
+      },
+    });
+    // Verify both independent reads before advancing the idle timer. A busy
+    // test runner must not make an unrelated checksum look like a lost socket.
+    const published = await Promise.race([ready,transfer]);
+    assert.equal(published.byteLength,f.bytes.length);
+    for (const index of [0,2]) {
+      const data = await published.read(index * 40,40);
+      assert.deepEqual(new Uint8Array(data),f.parts[index].raw);
+    }
+    t.mock.timers.tick(19);
+    assert.equal(stalledSignal.aborted, false);
+    t.mock.timers.tick(1);
+    assert.equal(stalledSignal.aborted, true);
+    assert.deepEqual(new Uint8Array(await transfer), f.bytes);
+    assert.deepEqual(requests.filter(path=>path.endsWith('.gz')),[f.parts[1].compressed.path]);
+    assert.equal(requests.filter(path=>path.includes('?br=')).length,3);
   });
-  assert.deepEqual(new Uint8Array(received), f.bytes);
-  assert.deepEqual(requests.filter(url => url.endsWith('.gz')), [f.parts[1].compressed.path]);
-  assert.equal(stalledSignal.aborted, true);
-});
-
-test('a stalled mobile segment retries alone and verified siblings stay readable', async () => {
-  const f = withBrotli(fixture(true));
-  const raw = `/models/details/campus-mobile-${f.manifest.sha256.slice(0,12)}.glb`;
-  const requests = [];
-  let firstRead, published, stalledSignal;
-  const transfer = downloadCampusModel(raw, {
-    mobile:true, expectedSourceModel:f.manifest.sourceModelSha256, embeddedManifest:f.manifest,
-    signal:AbortSignal.timeout(500), fallbackIdleTimeout:20, byteCache:null,
-    onSegments(segments) {
-      published = segments;
-      firstRead = segments.read(0,40);
-    },
-    fetchModel(url,{signal}) {
-      requests.push(url);
-      const selection = new URL(url,'https://campus.test').searchParams.get('br');
-      if (!selection) {
-        assert.equal(url,f.parts[1].compressed.path);
-        assert(stalledSignal.aborted);
-        return new Response(f.parts[1].gzip);
-      }
-      const index = Number(selection.at(-1));
-      const {raw:bytes} = f.parts[index];
-      const headers = {'Content-Encoding':'br','X-LSE-Model-Transport':'brotli'};
-      if (index !== 1) return new Response(bytes,{headers});
-      stalledSignal = signal;
-      return new Response(new ReadableStream({start(controller) {
-        controller.enqueue(bytes.subarray(0,12));
-        signal.addEventListener('abort', () => controller.error(signal.reason), {once:true});
-      }}),{headers});
-    },
-  });
-  await Promise.resolve();
-  assert.deepEqual(new Uint8Array(await firstRead), f.parts[0].raw);
-  assert.equal(stalledSignal.aborted, false);
-  assert.deepEqual(new Uint8Array(await transfer), f.bytes);
-  assert.equal(published.byteLength,f.bytes.length);
-  assert.deepEqual(requests.filter(path=>path.endsWith('.gz')),[f.parts[1].compressed.path]);
-  assert.equal(requests.filter(path=>path.includes('?br=mobile-')).length,3);
-});
+}
 
 test('the mobile Worker selects the requested asset from the mobile descriptor', async () => {
   const f = withBrotli(fixture(true));
