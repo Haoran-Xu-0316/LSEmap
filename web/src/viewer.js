@@ -1,5 +1,5 @@
 import { createStreetReflections, loadStreetReflections, disposeStreetReflections } from "./street-reflections.js";
-import { applyFoliageDetail, isFoliageMaterial } from "./foliage-materials.js";
+import { applyFoliageDetail, isFoliageMaterial, isPlaneBark } from "./foliage-materials.js";
 import * as THREE from "three";
 import {deviceBudget} from "./device-budget.js";
 import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
@@ -503,10 +503,12 @@ export class CampusViewer {
             if (owner?.userData.buildingCode === "SITE") applyNavigationBoundary(copy);
             if (contextMeshes.has(object)) prepareContextFrontage(object, copy);
             // Rebuild smooth crown normals once on the small welded mesh.
-            if (isFoliageMaterial(copy)) {
+            const planeBark = isPlaneBark(copy.name);
+            if (planeBark || isFoliageMaterial(copy)) {
               if (!object.geometry.getAttribute("normal")) object.geometry.computeVertexNormals();
               copy.flatShading = false;
-              applyFoliageDetail(copy);
+              if (planeBark) applySurfaceDetail(copy);
+              else applyFoliageDetail(copy);
             }
             return copy;
           }
@@ -671,13 +673,14 @@ export class CampusViewer {
     }
   }
 
-  async load(onProgress, {sourceModelSha256 = this.modelRevision || undefined, startupDownload} = {}) {
+  async load(onProgress, {sourceModelSha256 = this.modelRevision || undefined, startupDownload, deferDistrict = false} = {}) {
     const transfer = startupDownload ?? startCampusDownload({
       mobile:this.budget.mobile, sourceModelSha256, onProgress, signal:this.loadController.signal,
     });
-    // The cover already shows the streets around campus. Use idle slices during
-    // the transfer to prepare them. A slow district must never gate navigation.
-    const district = transfer.navigationUrl && !this.activeCode ? loadDistrictContext(this) : null;
+    // Prepare distant streets early only with spare bandwidth. A constrained
+    // connection receives the identical district once the map is usable.
+    const district = transfer.navigationUrl && !this.activeCode && !deferDistrict
+      ? loadDistrictContext(this) : null;
     const {campus, navigation} = await this.readCampus(transfer);
     const groups = this.prepareCampus(campus, navigation);
     if (navigation) {
