@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {runtimeCatalogue} from '../tools/runtime-catalogue.mjs';
-import {campusLandmarks, detailFor} from '../src/content.js';
+import {campusLandmarks, detailFor, roomSearch} from '../src/content.js';
 import {galleryCaptureFor, galleryImagesForRelease, isEntranceView} from '../src/gallery-images.js';
 import {compressedDetailUrl} from '../src/model-loading.js';
 import {interiorDaylight} from '../src/interior-lighting.js';
@@ -22,6 +22,23 @@ test('the browser catalogue preserves identity and leaves publication evidence u
   assert.equal(runtime.sourceModelSha256, full.sourceModelSha256);
   assert.deepEqual(runtime.buildings.map(b => b.code), full.buildings.map(b => b.code));
   assert.ok(gzipSync(bytes).length < gzipSync(source).length / 2);
+});
+
+test('room search accepts room codes, punctuation and the full published directory', () => {
+  const find = roomSearch(projected.buildings);
+  for (const building of full.buildings) {
+    for (const room of building.interiorSpaces ?? []) {
+      for (const query of [room.label, room.id]) {
+        assert.ok(find(query).some(hit => hit.code === building.code && hit.id === room.id), query);
+      }
+    }
+  }
+  for (const [query, expected] of [
+    ['ＭＡＲ ２．０４','mar-204'], ['CBG.B1.02','cbg-b102-auditorium'],
+    ['Old SSC','old-ssc'], ['学生服务中心','old-ssc'], ['Three Tuns Bar','saw-three-tuns'],
+    ['Plaza Cafe','lrb-plaza-cafe-seating'], ['体育馆','mar-sports-hall'],
+  ]) assert.deepEqual(find(query).map(room => room.id), [expected]);
+  for (const query of ['','--','1','不存在的教室']) assert.deepEqual(find(query), []);
 });
 
 test('every building, room and section retains its framing, evidence and verified assets', () => {
