@@ -1,4 +1,4 @@
-import {cameraFrame, campusBounds, roofPosition} from "./camera-framing.js";
+import {campusFrame, roofPosition} from "./camera-framing.js";
 
 const landscapeLayout = matchMedia("(min-width: 520px) and (max-height: 480px)");
 
@@ -57,7 +57,6 @@ export function labelLayout(width, height, {expanded, sheetTop, loading = false}
 // Project the same world-space points as the first live frame. Even a
 // subpixel crop difference can change which of two nearby labels fits.
 export function labelCover(layer, image, buildings, onPick) {
-  const bounds = campusBounds(buildings);
   const labels = buildings.filter(isOverviewBuilding).map(building => ({
     code: building.code, point: roofPosition(building.bounds),
     button: mapLabel(layer, building, onPick),
@@ -69,10 +68,11 @@ export function labelCover(layer, image, buildings, onPick) {
       for (const {button} of labels) button.hidden = true;
       return;
     }
-    const frame = cameraFrame(bounds, width, height);
+    const portrait = w <= h;
+    const frame = campusFrame(buildings, width, height, portrait);
     // Match scale at the orbit pivot. Leave the skyline and peripheral
     // buildings to the static photo until the real perspective arrives.
-    const scale = height / h * cameraFrame(bounds, w, h).distance / frame.distance;
+    const scale = height / h * campusFrame(buildings, w, h, portrait).distance / frame.distance;
     image.style.width = w * scale + "px";
     image.style.height = h * scale + "px";
     image.classList.toggle("inset-width", w * scale < width - .5);
