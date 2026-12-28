@@ -143,11 +143,11 @@ test('outer London loads after the campus is usable and follows the context swit
   }
 });
 
-test('the navigation model starts even while the stylesheet blocks script execution', async ({page}) => {
+test('map styles and navigation are ready to download before the app module arrives', async ({page}) => {
   let release;
-  const slowStyles = new Promise(resolve => { release = resolve; });
-  await page.route(/\/assets\/index-[\w-]+\.css$/, async route => {
-    await slowStyles;
+  const slowModule = new Promise(resolve => { release = resolve; });
+  await page.route(/\/assets\/index-[\w-]+\.js$/, async route => {
+    await slowModule;
     await route.continue();
   });
   const paths = [];
@@ -157,6 +157,8 @@ test('the navigation model starts even while the stylesheet blocks script execut
   try {
     await page.goto('/', {waitUntil:'commit'});
     await expect.poll(() => paths.length).toBe(1);
+    await expect(page.locator('.masthead')).toHaveCSS('display', 'flex');
+    await expect(page.locator('canvas')).toHaveCount(0);
     release();
     await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
     expect(paths).toHaveLength(1);
