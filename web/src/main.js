@@ -9,7 +9,7 @@ import compactCampusUrl from "./campus-low-bandwidth.glb?url";
 import {restoreNavigationGeometry} from "./navigation-geometry.js";
 import { startReleaseSync } from "./release-sync.js";
 import { buildingAliases, campusLandmarks, detailFor, roomSearch } from "./content.js";
-import { galleryCaptureFor, galleryCards, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
+import { galleryCaptureFor, galleryCards, galleryPreviewPath, isEntranceView, streetDirectory } from "./gallery-images.js";
 
 function isMetered() {
   const connection = navigator.connection;
@@ -47,6 +47,9 @@ const $ = (selector) => document.querySelector(selector);
 const sidebar = $("#sidebar");
 const stage = $("#stage");
 const list = $("#building-list");
+const directoryModes = $("#directory-modes");
+let directoryMode = "buildings";
+let activeStreet;
 const detailPanel = $("#detail-panel");
 const mapToolbar = $(".map-toolbar");
 const northArrow = $("#north svg");
@@ -121,9 +124,10 @@ function searchKey(text) {
   return text.normalize("NFKC").trim().toLowerCase().replace(/[’‘']/g, "").replace(/\s+/g, " ");
 }
 
-const landmarkIndex = campusLandmarks.map(({name, image, host, aliases}) => ({
-  name, image, host, terms: [name, ...aliases].map(searchKey),
-}));
+function indexStreets(views) {
+  return views.map(view => ({...view, terms: [view.name, ...view.aliases].map(searchKey)}));
+}
+let landmarkIndex = indexStreets(campusLandmarks);
 
 function matchingLandmarks(query) {
   const exact = landmarkIndex.find(({terms}) => terms.includes(query));
@@ -155,46 +159,75 @@ function directoryRow(code, name, onClick) {
   return row;
 }
 
+// Only request a street thumbnail while its row is near the viewport.
+// It is decoration for a working text button, never a reason to fetch the full still.
+const streetPreviews = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting || !list.contains(target)) continue;
+    streetPreviews.unobserve(target);
+    const image = target.closest("[data-landmark]").dataset.landmark;
+    target.src = galleryImageUrl(image, import.meta.env.PROD ? "strip" : null);
+  }
+}, {root:list, rootMargin:"60px 0px"});
+
+function addStreet({name, image, host, terms, capture}, query) {
+  const row = directoryRow("地标", name, () => {
+    if (!capture || !viewer?.ready || !$("#fallback").hidden) return;
+    search.blur();
+    overview(false, true, {...capture, landmarkHost: host});
+    activeStreet = image;
+    row.setAttribute("aria-current", "location");
+    $("#view-mode").textContent = name;
+    viewer.canvas.focus({preventScroll: true});
+  });
+  row.dataset.landmark = image;
+  row.disabled = !capture || !viewer?.ready || !$("#fallback").hidden;
+  if (activeStreet === image) row.setAttribute("aria-current", "location");
+  if (!query && capture) {
+    const preview = element("img", "street-preview");
+    preview.alt = "";
+    preview.decoding = "async";
+    preview.fetchPriority = "low";
+    const marker = row.querySelector(".building-code");
+    marker.textContent = host;
+    preview.addEventListener("error", () => preview.replaceWith(marker), {once:true});
+    marker.replaceWith(preview);
+    streetPreviews.observe(preview);
+  }
+  if (query && terms.includes(query)) {
+    row.dataset.exact = "";
+    list.prepend(row);
+  } else list.append(row);
+}
+
 function renderList() {
   const query = searchKey(search.value);
+  const section = query ? "search" : directoryMode;
+  directoryModes.hidden = Boolean(query);
+  streetPreviews.disconnect();
   list.replaceChildren();
-  for (const {code, name, address} of buildings) {
-    const aliases = (buildingAliases[code] ?? []).map(searchKey);
-    if (query && !searchKey(`${code} ${name} ${address}`).includes(query) &&
-        !aliases.some(alias => alias.includes(query))) continue;
-    const row = directoryRow(code, name, () => selectBuilding(code));
-    row.dataset.code = code;
-    if (query && (code.toLowerCase() === query || aliases.includes(query))) row.dataset.exact = "";
-    list.append(row);
-  }
-  // Keep the address matches even when the street itself has a camera.
-  if (query.length >= 2 && !list.querySelector("[data-exact]")) {
-    for (const {name, image, host, terms} of matchingLandmarks(query)) {
-      const source = buildings.find(building => building.code === host);
-      const record = galleryRecords.get(image);
-      const capture = record?.mode === "campus" && galleryCaptureFor(source, record);
-      if (!record && !galleryPending) retryGallery?.();
-      if (!capture && !galleryPending) continue;
-      const row = directoryRow("地标", name, () => {
-        if (!capture || !viewer?.ready || !$("#fallback").hidden) return;
-        search.blur();
-        overview(false, true, {...capture, landmarkHost: host});
-        $("#view-mode").textContent = name;
-        viewer.canvas.focus({preventScroll: true});
-      });
-      row.dataset.landmark = image;
-      row.disabled = !capture || !viewer?.ready || !$("#fallback").hidden;
-      if (terms.includes(query)) {
-        row.dataset.exact = "";
-        list.prepend(row);
-      } else list.append(row);
+  if (section === "buildings" || query) {
+    for (const {code, name, address} of buildings) {
+      const aliases = (buildingAliases[code] ?? []).map(searchKey);
+      if (query && !searchKey(`${code} ${name} ${address}`).includes(query) &&
+          !aliases.some(alias => alias.includes(query))) continue;
+      const row = directoryRow(code, name, () => selectBuilding(code));
+      row.dataset.code = code;
+      if (query && (code.toLowerCase() === query || aliases.includes(query))) row.dataset.exact = "";
+      list.append(row);
     }
   }
-  // Exact building and landmark shortcuts retain Enter. A partial building
-  // match can still surface venues elsewhere, e.g. a search for 酒吧.
-  if (findRooms && query.length >= 2 && !list.querySelector("[data-exact], [data-landmark]")) {
+  // Search all categories together. An exact street name retains its address matches.
+  if (section === "streets" || (query.length >= 2 && !list.querySelector("[data-exact]"))) {
+    const matches = query ? matchingLandmarks(query) : landmarkIndex;
+    if (matches.length && !galleryRecords.size && !galleryPending) retryGallery?.();
+    if (galleryPending || galleryRecords.size)
+      for (const view of matches) addStreet(view, query);
+  }
+  if (findRooms && (section === "rooms" ||
+      query.length >= 2 && !list.querySelector("[data-exact], [data-landmark]"))) {
     const listed = new Set(Array.from(list.children, row => row.dataset.code));
-    for (const {code, id, label} of findRooms(query)) {
+    for (const {code, id, label} of findRooms(query || undefined)) {
       if (listed.has(code)) continue;
       const name = label.startsWith(code + ".") ? label.slice(code.length + 1) : label;
       const row = directoryRow(code, name, () => selectBuilding(code, true, id));
@@ -203,8 +236,21 @@ function renderList() {
       list.append(row);
     }
   }
-  $("#empty-search").hidden = Boolean(list.childElementCount);
+  const empty = $("#empty-search");
+  empty.hidden = Boolean(list.childElementCount) || !buildings.length;
+  empty.textContent = section === "streets" ? "街景暂时无法加载" : "未找到匹配结果。";
 }
+
+directoryModes.addEventListener("click", event => {
+  const button = event.target.closest("[data-directory]");
+  if (!button || button.dataset.directory === directoryMode) return;
+  directoryMode = button.dataset.directory;
+  if (directoryMode === "streets") resumeGallery?.();
+  for (const tab of directoryModes.querySelectorAll("button"))
+    tab.setAttribute("aria-pressed", String(tab === button));
+  list.scrollTop = 0;
+  renderList();
+});
 
 function clearGallery() {
   const dialog = $("#gallery-dialog");
@@ -702,6 +748,15 @@ function setSceneCopy(building) {
     : "校园全景";
 }
 
+// Overlap the decoder with the first request for a compressed model.
+// A slow overview can remain interactive without using Draco at all.
+function preloadDetailDecoder(map) {
+  const decoder = map?.draco;
+  if (!supportsDraco || !decoder || decoder.decoderPending) return;
+  decoder.preload();
+  void decoder.decoderPending.catch(() => {});
+}
+
 function selectBuilding(code, updateHash = true, roomId = null) {
   if (!code) {
     overview(false, updateHash);
@@ -712,6 +767,7 @@ function selectBuilding(code, updateHash = true, roomId = null) {
   resumeGallery?.();
   if (current?.code !== code) clearGallery();
   current = building;
+  if (building.bounds) preloadDetailDecoder(viewer);
   $("#index-panel").hidden = true;
   detailPanel.hidden = false;
   setSidebar(true);
@@ -732,6 +788,8 @@ function selectBuilding(code, updateHash = true, roomId = null) {
 
 function overview(keepIndex = false, updateHash = true, capture = null) {
   clearGallery();
+  activeStreet = null;
+  list.querySelector("[aria-current]")?.removeAttribute("aria-current");
   current = null;
   pendingRoom = null;
   $("#index-panel").hidden = false;
@@ -765,7 +823,7 @@ function showFailure(message) {
 // Search and selection need the gallery immediately, including selections
 // made with pushState. An untouched overview can present its first frame first.
 function galleryOpportunity(signal) {
-  if (location.hash || current || search.value || galleryRecords.size) return;
+  if (location.hash || current || search.value || directoryMode === "streets" || galleryRecords.size) return;
   return new Promise(resolve => {
     function resume() {
       signal.removeEventListener("abort", resume);
@@ -858,7 +916,10 @@ async function start() {
     const controller = new AbortController();
     const {signal, dispose} = combineAbortSignals([startupSignal, controller.signal]);
     let transportUrl = preferred?.url ?? compactCampusUrl;
-    const refine = signal => startCampusDownload({...options, signal, onProgress:undefined, priority:"low"});
+    const refine = signal => {
+      preloadDetailDecoder(candidate);
+      return startCampusDownload({...options, signal, onProgress:undefined, priority:"low"});
+    };
     const promise = downloadVerifiedModel(compactCampusUrl, {
       // This local, hashed asset uses a preload without crossorigin. WebKit
       // matches its mode and Chromium also matches the credentials flag.
@@ -884,9 +945,9 @@ async function start() {
   };
   const decoderReady = import("./campus-decoder.js").then(({createCampusDecoder, disposeCampusDecoder}) => {
     if (startupSignal.aborted) return null;
-    // The packed overview has no Draco dependency. On phones and metered
-    // connections the first detailed model or raw fallback starts the decoder.
-    const lazy = !supportsDraco || preferred && (mobile || isMetered()) && !location.hash && !current;
+    // Keep overview bandwidth available even on desktops with no network
+    // estimate. A direct building link or a raw GLB still needs Draco early.
+    const lazy = !supportsDraco || preferred && !location.hash && !current;
     const loader = createCampusDecoder(decoderWorkers, {preload:!lazy});
     return {loader, dispose: () => disposeCampusDecoder(loader)};
   });
@@ -939,8 +1000,9 @@ async function start() {
           typeof image.name === "string" && digest.test(image.sha256) &&
           image.rendererSha256 === manifest.rendererSha256).map(image => [image.name, image]));
         document.documentElement.dataset.modelAssetRevision = manifest.modelAssetsSha256;
+        landmarkIndex = indexStreets(streetDirectory(buildings, galleryRecords));
       }
-      if (list.querySelector("[data-landmark]")) renderList();
+      if (directoryMode === "streets" || search.value) renderList();
       if (!manifest && $("#gallery-dialog").open) retryGallery?.();
       syncGalleryAction();
     }
@@ -973,6 +1035,7 @@ async function start() {
     );
     viewer = candidate;
     if (current?.bounds) {
+      preloadDetailDecoder(candidate);
       syncMobileDetailLayout();
       if (!pendingRoom) candidate.select(current);
     }
