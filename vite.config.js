@@ -46,6 +46,8 @@ function globeBytes() {
 
 const startupModules = new Set([
   "abort-utils.js",
+  "camera-framing.js",
+  "map-labels.js",
   "device-budget.js",
   "model-byte-cache.js",
   "model-loading.js",
@@ -55,6 +57,18 @@ const startupModules = new Set([
 export default defineConfig({
   root: "web",
   plugins: [{
+    // Three declares URLs for both generic and glTF decoders, even after
+    // setDecoderPath(). Use only the two self-hosted glTF files in production.
+    name: "campus-draco",
+    apply: "build",
+    enforce: "pre",
+    transform(source, id) {
+      if (!id.endsWith("/three/examples/jsm/loaders/DRACOLoader.js")) return;
+      const decoderUrl = /new URL\(\s*['"]\.\.\/libs\/draco\/(?:gltf\/)?(draco_[\w.]+)['"],\s*import\.meta\.url\s*\)\.toString\(\)/g;
+      return source.replace(decoderUrl, (_, file) =>
+        file === "draco_decoder.js" ? "null" : JSON.stringify("/draco/" + file));
+    },
+  }, {
     name: "campus-environment",
     configureServer(server) {
       server.middlewares.use("/" + globeFile, (_request, response) => {
@@ -94,6 +108,9 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(id) {
+          // Both the UI and the standalone viewer load optional chunks. Keep
+          // their shared loader out of the entry that mounts the directory.
+          if (id === "\0vite/preload-helper.js") return "startup";
           if (id.includes("/web/src/") && startupModules.has(id.split("/").at(-1))) return "startup";
           if (id.includes("/node_modules/three/")) return "three";
         },
