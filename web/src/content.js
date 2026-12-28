@@ -71,6 +71,7 @@ export const buildingDetails = {
     images: [["35l-east-worksite", "35号东侧露台与施工木构"], ["35l-timber-frame", "35号施工木结构与中庭"], ["35l-retained-exterior", "Lincoln’s Inn Fields一侧保留立面"]],
   },
   "49L": {
+    entranceImage: "49l-corner-entrance",
     description: "Coopers的蓝灰色墙裙沿街角转折。四盏灯嵌在黑色拱篷上，楼上的提拉窗两侧装有深色百叶，顶层靠转角处留出双扇窗。",
     note: "窗格和雨篷参考校方照片，门洞进深与墙面弧度为估算。",
     images: [
@@ -132,6 +133,7 @@ export const buildingDetails = {
     ],
   },
   LAK: {
+    entranceImage: "lakatos-portugal-office-front",
     description: "Lakatos Building的两组白色木门分列凸窗两侧，右侧石柱上有楼名牌和读卡器。转到John Watkins Plaza一侧，石山花中央可以看到盾徽。",
     note: "首层参考校方2026年物业手册，广场侧参考2022年街景。窗帘、室内陈设和雕饰按照片估计。",
     images: [
@@ -232,6 +234,7 @@ export const buildingDetails = {
     ],
   },
   "SHF": {
+    entranceImage: "shf-street-entrance",
     primaryInteriorImage: "shf-portsmouth-link-interior",
     "description": "Sheffield Street的奶白门框分隔两扇深色格窗木门，入口旁设室外饮水器，浅石门槛接到红砖铺地。",
     "note": "入口参考LSE物业手册及2026年6月踏勘照片。三楼连通坡道按AccessAble实勘照片重建。",
@@ -290,6 +293,8 @@ export const buildingDetails = {
     ],
   },
   MAR: {
+    streetView: {name: "mar-lse-sign", label: "LSE校标"},
+    primaryInteriorImage: "mar-hall",
     description: "Marshall Building面向林肯公园，浅色混凝土竖肋落在波特兰石裙楼上。北入口的LSE石刻位于斜顶玻璃上方。沿Portsmouth Street走到另一侧，红白立体校标紧邻窗下坐台，透过玻璃可见Great Hall楼梯。",
     note: "内部涵盖公共大厅、局部楼层、教室及B2体育馆。体育馆采用校方公布的净尺寸，观景廊和球场线位置按图照估算。",
     images: [
@@ -327,6 +332,8 @@ export const buildingDetails = {
     ],
   },
   SAW: {
+    primaryInteriorImage: "saw-public-interior",
+    entranceImage: "saw-sheffield-entrance",
     description:
       "Sheffield Street转角的红砖屏风顺着街道折转。入口处，两组红色钢撑托起雨篷，木格栅后是挑高门厅和夹层。",
     note: "内部按2014指南区分七层轮廓，保留主楼梯并协调平台连接。绝对尺度、层高和楼梯位置为估算，未复原完整房间及2026年布局。",
@@ -349,6 +356,8 @@ export const buildingDetails = {
     ],
   },
   CBG: {
+    streetView: {name: "cbg-square-upper-glazing-shades", label: "遮阳板"},
+    primaryInteriorImage: "cbg-academic-route-interior",
     description:
       "Centre Building的红橙色遮阳板沿玻璃幕墙错落排布。广场一侧，白色交叉支撑下的红色雨棚通向两扇旋转门，两旁各有一扇平开门。",
     note: "入口和屋顶露台参考建筑图纸与实景照片。门体尺寸、门厅陈设和露台局部尺度为估算。",
@@ -388,17 +397,26 @@ export const buildingDetails = {
     ],
   },
   OLD: {
+    streetView: {
+      name: "old-houghton-entrance", label: "正门",
+      // The wide lens includes the overhead link on a tall phone. Stand
+      // closer to the steps, keeping both plaques and the crest in frame.
+      portrait: {position: [4.8, 2.8, 96.19], target: [-7.25, 3.6, 89.74], fov: 42},
+    },
+    entranceImage: "old-clare-market",
     description:
-      "Houghton Street主拱内是Recycle Group的《Final Sale》。沿坡道望去，两排花箱衬着深蓝色钢窗，转角处的高窗延伸到石檐下。",
-    note: "窗格参考南立面图。花箱、百叶帘和展框配色按照片估计。学生服务中心在Clare Market一侧。",
+      "Houghton Street主入口的石拱上方刻着校徽，玻璃门上方是Recycle Group的《Final Sale》。转到Clare Market，蓝色高窗下是学生服务中心。",
+    note: "主拱与校徽参考2026年9月的入口照片，装置参考同年3月的近照。窗格依据南立面图，花箱与展框配色按照片估计。",
     images: [
-      ["old-vera-anstey", "Vera Anstey Room与U形会议桌"],
-      ["old-vera-screen-wall", "窗边木墙及2025年更新的显示屏"],["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"], ["old-houghton-entrance", "Houghton Street拱门与蓝色窗框"],
+      ["old-houghton-entrance", "Houghton Street正门与蓝钢窗"], ["old-relief", "拱内的Final Sale装置"],
+      ["old-heraldry", "入口石雕校徽"], ["old-clare-market", "Clare Market蓝窗与入口"],
+      ["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"],
       ["old-houghton-bays", "Houghton Street沿街窗带"], ["old-houghton-planters", "蓝钢窗与垂叶花箱"], ["old-houghton-notices", "坡道旁的迎新展框"],
-      ["old-houghton-stone-reveal", "拱窗石材收口与金属边框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-relief", "Final Sale网格装置"], ["old-heraldry", "入口石雕校徽"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market", "Clare Market蓝窗与入口"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
+      ["old-houghton-stone-reveal", "拱窗石材收口与金属边框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "Student Services Centre门楣与玻璃入口"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-clare-sign", "Clare Market立体校标与蓝窗"],
       ["old-ssc-glass-entry", "Student Services Centre磨砂标志与银色门杆"],
       ["old-clare-market-return", "Clare Market转角拱窗与石材"],
+      ["old-vera-anstey", "Vera Anstey Room与U形会议桌"], ["old-vera-screen-wall", "窗边木墙及2025年更新的显示屏"],
       ["old-ffr-servery-interior", "四层餐厅取餐区"],
       ["old-ffr-salad-counter", "弧形沙拉台与玻璃罩"],
       ["old-127-seating-interior", "OLD.1.27小组座位与木饰面窗湾"]
@@ -411,6 +429,7 @@ export const buildingDetails = {
     images: [["sal-interior", "公共走廊与楼梯"], ["sal-lg-stairs-interior", "LG公共主梯"], ["sal-g-corridor-interior", "G公共环廊"], ["sal-connected-entry-interior", "入口亭与公共通廊"], ["sal-exterior", "Sir Arthur Lewis Building沿街立面"], ["sal-north-frontage", "北立面红砖与铅皮落水管"], ["sal-central-gable", "中央山墙、凸窗与石雕纹章"], ["sal-tower-roofs", "塔楼屋顶"], ["sal-oriels", "凸窗侧窗与蓝色窗框"], ["sal-public-entrance", "玻璃入口亭与公共接待"], ["sal-entrance-exterior", "公共入口与历史立面"], ["sal-b01-seating-interior", "SAL.B.01二十席与入口窗湾"]],
   },
   CLM: {
+    entranceImage: "clm-inscription",
     description:
       "面向Aldwych的凸弧石材立面带跨层高窗和窄阳台。柱廊下的双扇木门经短坡连接玻璃内门，上方是带老虎窗的阁楼屋顶。",
     note: "外木门净宽1.53米，玻璃内门净宽1.45米。入口坡面与门框细节依据踏勘照片估算。",
