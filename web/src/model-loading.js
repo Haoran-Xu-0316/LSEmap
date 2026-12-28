@@ -111,10 +111,11 @@ function requireBrotliResponse(response) {
   throw new Error('HTTP Brotli transport unavailable');
 }
 
-/** Package larger, content-addressed detail models as lossless gzip. */
+/** All current facades, default interiors and rooms benefit from gzip.
+ * Skip tiny payloads. The release verifier measures and round-trips each pack. */
 export function compressedDetailUrl(asset) {
   if (!asset || !/^\/models\/details\/[a-z0-9-]+-[a-f0-9]{12}\.glb$/.test(asset.url) ||
-      !Number.isSafeInteger(asset.bytes) || asset.bytes < 1024 * 1024 || !validHash(asset.sha256))
+      !Number.isSafeInteger(asset.bytes) || asset.bytes < 16 * 1024 || !validHash(asset.sha256))
     return undefined;
   return asset.url + '.gz';
 }
