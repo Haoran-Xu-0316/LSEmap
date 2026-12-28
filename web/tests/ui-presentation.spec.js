@@ -137,6 +137,29 @@ test('the interface font covers campus names and loads extended characters on de
   expect(resources.after).toEqual([...resources.before, expect.stringMatching(/\/Roboto-variable(?:-[\w-]+)?\.woff2$/)]);
 });
 
+test('room search follows the selected view in the card and enlarged gallery', async ({page}) => {
+  await page.goto('/');
+  await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
+  const search = page.getByRole('searchbox');
+  await search.fill('OLD SSC');
+  await search.press('Enter');
+  const canvas = page.locator('canvas');
+  const card = page.locator('#detail-preview');
+  const photo = card.locator('img');
+  await expect(canvas).toHaveAttribute('data-interior-space','old-ssc');
+  await expect(photo).toHaveAttribute('data-gallery-name','old-ssc-interior');
+  await card.click();
+  await expect(page.locator('#gallery-image')).toHaveAttribute('src',/old-ssc-interior\.webp/);
+  await page.keyboard.press('Escape');
+  await expect(card).toBeFocused();
+  await page.locator('#interior-space').selectOption('old-foyer');
+  await expect(canvas).toHaveAttribute('data-interior-space','old-foyer');
+  await expect(photo).toHaveAttribute('data-gallery-name','old-foyer-interior');
+  await page.locator('#exterior-view').click();
+  await expect(photo).toHaveAttribute('data-gallery-name','old-exterior');
+  await expect(page.locator('#interior-spaces')).toBeHidden();
+});
+
 test('reduced transparency keeps desktop navigation solid and keyboard accessible', async ({page, browserName}) => {
   test.skip(browserName !== 'chromium', 'Transparency emulation requires Chromium CDP');
   const session = await page.context().newCDPSession(page);
@@ -155,6 +178,65 @@ test('reduced transparency keeps desktop navigation solid and keyboard accessibl
 
 test.describe('phone navigation', () => {
   test.use({viewport: {width: 390, height: 664}, hasTouch: true, isMobile: true});
+
+  test('a room selected during startup opens directly and supersedes a previous choice', async ({page}) => {
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    const requests = [];
+    page.on('request', request => requests.push(new URL(request.url()).pathname));
+    await page.route(/\/assets\/campus-low-bandwidth-[\w-]+\.glb(?:\.gz)?$/, async route => {
+      await gate;
+      await route.continue();
+    });
+    const search = page.getByRole('searchbox');
+    const canvas = page.locator('canvas');
+    try {
+      await page.goto('/', {waitUntil:'domcontentloaded'});
+      await page.locator('#index-toggle').tap();
+      await search.fill('学生服务中心');
+      await page.locator('[data-space="old-ssc"]').tap();
+      await expect(page).toHaveURL(/#OLD$/);
+      await page.locator('.back-button').tap();
+      await search.fill('MAR 2.04');
+      await search.press('Enter');
+      await expect(page).toHaveURL(/#MAR$/);
+      await expect(canvas).not.toHaveAttribute('data-ready','true');
+    } finally {
+      release();
+    }
+    await expect(canvas).toHaveAttribute('data-detail-ready','interior-MAR:mar-204',{timeout:45000});
+    await expect(page.locator('#interior-space')).toHaveValue('mar-204');
+    await expect(page.locator('#interior-view')).toHaveAttribute('aria-pressed','true');
+    expect(requests.filter(path => /\/(mar-exterior|old-exterior|old-ssc-interior)-/.test(path) && path.includes('.glb'))).toEqual([]);
+    await page.locator('#exterior-view').tap();
+    await expect(canvas).toHaveAttribute('data-detail-ready','exterior-MAR',{timeout:45000});
+  });
+
+  test('venue results retain building matches and retry the requested room after a failed download', async ({page}) => {
+    await page.goto('/');
+    const canvas = page.locator('canvas');
+    await expect(canvas).toHaveAttribute('data-ready', 'true');
+    await page.locator('#index-toggle').tap();
+    const search = page.getByRole('searchbox');
+    await search.fill('酒吧');
+    await expect(page.locator('.building-row[data-code="GIV"]')).toBeVisible();
+    await expect(page.locator('[data-space="saw-three-tuns"]')).toBeVisible();
+    const room = /\/models\/details\/saw-three-tuns-interior-[\w-]+\.glb(?:\.gz)?$/;
+    await page.route(room, route => route.abort());
+    await search.fill('Three Tuns');
+    await page.locator('[data-space="saw-three-tuns"]').tap();
+    const interior = page.locator('#interior-view');
+    await expect(interior).toHaveAttribute('data-failed','true');
+    const preview = page.locator('#detail-preview img');
+    await expect(preview).toHaveAttribute('data-gallery-name','saw-exterior');
+    await page.unroute(room);
+    await interior.tap();
+    await expect(canvas).toHaveAttribute('data-detail-ready','interior-SAW:saw-three-tuns',{timeout:45000});
+    await expect(page.locator('#interior-space')).toHaveValue('saw-three-tuns');
+    await expect(preview).toHaveAttribute('data-gallery-name','saw-three-tuns-interior');
+    await page.locator('#overview').tap();
+    await expect(page).not.toHaveURL(/#/);
+  });
 
   test('phone navigation controls stay separate and reachable at 320 and 390px', async ({page}) => {
     await page.goto('/');
