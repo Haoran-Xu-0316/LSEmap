@@ -5,7 +5,7 @@ import draco3d from 'draco3dgltf';
 import {createHash} from 'node:crypto';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
-import {visitNavigationGeometry, restoreNavigationGeometry} from '../src/navigation-geometry.js';
+import {indexWindow, visitNavigationGeometry, restoreNavigationGeometry} from '../src/navigation-geometry.js';
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const draco = await draco3d.createDecoderModule();
@@ -50,9 +50,16 @@ function orderByFirstUse(primitive) {
       values[order[i]*width + k] = original[i*width + k];
   }
   for (let i = 0; i < indices.length; ++i) indices[i] = order[indices[i]];
+
+  // Keep the delta-only format if a long edge needs all available bits.
+  const limit = (2 ** (8 * indices.BYTES_PER_ELEMENT) - indexWindow - 2) / 2;
+  for (let i = 1; i < indices.length; ++i)
+    if (Math.abs(indices[i] - indices[i-1]) > limit) return;
+  const accessor = primitive.getIndices();
+  accessor.setExtras({...accessor.getExtras(), navigationWindow:indexWindow});
 }
 
-function encodeGeometry(points, min, step, indices, repeats) {
+function encodeGeometry(points, min, step, indices, repeats, window) {
   const n = points.length / 3;
   const xyz = new Uint8Array(points.byteLength);
   for (let axis = 0; axis < 3; ++axis) {
@@ -81,9 +88,23 @@ function encodeGeometry(points, min, step, indices, repeats) {
   // Sign-extend the wrapped difference before zigzag encoding. This also
   // handles jumps across the midpoint of the unsigned index range.
   const shift = 32 - 8 * indices.BYTES_PER_ELEMENT;
+  let next = 0;
   for (let i = 0; i < indices.length; ++i) {
     const delta = ((indices[i] - (i ? indices[i-1] : 0)) << shift) >> shift;
-    const value = (delta << 1) ^ (delta >> 31);
+    let value = (delta << 1) ^ (delta >> 31);
+    if (window) {
+      if (indices[i] === next) {
+        value = 0;
+        ++next;
+      } else {
+        value += window + 1;
+        for (let gap = 1; gap <= window && gap <= i; ++gap) {
+          if (indices[i - gap] !== indices[i]) continue;
+          value = gap;
+          break;
+        }
+      }
+    }
     for (let k = 0; k < indices.BYTES_PER_ELEMENT; ++k)
       faces[k*indices.length + i] = value >>> (8*k);
   }
