@@ -87,6 +87,9 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
     // A collapsed centre bar or blind makes the old three-light pattern
     // reappear. The new folded profiles already use fewer faces than before.
     if (code==='OLD' && /^WEB_OLD371_(?:steel|lining|glass|portland)$/.test(material)) continue;
+    // The six folded sheets share the same metric weave as the full campus.
+    // Collapsing a UV seam here cuts through the figure behind the glass.
+    if (code==='OLD' && p.getMaterial().getExtras().wireMesh) continue;
     // The five surfaces of a window recess share a single colour atlas.
     // Collapsing the rear into the glass leaves an open edge at a fold.
     if ((code==='PAN' || code==='FAW') &&
