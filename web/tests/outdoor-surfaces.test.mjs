@@ -141,18 +141,27 @@ test('the navigation model retains the tree trunks and timber supports at their 
       if (!['LANDSCAPE', 'SITE'].includes(extras?.buildingCode)) continue;
       for (const p of model.meshes[mesh].primitives) {
         const {name} = model.materials[p.material];
-        if (!/Oak public interior$|PARK233_estimated_timber$/.test(name)) continue;
+        if (!/Oak public interior$|PARK233_estimated_timber$|SITE373_Plane_bark_warm_grey$/.test(name)) continue;
         const {min, max} = model.accessors[p.attributes.POSITION];
         records.set(extras.buildingCode + '/' + name, {
-          indices:model.accessors[p.indices].count, bounds:[...min, ...max].map(value => value.toFixed(3)),
+          indices:model.accessors[p.indices].count, bounds:[...min, ...max],
         });
       }
     }
     return records;
   }
   const original = await timber('web/public/models/campus.glb');
-  assert.equal(original.size, 4);
-  assert.deepEqual(await timber('web/src/campus-low-bandwidth.glb'), original);
+  assert.equal(original.size, 5);
+  assert.equal(original.get('LANDSCAPE/WEB_SITE373_Plane_bark_warm_grey').indices, 8984 * 3);
+  const overview = await timber('web/src/campus-low-bandwidth.glb');
+  assert.deepEqual([...overview.keys()].sort(), [...original.keys()].sort());
+  for (const [name, {indices, bounds}] of original) {
+    const packed = overview.get(name);
+    assert.equal(packed.indices, indices, name);
+    // Compare the coordinates before rounding. A shared rounding boundary
+    // can separate two points just 0.07 mm apart into adjacent millimetres.
+    bounds.forEach((axis, i) => assert(Math.abs(axis - packed.bounds[i]) < .0005, name + ' axis ' + i));
+  }
 });
 
 test('navigation retains park surfaces, mapped footways and the shared street finishes', async () => {
