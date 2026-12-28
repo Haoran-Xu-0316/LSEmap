@@ -14,7 +14,8 @@ test('the packed overview preserves every triangle and cannot reference a previo
   // A distance of one is invalid at the first coordinate of the second axis.
   let changed = false;
   let indexed = false;
-  visitNavigationGeometry(bytes, (points, min, step, indices, repeats, window) => {
+  visitNavigationGeometry(bytes, (points, min, step, indices, repeats, window, plan) => {
+    assert.equal(plan, 1);
     if (window === 12) indexed = true;
     assert.equal(repeats, 255);
     if (changed) return;
@@ -25,6 +26,38 @@ test('the packed overview preserves every triangle and cannot reference a previo
   });
   assert.ok(changed && indexed);
   assert.throws(() => restoreNavigationGeometry(bytes), /coordinate reference/);
+});
+
+test('plan runs reverse direction, learn from references and restart with each mesh', () => {
+  // Independent stream: X = 16 32 16 0 16 32 32, Z = 5 9 6 3 9 15 18.
+  // Z at vertex 4 is a reference; the next literal uses its six-unit run.
+  const scene = JSON.stringify({
+    meshes:[0,2].map(i => ({primitives:[{attributes:{POSITION:i}, indices:i+1}]})),
+    accessors:[0,2].flatMap(i => [
+      {bufferView:i, componentType:5126, count:7, min:[-8,2,-3], extras:{navigationStep:0.5,navigationWindow:255,navigationXZ:1}},
+      {bufferView:i+1, componentType:5123, count:3},
+    ]),
+    bufferViews:[0,84,92,176].map(byteOffset => ({buffer:0,byteOffset})),
+  });
+  function packed(version) {
+    const length = Math.ceil(scene.length / 4) * 4;
+    const buffer = new ArrayBuffer(28 + length + 184);
+    new DataView(buffer).setUint32(12, length, true);
+    new Uint8Array(buffer,20,length).set(new TextEncoder().encode(
+      scene.replaceAll('"navigationXZ":1', '"navigationXZ":' + version).padEnd(length)));
+    for (const offset of [0,92]) {
+      const bytes = new Uint8Array(buffer,28+length+offset,92);
+      bytes.set([255,255,1,255,1,3,0, 32,32,31]);
+      bytes.set([255],28);
+      bytes.set([0,0,254,0,3,252,255, 10,1,1,0,0,6],56);
+    }
+    return buffer;
+  }
+  const decoded = restoreNavigationGeometry(packed(1));
+  visitNavigationGeometry(decoded, points => {
+    assert.deepEqual([...points], [0,2,-.5, 8,2,1.5, 0,2,0, -8,2,-1.5, 0,2,1.5, 8,2,4.5, 8,2,6]);
+  });
+  assert.throws(() => restoreNavigationGeometry(packed(2)), /plan format/);
 });
 
 test('corner references stay within their own mesh and preserve signed jumps', () => {
