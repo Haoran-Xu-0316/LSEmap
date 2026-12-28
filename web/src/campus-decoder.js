@@ -7,11 +7,17 @@ export function createCampusDecoder(workerLimit, {preload = true} = {}) {
       wasm: "/draco/draco_decoder.wasm",
     })
     .setWorkerLimit(workerLimit);
-  if (!preload) return decoder;
+  if (preload) preloadCampusDecoder(decoder);
+  return decoder;
+}
+
+// A packed overview needs no Draco. Overlap the libraries with the first
+// detailed model, whether it is a facade, a room or the full campus.
+export function preloadCampusDecoder(decoder) {
+  if (decoder.decoderPending || typeof WebAssembly !== "object") return;
   decoder.preload();
   // A later GLTF decode still observes a failed decoder load.
   void decoder.decoderPending.catch(() => {});
-  return decoder;
 }
 
 export function disposeCampusDecoder(decoder) {
