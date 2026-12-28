@@ -21,6 +21,27 @@ test('reuse a same-origin preload once but bypass it on retry', async () => {
   assert.deepEqual(result, {buildings: []});
 });
 
+test('a camera-only release retries stale poses once using its renderer key', async t => {
+  const earlyRevision = 'a'.repeat(64), earlyRenderer = 'b'.repeat(64);
+  const config = {earlyRevision, earlyRenderer, needCatalogue:false};
+  const stale = {sourceModelSha256:earlyRevision, rendererSha256:'c'.repeat(64)};
+  const current = {...stale, rendererSha256:earlyRenderer};
+  const path = '/gallery-manifest.json';
+  const requests = [];
+  const responses = [stale, current, stale, stale, current];
+  t.mock.method(globalThis, 'fetch', async url => {
+    requests.push(url);
+    return Response.json(responses.shift());
+  });
+  assert.deepEqual(await loadStartupMetadata(config).gallery, current);
+  const late = loadStartupMetadata(config);
+  assert.equal(await late.gallery, null);
+  assert.deepEqual(await late.retryGallery(), current);
+  assert.equal(late.retryGallery(), null);
+  const retry = path + '?v=' + earlyRenderer.slice(0,12);
+  assert.deepEqual(requests, [path, retry, path, retry, path]);
+});
+
 test('the catalogue is usable before a slow gallery response', async t => {
   t.mock.timers.enable({apis: ['setTimeout']});
   const wait = Promise.withResolvers();
