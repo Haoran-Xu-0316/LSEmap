@@ -8,7 +8,7 @@ import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
 import compactCampusUrl from "./campus-low-bandwidth.glb?url";
 import {restoreNavigationGeometry} from "./navigation-geometry.js";
 import { startReleaseSync } from "./release-sync.js";
-import { buildingAliases, campusLandmarks, detailFor } from "./content.js";
+import { buildingAliases, campusLandmarks, detailFor, roomSearch } from "./content.js";
 import { galleryCaptureFor, galleryCoverIndex, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
 
 function isMetered() {
@@ -70,6 +70,8 @@ const navigation = __NAVIGATION_MODEL__;
 const preferred = navigationTransport(startupTransport?.navigation, navigation.sha256);
 const supportsDraco = typeof WebAssembly === "object";
 let buildings = [];
+let findRooms;
+let pendingRoom;
 let modelRevision = "";
 let modelEdition = "";
 let galleryRecords = new Map();
@@ -188,6 +190,19 @@ function renderList() {
       } else list.append(row);
     }
   }
+  // Exact building and landmark shortcuts retain Enter. A partial building
+  // match can still surface venues elsewhere, e.g. a search for 酒吧.
+  if (findRooms && query.length >= 2 && !list.querySelector("[data-exact], [data-landmark]")) {
+    const listed = new Set(Array.from(list.children, row => row.dataset.code));
+    for (const {code, id, label} of findRooms(query)) {
+      if (listed.has(code)) continue;
+      const name = label.startsWith(code + ".") ? label.slice(code.length + 1) : label;
+      const row = directoryRow(code, name, () => selectBuilding(code, true, id));
+      row.dataset.code = code;
+      row.dataset.space = id;
+      list.append(row);
+    }
+  }
   $("#empty-search").hidden = Boolean(list.childElementCount);
 }
 
@@ -283,7 +298,35 @@ function renderGallery() {
   $("#gallery-next").disabled = gallery.length === 1;
 }
 
-function renderDetail(building) {
+// Keep the button and keyboard focus when moving between rooms. Each new
+// image owns its fallback so an earlier load cannot replace the current one.
+function detailPreview(building, images) {
+  if (!images.length) return () => {};
+  const cover = galleryCoverIndex(building.code, images);
+  const photo = element("button", "detail-photo");
+  photo.id = "detail-preview";
+  const action = element("span", "", "查看细节 ↗");
+  let index = -1;
+  photo.addEventListener("click", () => showGallery(images, index));
+  detailPanel.append(photo);
+  return name => {
+    const match = name ? images.findIndex(([id]) => id === name) : -1;
+    const next = match < 0 ? cover : match;
+    if (next === index) return;
+    index = next;
+    const [id, label] = images[index];
+    photo.setAttribute("aria-label", `放大查看${label}`);
+    const image = element("img");
+    image.alt = label;
+    image.width = 500;
+    image.height = 360;
+    if (compactLayout.matches) image.loading = "lazy";
+    setGalleryPreview(image, id, "card");
+    photo.replaceChildren(image, action);
+  };
+}
+
+function renderDetail(building, roomId = null) {
   const details = detailFor(building);
   detailPanel.replaceChildren();
   detailPanel.dataset.expanded = "false";
@@ -332,24 +375,8 @@ function renderDetail(building) {
   const address = element("p", "detail-address", building.address);
   address.id = "detail-address";
   detailPanel.append(heading, address);
-  if (details.images.length) {
-    // Gallery order can lead with a public interior. The exterior selection
-    // still needs its own building preview and matching enlarged image.
-    const previewIndex = galleryCoverIndex(building.code, details.images);
-    const [previewName, previewLabel] = details.images[previewIndex];
-    const photo = element("button", "detail-photo");
-    photo.id = "detail-preview";
-    photo.setAttribute("aria-label", `放大查看${previewLabel}`);
-    const image = element("img");
-    image.alt = previewLabel;
-    image.width = 500;
-    image.height = 360;
-    if (compactLayout.matches) image.loading = "lazy";
-    setGalleryPreview(image, previewName, "card");
-    photo.append(image, element("span", "", "查看细节 ↗"));
-    photo.addEventListener("click", () => showGallery(details.images, previewIndex));
-    detailPanel.append(photo);
-  }
+  const preview = detailPreview(building, details.images);
+  preview(building.interiorSpaces?.find(room => room.id === roomId)?.gallery);
   const actions = element("div", "detail-actions");
   let openInterior;
   let requestedInterior = null;
@@ -368,6 +395,7 @@ function renderDetail(building) {
       }
       setExpanded(false);
       requestedInterior = null;
+      preview(capture?.name ?? (closeup ? building.closeupImage : null));
       if (closeup && !capture) viewer.showDetail(building);
       else viewer.select(building, capture);
       setSceneCopy(building);
@@ -413,6 +441,7 @@ function renderDetail(building) {
       const interior = element("button", "", interiorLabel);
       interior.id = "interior-view";
       interior.setAttribute("aria-pressed", "false");
+      let visibleSpace = "default";
       openInterior = async (spaceId = null, capture = null) => {
         setExpanded(false);
         const request = { spaceId, capture };
@@ -427,6 +456,8 @@ function renderDetail(building) {
         try {
           const activated = await viewer.showInterior(building, spaceId, capture);
           if (!activated || current?.code !== building.code) return;
+          visibleSpace = spaceId ?? "default";
+          preview(capture?.name ?? space?.gallery ?? details.primaryInteriorImage ?? `${building.code.toLowerCase()}-interior`);
           interior.setAttribute("aria-pressed", "true");
           exterior.setAttribute("aria-pressed", "false");
           $("#detail-view")?.setAttribute("aria-pressed", "false");
@@ -439,7 +470,7 @@ function renderDetail(building) {
           stage.classList.add("interior-view");
           if (spaceControl) {
             $("#interior-spaces").hidden = false;
-            spaceControl.value = spaceId || "default";
+            spaceControl.value = visibleSpace;
             const spaceScope = $("#interior-space-scope");
             spaceScope.textContent = space?.scope || building.interiorStudy?.scope || building.interiorSectionScope || "公共空间与楼梯局部研究，未复原全部楼层。";
             spaceScope.hidden = spaceId === null && Boolean(building.interiorSections?.length);
@@ -452,7 +483,11 @@ function renderDetail(building) {
           }
         } catch {
           if (request !== requestedInterior || current !== building) return;
-          if (spaceControl) spaceControl.value = viewer.canvas.dataset.interiorSpace || "default";
+          if (roomId && !stage.classList.contains("interior-view")) {
+            preview();
+            viewer.select(building);
+          }
+          if (spaceControl) spaceControl.value = visibleSpace;
           interior.textContent = "加载失败，重试";
           interior.dataset.failed = "true";
         } finally {
@@ -566,6 +601,7 @@ function renderDetail(building) {
   information.append(note);
   detailPanel.append(information);
   detailPanel.scrollTop = 0;
+  pendingRoom = roomId && openInterior ? {id: roomId, open: openInterior} : null;
 }
 
 // A facade can be navigated while its streets are still in transit. Keep
@@ -599,6 +635,15 @@ function syncStartupControls() {
   for (const action of detailPanel.querySelectorAll(".detail-actions button")) action.disabled = !ready;
   for (const row of list.querySelectorAll("[data-landmark]"))
     row.disabled = !ready || !galleryRecords.has(row.dataset.landmark);
+
+  // A directory selection can precede the first frame. Only the latest
+  // sheet can open a room, and it needs no exterior download or camera flight.
+  if (ready && pendingRoom) {
+    const {id, open} = pendingRoom;
+    pendingRoom = null;
+    viewer.highlight(current.code);
+    void open(id);
+  }
 }
 
 function updateDetailQuality({ code, kind, state }) {
@@ -632,7 +677,7 @@ function setSceneCopy(building) {
     : "校园全景";
 }
 
-function selectBuilding(code, updateHash = true) {
+function selectBuilding(code, updateHash = true, roomId = null) {
   if (!code) {
     overview(false, updateHash);
     return;
@@ -647,10 +692,10 @@ function selectBuilding(code, updateHash = true) {
   setSidebar(true);
   stage.classList.remove("interior-view");
   $("#context-toggle").setAttribute("aria-pressed", "false");
-  renderDetail(building);
+  renderDetail(building, roomId);
   syncMobileDetailLayout();
   setSceneCopy(building);
-  viewer?.select(building);
+  if (!pendingRoom) viewer?.select(building);
   if (!building.bounds) {
     viewer?.home();
     $("#context-toggle").setAttribute("aria-pressed", "true");
@@ -663,6 +708,7 @@ function selectBuilding(code, updateHash = true) {
 function overview(keepIndex = false, updateHash = true, capture = null) {
   clearGallery();
   current = null;
+  pendingRoom = null;
   $("#index-panel").hidden = false;
   detailPanel.hidden = true;
   stage.classList.remove("interior-view");
@@ -685,7 +731,7 @@ function showFailure(message) {
   $("#fallback-message").textContent = message;
   // Only a lost WebGL context can leave an active interior to reset.
   // A failed startup transfer should leave the reader's sheet intact.
-  if (current && viewer) renderDetail(current);
+  if (current && viewer) renderDetail(current, pendingRoom?.id);
   detailPanel.querySelector(".detail-quality")?.setAttribute("hidden", "");
   syncStartupControls();
   syncGalleryAction();
@@ -848,6 +894,7 @@ async function start() {
           Number(b.status === "detailed") - Number(a.status === "detailed") ||
           a.code.localeCompare(b.code),
       );
+      findRooms = roomSearch(buildings);
       const exteriorCount = buildings.filter(building => building.detailedExterior).length;
       const interiorCount = buildings.filter(building => building.interior).length;
       $("#coverage-summary").textContent = `收录${buildings.length}个楼宇条目，${exteriorCount}栋提供外观模型，${interiorCount}栋提供局部内部。35L保留示意施工围挡，61A模型边界仍待校准；均非整栋内外完整复原。`;
@@ -902,7 +949,7 @@ async function start() {
     viewer = candidate;
     if (current?.bounds) {
       syncMobileDetailLayout();
-      candidate.select(current);
+      if (!pendingRoom) candidate.select(current);
     }
     await candidate.load(onProgress, {sourceModelSha256:modelRevision, startupDownload});
     if (attempt !== loadAttempt) return;
