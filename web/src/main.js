@@ -9,7 +9,7 @@ import compactCampusUrl from "./campus-low-bandwidth.glb?url";
 import {restoreNavigationGeometry} from "./navigation-geometry.js";
 import { startReleaseSync } from "./release-sync.js";
 import { buildingAliases, campusLandmarks, detailFor, roomSearch } from "./content.js";
-import { galleryCaptureFor, galleryCoverIndex, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
+import { galleryCaptureFor, galleryCards, galleryPreviewPath, isEntranceView } from "./gallery-images.js";
 
 function isMetered() {
   const connection = navigator.connection;
@@ -236,7 +236,7 @@ function galleryImageUrl(name, variant) {
 function setGalleryPreview(image, name, variant) {
   image.dataset.galleryName = name;
   image.decoding = "async";
-  if (import.meta.env.PROD) {
+  if (import.meta.env.PROD && variant) {
     image.addEventListener("error", () => { image.src = galleryImageUrl(name); }, { once: true });
     image.src = galleryImageUrl(name, variant);
   } else {
@@ -249,8 +249,15 @@ function galleryCapture() {
   return viewer?.ready ? galleryCaptureFor(current, record) : null;
 }
 
+function streetCapture(button) {
+  const capture = galleryCaptureFor(current, galleryRecords.get(button.dataset.capture));
+  return capture?.mode === "exterior" ? capture : null;
+}
+
 function syncGalleryAction() {
   $("#gallery-explore").hidden = !galleryCapture();
+  const street = $("#street-view");
+  if (street) street.disabled = !viewer?.ready || !streetCapture(street);
 }
 
 function loadGalleryImage(name) {
@@ -300,9 +307,8 @@ function renderGallery() {
 
 // Keep the button and keyboard focus when moving between rooms. Each new
 // image owns its fallback so an earlier load cannot replace the current one.
-function detailPreview(building, images) {
+function detailPreview(images, {cover, names}) {
   if (!images.length) return () => {};
-  const cover = galleryCoverIndex(building.code, images);
   const photo = element("button", "detail-photo");
   photo.id = "detail-preview";
   const action = element("span", "", "查看细节 ↗");
@@ -321,7 +327,7 @@ function detailPreview(building, images) {
     image.width = 500;
     image.height = 360;
     if (compactLayout.matches) image.loading = "lazy";
-    setGalleryPreview(image, id, "card");
+    setGalleryPreview(image, id, names.has(id) ? "card" : null);
     photo.replaceChildren(image, action);
   };
 }
@@ -375,7 +381,8 @@ function renderDetail(building, roomId = null) {
   const address = element("p", "detail-address", building.address);
   address.id = "detail-address";
   detailPanel.append(heading, address);
-  const preview = detailPreview(building, details.images);
+  const cards = galleryCards(building, details);
+  const preview = detailPreview(details.images, cards);
   preview(building.interiorSpaces?.find(room => room.id === roomId)?.gallery);
   const actions = element("div", "detail-actions");
   let openInterior;
@@ -395,15 +402,17 @@ function renderDetail(building, roomId = null) {
       }
       setExpanded(false);
       requestedInterior = null;
-      preview(capture?.name ?? (closeup ? building.closeupImage : null));
+      preview(capture?.name ?? (closeup ? cards.entrance : null));
       if (closeup && !capture) viewer.showDetail(building);
       else viewer.select(building, capture);
       setSceneCopy(building);
-      if (closeup) {
+      const street = Boolean(capture && capture.name === details.streetView?.name);
+      if (closeup || street) {
         $("#scene-subtitle").textContent = "拖动旋转，右键或Shift拖动平移";
-        $("#view-mode").textContent = building.detailView.label;
+        $("#view-mode").textContent = street ? details.streetView.label : building.detailView.label;
       }
-      exterior.setAttribute("aria-pressed", String(!closeup));
+      exterior.setAttribute("aria-pressed", String(!closeup && !street));
+      $("#street-view")?.setAttribute("aria-pressed", String(street));
       $("#interior-view")?.setAttribute("aria-pressed", "false");
       $("#detail-view")?.setAttribute("aria-pressed", String(closeup));
       $("#context-toggle").disabled = false;
@@ -429,6 +438,20 @@ function renderDetail(building, roomId = null) {
       focus.focus({ preventScroll: true });
     };
     actions.append(exterior);
+    if (details.streetView) {
+      const street = element("button", "", details.streetView.label);
+      street.id = "street-view";
+      street.dataset.capture = details.streetView.name;
+      street.setAttribute("aria-pressed", "false");
+      street.addEventListener("click", () => {
+        const capture = streetCapture(street);
+        if (!capture) return;
+        const portrait = details.streetView.portrait;
+        const narrow = viewer.canvas.clientWidth < viewer.canvas.clientHeight;
+        openExterior(portrait && narrow ? {...capture, view: portrait} : capture);
+      });
+      actions.append(street);
+    }
     if (building.detailView) {
       const closeup = element("button", "", building.detailView.label);
       closeup.id = "detail-view";
@@ -457,10 +480,11 @@ function renderDetail(building, roomId = null) {
           const activated = await viewer.showInterior(building, spaceId, capture);
           if (!activated || current?.code !== building.code) return;
           visibleSpace = spaceId ?? "default";
-          preview(capture?.name ?? space?.gallery ?? details.primaryInteriorImage ?? `${building.code.toLowerCase()}-interior`);
+          preview(capture?.name ?? space?.gallery ?? cards.interior);
           interior.setAttribute("aria-pressed", "true");
           exterior.setAttribute("aria-pressed", "false");
           $("#detail-view")?.setAttribute("aria-pressed", "false");
+          $("#street-view")?.setAttribute("aria-pressed", "false");
           $("#scene-kicker").textContent = `${building.code} / ${study ? "ROOM STUDY" : "PUBLIC INTERIOR"}`;
           $("#scene-subtitle").textContent = study
             ? study.label
@@ -632,7 +656,8 @@ function syncStartupControls() {
   }
   for (const id of ["zoom-in", "zoom-out", "north"]) $(`#${id}`).disabled = !canNavigate;
   for (const id of ["labels-toggle", "context-toggle"]) $(`#${id}`).disabled = !ready;
-  for (const action of detailPanel.querySelectorAll(".detail-actions button")) action.disabled = !ready;
+  for (const action of detailPanel.querySelectorAll(".detail-actions button"))
+    action.disabled = !ready || (action.id === "street-view" && !streetCapture(action));
   for (const row of list.querySelectorAll("[data-landmark]"))
     row.disabled = !ready || !galleryRecords.has(row.dataset.landmark);
 
@@ -953,6 +978,8 @@ async function start() {
     }
     await candidate.load(onProgress, {sourceModelSha256:modelRevision, startupDownload});
     if (attempt !== loadAttempt) return;
+    // Allow a later deployment to recover once in this same tab.
+    try { sessionStorage.removeItem("lsemap-startup-reload"); } catch { /* Private browsing. */ }
     trackCameraMotion(candidate, startupSignal);
     // Keep the open sheet, keyboard focus and already loaded previews intact.
     syncStartupControls();
