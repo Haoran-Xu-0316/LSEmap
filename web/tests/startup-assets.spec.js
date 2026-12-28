@@ -11,6 +11,7 @@ const missing = route => route.fulfill({status: 404, body: 'Not found'});
 for (const [pattern, count] of [
   [/^\/assets\/index-[\w-]+\.js$/, 2],
   [/^\/assets\/viewer-[\w-]+\.js$/, 2],
+  [/^\/assets\/campus-decoder-[\w-]+\.js$/, 2],
 ]) test('one startup recovery for ' + pattern, async ({page}) => {
   const loads = countLoads(page);
   let failed = 0;
@@ -186,7 +187,8 @@ test('runtime failures keep manual retry and a ready map ignores late chunk erro
   outage = false;
   await page.locator('#retry').click();
   await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true', {timeout: 45000});
-  await page.locator('link[rel="modulepreload"][href^="/assets/viewer-"]').first().dispatchEvent('error');
+  await expect(page.locator('meta[name="lse-module-viewer"]')).toHaveAttribute('content', /^\/assets\/viewer-[\w-]+\.js$/);
+  await page.evaluate(() => dispatchEvent(new CustomEvent("lse:moduleError", {detail:"viewer"})));
   await page.waitForTimeout(1200);
   expect(loads()).toBe(1);
 });
