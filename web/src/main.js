@@ -16,6 +16,18 @@ function isMetered() {
   return connection?.saveData || /2g|3g/.test(connection?.effectiveType);
 }
 
+// WebKit need not expose network information. A slow cold directory transfer
+// is also evidence that the map should have the connection to itself.
+function deferDistrict() {
+  if (isMetered()) return true;
+  const url = new URL("/runtime/models/catalogue.json", location.href);
+  const timing = performance.getEntriesByName(url.href, "resource").at(-1);
+  if (timing?.transferSize > 0 && timing.responseStart > 0 &&
+      timing.responseEnd - timing.responseStart > 600) return true;
+  const rate = navigator.connection?.downlink;
+  return rate > 0 && rate <= 2;
+}
+
 function navigationTransport(pack, source) {
   if (typeof DecompressionStream !== "function" || !pack || pack.sourceSha256 !== source ||
       !/^[a-f0-9]{64}$/.test(pack.sha256) || pack.url !== `/assets/campus-low-bandwidth-delta-${pack.sha256.slice(0,16)}.glb.gz` ||
@@ -138,8 +150,10 @@ let landmarkIndex = indexStreets(campusLandmarks);
 
 function matchingLandmarks(query) {
   const exact = landmarkIndex.find(({terms}) => terms.includes(query));
-  if (exact) return [exact];
-  return landmarkIndex.filter(({terms}) => terms.some(term => term.includes(query)));
+  // Keep the exact camera first, but include entrances and paths named for
+  // the same place in either language. Avoid expanding short abbreviations.
+  const keys = exact ? exact.terms.filter(term => term === query || term.length >= 4) : [query];
+  return landmarkIndex.filter(({terms}) => terms.some(term => keys.some(key => term.includes(key))));
 }
 
 function buildingCodeFromHash(hash) {
@@ -166,16 +180,39 @@ function directoryRow(code, name, onClick) {
   return row;
 }
 
-// Only request a street thumbnail while its row is near the viewport.
+// Only request a directory thumbnail while its row is near the viewport.
 // It is decoration for a working text button, never a reason to fetch the full still.
-const streetPreviews = new IntersectionObserver(entries => {
+const directoryPreviews = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
     if (!isIntersecting || !list.contains(target)) continue;
-    streetPreviews.unobserve(target);
-    const image = target.closest("[data-landmark]").dataset.landmark;
+    directoryPreviews.unobserve(target);
+    const image = target.dataset.galleryName;
     target.src = galleryImageUrl(image, import.meta.env.PROD ? "strip" : null);
   }
 }, {root:list, rootMargin:"60px 0px"});
+
+function directoryPreview(image, className, fallback) {
+  const preview = element("img", className);
+  preview.dataset.galleryName = image;
+  preview.alt = "";
+  preview.decoding = "async";
+  preview.fetchPriority = "low";
+  preview.addEventListener("error", () => fallback ? preview.replaceWith(fallback) : preview.remove(), {once:true});
+  return preview;
+}
+
+let previewTimer;
+function scheduleDirectoryPreviews() {
+  clearTimeout(previewTimer);
+  if (!viewer?.ready || !list.querySelector("img:not([src])")) return;
+  const observe = () => {
+    for (const image of list.querySelectorAll("img:not([src])")) directoryPreviews.observe(image);
+  };
+  // Filtering stays synchronous. While a user types, short-lived result
+  // rows must not queue downloads that compete with the next camera.
+  if (search.value) previewTimer = setTimeout(observe, 210);
+  else observe();
+}
 
 function addStreet({name, image, host, terms, capture}, query) {
   const row = directoryRow("地标", name, () => {
@@ -190,16 +227,10 @@ function addStreet({name, image, host, terms, capture}, query) {
   row.dataset.landmark = image;
   row.disabled = !capture || !viewer?.ready || !$("#fallback").hidden;
   if (activeStreet === image) row.setAttribute("aria-current", "location");
-  if (!query && capture) {
-    const preview = element("img", "street-preview");
-    preview.alt = "";
-    preview.decoding = "async";
-    preview.fetchPriority = "low";
+  if (capture) {
     const marker = row.querySelector(".building-code");
     marker.textContent = host;
-    preview.addEventListener("error", () => preview.replaceWith(marker), {once:true});
-    marker.replaceWith(preview);
-    streetPreviews.observe(preview);
+    marker.replaceWith(directoryPreview(image, "street-preview", marker));
   }
   if (query && terms.includes(query)) {
     row.dataset.exact = "";
@@ -211,7 +242,7 @@ function renderList() {
   const query = searchKey(search.value);
   const section = query ? "search" : directoryMode;
   directoryModes.hidden = Boolean(query);
-  streetPreviews.disconnect();
+  directoryPreviews.disconnect();
   list.replaceChildren();
   if (section === "buildings" || query) {
     for (const {code, name, address} of buildings) {
@@ -243,6 +274,17 @@ function renderList() {
       list.append(row);
     }
   }
+  // A single building can show its real exterior without downloading
+  // thirty-two facade images on the unfiltered directory.
+  const single = list.childElementCount === 1 && list.firstElementChild;
+  if (query && single && single.dataset.code && !single.dataset.space && galleryRecords.size) {
+    const code = single.dataset.code;
+    const exterior = galleryRecords.get(code.toLowerCase() + "-exterior") ??
+      [...galleryRecords.values()].find(view => view.code === code && view.mode === "exterior");
+    if (exterior?.code === code && exterior.mode === "exterior")
+      single.prepend(directoryPreview(exterior.name, "building-preview"));
+  }
+  scheduleDirectoryPreviews();
   const empty = $("#empty-search");
   empty.hidden = Boolean(list.childElementCount) || !buildings.length;
   empty.textContent = section === "streets" ? "街景暂时无法加载" : "未找到匹配结果。";
@@ -1044,7 +1086,7 @@ async function start() {
       syncMobileDetailLayout();
       if (!pendingRoom) candidate.select(current);
     }
-    await candidate.load(onProgress, {sourceModelSha256:modelRevision, startupDownload});
+    await candidate.load(onProgress, {sourceModelSha256:modelRevision, startupDownload, deferDistrict:deferDistrict()});
     if (attempt !== loadAttempt) return;
     // Allow a later deployment to recover once in this same tab.
     try { sessionStorage.removeItem("lsemap-startup-reload"); } catch { /* Private browsing. */ }
@@ -1055,6 +1097,7 @@ async function start() {
       releaseSyncStarted = true;
     }
     trackCameraMotion(candidate, startupSignal);
+    scheduleDirectoryPreviews();
     // Keep the open sheet, keyboard focus and already loaded previews intact.
     syncStartupControls();
     viewer.toggleLabels($("#labels-toggle").getAttribute("aria-pressed") === "true");
