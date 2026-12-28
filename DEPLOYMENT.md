@@ -62,8 +62,10 @@ The navigation preload runs before the stylesheet can block scripts.
 The build stores position and index differences from the original Draco
 grid in byte planes. Each coordinate byte references one of the previous
 255 values on its axis or selects a signed delta from three literal planes.
-Triangle indices use signed differences with the original index width.
-The decoder also accepts earlier 256-entry and delta-only streams. The existing campus Worker serves this overview on
+The index stream assigns new vertices in order of first use. A shared corner
+can refer back up to 12 indices. Longer references use signed differences.
+Meshes with large index jumps keep the original delta format. The decoder
+also accepts earlier coordinate streams. The existing campus Worker serves this overview on
 HTTPS with Brotli or gzip. The local static preview reads the gzip file
 directly. The build compares the two decoded payloads and checks restored
 attributes at every triangle corner. The original GLB remains available
