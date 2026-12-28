@@ -11,10 +11,13 @@ const ROOFS = [0x9ba4aa, 0xa5aca8, 0xa29e94].map(value => new THREE.Color(value)
 const ROAD = new THREE.Color(0xb7b7b0);
 const BAY_SPACING = [3.1, 3.6, 2.85];
 
-// Only these two mapped height groups are separate from authored facades.
-// The navigation export retains them in one shared vertex-coloured batch.
-export function isContextFrontage(name) {
-  return name === 'WEB_CONTEXT199_wall_silver' || name === 'WEB_CONTEXT199_wall_brown_brick';
+// Only plain surrounding blocks receive inferred window bays. Keep the
+// mixed stone batch distinct so its park bounds apply at both resolutions.
+export function contextFrontageRole(name) {
+  if (name === 'WEB_Context muted stone' || name === 'Park walls') return 'Park walls';
+  if (name === 'WEB_CONTEXT199_wall_silver' || name === 'WEB_CONTEXT199_wall_brown_brick' ||
+      name === 'Context walls') return 'Context walls';
+  return null;
 }
 
 const streetWallGLSL = `
@@ -56,7 +59,8 @@ vec3 streetWall(vec2 footprint, vec2 wall, vec3 districtColour, float height) {
 // at street level. A separate corner per triangle keeps the two elevations
 // at a welded corner independent, without introducing another surface.
 export function prepareContextFrontage(object, material) {
-  if (!isContextFrontage(material.name) && material.name !== 'Context walls') return;
+  const role = contextFrontageRole(material.name);
+  if (!role) return;
   const geometry = object.geometry.index ? object.geometry.toNonIndexed() : object.geometry;
   const positions = geometry.getAttribute('position');
   const uv = new THREE.BufferAttribute(new Uint8Array(positions.count * 2), 2);
@@ -69,6 +73,13 @@ export function prepareContextFrontage(object, material) {
     const top = Math.max(a.y, b.y, c.y);
     const floors = Math.round((top - base) / 3.4);
     if (Math.abs(base) > .03 || ![5, 8].includes(floors) || Math.abs(top - floors * 3.4) > .03) continue;
+    // Park edges in viewer coordinates. Skip the campus, the lower pavilion,
+    // parapets, horizontal faces and the unregistered street beyond the park.
+    if (role === 'Park walls') {
+      const x = (Math.max(a.x,b.x,c.x) + Math.min(a.x,b.x,c.x)) / 2;
+      const z = (Math.max(a.z,b.z,c.z) + Math.min(a.z,b.z,c.z)) / 2;
+      if (z > -88 || z < -306 || x < -150 || x > 188) continue;
+    }
     const dx = Math.max(a.x, b.x, c.x) - Math.min(a.x, b.x, c.x);
     const dz = Math.max(a.z, b.z, c.z) - Math.min(a.z, b.z, c.z);
     const length = Math.hypot(dx, dz);
