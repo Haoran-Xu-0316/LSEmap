@@ -4,7 +4,9 @@
 
 ### 2026年12月29日Old Building正门
 
-v372参照[3月5日门楣近照](https://commons.wikimedia.org/wiki/File:Final_Sale,_Old_Building,_LSE_2026-03-05.jpg)和[9月21日正门实拍](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537)，重新制作Houghton Street入口玻璃后的《Final Sale》。六个人物、62件陈列物和货架沿用已核对的轮廓，衣褶深度、网孔间距和货架进深按照片估计。石拱、玻璃、购物篮和室内模型保持原状。
+v372参照[3月5日门楣近照](https://commons.wikimedia.org/wiki/File:Final_Sale,_Old_Building,_LSE_2026-03-05.jpg)和[9月21日正门实拍](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537)，重新制作Houghton Street入口玻璃后的《Final Sale》。六个人物、62件陈列物和货架沿用已核对的轮廓，衣褶深度、网孔间距和货架进深按照片估计。石拱、玻璃、购物篮和室内模型的几何保持原状。
+
+网页街景比照[同日另一角度](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848859977)，降低横屏和竖屏视点，保留两侧校牌。入口灯光依据原模型四盏筒灯的位置，沿红墙向下渐弱。照度和玻璃反射按照片估计，未做现场测量。
 
 ### 2026年12月28日街景复核
 
