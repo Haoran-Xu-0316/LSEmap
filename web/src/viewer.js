@@ -9,7 +9,7 @@ import { createBuildingPicker } from "./building-picking.js";
 import { SurfaceRaycasts } from "./surface-raycasts.js";
 import { LocalSceneContext, createStartupGround, installStreetCulling, prepareStreetMargin } from "./scene-context.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { createCampusDecoder, disposeCampusDecoder } from "./campus-decoder.js";
+import { createCampusDecoder, disposeCampusDecoder, preloadCampusDecoder } from "./campus-decoder.js";
 
 import { isOverviewBuilding, mapLabel, labelLayout } from "./map-labels.js";
 import { cameraFrame, campusBounds, homeDirection, homeFov, maxCameraDistance, roofPosition } from "./camera-framing.js";
@@ -148,6 +148,8 @@ export class CampusViewer {
     this.renderer.toneMappingExposure = 0.9;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.canvas = this.renderer.domElement;
+    // Keep the layout responsive while a rotation is waiting for ResizeObserver.
+    this.canvas.style.width = this.canvas.style.height = "100%";
     this.canvas.dataset.resourceProfile = this.budget.mobile ? "mobile" : "desktop";
     this.canvas.tabIndex = 0;
     this.canvas.setAttribute(
@@ -388,6 +390,7 @@ export class CampusViewer {
     if (this.modelRevision && url.startsWith("/models/") && !url.startsWith("/models/details/")) {
       url += `?v=${encodeURIComponent(this.modelRevision)}`;
     }
+    if (!signal.aborted) preloadCampusDecoder(this.draco);
     const transferController = new AbortController();
     const assets = this.buildings.flatMap(building => [building.detailedExterior,
       building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)]);
@@ -629,6 +632,7 @@ export class CampusViewer {
   // selection, control target and DOM labels while replacing the pick surfaces.
   async refineCampus(download) {
     if (!await this.waitForBackgroundFrame()) return;
+    preloadCampusDecoder(this.draco);
     const {campus} = await this.readCampus(download(this.loadController.signal), true);
     try {
       if (!await this.waitForBackgroundFrame()) return;
@@ -704,7 +708,7 @@ export class CampusViewer {
     const refine = navigation && transfer.refine;
     // Keep the same measured network budget for the nearby facade queue.
     // Explicitly selected buildings always load, even on a metered link.
-    this.allowNearbyExteriors = !this.budget.mobile && (!navigation || Boolean(refine));
+    this.allowNearbyExteriors = Boolean(refine) || (!navigation && !this.budget.mobile);
     if (refine) {
       this.refinement = this.refineCampus(refine).catch(error => {
         if (!this.disposed && error.name !== "AbortError")
@@ -834,7 +838,12 @@ export class CampusViewer {
       // Near views can resolve fine trim. Distant buildings already use the
       // detailed facade and materials carried by the campus asset.
       const detailDistance = this.exteriorDetailDistance;
-      const nearby = this.exteriorBounds.map(({building, bounds}) => ({
+      // On a phone only the explicitly visited street's host can upgrade.
+      // Apply the same distance and frustum checks as the desktop queue.
+      const candidates = this.budget.mobile
+        ? this.exteriorBounds.filter(({building}) => building.code === this.landmarkHost)
+        : this.exteriorBounds;
+      const nearby = candidates.map(({building, bounds}) => ({
         building, bounds, distance: bounds.distanceToPoint(this.camera.position),
       })).filter(({bounds, distance}) => distance <= detailDistance && frustum.intersectsBox(bounds))
         .sort((a, b) => Number(b.building.code === this.landmarkHost) -
@@ -858,6 +867,9 @@ export class CampusViewer {
   }
 
   get needsNearbyExteriors() {
+    // The mobile refinement already holds both GLBs temporarily. Let it
+    // finish before starting a single street facade, even on a fast link.
+    if (this.budget.mobile && (!this.landmarkHost || this.canvas.dataset.campusQuality !== "full")) return false;
     return this.ready && this.exteriorViewChanged && !this.loadingNearbyExteriors &&
       this.allowNearbyExteriors && !this.activeCode && this.mode === "campus";
   }
@@ -890,10 +902,13 @@ export class CampusViewer {
     const height = this.container.clientHeight;
     if (!width || !height) return;
     // Read layout only on ResizeObserver notifications, not every orbit frame.
+    const ratio = stablePixelRatio(width, height);
+    if (width === this.viewportWidth && height === this.viewportHeight && ratio === this.renderer.getPixelRatio()) return;
     this.viewportWidth = width;
     this.viewportHeight = height;
-    this.renderer.setPixelRatio(stablePixelRatio(width, height));
-    this.renderer.setSize(width, height);
+    // Commit the new grid and pixel density together, without an intermediate
+    // allocation at the previous orientation or an inline fixed CSS size.
+    this.renderer.setDrawingBufferSize(width, height, ratio);
     this.renderPipeline.resize(width, height);
     this.camera.aspect = width / height;
     this.updateCameraProjection();
@@ -986,9 +1001,10 @@ export class CampusViewer {
   home(animate = true, capture = null) {
     if (this.disposed) return;
     this.landmarkHost = capture?.landmarkHost;
+    this.nearbyExteriors.clear();
     this.showCampus();
     this.highlight(null);
-    this.cancelExteriorLoads(null);
+    this.cancelExteriorLoads(this.landmarkHost ?? null);
     if (!this.ready) {
       this.contextVisible = true;
       for (const group of this.exteriors.values()) group.visible = false;
@@ -1825,7 +1841,7 @@ export class CampusViewer {
         }
         this.renderPipeline.render({
           moving: moving || this.districtArrival != null, time, progressive: true, restart: changed || revealing,
-          orbit: useNavigation && !this.transition,
+          orbit: wideOrbit && !this.transition,
         });
       } finally {
         // Picking, label placement and the next still see the original roots.
