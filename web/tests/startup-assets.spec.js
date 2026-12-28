@@ -9,7 +9,6 @@ function countLoads(page) {
 const missing = route => route.fulfill({status: 404, body: 'Not found'});
 
 for (const [pattern, count] of [
-  [/^\/assets\/index-[\w-]+\.css$/, 1],
   [/^\/assets\/index-[\w-]+\.js$/, 2],
   [/^\/assets\/viewer-[\w-]+\.js$/, 2],
 ]) test('one startup recovery for ' + pattern, async ({page}) => {
@@ -113,21 +112,31 @@ test('a late viewer from the same release can recover without replacing the buil
   expect(page.url().endsWith(path)).toBe(true);
 });
 
-test('a retired stylesheet repairs itself without interrupting the 3D page', async ({page}) => {
+test('an unavailable CSS path cannot delay the map shell or force a reload', async ({page}) => {
   const loads = countLoads(page);
-  const html = await (await page.request.get('/')).text();
-  let probes = 0;
-  await page.route(url => url.pathname === '/assets/index-obsolete.css', missing);
-  await page.route(url => url.pathname === '/', route => {
-    if (route.request().resourceType() === 'fetch') ++probes;
-    const stale = html.replace(/\/assets\/index-[\w-]+\.css/g, '/assets/index-obsolete.css');
-    return route.fulfill({contentType:'text/html',body:probes ? html : stale});
+  const styles = [];
+  await page.route(/\.css(\?|$)/, route => {
+    styles.push(route.request().url());
+    return missing(route);
   });
-  await page.goto(path);
+  await page.goto(path, {waitUntil: 'commit'});
   await expect(page.locator('.masthead')).toHaveCSS('display', 'flex');
-  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD',{timeout:45000});
-  expect(probes).toBe(1);
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', 'exterior-OLD', {timeout:45000});
+  expect(styles).toEqual([]);
   expect(loads()).toBe(1);
+  expect(page.url().endsWith(path)).toBe(true);
+});
+
+test('a tab with the previous stylesheet recovery can still find the current CSS', async ({request}) => {
+  const html = await (await request.get('/')).text();
+  const href = html.match(/href="(\/assets\/index-[\w-]+\.css)"/)?.[1];
+  expect(href).toBeTruthy();
+  const response = await request.get(href + '?retry=2');
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('text/css');
+  const styles = await response.text();
+  expect(styles).toContain('.masthead');
+  expect(html).toContain('<style data-href="' + href + '">' + styles + '</style>');
 });
 
 test('a successful header and a failing script cannot cause a reload loop', async ({page}) => {
