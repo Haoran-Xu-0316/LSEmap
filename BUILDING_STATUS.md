@@ -2,6 +2,16 @@
 
 当前合并原生模型为result/blender/v371-verified/LSE_campus_detailed_v371.blend。
 
+### 2026年12月28日街景复核
+
+本次更新网页取景和预览，沿用v371几何。校方[2026/27物业手册](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf)的PDF制作于2026年10月，第16、31、32页的外观照片未注明拍摄日。
+
+- OLD正门采用Houghton Street机位。竖屏机位向台阶靠近，避开画面上方的连廊，同时保留两侧校牌和拱顶。台阶与扶手对照校方手册，拱内装置、两侧校牌及蓝色窗框以[9月21日街景](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537)为准。手册照片未清楚显示装置，另见[3月5日近照](https://commons.wikimedia.org/wiki/File:Final_Sale,_Old_Building,_LSE_2026-03-05.jpg)和[校方导览第3页](https://www.lse.ac.uk/study-at-lse/Assets/PDF/LSExplorer.pdf#page=3)。Clare Market保留另一侧的蓝窗、浮雕和学生服务中心。
+- MAR校标采用Portsmouth Street机位。红面、白色侧壁和坐台按用户提供的实景照核对，照片拍摄日未知。[9月迎新照片](https://www.flickr.com/photos/199177136@N04/55587234571/)只用于核对这侧窗框和开启扇。
+- CBG遮阳板采用广场侧上部机位。根据[建筑师实景与立面说明](https://rshp.com/projects/education/lse-centre-building/)核对跨层玻璃、错列遮阳和结构支撑。浅色外表面与红橙内侧在不同视角的可见面积不同。
+
+### 原生模型与材质
+
 原生SHA256为015ae13b69bb4f64ca59e09fe16c3cee8e775fad21c08452c154959088b1eb26。
 
 v371更新Old Building的Houghton Street立面。参照[2022年南立面图](https://idoxpa.westminster.gov.uk/online-applications/files/97633D2FC04D7E918333D7F9B365101F/pdf/22_08664_FULL-EXISTING___STRIP_OUT_SOUTH_ELEVATION-7612991.pdf)、[LSE 2026–27物业手册第32页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=32)和[2026年9月街景](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537)，保留84处玻璃和窗洞，重做其中68组深蓝钢窗。长墙下两排标准窗横向4格、纵向5格，转角高窗纵向8格。窗后加深遮挡和百叶帘，两层各保留5个有照片依据的花箱。沿街10块石板增加竖槽，坡道旁的4个展框保留玻璃与迎新字样。
