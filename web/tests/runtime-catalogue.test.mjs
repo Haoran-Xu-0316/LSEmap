@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {runtimeCatalogue} from '../tools/runtime-catalogue.mjs';
 import {campusLandmarks, detailFor, roomSearch} from '../src/content.js';
-import {galleryCaptureFor, galleryCards, galleryImagesForRelease, isEntranceView} from '../src/gallery-images.js';
+import {galleryCaptureFor, galleryCards, galleryImagesForRelease, isEntranceView, streetDirectory} from '../src/gallery-images.js';
 import {compressedDetailUrl} from '../src/model-loading.js';
 import {interiorDaylight} from '../src/interior-lighting.js';
 
@@ -26,6 +26,8 @@ test('the browser catalogue preserves identity and leaves publication evidence u
 
 test('room search accepts room codes, punctuation and the full published directory', () => {
   const find = roomSearch(projected.buildings);
+  const expected = full.buildings.flatMap(b => (b.interiorSpaces ?? []).map(room => [b.code, room.id]));
+  assert.deepEqual(find().map(room => [room.code, room.id]), expected);
   for (const building of full.buildings) {
     for (const room of building.interiorSpaces ?? []) {
       for (const query of [room.label, room.id]) {
@@ -111,6 +113,18 @@ test('all descriptions, image sets, camera actions and landmark searches agree w
       assert.equal(isEntranceView(actual, image), isEntranceView(building, image), name);
     }
   }
+  const streets = streetDirectory(runtime.buildings, byName);
+  const expected = images.filter(image => image.mode === 'campus' && image.name !== 'campus');
+  assert.deepEqual(streets.map(street => street.image).sort(), expected.map(record => record.name).sort());
+  const previews = galleryImagesForRelease(runtime.buildings);
+  for (const {image, host, capture} of streets) {
+    assert.ok(previews.get(image)?.has('strip'), image);
+    assert.equal(capture, byName.get(image));
+    assert.ok(detailFor(runtime.buildings.find(b => b.code === host)).images.some(([id]) => id === image));
+  }
+  const broken = new Map(byName);
+  broken.set('old-clare-market-granite', {...byName.get('old-clare-market-granite'), view:null});
+  assert.ok(!streetDirectory(runtime.buildings, broken).some(view => view.image === 'old-clare-market-granite'));
   for (const {host, image} of campusLandmarks) {
     const building = runtime.buildings.find(b => b.code === host);
     assert.equal(galleryCaptureFor(building, byName.get(image))?.mode, 'campus', image);
