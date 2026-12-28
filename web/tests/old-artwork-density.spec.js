@@ -1,60 +1,85 @@
-import {test,expect} from '@playwright/test';
+import {test, expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 
-test('OLD artwork retains open strands, topology and unrelated buildings',async()=>{
- const audit=JSON.parse(await readFile('result/blender/stage111-old/old-artwork-density-audit.json'));
- expect(audit.savedMeasurements.allOriginalObjectsUnchanged).toBeTruthy();
- expect(audit.savedMeasurements.openLatticeRetained).toBeTruthy();
- for(const family of audit.savedMeasurements.families){
-  expect(family.topologyUnchanged).toBeTruthy();
-  expect(family.afterHits).toBeGreaterThan(family.beforeHits*1.1);
-  expect(family.afterHits).toBeLessThan(family.samples*.75);
- }
- const before=JSON.parse(await readFile('result/blender/stage111-old/catalogue-before.json'));
- const after=JSON.parse(await readFile('dist/models/catalogue.json'));
- for(const b of before.buildings){
-  const current=after.buildings.find(x=>x.code===b.code);
-  if(b.code==='OLD')expect(current.detailedExterior.url).not.toBe(b.detailedExterior.url);
-  else expect(current.detailedExterior?.url).toBe(b.detailedExterior?.url);
-  expect(current.detailedInterior?.url).toBe(b.detailedInterior?.url);
-  expect(current.interiorSpaces).toEqual(b.interiorSpaces);
- }
-});
+async function json(path) {
+  return JSON.parse(await readFile('dist/' + path, 'utf8'));
+}
 
-test('OLD overview and detail share the same artwork geometry',async()=>{
- const catalogue=JSON.parse(await readFile('dist/models/catalogue.json'));
- const old=catalogue.buildings.find(b=>b.code==='OLD');
- const compared=[];
- for(const url of ['/models/campus.glb',old.detailedExterior.url]){
-  const bytes=await readFile('dist'+url);
-  const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
-  const families=[];
-  for(const mesh of doc.meshes)for(const p of mesh.primitives){
-   const m=doc.materials[p.material];
-   if(!/OLD_V106_double_sided_plastic|OLD_V84_FinalSale_products/.test(m.name))continue;
-   const position=doc.accessors[p.attributes.POSITION];
-   // Detail export splits vertices at shading boundaries. Triangle counts and
-   // geometric bounds are invariant; raw attribute vertex counts are not.
-   families.push({family:m.name.replace(/^WEB_(DETAIL_)?/,''),indices:doc.accessors[p.indices].count,min:position.min,max:position.max,pbr:m.pbrMetallicRoughness});
+async function fanlight(url) {
+  const bytes = await readFile('dist' + url);
+  const doc = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
+  const sheets = {};
+  for (const mesh of doc.meshes) for (const primitive of mesh.primitives) {
+    const material = doc.materials[primitive.material];
+    const name = /OLD372_(folded_mesh|shelf_mesh)(?:\.\d+)?$/.exec(material.name)?.[1];
+    if (!name) continue;
+    expect(sheets[name]).toBeUndefined();
+    expect(material.alphaMode).toBe('BLEND');
+    const pattern = material.extras.wireMesh;
+    for (const pitch of [pattern.pitchX, pattern.pitchY]) {
+      expect(pattern.width).toBeGreaterThan(0);
+      expect(pattern.width).toBeLessThan(pitch);
+    }
+    const points = doc.accessors[primitive.attributes.POSITION];
+    const uv = doc.accessors[primitive.attributes.TEXCOORD_0];
+    expect(uv.type).toBe('VEC2');
+    expect(uv.count).toBe(points.count);
+    sheets[name] = {
+      pattern, triangles:doc.accessors[primitive.indices].count / 3,
+      bounds:[...points.min, ...points.max],
+    };
   }
-  expect(families).toHaveLength(2);
-  compared.push(families.sort((a,b)=>a.family.localeCompare(b.family)));
- }
- expect(compared[0]).toEqual(compared[1]);
+  expect(Object.keys(sheets).sort()).toEqual(['folded_mesh', 'shelf_mesh']);
+  return sheets;
+}
+
+test('OLD entrance mesh survives desktop, detail and mobile packing', async () => {
+  const catalogue = await json('models/catalogue.json');
+  const mobile = await json('models/mobile-campus.json');
+  const old = catalogue.buildings.find(b => b.code === 'OLD');
+  const original = await fanlight('/models/campus.glb');
+  // Compare against the approved Blender export as well as the other views.
+  expect(original.folded_mesh.triangles).toBe(40827);
+  expect(original.shelf_mesh.triangles).toBe(5260);
+  for (const url of [old.detailedExterior.url, mobile.url]) {
+    const packaged = await fanlight(url);
+    for (const [name, sheet] of Object.entries(original)) {
+      expect(packaged[name].pattern).toEqual(sheet.pattern);
+      expect(packaged[name].triangles).toBe(sheet.triangles);
+      sheet.bounds.forEach((value,i) => expect(packaged[name].bounds[i]).toBeCloseTo(value, 3));
+    }
+  }
 });
 
-test('OLD entrance works on desktop and mobile with latest gallery',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- for(const width of [1440,390]){
-  await page.setViewportSize({width,height:1000});
-  await page.goto('/#OLD');
-  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD',{timeout:60000});
-  await expect(page.locator('#fallback')).toBeHidden();
-  expect(await page.locator('.brand-mark').evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
-  await page.locator('.detail-gallery img[src*="old-houghton-entrance"]').click();
-  await expect(page.locator('#gallery-image')).toBeVisible();
-  expect(await page.locator('#gallery-image').evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
-  await page.locator('#gallery-dialog [data-close]').click();
- }
- expect(errors).toEqual([]);
-});
+for (const phone of [false, true]) {
+  test.describe(phone ? 'phone' : 'desktop', () => {
+    test.use({viewport: phone ? {width:390, height:844} : {width:1440, height:900},
+      hasTouch:phone, isMobile:phone});
+    test('OLD street and relief renders open from the same release', async ({page}) => {
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      page.on('console', msg => {
+        if (/Shader Error|VALIDATE_STATUS false|GL_INVALID/.test(msg.text())) errors.push(msg.text());
+      });
+      const release = await json('release.json');
+      await page.goto('/#OLD');
+      await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', 'exterior-OLD', {timeout:45000});
+      await expect(page.locator('#fallback')).toBeHidden();
+      await page.locator('#street-view').click();
+      await expect(page.locator('#street-view')).toHaveAttribute('aria-pressed', 'true');
+      const disclosure = page.locator('#detail-disclosure');
+      if (phone && await disclosure.getAttribute('aria-expanded') === 'false') await disclosure.click();
+      for (const name of ['old-houghton-entrance', 'old-relief']) {
+        await page.locator('.detail-gallery img[data-gallery-name="' + name + '"]').click();
+        const image = page.locator('#gallery-image');
+        await expect(image).toBeVisible();
+        const path = '/images/' + name + '.webp';
+        const hash = release.assets[path].sha256.slice(0, 12);
+        await expect(image).toHaveAttribute('src', path + '?v=' + release.version + '-' + hash);
+        await image.evaluate(img => img.decode());
+        await page.locator('#gallery-dialog [data-close]').click();
+      }
+      expect(errors).toEqual([]);
+    });
+  });
+}
