@@ -180,11 +180,12 @@ test('a distant orbit substitutes cached exteriors only during drawing, includin
     const result = await page.evaluate(() => {
       const base = viewer.groups.get('SAW'), detail = viewer.exteriors.get('SAW');
       const visibility = () => [base.visible,detail.visible];
-      const observations = [];
+      const observations = [], orbit = [];
       const frame = (fail = false) => {
         viewer.needsRender = true;
-        viewer.renderPipeline.render = () => {
+        viewer.renderPipeline.render = options => {
           observations.push(visibility());
+          orbit.push(options.orbit);
           if (fail) throw Error('interrupted');
         };
         viewer.drawFrame(performance.now());
@@ -204,11 +205,11 @@ test('a distant orbit substitutes cached exteriors only during drawing, includin
         const far = near.clone(); far.z -= 220;
         viewer.moveCamera(near,far,false);
         frame();
-        return {observations, afterDrag, afterError, cached:viewer.exteriors.get('SAW') === detail};
+        return {observations, orbit, afterDrag, afterError, cached:viewer.exteriors.get('SAW') === detail};
       } finally { viewer.dispose(); }
     });
     expect(result).toEqual({observations:[[true,false],[true,false],[false,true],[false,true]],
-      afterDrag:[false,true], afterError:[false,true], cached:true});
+      orbit:[true,true,false,true], afterDrag:[false,true], afterError:[false,true], cached:true});
   } finally { await server.close(); }
 });
 
