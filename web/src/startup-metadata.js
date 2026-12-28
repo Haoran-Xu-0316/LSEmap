@@ -62,11 +62,23 @@ async function loadCatalogue(signal) {
 }
 
 /** On retry, keep verified metadata but restart any unfinished gallery request. */
-export function loadStartupMetadata({signal, needCatalogue = true, needGallery = true, galleryAfter} = {}) {
+export function loadStartupMetadata({
+  signal, needCatalogue = true, needGallery = true, galleryAfter, earlyRevision, earlyRenderer,
+} = {}) {
   const catalogue = needCatalogue ? loadCatalogue(signal) : null;
-  const requestGallery = () => fetchStartupJson('/gallery-manifest.json', {
-    signal, timeout: 12000, attempts: 1, priority:'low',
-  });
+  // The same native model can receive new camera poses and stills. If
+  // an edge serves the previous lighting pass, request the current one
+  // once. Preserve the existing path and cost for the common case.
+  const requestGallery = async () => {
+    const options = {signal, timeout:12000, attempts:1, priority:'low'};
+    const path = '/gallery-manifest.json';
+    const data = await fetchStartupJson(path, options);
+    if (!earlyRenderer || data?.sourceModelSha256 !== earlyRevision || data.rendererSha256 === earlyRenderer) return data;
+    const fresh = await fetchStartupJson(path + '?v=' + earlyRenderer.slice(0,12), options);
+    if (fresh?.sourceModelSha256 === earlyRevision && fresh.rendererSha256 !== earlyRenderer)
+      throw Error('Gallery renderer has not reached this edge');
+    return fresh;
+  };
   // One optional retry per startup, consumed only by a landmark or gallery action.
   let retryable = false;
   const initial = () => galleryAfter ? galleryAfter.then(requestGallery) : requestGallery();
