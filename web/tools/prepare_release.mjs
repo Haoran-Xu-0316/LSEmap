@@ -175,20 +175,24 @@ for (const [path, payload] of [
 if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</head>'))
   throw new Error('Unable to bind the campus revision to the release HTML');
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
-// The directory unlocks building selection on the cover. Request it beside
-// the renderer so a late script does not hold up the first usable controls.
-const preload = ['<link rel="preload" as="fetch" href="/runtime/models/catalogue.json" fetchpriority="high" />'];
+const galleryTag = `<meta name="lse-gallery-renderer" content="${rendererSha256}" />`;
+// Start only what makes the cover interactive. Vite already preloads the
+// renderer and its dependencies together on the application's first import.
+const directoryTag = '<link rel="preload" as="fetch" href="/runtime/models/catalogue.json" fetchpriority="high" />';
 // Use the picture's own media query and Vite URLs. Only preload the initial
 // orientation, so rotating a hidden cover never downloads a second image.
 const portrait = html.match(/<source\b[^>]*media="([^"]+)"[^>]*srcset="(\/assets\/campus-portrait-[\w-]+\.webp)"/);
 const wide = html.match(/<img\b[^>]*src="(\/assets\/campus-wide-[\w-]+\.webp)"/);
 if (!portrait || !wide) throw Error('Missing responsive campus covers');
+// Keep the exact import URLs available for a failed dynamic import. WebKit
+// can omit them from the error message. A meta tag starts no request.
+const modules = [];
 let navigationPreload, navigation;
 for (const file of await readdir(join(root, 'assets'))) {
   const asset = `assets/${file}`;
   paths.push(asset);
-  if (/^(viewer|three|campus-decoder)-[\w-]+\.js$/.test(file))
-    preload.push('<link rel="modulepreload" fetchpriority="low" crossorigin href="/' + asset + '" />');
+  const startup = /^(viewer|campus-decoder)-[\w-]+\.js$/.exec(file);
+  if (startup) modules.push(`<meta name="lse-module-${startup[1]}" content="/${asset}" />`);
   if (/^campus-low-bandwidth-[\w-]+\.glb$/.test(file)) {
     const bytes = await readFile(join(root, asset));
     const {compressed, descriptor} = await packNavigation(bytes);
@@ -219,7 +223,8 @@ for (const file of await readdir(join(root, 'assets'))) {
 }
 const startupTransport = JSON.stringify({desktop:campusTransport,mobile,navigation}).replaceAll('<','\\u003c');
 const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
-const startupTags = [revisionTag, transportTag, ...preload].join('\n    ');
+if (modules.length !== 2) throw Error('Missing startup module recovery URLs');
+const startupTags = [revisionTag, galleryTag, transportTag, directoryTag, ...modules].join('\n    ');
 // Begin the matching cover and geometry requests before evaluating the application.
 const entryTag = '<script type="module"';
 if (!navigationPreload || !html.includes(entryTag)) throw Error('Missing campus startup tags');
