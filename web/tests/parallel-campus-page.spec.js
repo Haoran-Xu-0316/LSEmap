@@ -99,7 +99,7 @@ for (const [profile, connection, duration] of [
     await expect(page.locator('canvas')).toHaveAttribute('data-district-ready','true');
     await expect(page.locator('#zoom-in')).toBeEnabled();
     const decoder = () => paths.filter(path => path.startsWith('/draco/')).sort();
-    if (connection.saveData || connection.effectiveType === '3g') expect(decoder()).toEqual([]);
+    expect(decoder()).toEqual([]);
     await page.locator('.building-row[data-code="OLD"]').click();
     await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD');
     expect(decoder()).toEqual(['/draco/draco_decoder.wasm','/draco/draco_wasm_wrapper.js']);
