@@ -108,6 +108,11 @@ export class TemporalAntialiasingPass extends Pass {
           minimum = min(current, max(minimum, mean - deviation * 1.5));
           maximum = max(current, min(maximum, mean + deviation * 1.5));
           vec3 retained = clamp(reconstructHistory(oldUv), minimum, maximum);
+          // At a fraction of a pixel, adjacent frames complement each other.
+          // As movement approaches a full pixel, favour the fresh frame so
+          // high-contrast mullions do not carry across the facade.
+          float motionPx = length((oldUv - vUv) / pixelSize);
+          weight *= 1.0 - 0.45 * smoothstep(0.03, 0.7, motionPx);
           gl_FragColor.rgb = mix(current, retained, weight);
         }
       `,
