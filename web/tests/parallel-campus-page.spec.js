@@ -139,11 +139,62 @@ for (const saveData of [true, false]) {
 
 test.describe('phone landmark navigation', () => {
   test.use({viewport:{width:390, height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:3});
+  test('a street waits for the full campus, upgrades only its visible host and cancels a stale visit', async ({page}) => {
+    await networkProfile(page, {effectiveType:'4g', downlink:12}, 750);
+    const requests = [];
+    const exteriors = /\/models\/details\/([a-z0-9]+)-exterior-[a-f0-9]+\.glb(?:\.gz)?$/;
+    page.on('request', request => {
+      const code = new URL(request.url()).pathname.match(exteriors)?.[1];
+      if (code) requests.push(code);
+    });
+    const gate = () => {
+      let release;
+      const wait = new Promise(resolve => {release = resolve;});
+      return {wait, release};
+    };
+    const campus = gate(), facade = gate();
+    await page.route(/\/models\/campus-mobile-\d+-[a-f0-9]+\.bin\.gz$/, async route => {
+      await campus.wait;
+      await route.continue();
+    });
+    await page.route(/\/models\/details\/saw-exterior-/, async route => {
+      await facade.wait;
+      await route.continue();
+    });
+    const canvas = page.locator('canvas');
+    const visit = async term => {
+      await page.locator('#index-toggle').tap();
+      await page.getByRole('searchbox').fill(term);
+      await page.locator('[data-landmark][data-exact]').tap();
+      await expect(page.locator('#sidebar')).toBeHidden();
+    };
+    try {
+      await page.goto('/');
+      await expect(canvas).toHaveAttribute('data-campus-quality','navigation');
+      await visit('大地球');
+      await expect(canvas).toHaveAttribute('data-globe-ready','full');
+      expect(requests).toEqual([]);
+      campus.release();
+      await expect(canvas).toHaveAttribute('data-campus-quality','full',{timeout:45000});
+      await expect.poll(() => requests).toEqual(['saw']);
+      await visit('Clare Market花岗岩铺装');
+      facade.release();
+      await expect(canvas).toHaveAttribute('data-campus-details','OLD',{timeout:45000});
+      expect(requests).toEqual(['saw','old']);
+      await visit('林肯公园');
+      await expect(page.locator('#view-mode')).toHaveText('Lincoln’s Inn Fields');
+      await page.waitForTimeout(500);
+      expect(requests).toEqual(['saw','old']);
+      await expect(canvas).toHaveAttribute('data-campus-details','OLD');
+    } finally { campus.release(); facade.release(); }
+  });
+
   for (const saveData of [true, false]) {
     test(`the globe sharpens without another touch on the ${saveData ? 'navigation' : 'full'} layer`, async ({page}) => {
       await networkProfile(page, {saveData, effectiveType:'4g', downlink:10}, 800);
-      const maps = [];
+      const maps = [], exteriorRequests = [];
       page.on('request', request => {
+        if (request.url().includes('-exterior-')) exteriorRequests.push(request.url());
         if (/^\/assets\/globe-[a-f0-9]{16}\.png$/.test(new URL(request.url()).pathname))
           maps.push(request.url());
       });
@@ -169,6 +220,10 @@ test.describe('phone landmark navigation', () => {
       await expect(canvas).toHaveAttribute('data-globe-ready', 'full');
       await expect(canvas).toHaveAttribute('data-campus-quality', layer);
       expect(maps).toHaveLength(saveData ? 1 : 0);
+      if (saveData) {
+        await page.waitForTimeout(500);
+        expect(exteriorRequests).toEqual([]);
+      }
     });
   }
 });
