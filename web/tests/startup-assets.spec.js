@@ -68,6 +68,68 @@ test('a published page recovers when its script reaches the edge late', async ({
   expect(page.url().endsWith(path)).toBe(true);
 });
 
+test('a retired viewer waits for the current HTML even if its new entry is late', async ({page}) => {
+  const loads = countLoads(page);
+  const html = await (await page.request.get('/')).text();
+  const entry = html.match(/src="(\/assets\/index-[\w-]+\.js)"/)[1];
+  const bundle = await (await page.request.get(entry)).text();
+  const retired = text => text.replaceAll(entry,'/assets/index-obsolete.js')
+    .replaceAll(/viewer-[\w-]+\.js/g,'viewer-obsolete.js');
+  let probes = 0, checks = 0;
+  await page.route('**/assets/viewer-obsolete.js', missing);
+  await page.route('**/assets/index-obsolete.js', route =>
+    route.fulfill({contentType:'application/javascript',body:retired(bundle)}));
+  await page.route('**/runtime/release.json', route => loads() === 1
+    ? route.fulfill({json:{entryScript:'/assets/index-obsolete.js'}}) : route.continue());
+  await page.route(url => url.pathname === '/', route => {
+    if (route.request().resourceType() === 'fetch') ++probes;
+    return route.fulfill({contentType:'text/html',body:probes < 2 ? retired(html) : html});
+  });
+  await page.route(url => url.pathname === entry, route => {
+    if (route.request().method() === 'HEAD' && ++checks === 1) return missing(route);
+    return route.continue();
+  });
+  await page.goto(path,{waitUntil:'commit'});
+  await expect.poll(loads).toBe(2);
+  await expect(page.locator('#retry')).toBeVisible();
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD',{timeout:45000});
+  expect(probes).toBe(3);
+  expect(checks).toBe(2);
+  expect(loads()).toBe(3);
+  expect(page.url().endsWith(path)).toBe(true);
+});
+
+test('a late viewer from the same release can recover without replacing the building URL', async ({page}) => {
+  const loads = countLoads(page);
+  let checks = 0;
+  await page.route(url => /^\/assets\/viewer-[\w-]+\.js$/.test(url.pathname), route => {
+    if (route.request().method() === 'HEAD') checks++;
+    return checks ? route.continue() : missing(route);
+  });
+  await page.goto(path,{waitUntil:'commit'});
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD',{timeout:45000});
+  expect(checks).toBe(1);
+  expect(loads()).toBe(3);
+  expect(page.url().endsWith(path)).toBe(true);
+});
+
+test('a retired stylesheet repairs itself without interrupting the 3D page', async ({page}) => {
+  const loads = countLoads(page);
+  const html = await (await page.request.get('/')).text();
+  let probes = 0;
+  await page.route(url => url.pathname === '/assets/index-obsolete.css', missing);
+  await page.route(url => url.pathname === '/', route => {
+    if (route.request().resourceType() === 'fetch') ++probes;
+    const stale = html.replace(/\/assets\/index-[\w-]+\.css/g, '/assets/index-obsolete.css');
+    return route.fulfill({contentType:'text/html',body:probes ? html : stale});
+  });
+  await page.goto(path);
+  await expect(page.locator('.masthead')).toHaveCSS('display', 'flex');
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD',{timeout:45000});
+  expect(probes).toBe(1);
+  expect(loads()).toBe(1);
+});
+
 test('a successful header and a failing script cannot cause a reload loop', async ({page}) => {
   const loads = countLoads(page);
   let checks = 0;
