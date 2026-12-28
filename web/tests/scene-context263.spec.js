@@ -235,12 +235,10 @@ async function contextServer() {
   const server = await createServer({
     server: { host: '127.0.0.1', port: 0 }, logLevel: 'error',
     plugins: [{ name: 'scene-context263', enforce: 'pre',
-      async load(id) { if (id.endsWith('/src/viewer.js?baseline263')) return readFile(`${output}/before-viewer.js`, 'utf8'); },
       configureServer(server) { server.middlewares.use('/__context263', (request, response) => {
-        const suffix = request.url.includes('baseline') ? '?baseline263' : '';
         response.setHeader('Content-Type', 'text/html'); response.end(`<!doctype html><link rel="icon" href="data:,"><style>body{margin:0}#stage{width:1000px;height:800px}#labels{display:none}</style><div id="stage"></div><div id="labels"></div><script type="module">
           import * as THREE from '/@fs/${process.cwd()}/node_modules/three/build/three.module.js';
-          import {CampusViewer} from '/src/viewer.js${suffix}';
+          import {CampusViewer} from '/src/viewer.js';
           const c=await(await fetch('/models/catalogue.json')).json();
           const v=new CampusViewer(document.querySelector('#stage'),document.querySelector('#labels'),c.buildings,()=>{},()=>{throw Error('Context lost')},()=>{},c.sourceModelSha256);
           window.viewer=v;window.THREE=THREE;window.catalogue=c;v.loadCampusExteriors=async()=>{};await v.load();await v.environmentReady;
@@ -335,92 +333,111 @@ test('61A retains the Strand Underpass road, paint and walls from first paving o
   } finally { await server.close(); }
 });
 
-async function captureSawStreet(browser, modes) {
+async function captureSawStreet(browser) {
   const server = await contextServer();
-  const records = {}, errors = [];
+  const errors = [];
+  let record;
   try {
-    for (const mode of modes) {
-      const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
-      page.on('pageerror', error => errors.push(error.message));
-      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
-      try {
-        await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/__context263?${mode}`);
-        await page.waitForFunction(() => window.ready, null, { timeout: 90000 });
-        records[mode] = await page.evaluate(async () => {
-          const v = viewer, b = catalogue.buildings.find(b => b.code === 'SAW');
-          const cameraBefore = v.camera.position.clone();
-          const started = performance.now(); v.select(b); const synchronousSelectMs = performance.now() - started;
-          const requested = {
-            position: (v.transition?.position ?? v.camera.position).toArray().map(n => Number(n.toFixed(8))),
-            target: (v.transition?.target ?? v.controls.target).toArray().map(n => Number(n.toFixed(8))),
-            fov: v.camera.fov,
-          };
-          v.frame = requestAnimationFrame(v.tick);
-          await new Promise(requestAnimationFrame);
-          const cameraRespondedBeforeContext = !v.camera.position.equals(cameraBefore) && !v.localContext?.activeGroup;
-          await v.localContext?.ready;
-          await v.upgradeModel(b, 'exterior'); cancelAnimationFrame(v.frame);
-          if (v.transition) v.moveCamera(v.transition.position, v.transition.target, false);
-          v.controls.update(); v.camera.updateMatrixWorld();
-          for (let i = 0; i < 4; i++) v.renderPipeline.render({ moving: false, progressive: true, restart: i === 0 });
-          const local = v.localContext?.activeGroup;
-          const effective = object => { for (let p = object; p; p = p.parent) if (!p.visible) return false; return true; };
-          const count = roots => { let meshes = 0, triangles = 0; for (const root of roots.filter(Boolean)) root.traverse(object => { if (object.isMesh && effective(object)) { meshes++; triangles += (object.geometry.index?.count ?? object.geometry.attributes.position.count) / 3; } }); return { meshes, triangles }; };
-          const isolated = { local: local?.userData.streetContext ?? null, originals: ['SITE', 'LANDSCAPE', 'CONTEXT'].map(code => ({ code, visible: v.groups.get(code).visible })), public: count([local]), otherBuildings: [...v.groups].filter(([code, group]) => !['SAW', 'SITE', 'LANDSCAPE', 'CONTEXT'].includes(code) && group.visible).map(([code]) => code) };
-          const ray = new THREE.Raycaster(new THREE.Vector3(-45.12255, 30, -9.88738), new THREE.Vector3(0, -1, 0));
-          const originalTree = ray.intersectObject(v.groups.get('LANDSCAPE'), true)[0];
-          const localTree = local ? ray.intersectObject(local, true)[0] : null;
-          let surfaceZoom = null;
-          if (local) for (const [x, z] of [[-39, -7], [-40, 0], [-42, 6], [-43, 14]]) {
-            ray.set(new THREE.Vector3(x, 1, z), new THREE.Vector3(0, -1, 0));
-            const ground = ray.intersectObject(local, true).find(hit => /yorkstone|paving|asphalt|slab/.test(hit.object.material.name));
-            if (!ground) continue;
-            const screen = ground.point.clone().project(v.camera), rect = v.canvas.getBoundingClientRect();
-            const hit = v.surfaceAt({ clientX: rect.left + (screen.x + 1) * rect.width / 2, clientY: rect.top + (1 - screen.y) * rect.height / 2 });
-            if (hit && /yorkstone|paving|asphalt|slab/.test(hit.object.material.name)) { surfaceZoom = { material: hit.object.material.name, difference: hit.point.distanceTo(ground.point) }; break; }
-          }
-          return { requested, camera: { position: v.camera.position.toArray().map(n => Number(n.toFixed(8))), target: v.controls.target.toArray().map(n => Number(n.toFixed(8))), fov: v.camera.fov }, synchronousSelectMs, cameraRespondedBeforeContext, isolated, tree: { originalY: originalTree.point.y, localY: localTree?.point.y ?? null }, surfaceZoom, code: b.code, sourceModelSha256: catalogue.sourceModelSha256 };
-        });
-        await page.locator('canvas').screenshot({ path: `${output}/${mode}-saw.png` });
-        await page.evaluate(() => { const v=viewer;v.camera.fov=48;v.updateCameraProjection();v.moveCamera(new THREE.Vector3(-39,3,3),new THREE.Vector3(-49,1.8,-10),false);v.camera.updateMatrixWorld();for(let i=0;i<4;i++)v.renderPipeline.render({moving:false,progressive:true,restart:i===0}); });
-        await page.locator('canvas').screenshot({ path: `${output}/${mode}-street.png` });
-        if (mode === 'candidate') records[mode].lifecycle = await page.evaluate(async () => {
-          const v = viewer, b = catalogue.buildings.find(b => b.code === 'SAW'), cached = v.localContext.activeGroup;
-          const selectedBounds = new THREE.Box3(new THREE.Vector3(...b.bounds.min), new THREE.Vector3(...b.bounds.max));
-          const context = v.localContext;
-          const onPaving = context.onPavingReady;
-          const paved = new Promise(resolve => { context.onPavingReady = resolve; });
-          const pending = context.activate('discarded', selectedBounds);
-          await Promise.race([paved, pending]);
-          context.onPavingReady = onPaving;
-          const partial = context.preview;
-          let disposedCopies = 0, disposedMaterials = 0;
-          const partialMeshes = partial?.children.length ?? 0;
-          partial?.traverse(object => { object.geometry?.addEventListener('dispose', () => disposedCopies++); object.material?.addEventListener('dispose', () => disposedMaterials++); });
-          v.toggleContext(true); const cancelled = await pending;
-          const cancellation = { returnedNull: cancelled === null, partialMeshes, disposedCopies, disposedMaterials, cached: v.localContext.cache.has('discarded') };
-          const full = { localVisible: v.localContext.root.visible, siteVisible: v.groups.get('SITE').visible, landscapeVisible: v.groups.get('LANDSCAPE').visible, contextVisible: v.groups.get('CONTEXT').visible };
-          v.toggleContext(false); await v.localContext.ready; const reused = v.localContext.activeGroup === cached;
-          await v.showInterior(b); await v.upgradeModel(b, 'interior');
-          const interior = { localVisible: v.localContext.root.visible, campusVisible: v.campus.visible, mode: v.mode };
-          v.select(b); await v.localContext.ready; await v.upgradeModel(b, 'exterior');
-          const returned = v.localContext.activeGroup === cached;
-          v.home(false); const overview = { localVisible: v.localContext.root.visible, siteVisible: v.groups.get('SITE').visible, landscapeVisible: v.groups.get('LANDSCAPE').visible };
-          v.dispose(); return { cancellation, full, reused, interior, returned, overview, cacheDisposed: v.localContext.cache.size === 0 && v.localContext.root.children.length === 0 };
-        });
-      } finally { await page.evaluate(() => window.viewer?.disposed || window.viewer?.dispose()).catch(() => {}); await page.close(); }
-    }
-    await writeFile(`${output}/verification.json`, JSON.stringify({ records, errors }, null, 2) + '\n');
+    const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    try {
+      await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/__context263`);
+      await page.waitForFunction(() => window.ready, null, { timeout: 90000 });
+      record = await page.evaluate(async () => {
+        const v = viewer, b = catalogue.buildings.find(b => b.code === 'SAW');
+        const cameraBefore = v.camera.position.clone();
+        const started = performance.now(); v.select(b); const synchronousSelectMs = performance.now() - started;
+        const requested = {
+          position: (v.transition?.position ?? v.camera.position).toArray().map(n => Number(n.toFixed(8))),
+          target: (v.transition?.target ?? v.controls.target).toArray().map(n => Number(n.toFixed(8))),
+          fov: v.camera.fov,
+        };
+        v.frame = requestAnimationFrame(v.tick);
+        await new Promise(requestAnimationFrame);
+        const cameraRespondedBeforeContext = !v.camera.position.equals(cameraBefore) && !v.localContext?.activeGroup;
+        await v.localContext?.ready;
+        await v.upgradeModel(b, 'exterior'); cancelAnimationFrame(v.frame);
+        if (v.transition) v.moveCamera(v.transition.position, v.transition.target, false);
+        v.controls.update(); v.camera.updateMatrixWorld();
+        for (let i = 0; i < 4; i++) v.renderPipeline.render({ moving: false, progressive: true, restart: i === 0 });
+        const local = v.localContext?.activeGroup;
+        const effective = object => { for (let p = object; p; p = p.parent) if (!p.visible) return false; return true; };
+        const count = roots => { let meshes = 0, triangles = 0; for (const root of roots.filter(Boolean)) root.traverse(object => { if (object.isMesh && effective(object)) { meshes++; triangles += (object.geometry.index?.count ?? object.geometry.attributes.position.count) / 3; } }); return { meshes, triangles }; };
+        const isolated = { local: local?.userData.streetContext ?? null, originals: ['SITE', 'LANDSCAPE', 'CONTEXT'].map(code => ({ code, visible: v.groups.get(code).visible })), public: count([local]), otherBuildings: [...v.groups].filter(([code, group]) => !['SAW', 'SITE', 'LANDSCAPE', 'CONTEXT'].includes(code) && group.visible).map(([code]) => code) };
+        const ray = new THREE.Raycaster(new THREE.Vector3(-45.12255, 30, -9.88738), new THREE.Vector3(0, -1, 0));
+        const originalTree = ray.intersectObject(v.groups.get('LANDSCAPE'), true)[0];
+        const localTree = local ? ray.intersectObject(local, true)[0] : null;
+        let surfaceZoom = null;
+        if (local) for (const [x, z] of [[-39, -7], [-40, 0], [-42, 6], [-43, 14]]) {
+          ray.set(new THREE.Vector3(x, 1, z), new THREE.Vector3(0, -1, 0));
+          const ground = ray.intersectObject(local, true).find(hit => /yorkstone|paving|asphalt|slab/.test(hit.object.material.name));
+          if (!ground) continue;
+          const screen = ground.point.clone().project(v.camera), rect = v.canvas.getBoundingClientRect();
+          const hit = v.surfaceAt({ clientX: rect.left + (screen.x + 1) * rect.width / 2, clientY: rect.top + (1 - screen.y) * rect.height / 2 });
+          if (hit && /yorkstone|paving|asphalt|slab/.test(hit.object.material.name)) { surfaceZoom = { material: hit.object.material.name, difference: hit.point.distanceTo(ground.point) }; break; }
+        }
+        return { requested, camera: { position: v.camera.position.toArray().map(n => Number(n.toFixed(8))), target: v.controls.target.toArray().map(n => Number(n.toFixed(8))), fov: v.camera.fov }, synchronousSelectMs, cameraRespondedBeforeContext, isolated, tree: { originalY: originalTree.point.y, localY: localTree?.point.y ?? null }, surfaceZoom, code: b.code, sourceModelSha256: catalogue.sourceModelSha256 };
+      });
+      await page.locator('canvas').screenshot({ path: `${output}/saw.png` });
+      await page.evaluate(() => { const v=viewer;v.camera.fov=48;v.updateCameraProjection();v.moveCamera(new THREE.Vector3(-39,3,3),new THREE.Vector3(-49,1.8,-10),false);v.camera.updateMatrixWorld();for(let i=0;i<4;i++)v.renderPipeline.render({moving:false,progressive:true,restart:i===0}); });
+      await page.locator('canvas').screenshot({ path: `${output}/street.png` });
+      record.lifecycle = await page.evaluate(async () => {
+        const v = viewer, b = catalogue.buildings.find(b => b.code === 'SAW'), cached = v.localContext.activeGroup;
+        const selectedBounds = new THREE.Box3(new THREE.Vector3(...b.bounds.min), new THREE.Vector3(...b.bounds.max));
+        const context = v.localContext;
+        const onPaving = context.onPavingReady;
+        const paved = new Promise(resolve => { context.onPavingReady = resolve; });
+        const pending = context.activate('discarded', selectedBounds);
+        await Promise.race([paved, pending]);
+        context.onPavingReady = onPaving;
+        const partial = context.preview;
+        let disposedCopies = 0, disposedMaterials = 0;
+        const partialMeshes = partial?.children.length ?? 0;
+        partial?.traverse(object => { object.geometry?.addEventListener('dispose', () => disposedCopies++); object.material?.addEventListener('dispose', () => disposedMaterials++); });
+        v.toggleContext(true); const cancelled = await pending;
+        const cancellation = { returnedNull: cancelled === null, partialMeshes, disposedCopies, disposedMaterials, cached: v.localContext.cache.has('discarded') };
+        const full = { localVisible: v.localContext.root.visible, siteVisible: v.groups.get('SITE').visible, landscapeVisible: v.groups.get('LANDSCAPE').visible, contextVisible: v.groups.get('CONTEXT').visible };
+        v.toggleContext(false); await v.localContext.ready; const reused = v.localContext.activeGroup === cached;
+        await v.showInterior(b); await v.upgradeModel(b, 'interior');
+        const interior = { localVisible: v.localContext.root.visible, campusVisible: v.campus.visible, mode: v.mode };
+        v.select(b); await v.localContext.ready; await v.upgradeModel(b, 'exterior');
+        const returned = v.localContext.activeGroup === cached;
+        v.home(false); const overview = { localVisible: v.localContext.root.visible, siteVisible: v.groups.get('SITE').visible, landscapeVisible: v.groups.get('LANDSCAPE').visible };
+        v.dispose(); return { cancellation, full, reused, interior, returned, overview, cacheDisposed: v.localContext.cache.size === 0 && v.localContext.root.children.length === 0 };
+      });
+    } finally { await page.evaluate(() => window.viewer?.disposed || window.viewer?.dispose()).catch(() => {}); await page.close(); }
+    await writeFile(`${output}/verification.json`, JSON.stringify({ record, errors }, null, 2) + '\n');
     expect(errors).toEqual([]);
-    return records;
+    return record;
   } finally { await server.close(); }
 }
 
-// Check the live camera and street independently of the archived viewer.
+// Reproject the surveyed corners with Three.js independently of the fit code.
+function checkFraming(pose, building) {
+  const camera = new THREE.PerspectiveCamera(pose.fov, 1000/800, .1, 5000);
+  camera.position.fromArray(pose.position);
+  const corners = building.exteriorFramingCorners.map(p => new THREE.Vector3(...p));
+  const target = corners.reduce((sum, point) => sum.add(point), new THREE.Vector3()).divideScalar(corners.length);
+  expect(target.distanceTo(new THREE.Vector3(...pose.target))).toBeLessThan(1e-6);
+  const offset = camera.position.clone().sub(target);
+  expect(offset.angleTo(new THREE.Vector3(...building.exteriorDirection))).toBeLessThan(1e-6);
+  expect(camera.fov).toBe(38);
+  camera.lookAt(target);
+  camera.updateMatrixWorld();
+  const projected = corners.map(point => point.project(camera));
+  const width = Math.max(...projected.map(point => Math.abs(point.x)));
+  const height = Math.max(...projected.map(point => Math.abs(point.y)));
+  expect(Math.max(width / .86, height / .80)).toBeCloseTo(1, 5);
+  expect(projected.every(point => point.z > -1 && point.z < 1)).toBe(true);
+}
+
 test('SAW retains nearby public street context while camera response, overview, room views and surface zoom stay coherent', async ({ browser }) => {
   test.setTimeout(150000);
-  const { candidate: p } = await captureSawStreet(browser, ['candidate']);
-  expect(p.sourceModelSha256).toBe(JSON.parse(await readFile('dist/models/catalogue.json', 'utf8')).sourceModelSha256);
+  const p = await captureSawStreet(browser);
+  const catalogue = JSON.parse(await readFile('dist/models/catalogue.json', 'utf8'));
+  expect(p.sourceModelSha256).toBe(catalogue.sourceModelSha256);
+  checkFraming(p.camera, catalogue.buildings.find(b => b.code === 'SAW'));
   // The street must not move the selected camera while its meshes arrive.
   expect(p.camera).toEqual(p.requested);
   expect(p.tree.localY).toBeCloseTo(p.tree.originalY, 5);
@@ -441,20 +458,4 @@ test('SAW retains nearby public street context while camera response, overview, 
   expect(p.lifecycle.interior).toEqual({ localVisible: false, campusVisible: false, mode: 'interior' });
   expect(p.lifecycle.overview).toEqual({ localVisible: false, siteVisible: true, landscapeVisible: true });
   expect(p.lifecycle.reused && p.lifecycle.returned && p.lifecycle.cacheDisposed).toBe(true);
-});
-
-test('historical SAW street framing and tree visibility against the earlier viewer', async ({ browser }) => {
-  test.setTimeout(150000);
-  // Fail early when the pre-263 viewer is unavailable instead of waiting for a server timeout.
-  await readFile(`${output}/before-viewer.js`);
-  const records = await captureSawStreet(browser, ['baseline', 'candidate']);
-  const p = records.candidate;
-  expect(p.sourceModelSha256).toBe(records.baseline.sourceModelSha256);
-  const former = records.baseline.camera;
-  expect(p.camera.target).toEqual(former.target);
-  expect(p.camera.fov).toBe(former.fov);
-  const offset = c => new THREE.Vector3(...c.position).sub(new THREE.Vector3(...c.target));
-  expect(offset(p.camera).angleTo(offset(former))).toBeLessThan(1e-6);
-  expect(offset(p.camera).length()).toBeLessThan(offset(former).length());
-  expect(records.baseline.tree.localY).toBeNull();
 });
