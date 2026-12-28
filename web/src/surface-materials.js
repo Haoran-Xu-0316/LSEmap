@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { applyGlassOptics, isMarshallEntranceGlass } from "./street-reflections.js";
 import {deviceBudget} from "./device-budget.js";
 import { GROUND_FINISHES } from "./ground-textures.js";
-import { applyFoliageDetail } from "./foliage-materials.js";
+import { applyFoliageDetail, isPlaneBark } from "./foliage-materials.js";
 import { OUTDOOR_ATMOSPHERE, DISTANT_GROUND_GLSL } from "./outdoor-environment.js";
 import { prepareWireGrid } from "./wire-grid-materials.js";
 
@@ -62,7 +62,7 @@ export function outdoorSurfaceKind(name) {
   if (/(?:^|_)MAR25_paving(?:\.\d+)?$|SITE_V47_(?:slab|yorkstone|edge)|PORTSMOUTH_estimated_yorkstone|(?:^|_)pale_gray_stone_\d+(?:\.|$)|CBG(?:203_ROOF|205_PODIUM)_paving|LRB_NEXT_PLAZA155_stone|GIV367_(stone|edge|step)|COW368_(kerb|stone)|COW217_COW_V118_stone$|SAR_V119_stone$|SAR369_(kerb|bathstone|honey)$/i.test(name)) return 'stone';
   if (/SITE_V47_wood/i.test(name)) return 'timber';
   if (/(?:^|_)soil$/i.test(name)) return 'soil';
-  if (/(?:^|_)bark$/i.test(name)) return 'bark';
+  if (isPlaneBark(name) || /(?:^|_)bark$/i.test(name)) return 'bark';
   if (/foliage/i.test(name)) return 'foliage';
   return null;
 }
@@ -347,7 +347,7 @@ export function refineMaterialFinish(material, environmentMap = null, streetFron
     material.roughness = 0.9;
     if (outdoorKind === "paving-grid")
       material.color.lerp(new THREE.Color(.31, .32, .305), .65);
-  } else if (matches(/foliage|Lincoln Inn Fields grass|(?:^|_)soil$|(?:^|_)bark$/i)) {
+  } else if (outdoorKind === 'bark' || matches(/foliage|Lincoln Inn Fields grass|(?:^|_)soil$/i)) {
     material.metalness = 0;
     material.roughness = matches(/foliage/) ? 0.88 : 0.96;
     if (outdoorKind === "grass")
@@ -552,6 +552,7 @@ export function applySurfaceDetail(material, groundTextures = null, streetFront 
 function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   const kind = outdoorSurfaceKind(material.name);
   const asphalt = kind === 'asphalt', bark = kind === 'bark';
+  const planeBark = bark && isPlaneBark(material.name);
   const outdoor = Boolean(kind), timber = kind === 'timber';
   const slateRoof = kind === 'roof-slate', roof = slateRoof || kind === 'roof-flat';
   // The plaza already has physical joints. Only the continuous grade in
@@ -664,7 +665,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   // a shader. Otherwise the textured foyer is lit as an outdoor pavement.
   const previous = material.onBeforeCompile;
   const previousKey = previous === THREE.Material.prototype.onBeforeCompile ? "" : material.customProgramCacheKey();
-  material.customProgramCacheKey = () => previousKey + `lse-surface-finish18-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.customProgramCacheKey = () => previousKey + `lse-surface-finish19-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : planeBark ? "plane-bark" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -726,6 +727,22 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       // Keep the source palette midpoint without oversized concrete blotches.
       vec3 surfaceColor = mix(surfaceColorA, surfaceColorB, 0.5 + (grain - 0.5) * ${paving ? "0.45" : outdoor ? "1.2" : "0.32"});
       float surfaceHeight = resolvedGrain * surfaceBump * noiseVisibility;
+      ${planeBark ? `
+      // Grey-brown plates shed in patches to expose pale sapwood tones.
+      // Both layers stay in world space across joints and fade at a distance.
+      vec3 barkPoint = vSurfacePosition * vec3(4.3, 3.2, 4.3);
+      float barkFade = 1. - smoothstep(.17, .77, length(fwidth(barkPoint)));
+      float barkEdge = max(.035, length(fwidth(barkPoint)) * .27);
+      if (barkFade > .001) {
+        float plate = surfaceNoise(barkPoint) + .28 * (resolvedGrain - .5);
+        float lightPatch = smoothstep(.56 - barkEdge, .56 + barkEdge, plate);
+        float darkPatch = 1. - smoothstep(.39 - barkEdge, .39 + barkEdge, plate);
+        vec3 pattern = mix(vec3(.95, .99, .98), vec3(1.54, 1.53, 1.39), lightPatch);
+        surfaceColor *= mix(vec3(1.), pattern * (1. - .32 * darkPatch), barkFade);
+        surfaceHeight -= lightPatch * barkFade * .0018;
+      }
+      surfaceColor *= mix(.7, 1., smoothstep(.04, .78, vSurfacePosition.y));
+      ` : ""}
       ${oldLimestone ? `
       // OLD has modelled ashlar joints and arch voussoirs. Use the actual
       // courses, adding just the mottling and runoff visible on the stone.
