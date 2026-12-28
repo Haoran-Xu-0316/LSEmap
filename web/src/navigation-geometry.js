@@ -1,3 +1,6 @@
+// Four triangles cover most shared edges in the campus meshes.
+export const indexWindow = 12;
+
 // The overview uses separate tightly packed positions and triangle indices.
 // Descend only into the release's verified, single-buffer GLB.
 export function visitNavigationGeometry(buffer, visit) {
@@ -13,13 +16,16 @@ export function visitNavigationGeometry(buffer, visit) {
   for (const mesh of scene.meshes) for (const primitive of mesh.primitives) {
     const position = scene.accessors[primitive.attributes.POSITION];
     const index = scene.accessors[primitive.indices];
+    const window = index.extras?.navigationWindow ?? 0;
     const step = position.extras?.navigationStep;
     const repeats = position.extras?.navigationWindow ?? 0;
     if (repeats !== 0 && repeats !== 256 && repeats !== 255) throw Error("Unknown navigation coordinate format");
+    if (window !== 0 && (window !== indexWindow || repeats !== 255))
+      throw Error("Unknown navigation index format");
     if (!(step > 0) || position.componentType !== 5126 || ![5123, 5125].includes(index.componentType))
       throw Error("Unexpected navigation geometry");
     visit(array(position, Float32Array, 3), position.min, step,
-      array(index, index.componentType === 5123 ? Uint16Array : Uint32Array, 1), repeats);
+      array(index, index.componentType === 5123 ? Uint16Array : Uint32Array, 1), repeats, window);
   }
 }
 
@@ -34,7 +40,7 @@ export function restoreNavigationGeometry(buffer) {
     scratch.set(new Uint8Array(buffer, array.byteOffset, array.byteLength));
     return scratch;
   }
-  visitNavigationGeometry(buffer, (points, min, step, indices, repeats) => {
+  visitNavigationGeometry(buffer, (points, min, step, indices, repeats, window) => {
     const n = points.length / 3;
     const xyz = copy(points);
     const split = repeats === 255;
@@ -61,13 +67,31 @@ export function restoreNavigationGeometry(buffer) {
       }
     }
     const faces = copy(indices);
-    for (let i = 0, previous = 0; i < indices.length; ++i) {
-      let delta = 0;
+    // Zero introduces the next vertex in first-use order. Short codes
+    // copy an earlier corner. Older releases only carry differences.
+    let next = 0;
+    for (let i = 0; i < indices.length; ++i) {
+      let code = 0;
       for (let k = 0; k < indices.BYTES_PER_ELEMENT; ++k)
-        delta |= faces[k*indices.length + i] << (k * 8);
-      if (split) delta = (delta >>> 1) ^ -(delta & 1);
-      indices[i] = previous + delta;
-      previous = indices[i];
+        code |= faces[k*indices.length + i] << (k * 8);
+      if (window) {
+        code >>>= 0;
+        if (code === 0) {
+          if (next >= n) throw Error("Unexpected navigation vertex");
+          indices[i] = next++;
+          continue;
+        }
+        if (code <= window) {
+          if (code > i) throw Error("Invalid navigation index reference");
+          indices[i] = indices[i - code];
+          continue;
+        }
+        code -= window + 1;
+      }
+      const delta = split ? (code >>> 1) ^ -(code & 1) : code;
+      const index = (i ? indices[i - 1] : 0) + delta;
+      if (window && (index < 0 || index >= next)) throw Error("Invalid navigation index delta");
+      indices[i] = index;
     }
   });
   return buffer;
