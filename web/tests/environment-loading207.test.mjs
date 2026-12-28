@@ -180,6 +180,24 @@ test('mapped fronts keep the same floor and bay alignment across welded corners 
   }
 });
 
+test('only background stone blocks around the park receive inferred elevations', () => {
+  for (const name of ['WEB_Context muted stone', 'Park walls']) {
+    const geometry = new THREE.BufferGeometry();
+    const faces = [];
+    for (const [x, z, height] of [[-120,-210,17], [-120,-55,17], [15,-150,5], [210,-180,17]]) {
+      faces.push(x,0,z, x+12,0,z, x,height,z);
+    }
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(faces,3));
+    const wall = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({name}));
+    prepareContextFrontage(wall, wall.material);
+    const uvs = wall.geometry.attributes.contextFacade.array;
+    assert.deepEqual([...uvs.slice(0,6)], [0,6, 4,6, 0,1]);
+    assert(uvs.slice(6).every(v => v === 0));
+    wall.geometry.dispose();
+    wall.material.dispose();
+  }
+});
+
 test('brick grain cannot seed the window lights or overpaint the bays', () => {
   const material = new THREE.MeshStandardMaterial({name:'WEB_CONTEXT199_wall_brown_brick'});
   material.userData.surfaceDetail = {kind:'brick', scale:1};
