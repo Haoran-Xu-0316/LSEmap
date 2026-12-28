@@ -54,17 +54,32 @@ export function isEntranceView(building, capture) {
     entrance.target.every((v, i) => near(v, view.target?.[i]));
 }
 
+// Only direct view changes need a card. A camera opened from the gallery
+// can reuse the full image the visitor just viewed.
+export function galleryCards(building, details) {
+  const code = building.code.toLowerCase();
+  const cover = galleryCoverIndex(building.code, details.images);
+  const entrance = building.closeupImage ?? details.entranceImage ?? `${code}-entrance`;
+  const interior = details.primaryInteriorImage ?? `${code}-interior`;
+  const names = new Set([details.images[cover]?.[0]]);
+  if (building.detailView) names.add(entrance);
+  if (details.streetView) names.add(details.streetView.name);
+  if (building.interior) names.add(interior);
+  for (const room of building.interiorSpaces ?? []) names.add(room.gallery);
+  return {cover, entrance, interior, names};
+}
+
 /** Every displayed still and the smaller versions the building panel can use. */
 export function galleryImagesForRelease(buildings) {
   const images = new Map([["campus", new Set()]]);
   for (const building of buildings) {
-    const gallery = detailFor(building).images;
-    const cover = galleryCoverIndex(building.code, gallery);
-    for (const [index, [name]] of gallery.entries()) {
+    const details = detailFor(building);
+    const {names} = galleryCards(building, details);
+    for (const [name] of details.images) {
       if (!images.has(name)) images.set(name, new Set());
       const variants = images.get(name);
-      if (index === cover) variants.add("card");
-      if (gallery.length > 1) variants.add("strip");
+      if (names.has(name)) variants.add("card");
+      if (details.images.length > 1) variants.add("strip");
     }
   }
   return images;
