@@ -325,9 +325,11 @@ Foreground models request high network priority. On a fast desktop connection,
 up to four nearby facades load at low priority once the camera settles.
 The selected landmark's building takes precedence if it is visible and nearby.
 On metered or slow connections the viewer leaves this bandwidth for explicit selections.
-Room entry and detail presentation reuse the same prepared scene when their asset
-URL matches. Switching rooms aborts obsolete entry/detail transfers; late decoder
-results are released without blocking or overwriting the current selection.
+All 29 default interiors and 65 room studies load the final model directly.
+The browser verifies each compressed transfer against the original model. If both
+transports for a default interior fail, the matching campus revision supplies a
+preview. Retry keeps the camera and selected floor. Switching rooms cancels the
+previous request and releases late decoder results.
 Background exterior refinements pause inside a room.
 The compact overview is interactive while the full scene is in transit. Draco
 decoding starts as verified buffer ranges arrive. Background transfers into
