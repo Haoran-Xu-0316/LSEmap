@@ -1,6 +1,14 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v372-verified/LSE_campus_detailed_v372.blend。
+当前合并原生模型为result/blender/v373-verified/LSE_campus_detailed_v373.blend。
+
+### 2026年12月29日林肯公园
+
+v373沿用50处树位，以公园之友2026年的[8月西北区](https://flif.org/2026/08/30/tree-of-the-month-august-2026/)、[9月东北区](https://flif.org/2026/10/01/tree-of-the-month-september-2026/)和[10月东北区](https://flif.org/2026/10/28/tree-of-the-month-october-2026/)照片为参照，调整分枝、树冠和树皮。照片记录的是悬铃木个例，各树的高度、枝展和色彩按画面估计。
+
+Blender中50棵树共284组分枝和树冠，树干根部按围栏净距收窄。对252处建筑及设施表面做了交叉检查，保留其余116棵街树的原树干。替换范围由77,800个三角面减少至57,832个，净减少19,968个。
+
+公园总览保留八角亭、球场和咖啡馆，西侧步道镜头沿绿篱取景。围栏外的普通石色背景楼按原墙高估算开间、窗框及阴影，保留单独建模的建筑立面。
 
 ### 2026年12月29日Old Building正门
 
