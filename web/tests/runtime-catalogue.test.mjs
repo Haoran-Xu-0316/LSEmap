@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {runtimeCatalogue} from '../tools/runtime-catalogue.mjs';
 import {campusLandmarks, detailFor, roomSearch} from '../src/content.js';
-import {galleryCaptureFor, galleryImagesForRelease, isEntranceView} from '../src/gallery-images.js';
+import {galleryCaptureFor, galleryCards, galleryImagesForRelease, isEntranceView} from '../src/gallery-images.js';
 import {compressedDetailUrl} from '../src/model-loading.js';
 import {interiorDaylight} from '../src/interior-lighting.js';
 
@@ -69,6 +69,30 @@ test('every building, room and section retains its framing, evidence and verifie
       const space = actual.interiorSpaces[index];
       for (const key of ['label', 'gallery', 'scope']) assert.equal(space[key], room[key]);
       compareView(space, room);
+    }
+  }
+});
+
+test('every direct building, entrance, public interior and room view has a current card', () => {
+  const published = galleryImagesForRelease(runtime.buildings);
+  const {images} = JSON.parse(readFileSync(new URL('../public/gallery-manifest.json', import.meta.url)));
+  const records = new Map(images.map(record => [record.name, record]));
+  for (const building of runtime.buildings) {
+    const details = detailFor(building);
+    if (!details.images.length) continue;
+    const cards = galleryCards(building, details);
+    const expected = [details.images[cards.cover][0]];
+    if (building.detailView) expected.push(cards.entrance);
+    if (building.interior) expected.push(cards.interior);
+    if (details.streetView) {
+      const {name} = details.streetView;
+      assert.equal(galleryCaptureFor(building, records.get(name))?.mode, 'exterior', name);
+      expected.push(name);
+    }
+    for (const space of building.interiorSpaces ?? []) expected.push(space.gallery);
+    for (const name of expected) {
+      assert.ok(details.images.some(([id]) => id === name), name);
+      assert.ok(published.get(name)?.has('card'), name);
     }
   }
 });
