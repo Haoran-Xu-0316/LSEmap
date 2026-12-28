@@ -117,6 +117,10 @@ assert.equal(mobile.sourceModelSha256,transport.sourceModelSha256);
 await verifyCampusTransport(mobile,await readFile(join(output,mobile.url)));
 const release = JSON.parse(await readFile(join(output, 'release.json'), 'utf8'));
 const html = await readFile(join(output, 'index.html'), 'utf8');
+assert.doesNotMatch(html, /<link\b[^>]*\brel="stylesheet"/i, 'An external stylesheet blocks the first frame');
+const shell = html.match(/<style data-href="(\/assets\/index-[\w-]+\.css)">([\s\S]+?)<\/style>/);
+assert(shell && release.assets[shell[1]], 'Missing bundled map styles');
+assert.equal(shell[2], await readFile(join(output, shell[1]), 'utf8'), 'Embedded map styles differ from Vite output');
 assert.equal(html.match(/<meta name="lse-campus-revision" content="([a-f0-9]{64})"/)?.[1],
   release.sourceModelSha256, 'Startup HTML refers to a different campus release');
 const inlineTransport = html.match(/<script id="campus-transport" type="application\/json">([^<]*)<\/script>/)?.[1];
