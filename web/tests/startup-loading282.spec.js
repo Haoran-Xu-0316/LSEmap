@@ -143,7 +143,7 @@ test('outer London loads after the campus is usable and follows the context swit
   }
 });
 
-test('map styles and navigation are ready to download before the app module arrives', async ({page}) => {
+test('the map and directory get priority over renderer imports', async ({page}) => {
   let release;
   const slowModule = new Promise(resolve => { release = resolve; });
   await page.route(/\/assets\/index-[\w-]+\.js$/, async route => {
@@ -159,6 +159,10 @@ test('map styles and navigation are ready to download before the app module arri
     await expect.poll(() => paths.length).toBe(1);
     await expect(page.locator('.masthead')).toHaveCSS('display', 'flex');
     await expect(page.locator('canvas')).toHaveCount(0);
+    await expect(page.locator('link[rel=modulepreload][href^="/assets/viewer-"], link[rel=modulepreload][href^="/assets/three-"], link[rel=preload][as=font]')).toHaveCount(0);
+    const preview = page.locator('.loading-preview');
+    await preview.evaluate(image => image.decode());
+    await expect(page.locator('link[rel=preload][href="/runtime/models/catalogue.json"]')).toHaveCount(1);
     release();
     await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
     expect(paths).toHaveLength(1);
@@ -517,7 +521,7 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
         const canvas = page.locator('#canvas-container canvas');
         const heading = () => page.locator('#north svg').evaluate(svg => svg.style.transform);
         const initialBearing = await heading();
-        expect(initialBearing).toMatch(/^rotate\(-[0-9.]+deg\)$/);
+        expect(initialBearing).toBe(width <= height ? "rotate(16.7deg)" : "rotate(-35deg)");
         const preview = await canvas.evaluate(canvas => {
           const status = document.querySelector('.loading-status').getBoundingClientRect();
           const labels = () => [...document.querySelectorAll('#labels button[data-code]')].flatMap(button => {
@@ -552,6 +556,11 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
         // A label previously covered by the loading status may now appear.
         const names = preview.map(label => label.name);
         const visible = firstFrame.filter(label => !label.overStatus || names.includes(label.name));
+        if (width === 390) {
+          expect(names).toContain("MAR");
+          expect(names).toContain("OLD");
+          expect(names.length).toBeGreaterThanOrEqual(9);
+        }
         expect(names.length).toBeGreaterThan(1);
         expect(visible.map(label => label.name)).toEqual(names);
         for (const [i, label] of visible.entries()) {
@@ -566,6 +575,33 @@ for (const [width, height, touch] of [[390, 844, true], [667, 375, true], [1440,
 
 test.describe('phone overview', () => {
   test.use({viewport:{width:390, height:844}, hasTouch:true, isMobile:true});
+
+  test('rotating a phone reframes only an untouched overview', async ({page}) => {
+    const bearing = () => page.locator('#north svg').evaluate(svg => svg.style.transform);
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    const canvas = page.locator('#canvas-container canvas');
+    await expect(canvas).toHaveAttribute('data-ready', 'true');
+    await expect.poll(bearing).toBe('rotate(16.7deg)');
+    await page.setViewportSize({width:844,height:390});
+    await expect.poll(bearing).toBe('rotate(-35deg)');
+    const box = await canvas.boundingBox();
+    const x = box.x + box.width * .5, y = box.y + box.height * .3;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+90,y,{steps:12});
+    await page.mouse.up();
+    await expect.poll(bearing).not.toBe('rotate(-35deg)');
+    await expect.poll(async () => {
+      const before = await bearing();
+      await page.waitForTimeout(150);
+      return before === await bearing();
+    }).toBe(true);
+    const manual = await bearing();
+    await page.setViewportSize({width:390,height:844});
+    await expect.poll(async () => (await canvas.boundingBox()).height).toBeGreaterThan(550);
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    expect(await bearing()).toBe(manual);
+  });
 
   test('a partially downloaded cover never shows floating labels', async ({page}) => {
     const resumeMap = await delayRequest(page);
