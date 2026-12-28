@@ -331,7 +331,14 @@ transports for a default interior fail, the matching campus revision supplies a
 preview. Retry keeps the camera and selected floor. Switching rooms cancels the
 previous request and releases late decoder results.
 Background exterior refinements pause inside a room.
-The compact overview is interactive while the full scene is in transit. Draco
+The released page carries the complete interface styles. A fresh visit needs no
+separate CSS request. Vite also emits the current stylesheet for tabs running
+the previous recovery code.
+
+The compact overview is interactive while the full scene is in transit.
+On the original Draco grid the packer predicts depth from repeated horizontal
+runs along facades. Each mesh resets its history. The release check compares
+every decoded triangle corner, including colours and normals, to the source. Draco
 decoding starts as verified buffer ranges arrive. Background transfers into
 decoder workers pause during gestures. The complete campus digest must pass
 before the full scene replaces the overview in the current camera position.
