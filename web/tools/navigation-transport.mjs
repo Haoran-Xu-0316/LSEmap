@@ -5,7 +5,7 @@ import draco3d from 'draco3dgltf';
 import {createHash} from 'node:crypto';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
-import {indexWindow, visitNavigationGeometry, restoreNavigationGeometry} from '../src/navigation-geometry.js';
+import {indexWindow, planSlot, planTableSize, visitNavigationGeometry, restoreNavigationGeometry} from '../src/navigation-geometry.js';
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const draco = await draco3d.createDecoderModule();
@@ -27,6 +27,8 @@ function positionGrid(bytes, extension) {
       navigationStep: Math.fround(grid.range() / (2 ** bits - 1)),
       // A single byte stores a recent coordinate reference or a literal marker.
       navigationWindow: 255,
+      // Subtracting two signed runs needs an extra bit in the 24-bit literal.
+      ...(bits <= 22 ? {navigationXZ: 1} : {}),
     };
   } finally {
     for (const object of [grid, mesh, decoder]) draco.destroy(object);
@@ -59,16 +61,29 @@ function orderByFirstUse(primitive) {
   accessor.setExtras({...accessor.getExtras(), navigationWindow:indexWindow});
 }
 
-function encodeGeometry(points, min, step, indices, repeats, window) {
+function encodeGeometry(points, min, step, indices, repeats, window, plan) {
   const n = points.length / 3;
   const xyz = new Uint8Array(points.byteLength);
+  const runs = plan && new Int32Array(planTableSize);
   for (let axis = 0; axis < 3; ++axis) {
     const lastIndex = new Map();
     const base = 4 * axis * n;
-    let literals = 0, previous = 0;
+    const predict = plan && axis === 2;
+    let literals = 0, previous = 0, previousX = 0;
     for (let i = 0; i < n; ++i) {
       const q = Math.round((points[i*3 + axis] - min[axis]) / step);
-      const delta = q - previous;
+      let delta = q - previous;
+      if (predict) {
+        const x = Math.round((points[3*i] - min[0]) / step);
+        const dx = x - previousX;
+        previousX = x;
+        if (dx) {
+          const slot = planSlot(dx);
+          const run = delta * Math.sign(dx);
+          delta = run - runs[slot];
+          runs[slot] = run;
+        }
+      }
       const last = lastIndex.get(q);
       if (last !== undefined && i - last <= repeats) {
         xyz[base + i] = i - last - 1;
@@ -79,6 +94,8 @@ function encodeGeometry(points, min, step, indices, repeats, window) {
           xyz[base + (k + 1)*n + literals] = value >>> (8*k);
         ++literals;
       }
+      // X and Z often refer to the same earlier vertex.
+      if (predict) xyz[base + i] ^= xyz[i];
       lastIndex.set(q, i);
       previous = q;
     }
