@@ -7475,7 +7475,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 372,
+  "sourceVersion": 373,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -7622,8 +7622,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 372,
-    "folder": "v372-verified"
+    "version": 373,
+    "folder": "v373-verified"
   },
   "roomReview295": {
     "id": "mar-204",
