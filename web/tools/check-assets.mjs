@@ -24,6 +24,17 @@ async function walk(directory) {
   }
 }
 await walk(output);
+const viewerEntry = files.find(file => /[/\\]assets[/\\]viewer-[\w-]+\.js$/.test(file));
+assert(viewerEntry && !/\.\/index-[\w-]+\.js/.test(await readFile(viewerEntry, "utf8")),
+  "Standalone viewer must not import the UI entry");
+// A Three upgrade must not reintroduce copies or leave a stale Wasm wrapper.
+assert(!files.some(file => file.startsWith(join(output, "assets", "draco_"))),
+  "Unexpected bundled Draco decoder");
+for (const name of ["draco_decoder.wasm", "draco_wasm_wrapper.js"]) {
+  const original = new URL(import.meta.resolve("three/addons/libs/draco/gltf/" + name));
+  assert((await readFile(join(output, "draco", name))).equals(await readFile(original)),
+    "Self-hosted decoder differs from Three.js " + name);
+}
 const overview = files.find(file => /campus-low-bandwidth-[\w-]+\.glb$/.test(file));
 assert(overview, 'Missing low-bandwidth overview');
 const rawOverview = await readFile(overview);
