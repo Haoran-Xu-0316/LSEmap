@@ -40,6 +40,30 @@ export const buildingAliases = {
   PEA: ["孔雀剧院"],
 };
 
+// Room numbers occur with dots, spaces and hyphens. Compare names without
+// accents as well so a plain keyboard can find Plaza Café.
+const roomKey = value => value.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const roomAliases = {
+  "old-ssc": ["学生服务中心"],
+  "old-foyer": ["Old Building foyer", "老楼门厅"],
+  "saw-three-tuns": ["Three Tuns Bar", "酒吧"],
+};
+
+export function roomSearch(buildings) {
+  const rooms = [];
+  for (const {code, bounds, interior, interiorSpaces} of buildings) {
+    if (!bounds || !interior) continue;
+    for (const {id, label} of interiorSpaces ?? []) {
+      const keys = [id, label, ...(roomAliases[id] ?? [])].map(roomKey);
+      rooms.push({code, id, label, keys});
+    }
+  }
+  return query => {
+    const term = roomKey(query);
+    return term.length < 2 ? [] : rooms.filter(room => room.keys.some(key => key.includes(term)));
+  };
+}
+
 export const buildingDetails = {
   "35L": {
     description: "Firoz Lalji Global Hub仍在施工。保留砖石立面内可见胶合木梁柱、东侧露台的施工板面和临时护边。",
