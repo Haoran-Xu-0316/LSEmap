@@ -1,5 +1,5 @@
 import "./style.css";
-import {homeDirection} from "./camera-framing.js";
+import {homeDirection, portraitDirection} from "./camera-framing.js";
 import {labelCover} from "./map-labels.js";
 import {deviceBudget} from "./device-budget.js";
 import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
@@ -53,12 +53,16 @@ let activeStreet;
 const detailPanel = $("#detail-panel");
 const mapToolbar = $(".map-toolbar");
 const northArrow = $("#north svg");
-const homeBearing = Math.round(Math.atan2(homeDirection[0], homeDirection[2]) * 1800 / Math.PI) / 10;
 const indexToggle = $("#index-toggle");
 const search = $("#building-search");
 const coverSource = $("#loading source");
 const coverImage = $(".loading-preview");
 const coverMedia = coverSource.media;
+const homeLayout = matchMedia(coverMedia);
+function setHomeBearing() {
+  const [x,,z] = homeLayout.matches ? portraitDirection : homeDirection;
+  northArrow.style.transform = `rotate(${Math.round(Math.atan2(x, z) * 1800 / Math.PI) / 10}deg)`;
+}
 const galleryStage = $(".gallery-stage");
 const galleryImage = $("#gallery-image");
 const galleryPreview = $("#gallery-preview");
@@ -68,6 +72,8 @@ const sheetLayout = matchMedia("(max-width: 700px) and (min-height: 481px), (max
 const compactLayout = matchMedia("(max-width: 700px), (max-height: 480px)");
 const packagedRevision = $('meta[name="lse-campus-revision"]')?.content;
 const earlyRevision = /^[a-f0-9]{64}$/.test(packagedRevision ?? "") ? packagedRevision : null;
+const rendererRevision = $('meta[name="lse-gallery-renderer"]')?.content;
+const earlyRenderer = /^[a-f0-9]{64}$/.test(rendererRevision ?? "") ? rendererRevision : null;
 const startupTransport = readStartupTransport(document);
 const navigation = __NAVIGATION_MODEL__;
 const preferred = navigationTransport(startupTransport?.navigation, navigation.sha256);
@@ -275,7 +281,11 @@ function galleryImageUrl(name, variant) {
   const path = variant ? galleryPreviewPath(name, variant) : `/images/${name}.webp`;
   if (earlyImageUrls.has(path)) return earlyImageUrls.get(path);
   const digest = galleryRecords.get(name)?.sha256;
-  const url = `${path}?v=${modelEdition}-${(digest ?? modelRevision).slice(0, 12)}`;
+  // A new camera or lighting pass can change the still without changing
+  // the Blender revision. Cover both until the per-image digest arrives.
+  const renderKey = earlyRenderer && earlyRevision === modelRevision ? "-" + earlyRenderer.slice(0, 12) : "";
+  const key = digest ? digest.slice(0, 12) : modelRevision.slice(0, 12) + renderKey;
+  const url = `${path}?v=${modelEdition}-${key}`;
   if (!digest) earlyImageUrls.set(path, url);
   return url;
 }
@@ -871,7 +881,7 @@ async function start() {
   const {mobile, decoderWorkers} = deviceBudget();
   galleryPending = !galleryRecords.size;
   retryGallery = null;
-  northArrow.style.transform = `rotate(${homeBearing}deg)`;
+  setHomeBearing();
   const status = $(".loading-status");
   const arc = $("#loading-arc");
   const copy = $("#loading-copy");
@@ -931,7 +941,15 @@ async function start() {
       get refine() { return supportsDraco && canRefineCampus(transportUrl) ? refine : null; },
     };
   };
-  const decoderReady = import("./campus-decoder.js").then(({createCampusDecoder, disposeCampusDecoder}) => {
+  // Only import failures poison the browser's module cache. Keep network
+  // and WebGL errors on the in-page retry path.
+  const startupModule = (name, promise) => {
+    promise.catch(() => {
+      if (!startupSignal.aborted) window.dispatchEvent(new CustomEvent("lse:moduleError", {detail:name}));
+    });
+    return promise;
+  };
+  const decoderReady = startupModule("campus-decoder", import("./campus-decoder.js")).then(({createCampusDecoder, disposeCampusDecoder}) => {
     if (startupSignal.aborted) return null;
     // Keep overview bandwidth available even on desktops with no network
     // estimate. A direct building link or a raw GLB still needs Draco early.
@@ -941,15 +959,14 @@ async function start() {
   });
   void decoderReady.catch(() => {});
   try {
-    const viewerModule = import("./viewer.js");
-    // Observe an early module failure while the metadata requests are pending.
-    viewerModule.catch(() => {});
+    const viewerModule = startupModule("viewer", import("./viewer.js"));
     if (!buildings.length && earlyRevision) startupDownload = beginDownload(earlyRevision);
     const {catalogue, gallery, retryGallery: retry} = loadStartupMetadata({
       signal: startupSignal,
       needCatalogue: !buildings.length,
       needGallery: !galleryRecords.size,
       galleryAfter: galleryOpportunity(startupSignal),
+      earlyRevision, earlyRenderer,
     });
     if (catalogue) {
       const data = await catalogue;
@@ -1021,6 +1038,7 @@ async function start() {
       },
       decoder?.loader,
     );
+    candidate.homeLayout = homeLayout;
     viewer = candidate;
     if (current?.bounds) {
       syncMobileDetailLayout();
@@ -1237,6 +1255,9 @@ window.addEventListener("pageshow", event => {
     viewer.resize();
     viewer.needsRender = true;
   }
+});
+homeLayout.addEventListener("change", () => {
+  if (!viewer?.canNavigate) setHomeBearing();
 });
 coverImage.addEventListener("load", () => {
   if (!$("#loading").hidden) syncStartupControls();
