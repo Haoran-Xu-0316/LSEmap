@@ -59,6 +59,8 @@ export function roomSearch(buildings) {
     }
   }
   return query => {
+    // Opening the room directory does not require a search term.
+    if (query === undefined) return rooms;
     const term = roomKey(query);
     return term.length < 2 ? [] : rooms.filter(room => room.keys.some(key => key.includes(term)));
   };
@@ -316,8 +318,8 @@ export const buildingDetails = {
       ["portsmouth-tree-pools", "Portsmouth Street树池与步行街"],
       ["portsmouth-bench", "街道长椅与铺装"],
       ["portsmouth-drainage", "石材接缝与排水篦子"],
-      ["campus-rcs-streetfront", "周边RCS浅石立面"],
-      ["campus-rcs-portico", "周边RCS入口柱廊"],
+      ["campus-rcs-streetfront", "RCS浅色石材立面"],
+      ["campus-rcs-portico", "RCS入口柱廊"],
       ["mar-108-front-interior", "MAR.1.08完整阶梯座席与木条天花"],
       ["mar-204-teaching-interior", "MAR.2.04教学端与声学天花"],
       ["LIF-tree-contour", "Lincoln’s Inn Fields树冠"],
@@ -363,7 +365,7 @@ export const buildingDetails = {
     note: "入口和屋顶露台参考建筑图纸与实景照片。门体尺寸、门厅陈设和露台局部尺度为估算。",
     images: [["cbg-academic-route-interior", "CBG公共学术梯"], ["cbg-level1-structure-interior", "CBG一层楼板与连桥"], ["cbg-b102-auditorium-arrival-interior", "CBG.B1.02礼堂与舞台"], ["cbg-b102-auditorium-stage-interior", "CBG.B1.02礼堂的穿孔木墙与座席"], ["cbg-exterior", "Centre Building遮阳构件"],
       ["cbg-square-entrance", "Centre Building广场入口"], ["cbg-revolving-doors", "玻璃旋转门与红色雨棚"], ["cbg-square-registration", "广场侧玻璃与红橙遮阳"], ["cbg-square-upper-glazing-shades", "塔楼上部错列双层窗与红橙遮阳"], ["cbg-square-upper-stair-glazing", "楼梯玻璃近景"], ["cbg-square-red-stair-ceilings", "广场侧楼梯红色吊顶"],
-      ["cbg-level2-terrace", "二层露台"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["clements-inn-upper-crossing", "Clement’s Inn上平台连接"], ["clements-inn-lower-approach", "Clement’s Inn下层步道与直梯入口"], ["campus-stc-junction-top", "StClement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"],
+      ["cbg-level2-terrace", "二层露台"], ["cbg-level6-roof-garden", "Centre Building六层屋顶花园"], ["lse-square-paving", "LSE Square石材铺装与CBG入口"], ["grange-court-cbg", "Grange Court石板步道与铁栏"], ["cbg-east-underpass", "Centre Building东侧架空通道"], ["clements-inn-upper-crossing", "Clement’s Inn上平台连接"], ["clements-inn-lower-approach", "Clement’s Inn下层步道与直梯入口"], ["campus-stc-junction-top", "St Clement’s Lane交界铺装"], ["campus-square-stone-joints", "LSE Square石材树池"],
       ["cbg-square-braced-glazing", "Centre Building广场侧X撑与三列玻璃"]
     ],
   },
