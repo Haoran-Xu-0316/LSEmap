@@ -163,7 +163,7 @@ test('the navigation model starts even while the stylesheet blocks script execut
   } finally { release(); }
 });
 
-test('campus and decoder bytes start while the renderer module is still loading', async ({page}) => {
+test('a direct building loads campus and decoder bytes while the renderer is still loading', async ({page}) => {
   let releaseRenderer;
   const holdRenderer = new Promise(resolve => { releaseRenderer = resolve; });
   await page.route(/\/assets\/viewer-[^/]+\.js$/, async route => {
@@ -180,7 +180,7 @@ test('campus and decoder bytes start while the renderer module is still loading'
     if (decoderRequests.has(pathname)) decoderRequests.set(pathname, decoderRequests.get(pathname) + 1);
   });
   try {
-    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await page.goto('/#OLD', {waitUntil:'domcontentloaded'});
     await transfer;
     await expect.poll(() => [...decoderRequests.values()]).toEqual([1, 1]);
     await expect(page.locator('canvas')).toHaveCount(0);
@@ -410,14 +410,29 @@ for (const profile of ['desktop', 'mobile']) {
     if (profile === 'mobile') test.use({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
     test('a cover label can open a facade while the campus is still downloading', async ({page}) => {
       const release = await delayRequest(page);
+      const facade = /\/models\/details\/mar-exterior-[a-f0-9]+\.glb(?:\.gz)?$/;
+      const releaseFacade = await delayRequest(page, facade);
+      const decoders = [];
+      page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (path.startsWith('/draco/')) decoders.push(path);
+      });
       try {
         await page.goto('/', {waitUntil:'domcontentloaded'});
         const label = page.locator('#labels [data-code="MAR"]');
         await expect(label).toBeVisible();
         await expect(page.locator('#loading')).toBeVisible();
         await expect(page.locator('#zoom-in')).toBeDisabled();
+        await expect(page.locator('canvas')).toBeAttached();
+        expect(decoders).toEqual([]);
+        const transfer = page.waitForRequest(facade);
         if (profile === 'mobile') await label.tap();
         else await label.click();
+        await transfer;
+        await expect.poll(() => decoders.slice().sort()).toEqual([
+          '/draco/draco_decoder.wasm', '/draco/draco_wasm_wrapper.js',
+        ]);
+        releaseFacade();
         await expect(page).toHaveURL(/#MAR$/);
         const canvas = page.locator('canvas');
         await expect(canvas).toHaveAttribute('data-detail-ready', 'exterior-MAR');
@@ -429,7 +444,8 @@ for (const profile of ['desktop', 'mobile']) {
         await expect(canvas).toHaveAttribute('data-campus-details','MAR');
         await expect(label).toHaveCount(1);
         await expect(page).toHaveURL(/#MAR$/);
-      } finally { release(); }
+        expect(decoders).toHaveLength(2);
+      } finally { releaseFacade(); release(); }
     });
 
     test('the real facade works before the street and keeps the camera on arrival', async ({page}) => {
