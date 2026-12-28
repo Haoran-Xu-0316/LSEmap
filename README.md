@@ -339,17 +339,18 @@ the visible centre surface. Exterior navigation stays above street level while r
 facade views; interior cameras keep their full range. Below the true horizon,
 neutral atmospheric distance blends with the district edge.
 
-Touch devices use a derived mobile overview and load the full exterior
-when a building is selected. The build records the mobile geometry budget in `models/mobile-campus.json`
+Touch devices use a derived mobile overview. Selecting a building loads
+its full exterior. A street view can also load its host facade once the mobile
+campus is ready, if that facade is close and in frame. Metered connections stay
+on the navigation model. Street views never request an entire block on mobile. The build records the mobile geometry budget in `models/mobile-campus.json`
 and the compressed overview sizes in `release.json`.
-Public ground and
-landscape primitives retain their visible surfaces; the encoder removes
-zero-area faces. At most two full exterior models and two public interiors are
-retained on mobile. A single decoder and1024px shadows keep the resource budget
-stable after rotation. Mobile rendering uses up to1.75pixel density and a
+Public ground and landscape primitives retain their visible surfaces.
+The encoder removes zero-area faces. At most two full exterior models and two public interiors are
+retained on mobile. A single decoder and 1024px shadows keep the resource budget
+stable after rotation. Mobile rendering uses up to 1.75 pixel density and a
 lighter FXAA subpixel blend, retaining format-supported two-sample edge coverage.
 A single scene submission and two colour targets keep offscreen attachments
-within24MiB, with no temporal history. Desktop views retain
+within 24 MiB, with no temporal history. Desktop views retain
 their existing coverage and still-image sampling while using the same lighter
 edge filter. Subpixel brick joints and procedural grain remain pixel-filtered. Devices
 without floating-point render support retain the native antialiased fallback.
