@@ -626,6 +626,29 @@ test.describe('phone overview', () => {
     } finally { resumeCover(); resumeMap(); }
   });
 
+  test('a constrained phone gives the interactive map priority over the outer blocks', async ({page}) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', {
+      value:{effectiveType:'4g', downlink:1.6},
+    }));
+    const release = await delayRequest(page);
+    const requests = [];
+    page.on('request', request => {
+      const path = new URL(request.url()).pathname;
+      if (districtAsset.test(path) || path === '/environment/london-district.json') requests.push(path);
+    });
+    try {
+      await page.goto('/', {waitUntil:'domcontentloaded'});
+      const canvas = page.locator('canvas');
+      await expect(canvas).toBeAttached();
+      await expect(page.locator('#labels [data-code="MAR"]')).toBeVisible();
+      expect(requests).toEqual([]);
+      release();
+      await expect(canvas).toHaveAttribute('data-ready', 'true');
+      await expect(canvas).toHaveAttribute('data-district-ready', 'true');
+      expect(requests).toEqual([expect.stringMatching(districtAsset)]);
+    } finally { release(); }
+  });
+
   test('the first view can include the district without downloading detail decoders', async ({page}) => {
     const release = await delayRequest(page);
     const paths = [];
