@@ -137,6 +137,59 @@ test('the interface font covers campus names and loads extended characters on de
   expect(resources.after).toEqual([...resources.before, expect.stringMatching(/\/Roboto-variable(?:-[\w-]+)?\.woff2$/)]);
 });
 
+for (const phone of [false, true]) {
+  test.describe(phone ? 'portrait directory' : 'desktop directory', () => {
+    if (phone) test.use({viewport:{width:320, height:640}, hasTouch:true, isMobile:true});
+    test('browse the published streets and rooms without entering a search', async ({page}) => {
+      const requests = [];
+      page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (path.startsWith('/images/')) requests.push(path);
+      });
+      const activate = button => phone ? button.tap() : button.click();
+      await page.goto('/');
+      const canvas = page.locator('canvas');
+      await expect(canvas).toHaveAttribute('data-ready', 'true');
+      await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision', /[a-f0-9]{64}/);
+      const toggle = page.locator('#index-toggle');
+      const streets = page.locator('[data-directory="streets"]');
+      if (phone) await activate(toggle);
+      await expect(page.locator('.building-row')).toHaveCount(buildings.length);
+      expect(requests).toEqual([]);
+      await activate(streets);
+      await expect(streets).toHaveAttribute('aria-pressed','true');
+      const rows = page.locator('.building-row[data-landmark]');
+      const globe = rows.locator('.street-preview').first();
+      await expect(globe).toHaveJSProperty('complete', true);
+      await expect.poll(() => globe.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+      expect(requests.length).toBeLessThan(await rows.count());
+      expect(requests.every(path => path.endsWith('-strip.webp'))).toBe(true);
+      expect(await rows.last().locator('img').getAttribute('src')).toBeNull();
+      await activate(page.locator('[data-landmark="old-clare-market-granite"]'));
+      await expect(page.locator('#view-mode')).toHaveText('Clare Market花岗岩铺装');
+      await expect(page.locator('#detail-panel')).toBeHidden();
+      if (phone) await activate(toggle);
+      await expect(page.locator('.building-row[aria-current="location"]')).toHaveAttribute('data-landmark', 'old-clare-market-granite');
+      await activate(page.locator('[data-directory="rooms"]'));
+      const rooms = page.locator('.building-row[data-space]');
+      expect(await rooms.count()).toBeGreaterThan(60);
+      const search = page.getByRole('searchbox');
+      await search.fill('CBG');
+      await expect(page.locator('.building-row')).toHaveCount(1);
+      await expect(page.locator('.building-row')).toHaveAttribute('data-code', 'CBG');
+      await search.fill('');
+      await expect(page.locator('[data-directory="rooms"]')).toHaveAttribute('aria-pressed','true');
+      await activate(page.locator('[data-space="old-ssc"]'));
+      await expect(canvas).toHaveAttribute('data-interior-space','old-ssc');
+      await expect(canvas).toHaveAttribute('data-detail-ready', 'interior-OLD:old-ssc');
+      await activate(page.locator('.back-button'));
+      await activate(page.locator('[data-directory="buildings"]'));
+      await expect(page.locator('.building-row')).toHaveCount(buildings.length);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
+  });
+}
+
 test('room search follows the selected view in the card and enlarged gallery', async ({page}) => {
   await page.goto('/');
   await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
