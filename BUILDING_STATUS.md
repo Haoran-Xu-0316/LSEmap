@@ -1,6 +1,10 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v371-verified/LSE_campus_detailed_v371.blend。
+当前合并原生模型为result/blender/v372-verified/LSE_campus_detailed_v372.blend。
+
+### 2026年12月29日Old Building正门
+
+v372参照[3月5日门楣近照](https://commons.wikimedia.org/wiki/File:Final_Sale,_Old_Building,_LSE_2026-03-05.jpg)和[9月21日正门实拍](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537)，重新制作Houghton Street入口玻璃后的《Final Sale》。六个人物、62件陈列物和货架沿用已核对的轮廓，衣褶深度、网孔间距和货架进深按照片估计。石拱、玻璃、购物篮和室内模型保持原状。
 
 ### 2026年12月28日街景复核
 
