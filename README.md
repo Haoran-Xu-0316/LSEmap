@@ -14,7 +14,7 @@ Three views show the upper windows, a single sill and the glass cases along the 
 The blinds and planting are estimates. The case designs preserve the welcome message
 and use abstract shapes where the [street photograph](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537) is unclear.
 
-A direct building link such as `/#SAR` loads its exterior alongside the campus. As soon as the facade appears, you can orbit and zoom. Streets and labels join the view without resetting the camera. The campus overview requests no individual exterior at startup.
+A direct building link such as `/#SAR` loads its exterior alongside the campus. As soon as the facade appears, you can orbit and zoom. Streets and labels join the view without resetting the camera. The campus overview requests no individual exterior at startup. The packed overview can render before the Draco decoder downloads. A direct building link starts the decoder early, while an overview visit starts it with the first detailed model or a fallback GLB.
 
 The [Centre Building](https://rshp.com/projects/education/lse-centre-building/) opens at an oblique angle to show the glazing and red and orange fins across both wings. Select the square view in its gallery to see the approach from LSE Square.
 
@@ -22,7 +22,7 @@ Open a gallery image and select 进入3D to use the same viewpoint. The gallery 
 
 Search for 大地球 to see the sculpture from Sheffield Street. The position of the camera and the orientation of the globe follow a street photograph and are approximate. The map on the sphere sharpens as you approach.
 
-The directory opens 15 campus views. Search for 林肯公园入口 to visit the north-west gate or 球场入口 to see the courts. A street search such as Portsmouth Street keeps the buildings on that street in the results. Building codes also work in lower-case links such as `/#old`.
+Use 楼宇 to browse 32 buildings, 街景 for 44 campus viewpoints, or 房间 for 65 rooms and venues. The street list fetches small previews as they approach the visible rows. Search covers all three lists and clearing it restores the previous category. Try 林肯公园入口 for the north-west gate or 球场入口 for the courts. A street search such as Portsmouth Street keeps the buildings on that street in the results. Building codes also work in lower-case links such as `/#old`.
 
 Beyond campus, the model uses mapped footprints and floor counts where available. The spacing of windows and the stone trim on neighbouring blocks are estimates. The new window rows on the five- and eight-storey blocks fade at close range.
 
