@@ -14,6 +14,12 @@ Three views show the upper windows, a single sill and the glass cases along the 
 The blinds and planting are estimates. The case designs preserve the welcome message
 and use abstract shapes where the [street photograph](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537) is unclear.
 
+Above the doors, the [5 March 2026 close-up of Final Sale](https://commons.wikimedia.org/wiki/File:Final_Sale,_Old_Building,_LSE_2026-03-05.jpg) shows how the
+figures project from the shelves. The [21 September view](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537)
+places them behind the glass. The six figures and 62 shelf items now use folded
+sheets with a filtered mesh pattern. Fold depths and mesh spacing are estimates.
+The independent rooms, entrance glazing and stone arch retain their previous geometry.
+
 A direct building link such as `/#SAR` loads its exterior alongside the campus. As soon as the facade appears, you can orbit and zoom. Streets and labels join the view without resetting the camera. The campus overview requests no individual exterior at startup. The packed overview can render before the Draco decoder downloads. A direct building link starts the decoder early, while an overview visit starts it with the first detailed model or a fallback GLB.
 
 The [Centre Building](https://rshp.com/projects/education/lse-centre-building/) opens at an oblique angle to show the glazing and red and orange fins across both wings. Select the square view in its gallery to see the approach from LSE Square.
@@ -54,11 +60,11 @@ Both models keep the original openings. Recessed sills and staggered blinds behi
 give the windows depth as you move. The positions of the blinds and lights are estimates.
 The existing classroom studies remain separate.
 
-Edition 371 contains 32 building records, 31 building exteriors, a construction-site
+Edition 372 contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v371-verified/LSE_campus_detailed_v371.blend`. GitHub contains
+model is kept locally at `result/blender/v372-verified/LSE_campus_detailed_v372.blend`. GitHub contains
 the most recently published browser models, presentation assets and authoring/export scripts.
-The `stage371` acceptance records beside the native file accompany the model. Integration
+The `stage372` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
