@@ -109,8 +109,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "371",
-  "sourceModelSha256": "015ae13b69bb4f64ca59e09fe16c3cee8e775fad21c08452c154959088b1eb26",
+  "version": "372",
+  "sourceModelSha256": "7da379c57b303e20fcb5accff843fe835fbd098c30db6309a0d7621d253335bd",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -7772,6 +7772,21 @@
         "photoCaptureDate": null,
         "limitations": "Glass finish, leaf height, vestibule depth and reception enclosure are estimates. Existing threshold elevation retained."
       },
+      "houghtonFanlight": {
+        "version": 372,
+        "scope": "Folded plastic mesh at the Houghton Street entrance, six figures and 62 shelf pieces. The existing arch, clear pane, baskets and backing stay in place.",
+        "audit": "result/blender/v372-verified/stage372/old/audit.json",
+        "captureDates": [
+          "2026-03-05",
+          "2026-09-21"
+        ],
+        "sourceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Final_Sale,_Old_Building,_LSE_2026-03-05.jpg",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537",
+          "https://www.lse.ac.uk/Events/arts-and-music/art-on-campus/art-on-campus"
+        ],
+        "limitations": "The weave, garment folds and shelf projections are estimated from photographs. Only the visible relief is modelled."
+      },
       "houghtonEntranceReview290": {
         "version": 290,
         "scope": "Use the dated Houghton Street entrance photographs to fit a continuous metal bead, dark gasket and satin sill around the protective glass. A matte grey rear screen makes the existing Final Sale figures and shelves readable without the rear windows showing through.",
@@ -8180,10 +8195,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-cd6c92af6af9.glb",
-        "bytes": 11010644,
-        "triangles": 915779,
-        "sha256": "cd6c92af6af9cd3c137aaec6ed5eec2276e609894187f32c1758828ac308c9db",
+        "url": "/models/details/old-exterior-fafd4a73abe5.glb",
+        "bytes": 10047376,
+        "triangles": 883120,
+        "sha256": "fafd4a73abe5d43df75302a47fa3fa77e8d203b29627256bf209c704c7886bd8",
         "bounds": {
           "min": [
             -39.1646614074707,
