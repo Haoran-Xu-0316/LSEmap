@@ -140,6 +140,50 @@ test('the interface font covers campus names and loads extended characters on de
 for (const phone of [false, true]) {
   test.describe(phone ? 'portrait directory' : 'desktop directory', () => {
     if (phone) test.use({viewport:{width:320, height:640}, hasTouch:true, isMobile:true});
+    test('street search keeps nearby paths, defers previews and survives a missing thumbnail', async ({page}) => {
+      const images = [];
+      page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (path.startsWith('/images/')) images.push(path);
+      });
+      await page.route('**/previews/lincoln-northwest-gate-strip.webp*', route => route.abort());
+      await page.goto('/');
+      await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+      await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision', /[a-f0-9]{64}/);
+      if (phone) await page.locator('#index-toggle').tap();
+      const search = page.locator('#building-search');
+      await search.evaluate(input => {
+        for (const value of ['MAR', '大地球', 'OLD', 'LIF']) {
+          input.value = value;
+          input.dispatchEvent(new Event('input', {bubbles:true}));
+        }
+      });
+      const first = page.locator('[data-landmark][data-exact]');
+      await expect(first).toHaveAttribute('data-landmark', 'LIF-park-public');
+      await expect.poll(() => first.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      const gate = page.locator('[data-landmark="lincoln-northwest-gate"]');
+      await expect(gate.locator('.building-code')).toHaveText('MAR');
+      expect(images.every(path => path.endsWith('-strip.webp'))).toBe(true);
+      expect(images.some(path => /saw-globe|mar-exterior|old-exterior/.test(path))).toBe(false);
+      await search.press('ArrowDown');
+      await expect(first).toBeFocused();
+      await first.press('ArrowDown');
+      await expect(gate).toBeFocused();
+      await gate.press('Enter');
+      await expect(page.locator('#view-mode')).toHaveText('林肯公园西北入口');
+      await expect(page.locator('canvas')).toBeFocused();
+      if (phone) await page.locator('#index-toggle').tap();
+      for (const [code, name] of [['CBG','cbg-exterior'], ['35L','35l-retained-exterior'], ['PAN','pan-faw-exterior']]) {
+        await search.fill(code);
+        const row = page.locator('.building-row[data-code="' + code + '"]');
+        const cover = row.locator('.building-preview');
+        await expect(cover).toHaveAttribute('data-gallery-name', name);
+        await expect.poll(() => cover.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+        expect(await row.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      }
+      await search.press('Enter');
+      await expect(page).toHaveURL(/#PAN$/);
+    });
     test('browse the published streets and rooms without entering a search', async ({page}) => {
       const requests = [];
       page.on('request', request => {
@@ -406,7 +450,7 @@ test.describe('phone navigation', () => {
     });
     const search = page.locator('#building-search');
     const toggle = page.locator('#index-toggle');
-    const match = page.locator('[data-landmark]');
+    const match = page.locator('[data-landmark][data-exact]');
     try {
       await page.goto('/', {waitUntil: 'domcontentloaded'});
       await toggle.tap();
@@ -427,6 +471,12 @@ test.describe('phone navigation', () => {
       if (!(await search.isVisible())) await toggle.tap();
       await search.fill(query);
       await expect(match).toHaveAttribute('data-landmark', image);
+      await expect(page.locator('.building-row').first()).toHaveAttribute('data-landmark', image);
+      if (image === 'LIF-park-public') {
+        for (const id of ['LIF-bandstand','LIF-courts','LIF-court-entry','lincoln-northwest-gate',
+            'lincoln-southwest-crossing','lincoln-western-hedge','LIF-tree-contour'])
+          await expect(page.locator('[data-landmark="' + id + '"]')).toBeEnabled();
+      }
       if (query === 'Houghton Street') await expect(page.locator('[data-code="OLD"].building-row')).toHaveCount(1);
       if (query === 'Portsmouth Street') await expect(page.locator('.building-row[data-code]')).toHaveCount(3);
       if (query === '大地球') await match.tap();
