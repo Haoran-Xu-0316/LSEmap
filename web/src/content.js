@@ -401,9 +401,9 @@ export const buildingDetails = {
   OLD: {
     streetView: {
       name: "old-houghton-entrance", label: "正门",
-      // The wide lens includes the overhead link on a tall phone. Stand
-      // closer to the steps, keeping both plaques and the crest in frame.
-      portrait: {position: [4.8, 2.8, 96.19], target: [-7.25, 3.6, 89.74], fov: 42},
+      // Look diagonally past the rail, keeping both plaques and the
+      // red lobby screen visible below the overhead link on tall phones.
+      portrait: {position: [-.8304, 1.78, 102.6778], target: [-7.7989, 3.97, 89.8119], fov: 36},
     },
     entranceImage: "old-clare-market",
     description:
