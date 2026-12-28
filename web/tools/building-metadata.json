@@ -3441,6 +3441,18 @@
         "photoCaptureDate": null,
         "limitations": "Glass finish, leaf height, vestibule depth and reception enclosure are estimates. Existing threshold elevation retained."
       },
+      "houghtonFanlight": {
+        "version": 372,
+        "scope": "Folded plastic mesh at the Houghton Street entrance, six figures and 62 shelf pieces. The existing arch, clear pane, baskets and backing stay in place.",
+        "audit": "result/blender/v372-verified/stage372/old/audit.json",
+        "captureDates": ["2026-03-05", "2026-09-21"],
+        "sourceUrls": [
+          "https://commons.wikimedia.org/wiki/File:Final_Sale,_Old_Building,_LSE_2026-03-05.jpg",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-female-2848860537",
+          "https://www.lse.ac.uk/Events/arts-and-music/art-on-campus/art-on-campus"
+        ],
+        "limitations": "The weave, garment folds and shelf projections are estimated from photographs. Only the visible relief is modelled."
+      },
       "houghtonEntranceReview290": {
         "version": 290,
         "scope": "Use the dated Houghton Street entrance photographs to fit a continuous metal bead, dark gasket and satin sill around the protective glass. A matte grey rear screen makes the existing Final Sale figures and shelves readable without the rear windows showing through.",
@@ -7463,7 +7475,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 371,
+  "sourceVersion": 372,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -7610,8 +7622,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 371,
-    "folder": "v371-verified"
+    "version": 372,
+    "folder": "v372-verified"
   },
   "roomReview295": {
     "id": "mar-204",
