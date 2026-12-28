@@ -1,6 +1,12 @@
 // Four triangles cover most shared edges in the campus meshes.
 export const indexWindow = 12;
 
+// Consecutive edges of a facade often share the same plan direction.
+// Group similar horizontal runs in a small per-mesh table. A collision
+// only changes the residual length, never the recovered grid coordinate.
+export const planTableSize = 1024;
+export const planSlot = dx => (Math.abs(dx) >>> 4) & (planTableSize - 1);
+
 // The overview uses separate tightly packed positions and triangle indices.
 // Descend only into the release's verified, single-buffer GLB.
 export function visitNavigationGeometry(buffer, visit) {
@@ -19,13 +25,16 @@ export function visitNavigationGeometry(buffer, visit) {
     const window = index.extras?.navigationWindow ?? 0;
     const step = position.extras?.navigationStep;
     const repeats = position.extras?.navigationWindow ?? 0;
+    const plan = position.extras?.navigationXZ ?? 0;
+    if (plan !== 0 && (plan !== 1 || repeats !== 255))
+      throw Error("Unknown navigation plan format");
     if (repeats !== 0 && repeats !== 256 && repeats !== 255) throw Error("Unknown navigation coordinate format");
     if (window !== 0 && (window !== indexWindow || repeats !== 255))
       throw Error("Unknown navigation index format");
     if (!(step > 0) || position.componentType !== 5126 || ![5123, 5125].includes(index.componentType))
       throw Error("Unexpected navigation geometry");
     visit(array(position, Float32Array, 3), position.min, step,
-      array(index, index.componentType === 5123 ? Uint16Array : Uint32Array, 1), repeats, window);
+      array(index, index.componentType === 5123 ? Uint16Array : Uint32Array, 1), repeats, window, plan);
   }
 }
 
@@ -35,22 +44,28 @@ export function visitNavigationGeometry(buffer, visit) {
 export function restoreNavigationGeometry(buffer) {
   let scratch = new Uint8Array(0);
   const recent = new Int32Array(256);
+  const runs = new Int32Array(planTableSize);
   function copy(array) {
     if (scratch.length < array.byteLength) scratch = new Uint8Array(array.byteLength);
     scratch.set(new Uint8Array(buffer, array.byteOffset, array.byteLength));
     return scratch;
   }
-  visitNavigationGeometry(buffer, (points, min, step, indices, repeats, window) => {
+  visitNavigationGeometry(buffer, (points, min, step, indices, repeats, window, plan) => {
     const n = points.length / 3;
     const xyz = copy(points);
     const split = repeats === 255;
     for (let axis = 0; axis < 3; ++axis) {
-      let q = 0;
+      const predict = plan && axis === 2;
+      if (predict) runs.fill(0);
+      let q = 0, previousX = 0;
       const base = (split ? 4 : 3) * axis * n;
       let literal = base + n;
       for (let i = 0; i < n; ++i) {
         const j = base + i;
-        const value = split ? xyz[j] : xyz[j] | (xyz[j + n] << 8) | (xyz[j + 2*n] << 16);
+        const value = predict ? xyz[j] ^ xyz[i] : split ? xyz[j] :
+          xyz[j] | (xyz[j + n] << 8) | (xyz[j + 2*n] << 16);
+        const dx = predict ? points[3*i] - previousX : 0;
+        const previous = q;
         if (value < repeats) {
           if (value >= i) throw Error("Invalid navigation coordinate reference");
           q = recent[(i - value - 1) & 255];
@@ -59,11 +74,18 @@ export function restoreNavigationGeometry(buffer) {
             ? xyz[literal] | (xyz[literal + n] << 8) | (xyz[literal + 2*n] << 16)
             : value - repeats;
           ++literal;
-          q += (delta >>> 1) ^ -(delta & 1);
+          const residual = (delta >>> 1) ^ -(delta & 1);
+          q += dx ? (residual + runs[planSlot(dx)]) * Math.sign(dx) : residual;
         }
         recent[i & 255] = q;
-        // Match Draco's two float32 rounding steps, even at stone joints.
-        points[3*i + axis] = Math.fround(q * step) + min[axis];
+        // Preserve integer X until its matching Z, then reproduce Draco's
+        // two float32 rounding steps. Grid coordinates fit exactly in float32.
+        if (predict) {
+          if (dx) runs[planSlot(dx)] = (q - previous) * Math.sign(dx);
+          previousX = points[3*i];
+          points[3*i] = Math.fround(previousX * step) + min[0];
+        }
+        points[3*i + axis] = plan && axis === 0 ? q : Math.fround(q * step) + min[axis];
       }
     }
     const faces = copy(indices);
