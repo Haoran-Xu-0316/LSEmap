@@ -1,6 +1,8 @@
 import {test,expect} from '@playwright/test';
-import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
+import {compressedDetailUrl} from '../src/model-loading.js';
 
+const transferPath = asset => compressedDetailUrl(asset) ?? asset.url;
 let catalogue, viewerModule;
 test.beforeAll(async()=>{
   catalogue=JSON.parse(await readFile('dist/models/catalogue.json','utf8'));
@@ -9,6 +11,9 @@ test.beforeAll(async()=>{
 });
 
 async function openViewer(page, automaticExteriors = false) {
+  let fail;
+  const failed = new Promise((_, reject) => { fail = reject; });
+  page.once("pageerror", fail);
   await page.route('**/__resource253',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><link rel="icon" href="data:,"><style>body{margin:0}#stage{width:1000px;height:800px}#labels{display:none}</style><div id="stage"></div><div id="labels"></div><script type="module">
     import {CampusViewer} from '${viewerModule}';
     const catalogue=await(await fetch('/models/catalogue.json')).json();
@@ -23,7 +28,9 @@ async function openViewer(page, automaticExteriors = false) {
     window.fixtureReady=true;
   </script>`}));
   await page.goto('/__resource253');
-  await page.waitForFunction(()=>window.fixtureReady,null,{timeout:60000});
+  try {
+    await Promise.race([failed, page.waitForFunction(()=>window.fixtureReady,null,{timeout:60000})]);
+  } finally { page.off("pageerror", fail); }
 }
 
 async function roomState(page,id) {
@@ -32,30 +39,24 @@ async function roomState(page,id) {
     pending:viewer.interiorLoads.size,cachedDetailCopies:viewer.detailCache.models.size}),id);
 }
 
-async function save(name,result) {
-  await mkdir('result/web/loading253',{recursive:true});
-  await writeFile(`result/web/loading253/${name}.json`,JSON.stringify(result,null,2)+'\n');
-}
-
 test('a room entry and repeated selection share one transfer, decode and scene',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   const room=catalogue.buildings.find(b=>b.code==='MAR').interiorSpaces.find(s=>s.id==='mar-104');
-  let requests=0;page.on('request',request=>{if(new URL(request.url()).pathname===room.interiorAsset)requests++;});
+  let requests=0;page.on('request',request=>{if(new URL(request.url()).pathname===transferPath(room.detailedInterior))requests++;});
   await openViewer(page);
   await page.evaluate(()=>Promise.all([viewer.showInterior(building,'mar-104'),viewer.showInterior(building,'mar-104')]));
   await expect.poll(()=>roomState(page,'mar-104')).toMatchObject({parses:1,detail:'interior-MAR:mar-104',sameScene:true,pending:0,cachedDetailCopies:0});
   await page.evaluate(()=>viewer.showInterior(building,'mar-104'));
   const state=await roomState(page,'mar-104');
   expect(requests).toBe(1);expect(state.parses).toBe(1);expect(state.sameScene).toBe(true);expect(errors).toEqual([]);
-  await save('shared-room',{requests,...state,errors});
 });
 
 for(const kind of ['initial-room','detail-upgrade']) {
   test(`switching rooms aborts an obsolete ${kind} request`,async({page})=>{
     const building=catalogue.buildings.find(b=>b.code==='MAR');
     const heldUrl=kind==='initial-room'
-      ? building.interiorSpaces.find(room=>room.id==='mar-104').interiorAsset
-      : building.detailedInterior.url;
+      ? transferPath(building.interiorSpaces.find(room=>room.id==='mar-104').detailedInterior)
+      : transferPath(building.detailedInterior);
     let release; const gate=new Promise(resolve=>{release=resolve;});
     await page.route(`**${heldUrl}`,async route=>{await gate;await route.continue().catch(()=>{});});
     try {
@@ -78,14 +79,13 @@ for(const kind of ['initial-room','detail-upgrade']) {
         expect(await page.evaluate(()=>viewer.interiors.has('MAR:mar-104'))).toBe(false);
         expect(state.parses).toBe(1);
       } else expect(state.parses).toBe(2);
-      await save(kind,{aborted:request.failure(),...state});
     } finally {release();}
   });
 }
 
 test('desktop loads exterior detail on approach after camera motion has settled',async({page})=>{
   const assets = new Map(catalogue.buildings.filter(b => b.detailedExterior)
-    .map(b => [b.detailedExterior.url, b]));
+    .map(b => [transferPath(b.detailedExterior), b]));
   const downloads = [];
   page.on('request', request => {
     const building = assets.get(new URL(request.url()).pathname);
@@ -106,16 +106,15 @@ test('desktop loads exterior detail on approach after camera motion has settled'
   });
   await page.waitForTimeout(300);
   expect(downloads).toHaveLength(0);
-  await page.evaluate(() => { viewer.mode = 'campus'; });
+  await page.evaluate(() => {
+    // The viewer sleeps at rest. Returning to the campus schedules a frame.
+    viewer.mode = 'campus';
+    viewer.requestFrame();
+  });
   await expect.poll(() => page.evaluate(() => viewer.exteriors.get('SAL')?.visible)).toBe(true);
   await expect.poll(() => page.evaluate(() => viewer.loadingNearbyExteriors)).toBe(false);
   expect(downloads.length).toBeLessThanOrEqual(4);
   expect(downloads.some(b => b.code === 'SAL')).toBe(true);
-  await save('nearby-exteriors', {
-    overviewExteriorDownloads: 0,
-    exteriorDownloadsAfterApproach: downloads.map(b => b.code),
-    exteriorBytesAfterApproach: downloads.reduce((bytes,b) => bytes + b.detailedExterior.bytes, 0),
-  });
 });
 
 test.afterEach(async({page})=>{await page.evaluate(()=>window.viewer?.dispose()).catch(()=>{});});
