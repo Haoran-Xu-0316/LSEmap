@@ -145,6 +145,9 @@ function append(batch, p, rgb, code) {
     // Body and border are separate batches. Keep both within half the
     // 14 cm flush border width so the paths survive a wide moving view.
     let metres = tolerance[code] ?? .20;
+    // The folded figures above the Old Building doors are only a few
+    // decimetres wide. Preserve each outline in the first interactive view.
+    if (code === 'OLD' && p.getMaterial().getExtras().wireMesh) metres = .04;
     // Keep the shallow returns around SAW's windows behind the Globe.
     if (code === 'SAW' && name === 'WEB_D2_brick_palette26_SAW') metres = .02;
     if (code === 'SITE' && footway.test(name)) metres = .07;
