@@ -48,6 +48,42 @@ test('a stale edge catches up before the single reload and keeps the building UR
   expect(await page.evaluate(() => sessionStorage.getItem('lsemap-startup-reload'))).toBeNull();
 });
 
+test('a published page recovers when its script reaches the edge late', async ({page}) => {
+  const loads = countLoads(page);
+  let checks = 0;
+  const entry = url => /^\/assets\/index-[\w-]+\.js$/.test(url.pathname);
+  await page.route(entry, route => {
+    if (route.request().method() === 'HEAD') {
+      if (++checks === 1) return route.fulfill({status:200,contentType:'text/html',body:''});
+    }
+    return checks < 2 ? missing(route) : route.continue();
+  });
+  await page.goto(path, {waitUntil:'commit'});
+  await expect(page.locator('#retry')).toBeVisible();
+  await expect.poll(() => checks).toBe(1);
+  expect(loads()).toBe(2);
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD',{timeout:45000});
+  expect(checks).toBe(2);
+  expect(loads()).toBe(3);
+  expect(page.url().endsWith(path)).toBe(true);
+});
+
+test('a successful header and a failing script cannot cause a reload loop', async ({page}) => {
+  const loads = countLoads(page);
+  let checks = 0;
+  await page.route(url => /^\/assets\/index-[\w-]+\.js$/.test(url.pathname), route => {
+    if (route.request().method() !== 'HEAD') return missing(route);
+    ++checks;
+    return route.fulfill({status:200,contentType:'application/javascript',body:''});
+  });
+  await page.goto(path, {waitUntil:'commit'});
+  await expect.poll(loads,{timeout:12000}).toBe(3);
+  await expect(page.locator('#retry')).toBeVisible();
+  await page.waitForTimeout(2200);
+  expect(loads()).toBe(3);
+  expect(checks).toBe(1);
+});
+
 for (const denied of [false, true]) test('no loop with persistent asset failure, storage denied ' + denied, async ({page}) => {
   if (denied) await page.addInitScript(() => Object.defineProperty(window, 'sessionStorage', {
     get() { throw new DOMException('Storage disabled', 'SecurityError'); },
