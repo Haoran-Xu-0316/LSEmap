@@ -126,6 +126,33 @@ test('authored rooms and cameras resolve to the correct published interiors', as
   }
 });
 
+test('Houghton light stays on the entrance side of the Old Building', () => {
+  const surface = (code, finish, opacity = 1) => {
+    const material = new MeshStandardMaterial({opacity, transparent:opacity < 1});
+    material.name = 'WEB_DETAIL_' + finish;
+    refineMaterialFinish(material, null, code && {code});
+    const program = {uniforms:{}, fragmentShader:'#include <opaque_fragment>'};
+    material.onBeforeCompile(program);
+    return {material, program, key:material.customProgramCacheKey()};
+  };
+
+  const foyer = surface('OLD', 'OLD174_foyer_red');
+  const other = surface('CON', 'OLD174_foyer_red');
+  const room = surface(null, 'OLD174_foyer_red');
+  assert.notEqual(foyer.key, other.key);
+  assert.match(foyer.program.fragmentShader, /wallWash/);
+  assert.doesNotMatch(other.program.fragmentShader, /wallWash/);
+  assert.equal(other.program.uniforms.entryIrradiance.value.length(), 0);
+  assert.equal(room.program.uniforms.entryIrradiance, undefined);
+  const light = foyer.program.uniforms.entryIrradiance.value;
+  assert.ok(light.x > light.y && light.y > light.z && light.z > 0);
+
+  const glass = surface('OLD', 'OLD_ENTRANCE192_clear_glass', .28).material;
+  assert.ok(glass.opacity > .1 && glass.opacity < .28);
+  assert.equal(glass.depthWrite, false);
+  assert.equal(surface(null, 'OLD_ENTRANCE192_clear_glass', .28).material.opacity, .28);
+});
+
 test('OLD foyer has metric slab and mat finishes, luminous diffusers and a supported entrance mat', async () => {
   const room = building('OLD').interiorSpaces.find(r => r.id === 'old-foyer');
   const {bytes} = await model(room.detailedInterior.url);
