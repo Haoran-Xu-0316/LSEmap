@@ -8,6 +8,19 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
+In Lincoln’s Inn Fields, 50 trees keep their registered ground positions. The
+[August](https://flif.org/2026/08/30/tree-of-the-month-august-2026/),
+[September](https://flif.org/2026/10/01/tree-of-the-month-september-2026/) and
+[October](https://flif.org/2026/10/28/tree-of-the-month-october-2026/) 2026 studies
+by Friends of Lincoln’s Inn Fields informed the crown shapes, forked branches and
+mottled bark. They illustrate individual London planes. The rest of the planting,
+heights and branch lengths are estimates. The other 116 street stems retain
+their original triangles. The park uses 19,968 fewer triangles than the previous
+trees and adds no texture requests. The path, canopy and pavilion views use the
+same cameras in the directory and in the scene. Repeated bays on plain stone
+blocks outside the railings are illustrative. Authored front elevations are
+excluded.
+
 Open Old Building at `/#OLD` and choose a Houghton Street view. The blue steel windows follow
 the divisions on the [south elevation](https://idoxpa.westminster.gov.uk/online-applications/files/97633D2FC04D7E918333D7F9B365101F/pdf/22_08664_FULL-EXISTING___STRIP_OUT_SOUTH_ELEVATION-7612991.pdf). The two planted rows continue beyond the arch.
 Three views show the upper windows, a single sill and the glass cases along the ramp.
@@ -60,11 +73,11 @@ Both models keep the original openings. Recessed sills and staggered blinds behi
 give the windows depth as you move. The positions of the blinds and lights are estimates.
 The existing classroom studies remain separate.
 
-Edition 372 contains 32 building records, 31 building exteriors, a construction-site
+Edition 373 contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v372-verified/LSE_campus_detailed_v372.blend`. GitHub contains
+model is kept locally at `result/blender/v373-verified/LSE_campus_detailed_v373.blend`. GitHub contains
 the most recently published browser models, presentation assets and authoring/export scripts.
-The `stage372` acceptance records beside the native file accompany the model. Integration
+The `stage373` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -308,7 +321,8 @@ the clay sett inset beside the north Sheffield Street planter.
 The browser draws the surrounding London streets and buildings from simplified
 [OpenStreetMap data](https://www.openstreetmap.org/copyright). Building height
 uses mapped heights or storey counts where supplied and estimates elsewhere.
-The district loads after the campus and fades into the daylight horizon.
+On a slow or metered connection the district downloads after the campus is
+usable. Otherwise its streets can load alongside the first view.
 
 The overview and selected-building views share authored exterior objects,
 finishes and public structural elements. All 395 gallery images use the
@@ -317,7 +331,8 @@ checked against model and renderer signatures.
 
 Left drag and one-finger drag orbit the campus, buildings and rooms. Right drag,
 Shift-drag and two-finger drag pan. Wheel and pinch zoom toward the visible surface.
-The initial cover uses the home camera and adapts to portrait and wide screens.
+Both covers share the live home camera and the projected building anchors.
+Turning the phone refits an untouched overview and keeps a manually chosen pose.
 The campus model downloads alongside the WebGL module. The gallery index waits
 for the model bytes unless you search, select a building or open a direct link.
 The sky photo can appear while the browser prepares the reflection lighting.
