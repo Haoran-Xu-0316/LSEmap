@@ -51,7 +51,24 @@ test('a room entry and repeated selection share one transfer, decode and scene',
   expect(requests).toBe(1);expect(state.parses).toBe(1);expect(state.sameScene).toBe(true);expect(errors).toEqual([]);
 });
 
-for(const kind of ['initial-room','detail-upgrade']) {
+test('default floor opens directly at full quality with one request and one scene',async({page})=>{
+  const primary = catalogue.buildings.find(b=>b.code==='MAR').detailedInterior;
+  const requests = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith('/mar-interior.glb') || path.startsWith(primary.url)) requests.push(path);
+  });
+  await openViewer(page);
+  await page.evaluate(()=>Promise.all([viewer.showInterior(building),viewer.showInterior(building)]));
+  await expect.poll(()=>roomState(page,'default')).toMatchObject({
+    parses:1,detail:'interior-MAR',sameScene:true,pending:0,cachedDetailCopies:0,
+  });
+  await page.evaluate(()=>viewer.showInterior(building));
+  expect(await roomState(page,'default')).toMatchObject({parses:1,sameScene:true});
+  expect(requests).toEqual([primary.url+'.gz']);
+});
+
+for(const kind of ['initial-room','default-floor']) {
   test(`switching rooms aborts an obsolete ${kind} request`,async({page})=>{
     const building=catalogue.buildings.find(b=>b.code==='MAR');
     const heldUrl=kind==='initial-room'
@@ -74,11 +91,10 @@ for(const kind of ['initial-room','detail-upgrade']) {
       const state=await roomState(page,'mar-108');
       expect(request.failure()?.errorText).toContain('ABORTED');
       expect(await page.evaluate(()=>viewer.detailCache.pending.size)).toBe(0);
-      if(kind==='initial-room') {
-        expect(await page.evaluate(()=>window.oldResult)).toBe(false);
-        expect(await page.evaluate(()=>viewer.interiors.has('MAR:mar-104'))).toBe(false);
-        expect(state.parses).toBe(1);
-      } else expect(state.parses).toBe(2);
+      expect(await page.evaluate(()=>window.oldResult)).toBe(false);
+      const key = kind==='initial-room' ? 'MAR:mar-104' : 'MAR:default';
+      expect(await page.evaluate(id=>viewer.interiors.has(id),key)).toBe(false);
+      expect(state.parses).toBe(1);
     } finally {release();}
   });
 }
