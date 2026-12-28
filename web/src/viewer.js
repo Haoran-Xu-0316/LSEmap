@@ -12,7 +12,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createCampusDecoder, disposeCampusDecoder, preloadCampusDecoder } from "./campus-decoder.js";
 
 import { isOverviewBuilding, mapLabel, labelLayout } from "./map-labels.js";
-import { cameraFrame, campusBounds, homeDirection, homeFov, maxCameraDistance, roofPosition } from "./camera-framing.js";
+import { cameraFrame, campusBounds, campusFrame, homeDirection, homeFov, maxCameraDistance, roofPosition } from "./camera-framing.js";
 import { createRenderPipeline, stablePixelRatio } from "./rendering-quality.js";
 import { applyInteriorLighting, disposeInteriorLighting, interiorDaylight } from "./interior-lighting.js";
 
@@ -251,6 +251,7 @@ export class CampusViewer {
     this.controls.addEventListener("start", () => {
       if (this.frame === null) this.resetDampingClock();
       this.transition = null;
+      this.homePose = null;
       this.interacting = true;
       this.lastNavigationAt = performance.now();
       this.needsRender = true;
@@ -919,6 +920,12 @@ export class CampusViewer {
     this.renderPipeline.resize(width, height);
     this.camera.aspect = width / height;
     this.updateCameraProjection();
+    // Refitting an untouched overview after rotation keeps the campus in
+    // frame. Respect an orbit, zoom, street camera or navigation in flight.
+    const home = this.homePose;
+    if (home && !this.activeCode && !this.transition && !this.interacting &&
+        this.camera.position.distanceToSquared(home.position) < 1e-6 &&
+        this.controls.target.distanceToSquared(home.target) < 1e-6) this.frameCampus(false);
     this.exteriorViewChanged = true;
     this.needsRender = true;
   }
@@ -965,7 +972,16 @@ export class CampusViewer {
     this.moveCamera(new THREE.Vector3(...frame.position), new THREE.Vector3(...frame.target), animate);
   }
 
+  frameCampus(animate) {
+    const frame = campusFrame(this.buildings, this.viewportWidth, this.viewportHeight, this.homeLayout?.matches);
+    const position = new THREE.Vector3(...frame.position);
+    const target = new THREE.Vector3(...frame.target);
+    this.moveCamera(position, target, animate);
+    this.homePose = {position, target};
+  }
+
   moveCamera(position, target, animate = true) {
+    this.homePose = null;
     clearTimeout(this.pickTimer);
     this.surfaceZoom = null;
     if (!animate || reducedMotion.matches) {
@@ -1024,7 +1040,7 @@ export class CampusViewer {
       this.resize();
       this.applyGalleryCamera(capture.view);
     } else {
-      this.fit(this.campusBounds, animate);
+      this.frameCampus(animate);
     }
     this.exteriorViewChanged = true;
     this.fitSunShadow(this.campusBounds);
