@@ -148,6 +148,8 @@ test('room search follows the selected view in the card and enlarged gallery', a
   const photo = card.locator('img');
   await expect(canvas).toHaveAttribute('data-interior-space','old-ssc');
   await expect(photo).toHaveAttribute('data-gallery-name','old-ssc-interior');
+  await photo.evaluate(image => image.decode());
+  await expect(photo).toHaveAttribute('src', /\/previews\/old-ssc-interior-card\.webp/);
   await card.click();
   await expect(page.locator('#gallery-image')).toHaveAttribute('src',/old-ssc-interior\.webp/);
   await page.keyboard.press('Escape');
@@ -158,6 +160,34 @@ test('room search follows the selected view in the card and enlarged gallery', a
   await page.locator('#exterior-view').click();
   await expect(photo).toHaveAttribute('data-gallery-name','old-exterior');
   await expect(page.locator('#interior-spaces')).toBeHidden();
+});
+
+test('street shortcuts use the selected facade and never fall back to a missing card', async ({page}) => {
+  const failed = [];
+  page.on('response', response => {
+    if (response.url().includes('/images/') && response.status() >= 400) failed.push(response.url());
+  });
+  for (const [code, streetImage, entrance] of [
+    ['OLD', 'old-houghton-entrance', 'old-clare-market'],
+    ['MAR', 'mar-lse-sign', 'mar-entrance'],
+    ['CBG', 'cbg-square-upper-glazing-shades', 'cbg-square-entrance'],
+  ]) {
+    await page.goto('/#' + code);
+    const street = page.locator('#street-view');
+    const card = page.locator('#detail-preview img');
+    await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-' + code, {timeout:45000});
+    await street.click();
+    await expect(street).toHaveAttribute('aria-pressed','true');
+    await expect(card).toHaveAttribute('data-gallery-name',streetImage);
+    await card.evaluate(img => img.decode());
+    expect(await card.getAttribute('src')).toContain('/previews/' + streetImage + '-card.webp');
+    await page.locator('#detail-view').click();
+    await expect(card).toHaveAttribute('data-gallery-name',entrance);
+    await card.evaluate(img => img.decode());
+    await expect(street).toHaveAttribute('aria-pressed','false');
+    await expect(page.locator('.detail-actions [aria-pressed="true"]')).toHaveCount(1);
+  }
+  expect(failed).toEqual([]);
 });
 
 test('reduced transparency keeps desktop navigation solid and keyboard accessible', async ({page, browserName}) => {
@@ -178,6 +208,25 @@ test('reduced transparency keeps desktop navigation solid and keyboard accessibl
 
 test.describe('phone navigation', () => {
   test.use({viewport: {width: 390, height: 664}, hasTouch: true, isMobile: true});
+
+  test('narrow street controls keep both Old Building entrances available', async ({page}) => {
+    await page.setViewportSize({width: 320, height: 640});
+    await page.goto('/#OLD');
+    await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready', 'exterior-OLD', {timeout:45000});
+    const actions = page.locator('.detail-actions button');
+    await expect(actions).toHaveCount(4);
+    const rects = await actions.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
+    for (const [index, rect] of rects.entries()) {
+      expect(rect.height).toBeGreaterThanOrEqual(44);
+      expect(rect.right).toBeLessThanOrEqual(320);
+      if (index) expect(rect.left - rects[index-1].right).toBeGreaterThanOrEqual(4);
+    }
+    await page.locator('#street-view').tap();
+    await expect(page.locator('#street-view')).toHaveAttribute('aria-pressed','true');
+    await page.locator('#detail-view').tap();
+    await expect(page.locator('#street-view')).toHaveAttribute('aria-pressed','false');
+    await expect(page.locator('#detail-preview img')).toHaveAttribute('data-gallery-name','old-clare-market');
+  });
 
   test('a room selected during startup opens directly and supersedes a previous choice', async ({page}) => {
     let release;
