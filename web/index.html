@@ -30,7 +30,7 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           else show();
         }
         // A stale page can outlive the scripts it references. Spend the one
-        // reload only after this URL has caught up with the release marker.
+        // initial reload after checking this URL against the release marker.
         async function waitForEntry(signal) {
           const current = document.querySelector('script[type="module"][src]')?.getAttribute("src");
           if (!current) return;
@@ -44,6 +44,23 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
             if (page.ok && (await page.text()).includes(entryScript)) return;
           }
         }
+        // The HTML can also arrive first. After a failed reload keep the
+        // retry button usable and check only the missing module's headers.
+        // A confirmed recovery gets one attempt, even if the GET fails again.
+        async function watchMissingEntry(key, href, signal) {
+          const entry = document.querySelector('script[type="module"][src]')?.src;
+          if (!entryMissing || !entry) return;
+          for (const delay of [1800, 3200, 5000, 8000, 12000, 15000, 15000]) {
+            await new Promise(resolve => setTimeout(resolve, delay));
+            if (signal.aborted || location.href !== href || navigator.onLine === false) return;
+            const result = await fetch(entry, {method:"HEAD", cache:"no-store", signal}).catch(() => null);
+            if (!result?.ok || !/javascript/i.test(result.headers.get("content-type") || "")) continue;
+            if (signal.aborted || location.href !== href || sessionStorage.getItem(key) !== href) return;
+            sessionStorage.setItem(key, "confirmed:" + href);
+            location.reload();
+            return;
+          }
+        }
         function retryModule() {
           if (pending) return;
           const recovery = new AbortController();
@@ -52,10 +69,18 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
             if (navigator.onLine === false) return showRetry();
             const key = "lsemap-startup-reload";
             try {
-              if (sessionStorage.getItem(key) === location.href) return showRetry();
+              const lastAttempt = sessionStorage.getItem(key);
+              if (lastAttempt === "confirmed:" + location.href) return showRetry();
+              if (lastAttempt === location.href) {
+                showRetry();
+                const deadline = setTimeout(() => recovery.abort(), 65000);
+                try { await watchMissingEntry(key, location.href, recovery.signal); }
+                finally { clearTimeout(deadline); }
+                return;
+              }
               sessionStorage.setItem(key, location.href);
               if (sessionStorage.getItem(key) !== location.href) return showRetry();
-            } catch { return showRetry(); }
+            } catch { if (pending) showRetry(); return; }
             const deadline = setTimeout(() => recovery.abort(), 5500);
             try { await waitForEntry(recovery.signal); } catch { /* Keep the one offline retry. */ }
             clearTimeout(deadline);
