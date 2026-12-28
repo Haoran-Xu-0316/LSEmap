@@ -19,6 +19,10 @@ test('a new catalogue invalidates both fixed-name models while hashed rooms keep
     requests.push(url.pathname + url.search);
     return url.searchParams.get('v') === revision ? route.continue() : route.abort();
   });
+  const hall = catalogue.buildings.find(b => b.code === 'MAR').detailedInterior;
+  // A healthy entry goes straight to the final room. With both transports
+  // unavailable, a fixed-name preview must belong to this revision too.
+  await page.route('**' + hall.url + '*', route => route.fulfill({status:404}));
   const details = [];
   page.on('request', request => {
     const {pathname, search} = new URL(request.url());
@@ -33,11 +37,17 @@ test('a new catalogue invalidates both fixed-name models while hashed rooms keep
     expect(requests).toContain('/models/campus.glb?v=' + revision);
     if (code === 'MAR') {
       await page.locator('#interior-view').click();
-      await expect(canvas).toHaveAttribute('data-detail-ready','interior-MAR',{timeout:45000});
+      await expect(canvas).toHaveAttribute('data-interior-space','default',{timeout:45000});
+      await expect(page.locator('#detail-quality-retry')).toBeVisible();
       expect(requests).toContain('/models/mar-interior.glb?v=' + revision);
+      expect(details.filter(path => path.startsWith(hall.url))).toEqual([hall.url+'.gz', hall.url]);
+      await page.unroute('**' + hall.url + '*');
+      await page.locator('#detail-quality-retry').click();
+      await expect(canvas).toHaveAttribute('data-detail-ready','interior-MAR',{timeout:45000});
+      await expect(page.locator('#detail-quality-retry')).toBeHidden();
+      expect(requests.filter(p => p.includes('/mar-interior.glb?'))).toHaveLength(1);
     }
   }
-  const hall = catalogue.buildings.find(b => b.code === 'MAR').detailedInterior;
   expect(details.map(url => url.replace(/\.gz$/, ''))).toContain(hall.url);
   expect(details.every(url => !url.includes('?'))).toBe(true);
 });
