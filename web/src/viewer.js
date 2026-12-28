@@ -101,6 +101,14 @@ export class CampusViewer {
     this.container = container;
     this.labelLayer = labels;
     this.buildings = buildings;
+    this.detailAssets = new Map();
+    for (const building of buildings) {
+      for (const record of [building, ...(building.interiorSpaces ?? [])]) {
+        for (const asset of [record.detailedExterior, record.detailedInterior]) {
+          if (asset?.url) this.detailAssets.set(asset.url, asset);
+        }
+      }
+    }
     this.modelRevision = modelRevision;
     this.onPick = onPick;
     this.onDetailState = onDetailState;
@@ -113,6 +121,7 @@ export class CampusViewer {
     this.groundTextures = createGroundTextureState();
     this.groups = new Map();
     this.interiors = new Map();
+    this.interiorSources = new WeakMap();
     this.interiorLoads = new Map();
     this.activeInterior = null;
     this.exteriors = new Map();
@@ -392,9 +401,7 @@ export class CampusViewer {
     }
     if (!signal.aborted) preloadCampusDecoder(this.draco);
     const transferController = new AbortController();
-    const assets = this.buildings.flatMap(building => [building.detailedExterior,
-      building.detailedInterior, ...(building.interiorSpaces || []).map(space => space.detailedInterior)]);
-    const asset = assets.find(asset => asset?.url === url);
+    const asset = this.detailAssets.get(url);
     const compressed = import.meta.env.PROD && typeof DecompressionStream === "function"
       ? compressedDetailUrl(asset) : undefined;
     const download = url.startsWith("/models/campus.glb") ? downloadCampusModel : downloadVerifiedModel;
@@ -1120,12 +1127,10 @@ export class CampusViewer {
     const request = ++this.detailRequest;
     this.onDetailState({ code: building.code, kind, spaceId, state: "loading" });
     try {
-      const interiorUrl = typeof interior?.interiorAsset === "string"
-        ? interior.interiorAsset : interior?.interiorAsset?.url;
-      // Room studies already load their final hashed GLB on entry. Reuse that
-      // prepared scene instead of downloading, decoding and retaining it twice.
-      const sharedInterior = kind === "interior" && interiorUrl === asset.url
-        ? this.interiors.get(interiorKey) : null;
+      // Ordinary floors and named rooms can both arrive at full detail.
+      // A fallback may share the same room key but still need an upgrade.
+      const room = interior && this.interiors.get(interiorKey);
+      const sharedInterior = this.interiorSources.get(room) === asset.url ? room : null;
       const group = kind === "exterior"
         ? await this.requestExterior(building)
         : sharedInterior ?? await this.detailCache.request(detailKey, asset.url);
@@ -1218,18 +1223,32 @@ export class CampusViewer {
     if (this.interiorLoads.has(key)) return this.interiorLoads.get(key).promise;
     const asset = interior.interiorAsset;
     const url = typeof asset === "string" ? asset : asset?.url;
-    const source = url ?? (spaceId === null ? `/models/${building.code.toLowerCase()}-interior.glb` : null);
+    const fallback = spaceId === null ? `/models/${building.code.toLowerCase()}-interior.glb` : null;
+    let source = url ?? interior.detailedInterior?.url ?? fallback;
     if (!source) throw new Error(`Missing interior asset: ${key}`);
     const request = {controller: new AbortController(), promise: null};
     request.promise = (async () => {
-      const gltf = await this.loadAsset(source, undefined, undefined, {signal: request.controller.signal});
-      if (this.disposed || request.controller.signal.aborted) {
+      const {signal} = request.controller;
+      const load = path => this.loadAsset(path, undefined, undefined, {signal});
+      let gltf;
+      try {
+        gltf = await load(source);
+      } catch (error) {
+        // A cancelled request must never start a second download. Named
+        // rooms have no matching fallback in the building's default space.
+        if (signal.aborted || this.disposed || error.name === "AbortError" ||
+            url || !fallback || source === fallback) throw error;
+        source = fallback;
+        gltf = await load(source);
+      }
+      if (this.disposed || signal.aborted) {
         disposeDetailedModel(gltf.scene);
         throw new DOMException("Interior changed", "AbortError");
       }
       prepareDetailedModel(gltf.scene, this.environmentTarget.texture, this.groundTextures);
       this.applyEnvironmentRotation(gltf.scene);
       this.scene.add(gltf.scene);
+      this.interiorSources.set(gltf.scene, source);
       this.interiors.set(key, gltf.scene);
       trimModels(this.interiors, new Set([key, this.activeInterior?.key]),
         disposeDetailedModel, this.budget.interiorLimit);
@@ -1316,7 +1335,15 @@ export class CampusViewer {
       this.applyGalleryCamera(capture.view);
     }
     this.needsRender = true;
-    void this.upgradeModel(building, "interior", spaceId);
+    // If both transports for the detailed floor failed, leave the working
+    // preview in place. Retry only on demand, without resetting the camera.
+    if (!interior.interiorAsset && interior.detailedInterior &&
+        this.interiorSources.get(this.interiors.get(key)) !== interior.detailedInterior.url &&
+        !this.detailCache.models.has(`interior-${code}`)) {
+      this.onDetailState({code, kind:"interior", spaceId, state:"error"});
+    } else {
+      void this.upgradeModel(building, "interior", spaceId);
+    }
     return true;
   }
 
