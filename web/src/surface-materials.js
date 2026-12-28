@@ -74,12 +74,16 @@ function shadeEntrance(material, name, code) {
   if (material.userData.webEmission || material.transparent) return;
   // The threshold mat and rear wall reuse finishes from two other buildings.
   // Choose the opening in world space from the owner before the material.
+  const houghton = code === "OLD" && /_old(?:174|196)_foyer_/.test(name);
+  const displayWall = houghton && name.endsWith("_old174_foyer_red");
   let plane, indirect;
   if (code === "CON") {
     if (!/_(con_next_con_v68_wall|con_v68_floor|pan201_r226_cushion|old174_foyer_red)$/.test(name)) return;
     plane = new THREE.Vector4(.166810, .985989, 125.699, 1.95);
   } else if (/_old(?:174_foyer_|196_foyer_|_public212_historical_corridor_)/.test(name)) {
     plane = new THREE.Vector4(.891007, .453990, 33.32, 1.2);
+    if (houghton) indirect = displayWall ? new THREE.Vector3(.60, .42, .29)
+      : new THREE.Vector3(.30, .205, .111);
   } else if (/_pan201_r226_(carpeta|cabinet|cushion)$/.test(name)) {
     plane = new THREE.Vector4(.985330, -.170660, 58.19, 1.55);
   } else if (code === "KSW" && /_ksw364_(oak|field|bead|reveal|shadow|blind)$/.test(name)) {
@@ -127,13 +131,13 @@ function shadeEntrance(material, name, code) {
   } else return;
   const previous = material.onBeforeCompile;
   const key = material.customProgramCacheKey();
-  material.customProgramCacheKey = () => key + "-entrance-light";
+  material.customProgramCacheKey = () => key + (houghton ? "-houghton-light" : "-entrance-light");
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
     shader.uniforms.doorPlane = { value: plane };
     // Red wall is five metres behind the Houghton doors. Its interior lights
     // are visible from the street, unlike the same paint in Connaught House.
-    shader.uniforms.foyerBounce = { value: code === "OLD" && name.endsWith("_old174_foyer_red")
+    shader.uniforms.foyerBounce = { value: displayWall
       ? new THREE.Vector3(.72, .38, .27) : new THREE.Vector3(.105, .074, .052) };
     // Downlights and their warm bounce are confined to the modelled bay.
     // The entrances share the same program, with no added light passes.
@@ -148,7 +152,18 @@ function shadeEntrance(material, name, code) {
       outgoingLight *= mix(foyerBounce, vec3(.78), daylight);
       float skyLoss = 1. - daylight;
       float litWall = smoothstep(.02, .65, point.y) * (1. - .38 * smoothstep(2.85, 3.65, point.y));
-      outgoingLight += diffuseColor.rgb * entryIrradiance * mix(.08, .45 + .55 * litWall, skyLoss);
+      float roomLight = mix(.08, .45 + .55 * litWall, skyLoss);
+      ${houghton ? `
+        // Four recessed discs in the exported foyer. Evaluate the nearest
+        // light and keep a soft indirect wash between them in the same pass.
+        float u = dot(point.xz, vec2(doorPlane.y, -doorPlane.x)) + 83.4;
+        float lamp = clamp(4. * floor(u * .25) + 2., -6., 6.);
+        vec3 delta = vec3(u - lamp, point.y - 3.415, depthInside - (2.67 - .023 * lamp));
+        float falloff = 1. / (1. + .25 * dot(delta, delta));
+        float wallWash = .69 + .56 * smoothstep(1.05, 3.5, point.y);
+        roomLight = skyLoss * (.18 + 1.47 * falloff) * wallWash;
+      ` : ""}
+      outgoingLight += diffuseColor.rgb * entryIrradiance * roomLight;
       #include <opaque_fragment>
     `);
   };
@@ -288,7 +303,10 @@ export function refineMaterialFinish(material, environmentMap = null, streetFron
     material.metalness = 0;
     // Houghton’s red inner screen faces a lit lobby, behind the clear doors.
     const innerScreen = streetFront?.code === "OLD" && name.endsWith("_old174_foyer_glass");
-    material.envMapIntensity = innerScreen ? .32 : 1.65;
+    const houghtonDoor = streetFront?.code === "OLD" && name.endsWith("_old_entrance192_clear_glass");
+    if (houghtonDoor) material.opacity = .18;
+    if (innerScreen) material.opacity = .12;
+    material.envMapIntensity = innerScreen ? .32 : houghtonDoor ? .84 : 1.65;
     if (material.isMeshPhysicalMaterial) {
       material.ior = 1.5;
       material.specularIntensity = 1;
