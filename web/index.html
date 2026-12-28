@@ -1,11 +1,4 @@
 <!doctype html>
-<!--
-THESIS: Free exploration of a real, locally authored architectural study.
-OWN-WORLD: Cool daylight model table, white index, blue-black type, deep red selection.
-STORY: Locate a building, orbit its architecture, inspect the source model's details.
-FIRST VIEWPORT: Full-height model beside a retractable 292px index; controls below.
-FORM: User-selected free exploration. No introductory marketing page or auto tour.
--->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -109,6 +102,10 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindRetry, {once:true});
           else bindRetry();
         }
+        addEventListener("lse:moduleError", ({detail}) => {
+          if (detail !== "viewer" && detail !== "campus-decoder") return;
+          retryModule(document.querySelector('meta[name="lse-module-' + detail + '"]')?.content);
+        });
         addEventListener("vite:preloadError", ({payload}) => {
           for (const link of document.querySelectorAll('link[rel="modulepreload"]')) {
             if (payload?.message?.endsWith(link.href)) retryModule(link.getAttribute("href"));
@@ -128,7 +125,6 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
       name="description"
       content="自由探索伦敦政治经济学院校园建筑。旋转模型、定位楼宇，查看建筑外观与公共空间细节。独立建筑研究项目。"
     />
-    <link rel="preload" href="/src/fonts/Roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
     <title>LSEmap — LSE校园地图</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
