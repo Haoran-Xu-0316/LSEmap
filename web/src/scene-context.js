@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {isPlaneBark} from './foliage-materials.js';
 
 const MARGIN = 12;
 const GROUND_LEVEL = -.06;
@@ -57,7 +58,7 @@ class BuildJob {
 }
 
 function isVegetation(material) {
-  return /foliage|(?:^|_)bark(?:\.|$)|Oak public interior/i.test(material.name);
+  return isPlaneBark(material.name) || /foliage|(?:^|_)bark(?:\.|$)|Oak public interior/i.test(material.name);
 }
 
 function isGround(material, box) {
