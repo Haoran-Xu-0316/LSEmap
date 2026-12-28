@@ -28,6 +28,26 @@ for (const [pattern, count] of [
   expect(page.url().endsWith(path)).toBe(true);
 });
 
+test('a stale edge catches up before the single reload and keeps the building URL', async ({page}) => {
+  const loads = countLoads(page);
+  const html = await (await page.request.get('/')).text();
+  const stale = html.replace(/\/assets\/index-[\w-]+\.js/g, '/assets/index-retired.js');
+  expect(stale).not.toBe(html);
+  let probes = 0;
+  await page.route('**/assets/index-retired.js', missing);
+  await page.route(url => url.pathname === '/', route => {
+    const probe = route.request().resourceType() === 'fetch';
+    if (probe) ++probes;
+    return route.fulfill({contentType:'text/html', body:probes < 2 ? stale : html});
+  });
+  await page.goto(path, {waitUntil:'commit'});
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-OLD',{timeout:45000});
+  expect(probes).toBe(2);
+  expect(loads()).toBe(2);
+  expect(page.url().endsWith(path)).toBe(true);
+  expect(await page.evaluate(() => sessionStorage.getItem('lsemap-startup-reload'))).toBeNull();
+});
+
 for (const denied of [false, true]) test('no loop with persistent asset failure, storage denied ' + denied, async ({page}) => {
   if (denied) await page.addInitScript(() => Object.defineProperty(window, 'sessionStorage', {
     get() { throw new DOMException('Storage disabled', 'SecurityError'); },
