@@ -14,7 +14,7 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
     <script>
       // A new release may reach the HTML edge before its hashed assets.
       (() => {
-        let pending, entryMissing = false;
+        let pending, failedModule, entryMissing = false;
         function showRetry() {
           if (!entryMissing) return;
           // Without the entry module there is no application click handler.
@@ -29,31 +29,36 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, {once:true});
           else show();
         }
-        // A stale page can outlive the scripts it references. Spend the one
-        // initial reload after checking this URL against the release marker.
-        async function waitForEntry(signal) {
-          const current = document.querySelector('script[type="module"][src]')?.getAttribute("src");
-          if (!current) return;
+        const entryPath = () => document.querySelector('script[type="module"][src]')?.getAttribute("src");
+        const startupScript = /^\/assets\/(?:index|viewer|three|startup|campus-decoder)-[\w-]+\.js$/;
+        async function nextEntry(signal) {
           const marker = await fetch("/runtime/release.json", {cache:"no-store", signal});
           if (!marker.ok) return;
           const {entryScript} = await marker.json();
-          if (!entryScript || entryScript === current) return;
+          if (/^\/assets\/index-[\w-]+\.js$/.test(entryScript) && entryScript !== entryPath()) return entryScript;
+        }
+        async function freshPage(signal) {
+          const page = await fetch(location.href, {cache:"reload", signal});
+          return page.ok ? page.text() : "";
+        }
+        // HTML, the marker and hashed bundles can reach an edge in any order.
+        async function waitForEntry(signal) {
+          const entry = await nextEntry(signal);
+          if (!entry) return;
           for (const delay of [0, 550, 1100, 2200]) {
             if (delay) await new Promise(resolve => setTimeout(resolve, delay));
-            const page = await fetch(location.href, {cache:"reload", signal});
-            if (page.ok && (await page.text()).includes(entryScript)) return;
+            if ((await freshPage(signal)).includes('src="' + entry + '"')) return;
           }
         }
-        // The HTML can also arrive first. After a failed reload keep the
-        // retry button usable and check only the missing module's headers.
-        // A confirmed recovery gets one attempt, even if the GET fails again.
-        async function watchMissingEntry(key, href, signal) {
-          const entry = document.querySelector('script[type="module"][src]')?.src;
-          if (!entryMissing || !entry) return;
+        // Check the failed import itself if the release is unchanged. When
+        // an old viewer has been retired, wait for the new page and entry.
+        async function watchMissingModule(key, href, signal) {
           for (const delay of [1800, 3200, 5000, 8000, 12000, 15000, 15000]) {
             await new Promise(resolve => setTimeout(resolve, delay));
             if (signal.aborted || location.href !== href || navigator.onLine === false) return;
-            const result = await fetch(entry, {method:"HEAD", cache:"no-store", signal}).catch(() => null);
+            const entry = await nextEntry(signal).catch(() => null);
+            if (entry && !(await freshPage(signal).catch(() => "")).includes('src="' + entry + '"')) continue;
+            const result = await fetch(entry || failedModule, {method:"HEAD", cache:"no-store", signal}).catch(() => null);
             if (!result?.ok || !/javascript/i.test(result.headers.get("content-type") || "")) continue;
             if (signal.aborted || location.href !== href || sessionStorage.getItem(key) !== href) return;
             sessionStorage.setItem(key, "confirmed:" + href);
@@ -61,7 +66,9 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
             return;
           }
         }
-        function retryModule() {
+        function retryModule(path) {
+          if (!startupScript.test(path) || document.querySelector("#canvas-container canvas")) return;
+          if (!pending || entryMissing) failedModule = path;
           if (pending) return;
           const recovery = new AbortController();
           pending = setTimeout(async () => {
@@ -74,7 +81,7 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
               if (lastAttempt === location.href) {
                 showRetry();
                 const deadline = setTimeout(() => recovery.abort(), 65000);
-                try { await watchMissingEntry(key, location.href, recovery.signal); }
+                try { await watchMissingModule(key, location.href, recovery.signal); }
                 finally { clearTimeout(deadline); }
                 return;
               }
@@ -92,23 +99,49 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
             recovery.abort();
           };
           addEventListener("pagehide", cancel, {once: true});
-          document.getElementById("retry")?.addEventListener("click", cancel, {once: true});
+          // A failed ES module stays in the document's import cache.
+          const bindRetry = () => document.getElementById("retry")?.addEventListener("click", event => {
+            cancel();
+            if (document.querySelector("#canvas-container canvas")) return;
+            event.stopImmediatePropagation();
+            location.reload();
+          }, {once:true, capture:true});
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindRetry, {once:true});
+          else bindRetry();
         }
         addEventListener("vite:preloadError", ({payload}) => {
-          const viewer = document.querySelector('link[rel="modulepreload"][href^="/assets/viewer-"]');
-          if (viewer && payload?.message?.endsWith(viewer.href)) retryModule();
+          for (const link of document.querySelectorAll('link[rel="modulepreload"]')) {
+            if (payload?.message?.endsWith(link.href)) retryModule(link.getAttribute("href"));
+          }
         });
+        // Repair a retired stylesheet without moving a map already in use.
+        async function recoverStyle(link) {
+          const timeout = new AbortController();
+          const deadline = setTimeout(() => timeout.abort(), 15000);
+          try {
+            for (const delay of [300, 1800, 4000]) {
+              await new Promise(resolve => setTimeout(resolve, delay));
+              const html = await freshPage(timeout.signal).catch(() => "");
+              const path = html.match(/href="(\/assets\/index-[\w-]+\.css)"/)?.[1];
+              if (path && path !== new URL(link.href).pathname) {
+                link.href = path + "?retry=2";
+                return;
+              }
+            }
+          } finally { clearTimeout(deadline); }
+        }
         addEventListener("error", ({target}) => {
           if (target.tagName === "SCRIPT" && target.type === "module" &&
               /^\/assets\/index-[\w-]+\.js$/.test(target.getAttribute("src"))) {
             entryMissing = true;
-            retryModule();
+            retryModule(target.getAttribute("src"));
           }
           if (target.tagName !== "LINK") return;
           const path = target.getAttribute("href");
-          if (target.rel === "modulepreload" && /^\/assets\/viewer-[\w-]+\.js$/.test(path)) retryModule();
-          if (target.rel === "stylesheet" && /^\/assets\/index-[\w-]+\.css$/.test(path))
-            target.href = path + "?retry=1";
+          if (target.rel === "modulepreload") retryModule(path);
+          if (target.rel !== "stylesheet") return;
+          if (/^\/assets\/index-[\w-]+\.css$/.test(path)) target.href = path + "?retry=1";
+          else if (/^\/assets\/index-[\w-]+\.css\?retry=1$/.test(path)) recoverStyle(target);
         }, true);
       })();
     </script>
