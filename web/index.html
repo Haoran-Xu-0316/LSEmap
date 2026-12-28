@@ -29,9 +29,25 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
           if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, {once:true});
           else show();
         }
+        // A stale page can outlive the scripts it references. Spend the one
+        // reload only after this URL has caught up with the release marker.
+        async function waitForEntry(signal) {
+          const current = document.querySelector('script[type="module"][src]')?.getAttribute("src");
+          if (!current) return;
+          const marker = await fetch("/runtime/release.json", {cache:"no-store", signal});
+          if (!marker.ok) return;
+          const {entryScript} = await marker.json();
+          if (!entryScript || entryScript === current) return;
+          for (const delay of [0, 550, 1100, 2200]) {
+            if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+            const page = await fetch(location.href, {cache:"reload", signal});
+            if (page.ok && (await page.text()).includes(entryScript)) return;
+          }
+        }
         function retryModule() {
           if (pending) return;
-          pending = setTimeout(() => {
+          const recovery = new AbortController();
+          pending = setTimeout(async () => {
             if (document.querySelector("#canvas-container canvas")) return;
             if (navigator.onLine === false) return showRetry();
             const key = "lsemap-startup-reload";
@@ -40,9 +56,16 @@ FORM: User-selected free exploration. No introductory marketing page or auto tou
               sessionStorage.setItem(key, location.href);
               if (sessionStorage.getItem(key) !== location.href) return showRetry();
             } catch { return showRetry(); }
-            location.reload();
+            const deadline = setTimeout(() => recovery.abort(), 5500);
+            try { await waitForEntry(recovery.signal); } catch { /* Keep the one offline retry. */ }
+            clearTimeout(deadline);
+            if (pending && !document.querySelector("#canvas-container canvas")) location.reload();
           }, 900);
-          const cancel = () => clearTimeout(pending);
+          const cancel = () => {
+            clearTimeout(pending);
+            pending = null;
+            recovery.abort();
+          };
           addEventListener("pagehide", cancel, {once: true});
           document.getElementById("retry")?.addEventListener("click", cancel, {once: true});
         }
