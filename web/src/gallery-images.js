@@ -1,4 +1,4 @@
-import { detailFor } from "./content.js";
+import { campusLandmarks, detailFor } from "./content.js";
 
 export const previewWidths = { card: 512, strip: 216 };
 
@@ -39,6 +39,23 @@ export function galleryCaptureFor(building, record) {
         !Number.isFinite(section.maxHeight) || section.minHeight >= section.maxHeight) return null;
   }
   return record;
+}
+
+// Start with the named landmarks, then include the street cameras in each
+// building's gallery. The public overview itself is already on the toolbar.
+export function streetDirectory(buildings, records) {
+  const views = new Map();
+  function add(building, image, name, aliases = []) {
+    if (views.has(image)) return;
+    const capture = galleryCaptureFor(building, records.get(image));
+    if (capture?.mode !== "campus") return;
+    views.set(image, {name, aliases, image, host:building.code, capture});
+  }
+  for (const {image, host, name, aliases} of campusLandmarks)
+    add(buildings.find(building => building.code === host), image, name, aliases);
+  for (const building of buildings)
+    for (const [image, name] of detailFor(building).images) add(building, image, name);
+  return [...views.values()];
 }
 
 // Camera coordinates round-trip through the renderer. Compare the actual
