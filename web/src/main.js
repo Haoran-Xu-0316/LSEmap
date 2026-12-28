@@ -88,6 +88,7 @@ let compactIndexOpen = false;
 let gallery = [];
 let galleryIndex = 0;
 let loadAttempt = 0;
+let releaseSyncStarted = false;
 let startupController;
 let removeCoverLabels;
 
@@ -748,15 +749,6 @@ function setSceneCopy(building) {
     : "校园全景";
 }
 
-// Overlap the decoder with the first request for a compressed model.
-// A slow overview can remain interactive without using Draco at all.
-function preloadDetailDecoder(map) {
-  const decoder = map?.draco;
-  if (!supportsDraco || !decoder || decoder.decoderPending) return;
-  decoder.preload();
-  void decoder.decoderPending.catch(() => {});
-}
-
 function selectBuilding(code, updateHash = true, roomId = null) {
   if (!code) {
     overview(false, updateHash);
@@ -767,7 +759,6 @@ function selectBuilding(code, updateHash = true, roomId = null) {
   resumeGallery?.();
   if (current?.code !== code) clearGallery();
   current = building;
-  if (building.bounds) preloadDetailDecoder(viewer);
   $("#index-panel").hidden = true;
   detailPanel.hidden = false;
   setSidebar(true);
@@ -916,10 +907,7 @@ async function start() {
     const controller = new AbortController();
     const {signal, dispose} = combineAbortSignals([startupSignal, controller.signal]);
     let transportUrl = preferred?.url ?? compactCampusUrl;
-    const refine = signal => {
-      preloadDetailDecoder(candidate);
-      return startCampusDownload({...options, signal, onProgress:undefined, priority:"low"});
-    };
+    const refine = signal => startCampusDownload({...options, signal, onProgress:undefined, priority:"low"});
     const promise = downloadVerifiedModel(compactCampusUrl, {
       // This local, hashed asset uses a preload without crossorigin. WebKit
       // matches its mode and Chromium also matches the credentials flag.
@@ -1035,7 +1023,6 @@ async function start() {
     );
     viewer = candidate;
     if (current?.bounds) {
-      preloadDetailDecoder(candidate);
       syncMobileDetailLayout();
       if (!pendingRoom) candidate.select(current);
     }
@@ -1043,6 +1030,12 @@ async function start() {
     if (attempt !== loadAttempt) return;
     // Allow a later deployment to recover once in this same tab.
     try { sessionStorage.removeItem("lsemap-startup-reload"); } catch { /* Private browsing. */ }
+    // Until the first interactive frame, only the HTML bootstrap may reload
+    // a failed module. A second release check here would race its retry.
+    if (!releaseSyncStarted) {
+      startReleaseSync();
+      releaseSyncStarted = true;
+    }
     trackCameraMotion(candidate, startupSignal);
     // Keep the open sheet, keyboard focus and already loaded previews intact.
     syncStartupControls();
@@ -1250,5 +1243,3 @@ coverImage.addEventListener("load", () => {
 });
 setSidebar(!compactLayout.matches);
 start();
-
-startReleaseSync();
