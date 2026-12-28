@@ -1,7 +1,11 @@
 // Estimated opaque leaf-cluster finish. No species, geometry or animation is inferred.
 // Apply after the shared surface finish so both onBeforeCompile hooks are preserved.
 const detailedFoliage = new WeakSet();
-const VERSION = 'lse-foliage235-v1';
+const VERSION = 'lse-foliage-v2';
+
+export function isPlaneBark(name) {
+  return /(?:^|_)Plane_bark_warm_grey(?:\.\d+)?$/i.test(name);
+}
 
 export function isFoliageMaterial(material) {
   if (!material || !(material.isMeshStandardMaterial || material.isMeshPhysicalMaterial)) return false;
@@ -55,10 +59,17 @@ export function applyFoliageDetail(material) {
       float foliageLeafVisibility = 1.0 - smoothstep(.14, .60, length(fwidth(foliageLeafPoint)));
       float foliageCluster = filteredFoliage(foliageClusterPoint, foliageClusterVisibility);
       float foliageLeaf = filteredFoliage(foliageLeafPoint, foliageLeafVisibility);
-      // Restrained pockets and leaf faces sit inside the retained crown silhouette.
-      float foliageTone = 1.0 + (foliageCluster - .5) * .72 + (foliageLeaf - .5) * .34;
-      diffuseColor.rgb *= foliageTone;
-      float foliageHeight = (foliageCluster - .5) * .024 + (foliageLeaf - .5) * .006;
+      // Broad bough shadows remain readable between the canopy and the path.
+      // Filter smaller leaf groups independently instead of punching holes.
+      vec3 boughPoint = vFoliagePosition * vec3(1.22, 1.78, 1.22);
+      float boughVisibility = 1.0 - smoothstep(.22, .86, length(fwidth(boughPoint)));
+      float bough = filteredFoliage(boughPoint, boughVisibility);
+      float pocket = smoothstep(.17, .83, bough * .58 + foliageCluster * .42);
+      float upper = smoothstep(4.5, 14.0, vFoliagePosition.y);
+      vec3 leafLight = mix(vec3(.74,.80,.88), vec3(1.15,1.09,.96), upper);
+      float foliageTone = .69 + .62 * pocket + .74 * (foliageCluster - .5) + .53 * (foliageLeaf - .5);
+      diffuseColor.rgb *= leafLight * foliageTone;
+      float foliageHeight = (bough - .5) * .13 + (foliageCluster - .5) * .055 + (foliageLeaf - .5) * .009;
       #include <roughnessmap_fragment>
     `);
     shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_begin>', `
