@@ -150,7 +150,16 @@ for (const entry of await readdir(join(root, 'environment'), { withFileTypes: tr
   if (entry.isFile() && !runtimePaths.has(path)) await rm(join(root, path));
 }
 const htmlPath = join(root, 'index.html');
-const html = await readFile(htmlPath, 'utf8');
+// Send the map shell in the first response. Keep Vite's current URL in
+// data-href so a tab running the previous stylesheet recovery can find it.
+const page = await readFile(htmlPath, 'utf8');
+const styles = [...page.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)];
+const stylesheet = styles[0]?.[0].match(/\bhref="(\/assets\/index-[\w-]+\.css)"/)?.[1];
+if (styles.length !== 1 || !stylesheet) throw Error('Expected one bundled map stylesheet');
+const css = await readFile(join(root, stylesheet), 'utf8');
+if (!css.trim() || /<\/style|@import/i.test(css) || /url\((?!\s*['"]?(?:\/|data:))/i.test(css))
+  throw Error('Map styles must be safe to embed and independent of the HTML path');
+const html = page.replace(styles[0][0], () => `<style data-href="${stylesheet}">${css}</style>`);
 const entryScript = html.match(/<script[^>]*src="(\/assets\/[^"]+\.js)"/)?.[1];
 if (!entryScript) throw new Error('Missing application entry script');
 // Keep the complete model register and asset digests available to tooling.
@@ -211,7 +220,7 @@ for (const file of await readdir(join(root, 'assets'))) {
 const startupTransport = JSON.stringify({desktop:campusTransport,mobile,navigation}).replaceAll('<','\\u003c');
 const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
 const startupTags = [revisionTag, transportTag, ...preload].join('\n    ');
-// Inline transport selection must run before a stylesheet can block scripts.
+// Begin the matching cover and geometry requests before evaluating the application.
 const entryTag = '<script type="module"';
 if (!navigationPreload || !html.includes(entryTag)) throw Error('Missing campus startup tags');
 await writeFile(htmlPath, html.replace(entryTag, navigationPreload + '\n    ' + entryTag)
