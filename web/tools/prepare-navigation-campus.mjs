@@ -2,6 +2,7 @@
  * Never average wall and roof normals across edges. The viewer derives flat
  * normals from the original face winding and uses linear vertex colours.
  */
+import {isPlaneBark} from '../src/foliage-materials.js';
 import {Document, NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS, KHRDracoMeshCompression} from '@gltf-transform/extensions';
 import {weldPrimitive} from '@gltf-transform/functions';
@@ -12,7 +13,7 @@ import {createHash} from 'node:crypto';
 import {readFile, writeFile} from 'node:fs/promises';
 import {MeshStandardMaterial} from 'three';
 import {refineMaterialFinish, isGlazingMaterial, outdoorSurfaceKind} from '../src/surface-materials.js';
-import {isContextFrontage} from '../src/district-context.js';
+import {contextFrontageRole} from '../src/district-context.js';
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
   'draco3d.decoder': await draco3d.createDecoderModule(),
@@ -100,7 +101,8 @@ function surface(primitive, code) {
   if (glass && material.transparent) material.color.lerp({r:.09,g:.13,b:.17}, .52);
   const emission = material.emissive.toArray();
   const rgb = material.color.toArray().map((v,i) => linearByte(v + emission[i] * .68));
-  if (code === 'CONTEXT' && isContextFrontage(name)) return {rgb,role:'Context walls'};
+  const frontage = code === 'CONTEXT' && contextFrontageRole(name);
+  if (frontage) return {rgb, role:frontage};
   return {rgb, role:glass ? 'Windows' : 'Masonry'};
 }
 
@@ -137,8 +139,8 @@ function append(batch, p, rgb, code) {
   // The original street and park trunks are slender. The landscape
   // tolerance can remove a whole trunk or a pavilion support at once.
   const timber = (code === 'LANDSCAPE' || code === 'SITE') &&
-    (/Oak public interior$/.test(name) || name === 'WEB_PARK233_estimated_timber');
-  const preserve = timber || code === 'CONTEXT' && isContextFrontage(name) ||
+    (/Oak public interior$/.test(name) || name === 'WEB_PARK233_estimated_timber' || isPlaneBark(name));
+  const preserve = timber || code === 'CONTEXT' && contextFrontageRole(name) ||
     code === 'SITE' && (pavingDisc.test(name) || name === streetGrout) ||
     code === 'LANDSCAPE' && (name === courtPosts || ['grass','gravel'].includes(outdoorSurfaceKind(name)));
   if (faces.length > 72 && scale > 0 && !preserve) {
