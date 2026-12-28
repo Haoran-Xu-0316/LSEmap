@@ -103,6 +103,8 @@ test('a late manifest keeps the gallery URL and a slow or failed view keeps its 
   await photo.click();
   await expect(full).toBeVisible();
   const initial=await full.getAttribute('src');
+  const renderer=await page.locator('meta[name="lse-gallery-renderer"]').getAttribute('content');
+  expect(initial.endsWith('-'+renderer.slice(0,12))).toBe(true);
   await page.keyboard.press('Escape');
   releaseManifest();
   await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision',/[a-f0-9]{64}/);
