@@ -15,6 +15,25 @@ export function mobileSegmentSize(bytes) {
   return Math.ceil(bytes / count);
 }
 
+// CONTEXT contains the frontage while SITE carries the adjacent pavement.
+// Keep both outside the reusable school buildings on a street edit. Only
+// use these cuts when they fit the same transfer and retry budgets.
+function streetscapeCuts(nodes, cuts, length, limit) {
+  const mesh = code => nodes?.find(node => node.extras?.buildingCode === code)?.mesh;
+  const context = mesh('CONTEXT');
+  const site = mesh('SITE');
+  if (!Number.isInteger(context) || !Number.isInteger(site)) return;
+  const start = cuts[context + 1], end = cuts[site];
+  const min = limit / 5;
+  if (!(start >= min && start <= limit && end - start >= min &&
+        length - end >= min && length - end <= limit)) return;
+  if (end - start <= limit) return [0, start, end, length];
+  const middle = (start + end) / 2;
+  const split = cuts.filter(c => c - start <= limit && end - c <= limit)
+    .sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle))[0];
+  if (split !== undefined) return [0, start, split, end, length];
+}
+
 /**
  * Cut at mesh boundaries so editing one entrance doesn't move every later
  * segment. Give the first request less data to let Draco start sooner.
@@ -29,11 +48,16 @@ export function campusSegments(bytes, mobile = false) {
   if (count < 1 || count > 4) throw new RangeError('Campus exceeds the segment budget');
 
   const jsonEnd = 20 + bytes.readUInt32LE(12);
-  const cuts = campusMeshOffsets(JSON.parse(bytes.subarray(20, jsonEnd)), jsonEnd + 8);
+  const json = JSON.parse(bytes.subarray(20, jsonEnd));
+  const cuts = campusMeshOffsets(json, jsonEnd + 8);
   const slice = (start, end) => {
     const firstMesh = cuts.indexOf(start);
     return {bytes: bytes.subarray(start, end), ...(firstMesh < 0 ? {} : {firstMesh})};
   };
+
+  const boundaries = count >= 3 && streetscapeCuts(json.nodes, cuts, bytes.length, limit);
+  if (boundaries)
+    return boundaries.slice(1).map((end, i) => slice(boundaries[i], end));
 
   const parts = [];
   let start = 0;
