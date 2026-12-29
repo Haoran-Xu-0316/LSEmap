@@ -38,6 +38,8 @@ test('room search accepts room codes, punctuation and the full published directo
   for (const [query, expected] of [
     ['ＭＡＲ ２．０４','mar-204'], ['CBG.B1.02','cbg-b102-auditorium'],
     ['Old SSC','old-ssc'], ['学生服务中心','old-ssc'], ['Three Tuns Bar','saw-three-tuns'],
+    ['Denning Learning Space','saw-denning'], ['Denning Learning Cafe','saw-denning'],
+    ['CON一层学习区','con-methodology'], ['CON一层茶水间','con-tea-point'],
     ['Plaza Cafe','lrb-plaza-cafe-seating'], ['体育馆','mar-sports-hall'],
   ]) assert.deepEqual(find(query).map(room => room.id), [expected]);
   for (const query of ['','--','1','不存在的教室']) assert.deepEqual(find(query), []);
