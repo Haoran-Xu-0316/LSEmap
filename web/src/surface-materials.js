@@ -54,6 +54,9 @@ export function outdoorSurfaceKind(name) {
   if (/asphalt|tarmac/i.test(name)) return 'asphalt';
   if (/Lincoln Inn Fields grass/i.test(name)) return 'grass';
   if (/PARK233_estimated_gravel/i.test(name)) return 'gravel';
+  if (/_ClementsLane_(?:setts|stone)$/.test(name)) return 'paving-grid';
+  if (/_ClementsLane_granite$/.test(name)) return 'stone';
+  if (/_ClementsLane_(?:ash|stain)$/.test(name)) return 'timber';
   // MAR25 terrace slabs already have joints modelled in their geometry.
   if (/Pale campus paving|CKK_V80_paving|COW368_pavement$|SAR369_flags$/i.test(name)) return 'paving-grid';
   if (/(?:^|_)CKK376_Fields_(?:granite|kerb|tactile_paving)(?:\.\d+)?$/i.test(name)) return 'paving-grid';
@@ -650,14 +653,23 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
     surfaceBrick: { value: new THREE.Vector3(detail.brickWidth || .225, detail.rowHeight || .078, detail.mortarSize || .007) },
   };
   if (pavingGrid) {
-    // One shader for all slab courses. Rows in the forecourt run parallel
-    // to CKK's frontage. The library uses the 5.22 degree Watkins approach.
-    const fields = material.name.includes('_CKK376_Fields_');
-    const tactile = fields && material.name.endsWith('_tactile_paving');
-    const rotation = fields ? [-.374607, .927184] : watkinsApproach ? [.995853, .090981] : [.52992, .84805];
-    const size = fields ? (tactile ? [.74, .042] : [.984, .59]) : watkinsApproach ? [.86, .60] : [.60, .40];
-    uniforms.slabProjection = {value: new THREE.Vector4(...rotation, ...size)};
-    uniforms.slabOrigin = {value: fields ? new THREE.Vector2(-89.351227, -86.101181) : new THREE.Vector2()};
+    // Rotate the street into its local coordinates on the ground plane.
+    // Keep the different courses on one shader, including the fine setts.
+    let projection = [.52992, .84805, .60, .40];
+    const origin = new THREE.Vector2();
+    if (material.name.includes('_ClementsLane_')) {
+      const setts = material.name.endsWith('_setts');
+      projection = [.939887, -.341485, setts ? .219 : .614, setts ? .13 : .40];
+      origin.set(-37.555302, -1.847023);
+    } else if (material.name.includes('_CKK376_Fields_')) {
+      const tactile = material.name.endsWith('_tactile_paving');
+      projection = [-.374607, .927184, tactile ? .74 : .984, tactile ? .042 : .59];
+      origin.set(-89.351227, -86.101181);
+    } else if (watkinsApproach) {
+      projection = [.995853, .090981, .86, .60];
+    }
+    uniforms.slabProjection = {value: new THREE.Vector4(...projection)};
+    uniforms.slabOrigin = {value: origin};
   }
   const groundAsset = groundTextures && paving ? GROUND_FINISHES.find(asset => asset.kind === (asphalt ? 'asphalt' : 'stone')) : null;
   const projectedPavers = paving && (brick || edgeCourse || pavingGrid);
