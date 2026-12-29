@@ -416,7 +416,7 @@ export const buildingDetails = {
       ["old-heraldry", "入口石雕校徽"], ["old-clare-market", "Clare Market蓝窗与入口"],
       ["old-exterior", "Old Building外观"], ["old-roof", "Old Building屋顶与采光顶"],
       ["old-houghton-bays", "Houghton Street沿街窗带"], ["old-houghton-planters", "蓝钢窗与垂叶花箱"], ["old-houghton-notices", "坡道旁的迎新展框"],
-      ["old-houghton-stone-reveal", "拱窗石材收口与金属边框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "学生服务中心蓝门与台阶"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
+      ["old-houghton-stone-reveal", "拱窗石材收口与金属边框"], ["old-houghton-glazing", "Houghton Street窗框与内收玻璃"], ["old-houghton-signs", "主入口两侧楼名字牌"], ["old-portal-grille", "门上双横格栅"], ["old-approach", "四级石阶、斜切石边和入口铺面"], ["old-side-approach", "坡道扶手与通风格栅"], ["old-entablature", "Houghton Street檐口与阁楼窗"], ["old-clare-market-granite", "Clare Market花岗岩铺装"], ["old-clare-doors", "学生服务中心侧门与防滑板"], ["old-interior", "OLD.4.10阶梯教室，三组座席与教学墙"], ["old-606-teaching-wall-interior", "OLD.6.06教学墙与悬挂投影"], ["old-126-seating-interior", "OLD.1.26小组座位与木饰面窗湾"],
       ["old-clare-approach", "Old Building立体校标"], ["old-clare-ramp", "Clare Market花池与坡道"],
       ["old-clare-sign", "Clare Market立体校标与花池"],
       ["old-ssc-glass-entry", "Student Services Centre磨砂标志与银色门杆"],
