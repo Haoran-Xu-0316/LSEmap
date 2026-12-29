@@ -140,13 +140,17 @@ function append(batch, p, rgb, code) {
   // tolerance can remove a whole trunk or a pavilion support at once.
   const timber = (code === 'LANDSCAPE' || code === 'SITE') &&
     (/Oak public interior$/.test(name) || name === 'WEB_PARK233_estimated_timber' || isPlaneBark(name));
-  const preserve = timber || code === 'CONTEXT' && contextFrontageRole(name) ||
+  // A single street view spans both sides of the red enamel and the edge of
+  // each riser. Losing either makes the letters or steps pop in on upgrade.
+  const clare = code === 'OLD' && name.startsWith('WEB_OLD374_Clare_');
+  const entrance = clare && /enamel|granite|stone_joint|pale_paving|stainless_steel/.test(name);
+  const preserve = entrance || timber || code === 'CONTEXT' && contextFrontageRole(name) ||
     code === 'SITE' && (pavingDisc.test(name) || name === streetGrout) ||
     code === 'LANDSCAPE' && (name === courtPosts || ['grass','gravel'].includes(outdoorSurfaceKind(name)));
   if (faces.length > 72 && scale > 0 && !preserve) {
     // Body and border are separate batches. Keep both within half the
     // 14 cm flush border width so the paths survive a wide moving view.
-    let metres = tolerance[code] ?? .20;
+    let metres = clare ? .075 : (tolerance[code] ?? .20);
     // The folded figures above the Old Building doors are only a few
     // decimetres wide. Preserve each outline in the first interactive view.
     if (code === 'OLD' && p.getMaterial().getExtras().wireMesh) metres = .04;
