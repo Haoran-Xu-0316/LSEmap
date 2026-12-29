@@ -184,7 +184,7 @@ test('Clare Market entrance retains matching frames and glazing in the campus an
   }
 });
 
-test('Clare Market keeps the same five risers, rails and red letter profiles at each scale', async () => {
+test('Clare Market keeps the same risers, rails, threshold panels, side door and red letter profiles at each scale', async () => {
   const detail = await model(catalogue.buildings.find(b => b.code === 'OLD').detailedExterior.url);
   const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
   const bytes = await readFile('web/src/campus-low-bandwidth.glb');
@@ -208,6 +208,22 @@ test('Clare Market keeps the same five risers, rails and red letter profiles at 
       const d = 3.04 - i * .28, z = .05 + (i + 1) * .151;
       const edge = points.filter(([, depth, height]) => near(depth, d) && near(height, z));
       assert(span(edge.map(([x]) => x)) > 3.7, 'riser ' + (i + 1));
+
+      const centre = -7.443 + i * .515;
+      for (const side of [-1, 1]) {
+        const ribs = points.filter(([x, d, z]) => near(x, centre + side * .23) &&
+          d > 1.276 && d < 1.714 && near(z, .814));
+        for (let k = 0; k < 8; k++) {
+          const mid = 1.276 + (k + .5) * .438 / 8;
+          for (const end of [-.012, .012])
+            assert(ribs.some(([, d]) => near(d, mid + end)), 'landing plate ' + (i + 1) + ', rib ' + (k + 1));
+        }
+      }
+    }
+    // Corners of the blue side door in the limestone return.
+    for (const edge of [.741, 1.712]) {
+      for (const level of [.799, 3.303])
+        assert(points.some(([x, d, z]) => near(x, -8.003) && near(d, edge) && near(z, level)));
     }
     // Both rails run horizontally beyond the bottom edge of the stairs.
     for (const side of [-7.826, -4.621])
@@ -215,7 +231,7 @@ test('Clare Market keeps the same five risers, rails and red letter profiles at 
   }
   function entrance(asset) {
     return surfaces(asset, 'OLD')
-      .filter(p => /OLD374_Clare_(?:.*granite.*|.*enamel|pale_paving|brushed_stainless_steel)$/.test(p.material.name))
+      .filter(p => /OLD375_Clare_|OLD374_Clare_(?:.*granite.*|.*enamel|pale_paving|brushed_stainless_steel)$/.test(p.material.name))
       .flatMap(p => triangles(asset, p));
   }
   const geometry = entrance(campus);
