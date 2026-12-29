@@ -48,10 +48,14 @@ async function serveBrotli(request, env, url) {
   const selection = url.searchParams.get('br');
   const revision = url.searchParams.get('v');
   const assetHash = url.searchParams.get('h');
-  // Compression settings and segment boundaries can change between web
-  // builds of the same native model. A pinned URL identifies its wire bytes.
-  if (!/^[a-f0-9]{64}$/.test(revision ?? '') || !/^(?:(?:mobile-)?[0-3]|mobile)$/.test(selection))
-    return new Response(null,{status:404});
+  // Current segments are pinned to their compressed bytes. Older clients
+  // also pin the native revision, which must still match when supplied.
+  const digest = /^[a-f0-9]{64}$/;
+  if (!/^(?:(?:mobile-)?[0-3]|mobile)$/.test(selection) ||
+      (revision !== null && !digest.test(revision)) ||
+      (assetHash !== null && !digest.test(assetHash)) ||
+      (revision === null && (selection === 'mobile' || assetHash === null)))
+    return new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
   if (!acceptsEncoding(request, 'br'))
     return new Response(null,{status:406,headers:{Vary:'Accept-Encoding','Cache-Control':'no-store'}});
 
@@ -61,7 +65,8 @@ async function serveBrotli(request, env, url) {
   const response = await env.ASSETS.fetch(new Request(new URL(index,url)));
   if (!response.ok) return new Response(null,{status:503});
   const manifest = await response.json();
-  if (manifest.sourceModelSha256 !== revision) return new Response(null,{status:404});
+  if (revision !== null && manifest.sourceModelSha256 !== revision)
+    return new Response(null,{status:404,headers:{'Cache-Control':'no-store'}});
   const indexNumber = Number(selection.at(-1));
   const transport = wholeMobile ? manifest.brotli : manifest.parts?.[indexNumber]?.brotli;
   const pattern = wholeMobile ? /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb\.br$/ :
