@@ -475,64 +475,73 @@ export class CampusViewer {
     return {campus: gltf.scene, navigation};
   }
 
-  prepareCampus(campus, navigation) {
+  async prepareCampus(campus, navigation, {background = false} = {}) {
     const groups = new Map();
+    const meshes = [];
     campus.traverse((object) => {
       const code = object.userData.buildingCode;
       if (code) groups.set(code, object);
+      if (object.isMesh) meshes.push(object);
     });
     const contextMeshes = new Set();
     groups.get("CONTEXT")?.traverse((object) => {
       if (object.isMesh) contextMeshes.add(object);
     });
-    campus.traverse((object) => {
-      if (object.isMesh) {
-        prepareMeshShadows(object);
-        const materials = Array.isArray(object.material)
-          ? object.material
-          : [object.material];
-        let owner = object;
-        while (owner && !owner.userData.buildingCode) owner = owner.parent;
-        const front = this.streetReflections.fronts.get(owner?.userData.buildingCode);
-        object.material = materials.map((material) => {
-          const copy = material.clone();
-          prepareGlazingSides(copy);
-          // Use baked colours at startup. The wire fence needs the full
-          // coverage shader or it obscures the entire court.
-          if (navigation && !copy.userData.wireMesh) {
-            if (owner?.userData.buildingCode === "SITE") applyNavigationBoundary(copy);
-            if (contextMeshes.has(object)) prepareContextFrontage(object, copy);
-            // Rebuild smooth crown normals once on the small welded mesh.
-            const planeBark = isPlaneBark(copy.name);
-            if (planeBark || isFoliageMaterial(copy)) {
-              if (!object.geometry.getAttribute("normal")) object.geometry.computeVertexNormals();
-              copy.flatShading = false;
-              if (planeBark) applySurfaceDetail(copy);
-              else applyFoliageDetail(copy);
-            }
-            return copy;
-          }
-          refineMaterialFinish(copy, this.environmentTarget.texture, front);
-          if (contextMeshes.has(object) && !isGlazingMaterial(copy)) {
-            // Calm opaque surroundings without overwriting the same glass
-            // reflection finish used by selected campus buildings.
-            // Retain authored wall/roof colour roles before shader uniforms exist.
-            const luminance = copy.color.r * .2126 + copy.color.g * .7152 + copy.color.b * .0722;
-            copy.color.lerp(new THREE.Color(luminance, luminance, luminance), .14);
-            const roof = /lead|slate/i.test(copy.name);
-            copy.roughness = roof ? .82 : .94;
-            copy.metalness = roof ? .2 : 0;
-          }
-          applySurfaceDetail(copy, this.groundTextures, front);
-          if (contextMeshes.has(object)) prepareContextFrontage(object, copy);
-          return copy;
-        });
-        if (owner?.userData.buildingCode === "SITE" || owner?.userData.buildingCode === "LANDSCAPE") {
-          for (const surface of object.material) prepareStreetMargin(surface, this.streetBounds, this.scene.background);
-        }
-        if (object.material.length === 1) object.material = object.material[0];
+
+    // A downloaded campus can contain thousands of independent materials.
+    // Yield between groups of meshes while the navigation layer is live.
+    let started = performance.now();
+    for (let index = 0; index < meshes.length; index++) {
+      if (background && index && index % 24 === 0 && performance.now() - started >= 6) {
+        if (!await this.waitForBackgroundFrame()) throw new DOMException("Viewer disposed", "AbortError");
+        started = performance.now();
       }
-    });
+      const object = meshes[index];
+      prepareMeshShadows(object);
+      const materials = Array.isArray(object.material)
+        ? object.material
+        : [object.material];
+      let owner = object;
+      while (owner && !owner.userData.buildingCode) owner = owner.parent;
+      const front = this.streetReflections.fronts.get(owner?.userData.buildingCode);
+      object.material = materials.map((material) => {
+        const copy = material.clone();
+        prepareGlazingSides(copy);
+        // Use baked colours at startup. The wire fence needs the full
+        // coverage shader or it obscures the entire court.
+        if (navigation && !copy.userData.wireMesh) {
+          if (owner?.userData.buildingCode === "SITE") applyNavigationBoundary(copy);
+          if (contextMeshes.has(object)) prepareContextFrontage(object, copy);
+          // Rebuild smooth crown normals once on the small welded mesh.
+          const planeBark = isPlaneBark(copy.name);
+          if (planeBark || isFoliageMaterial(copy)) {
+            if (!object.geometry.getAttribute("normal")) object.geometry.computeVertexNormals();
+            copy.flatShading = false;
+            if (planeBark) applySurfaceDetail(copy);
+            else applyFoliageDetail(copy);
+          }
+          return copy;
+        }
+        refineMaterialFinish(copy, this.environmentTarget.texture, front);
+        if (contextMeshes.has(object) && !isGlazingMaterial(copy)) {
+          // Calm opaque surroundings without overwriting the same glass
+          // reflection finish used by selected campus buildings.
+          // Retain authored wall/roof colour roles before shader uniforms exist.
+          const luminance = copy.color.r * .2126 + copy.color.g * .7152 + copy.color.b * .0722;
+          copy.color.lerp(new THREE.Color(luminance, luminance, luminance), .14);
+          const roof = /lead|slate/i.test(copy.name);
+          copy.roughness = roof ? .82 : .94;
+          copy.metalness = roof ? .2 : 0;
+        }
+        applySurfaceDetail(copy, this.groundTextures, front);
+        if (contextMeshes.has(object)) prepareContextFrontage(object, copy);
+        return copy;
+      });
+      if (owner?.userData.buildingCode === "SITE" || owner?.userData.buildingCode === "LANDSCAPE") {
+        for (const surface of object.material) prepareStreetMargin(surface, this.streetBounds, this.scene.background);
+      }
+      if (object.material.length === 1) object.material = object.material[0];
+    }
     groups.get("SITE")?.traverse((object) => {
       if (object.isMesh) object.castShadow = false;
     });
@@ -640,22 +649,31 @@ export class CampusViewer {
 
   // The two models share the same world coordinates. Keep the original camera,
   // selection, control target and DOM labels while replacing the pick surfaces.
-  async refineCampus(download) {
-    if (!await this.waitForBackgroundFrame()) return;
+  async refineCampus(download, startTransfer = false) {
+    // A foreground overview on a fast connection can fetch low-priority
+    // ranges during first paint. readCampus still gates every decode on
+    // camera input. Explicit selections and constrained links go first.
+    if (!startTransfer && !await this.waitForBackgroundFrame()) return;
     preloadCampusDecoder(this.draco);
     const {campus} = await this.readCampus(download(this.loadController.signal), true);
     try {
       if (!await this.waitForBackgroundFrame()) return;
-      const initialEnvironment = this.environmentTarget.texture;
-      const groups = this.prepareCampus(campus, false);
+      let environment = this.environmentTarget.texture;
+      const syncDaylight = () => {
+        // Daylight can arrive during either material preparation or GPU uploads.
+        const current = this.environmentTarget.texture;
+        if (environment === current) return;
+        campus.traverse(object => {
+          if (object.material?.envMap === environment) object.material.envMap = current;
+        });
+        environment = current;
+      };
+      const groups = await this.prepareCampus(campus, false, {background:true});
+      syncDaylight();
       if (groups.size !== this.groups.size || [...this.groups.keys()].some(code => !groups.has(code)))
         throw Error("Campus groups differ from the navigation layer");
       if (!await this.warmCampus(campus) || !await this.waitForBackgroundFrame()) return;
-      // The outdoor HDR can finish while the shader programs are compiling.
-      if (initialEnvironment !== this.environmentTarget.texture) campus.traverse(object => {
-        if (object.material?.envMap === initialEnvironment)
-          object.material.envMap = this.environmentTarget.texture;
-      });
+      syncDaylight();
       // The retained orbit layer is only ever shown without a selection.
       if (this.activeCode) this.tintBuildings(null);
       this.navigationCampus = this.campus;
@@ -682,7 +700,7 @@ export class CampusViewer {
     const district = transfer.navigationUrl && !this.activeCode && !deferDistrict
       ? loadDistrictContext(this) : null;
     const {campus, navigation} = await this.readCampus(transfer);
-    const groups = this.prepareCampus(campus, navigation);
+    const groups = await this.prepareCampus(campus, navigation);
     if (navigation) {
       await warmNavigationShaders(this, campus);
       if (this.loadController.signal.aborted) {
@@ -721,7 +739,8 @@ export class CampusViewer {
     // Explicitly selected buildings always load, even on a metered link.
     this.allowNearbyExteriors = Boolean(refine) || (!navigation && !this.budget.mobile);
     if (refine) {
-      this.refinement = this.refineCampus(refine).catch(error => {
+      const startTransfer = !deferDistrict && !this.activeCode && !document.hidden && !this.interacting;
+      this.refinement = this.refineCampus(refine, startTransfer).catch(error => {
         if (!this.disposed && error.name !== "AbortError")
           console.warn("Keeping the navigation model while detail is unavailable", error);
       });
