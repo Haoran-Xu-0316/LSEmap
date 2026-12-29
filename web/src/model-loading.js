@@ -1,5 +1,5 @@
 import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
-import {campusByteCache, persistCampusBytes} from "./model-byte-cache.js";
+import {campusByteCache, persistCampusBytes, previousCampusSegments} from "./model-byte-cache.js";
 import {fetchStartupJson} from "./startup-metadata.js";
 
 const modelIdleTimeout = 45000;
@@ -98,7 +98,9 @@ function modelTransport(signal, idleTimeout) {
 
 const validHash = value => /^[a-f0-9]{64}$/.test(value || '');
 const brotliRoute = /^\/models\/campus\.glb\?br=(?:(?:mobile-)?[0-3]|mobile)&v=[a-f0-9]{64}(?:&h=[a-f0-9]{64})?$/;
-const brotliUrl = (revision, selection, sha256) => `/models/campus.glb?br=${selection}&v=${revision}&h=${sha256}`;
+// A stable segment remains reusable across releases. The caller validates the
+// manifest's native revision, every decoded segment and the final GLB.
+const brotliSegmentUrl = (selection, hash) => `/models/campus.glb?br=${selection}&h=${hash}`;
 // HTTP previews can return the whole desktop GLB for a Worker-only query.
 const supportsWorkerBrotli = () => globalThis.location?.protocol !== 'http:';
 
@@ -167,7 +169,7 @@ export function startCampusDownload({mobile, sourceModelSha256, signal, onProgre
       return {url:descriptor.url, bytes};
     }
     const transports = [
-      supportsWorkerBrotli() && descriptor.brotli && brotliUrl(source,'mobile',descriptor.brotli.sha256),
+      supportsWorkerBrotli() && descriptor.brotli && `/models/campus.glb?br=mobile&v=${source}&h=${descriptor.brotli.sha256}`,
       descriptor.transport && typeof DecompressionStream === 'function' && descriptor.transport.url,
       descriptor.url,
     ].filter(Boolean);
@@ -396,7 +398,9 @@ export async function downloadCampusModel(url, options = {}) {
   };
   // The fresh index selects the cache by content hash, never by a mutable URL.
   let cached;
-  try { cached = await byteCache?.read(manifest.sha256); } catch { /* Network fallback. */ }
+  const allowPrevious = manifest.parts.some(part => Number.isSafeInteger(part.firstMesh));
+  try { cached = await byteCache?.read(manifest.sha256, {mobile, allowPrevious}); }
+  catch { /* Network fallback. */ }
   throwIfAborted(signal);
   if (validHeader(cached) && await digest(cached) === manifest.sha256) {
     throwIfAborted(signal);
@@ -404,8 +408,11 @@ export async function downloadCampusModel(url, options = {}) {
     onSegments?.(campusViews(url, cached, signal));
     return cached;
   }
-  const bytes = new Uint8Array(manifest.bytes);
   const controller = new AbortController();
+  const previous = allowPrevious && cached?.previous
+    ? previousCampusSegments(cached.previous, manifest.parts, controller.signal) : null;
+  cached = null;
+  const bytes = new Uint8Array(manifest.bytes);
   const abort = () => {
     try { throwIfAborted(signal); } catch (error) { controller.abort(error); }
   };
@@ -466,9 +473,21 @@ export async function downloadCampusModel(url, options = {}) {
       const begin = offset;
       offset += part.bytes;
       const done = (async () => {
+        if (previous?.[index]) {
+          const range = await previous[index];
+          previous[index] = null;
+          throwIfAborted(controller.signal);
+          if (range && range.byteLength === part.bytes && await digest(range) === part.sha256) {
+            throwIfAborted(controller.signal);
+            bytes.set(range, begin);
+            received[index] = part.bytes;
+            reportProgress();
+            return;
+          }
+        }
         const variants = [
           supportsBrotli && part.brotli && validHash(manifest.sourceModelSha256) &&
-            {path:brotliUrl(manifest.sourceModelSha256,mobile ? `mobile-${index}` : index,part.brotli.sha256),encoding:'br'},
+            {path:brotliSegmentUrl(mobile ? `mobile-${index}` : index,part.brotli.sha256),encoding:'br'},
           supportsCompression && part.compressed,
         ].filter(Boolean);
         for (const transport of variants) {
