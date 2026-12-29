@@ -1,6 +1,12 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v378-verified/LSE_campus_detailed_v378.blend。
+当前合并原生模型为result/blender/v379-verified/LSE_campus_detailed_v379.blend。
+
+### 2026年12月29日Sheffield Street
+
+v379将地球原有的网页朝向写入Blender，保留直径4米的球体、倒置地图和五道金属嵌环。参照使用者提供的街景照片，在孔雀剧院侧墙补上谢菲尔德街路牌，在车架前补上红色挡板。照片未标明拍摄日期，围挡位置、铭牌尺寸和倾角均为估计。铭牌采用[校方公布的作品信息](https://www.lse.ac.uk/news/latest-news-from-lse/03-mar-19/lse-unveils-new-sculpture-by-mark-wallinger)，现场小字无法辨认。
+
+依据[学生会场地说明](https://www.lsesu.com/events/our-spaces/)和[2026年迎新指南](https://www.lsesu.com/welcomeback-2026/venues/)，Denning咖啡厅已关闭，现为学习空间。网页保留2014年咖啡厅一角及The Three Tuns历史平面，并注明年代。尚无足够照片确认酒吧翻新后的室内布置。
 
 ### 2026年12月29日St Clement’s Lane
 
