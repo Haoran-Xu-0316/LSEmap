@@ -5,6 +5,7 @@ The two LSE images, the user's photographs and the landing survey establish
 the planting, red sign profile and stone joints. Heights use the existing
 door sill and paving. The reconstruction is not a measured access survey.
 """
+from functools import partial
 from math import cos, pi, sin, tau
 from pathlib import Path
 from random import Random
@@ -18,6 +19,7 @@ from mathutils.bvhtree import BVHTree
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'web/tools'))
+from facade_geometry import ExteriorMesh, exterior_finish
 from refine_campus_entrances363 import EntranceEdition, build, verify as verify_edition
 from refine_streets230 import components, triangle_signatures
 
@@ -60,77 +62,8 @@ def ramp(x):
     return LANDING - (LANDING - PAVEMENT) * u
 
 
-def finish(role, linear, roughness, metallic=0, *, prefix=PREFIX):
-    mat = bpy.data.materials.new(prefix + role)
-    mat.use_nodes = True
-    mat.diffuse_color = (*linear, 1)
-    inputs = mat.node_tree.nodes['Principled BSDF'].inputs
-    inputs['Base Color'].default_value = mat.diffuse_color
-    inputs['Roughness'].default_value = roughness
-    inputs['Metallic'].default_value = metallic
-    return mat
-
-
-class Mesh:
-    """Each feature has one indexed mesh with closed solids and named finishes."""
-    def __init__(self):
-        self.vertices, self.faces, self.roles, self.smooth = [], [], [], []
-
-    def solid(self, material, verts, faces, rounded=False):
-        offset = len(self.vertices)
-        self.vertices.extend(world(point) for point in verts)
-        for face in faces:
-            self.faces.append(tuple(offset + i for i in face))
-            self.roles.append(material)
-            self.smooth.append(rounded and len(face) <= 4)
-
-    def loft(self, role, rings, rounded=False):
-        size = len(rings[0])
-        count = size * (len(rings) - 1)
-        faces = [tuple(reversed(range(size))), tuple(range(count, count + size))]
-        for start in range(0, count, size):
-            for i in range(size):
-                a, b = start + i, start + (i + 1) % size
-                faces.append((a, b, b + size, a + size))
-        self.solid(role, [v for row in rings for v in row], faces, rounded)
-
-    def block(self, role, x0, x1, d0, d1, z0, z1, high_end=None):
-        self.loft(role, [[(x, d0, z0), (x, d1, z0), (x, d1, z), (x, d0, z)]
-                         for x, z in [(x0, z1), (x1, z1 if high_end is None else high_end)]])
-
-    def pipe(self, role, path, radius, sides=6):
-        points = list(map(Vector, path))
-        rings = []
-        for i, point in enumerate(points):
-            axis = (points[min(len(points) - 1, i + 1)] - points[max(i - 1, 0)]).normalized()
-            if i == 0:
-                u = axis.cross(UP if abs(axis.z) < .96 else Vector((1, 0, 0))).normalized()
-            else:
-                u = (u - axis * u.dot(axis)).normalized()
-            v = axis.cross(u)
-            rings.append([point + radius * (u * cos(tau * j / sides) + v * sin(tau * j / sides))
-                          for j in range(sides)])
-        self.loft(role, rings, rounded=True)
-
-    def link(self, name, collection, *, prefix=PREFIX):
-        mesh = bpy.data.meshes.new(prefix + name)
-        mesh.from_pydata(self.vertices, [], self.faces)
-        slots = list(dict.fromkeys(self.roles))
-        for mat in slots:
-            mesh.materials.append(mat)
-        for f, material, rounded in zip(mesh.polygons, self.roles, self.smooth, strict=True):
-            f.material_index = slots.index(material)
-            f.use_smooth = rounded
-        normals = bmesh.new()
-        normals.from_mesh(mesh)
-        assert all(edge.is_manifold for edge in normals.edges)
-        bmesh.ops.recalc_face_normals(normals, faces=list(normals.faces))
-        normals.to_mesh(mesh)
-        normals.free()
-        assert not mesh.validate()
-        obj = bpy.data.objects.new(prefix + name, mesh)
-        collection.objects.link(obj)
-        return obj
+finish = partial(exterior_finish, prefix=PREFIX)
+Mesh = partial(ExteriorMesh, project=world, prefix=PREFIX)
 
 
 def retained_indices(source):
