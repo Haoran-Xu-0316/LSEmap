@@ -144,7 +144,8 @@ function append(batch, p, rgb, code) {
   // The simplifier's 75 mm tolerance would erase the 24 mm landing ribs.
   const clare = code === 'OLD' && /^WEB_OLD37[45]_Clare_/.test(name);
   const entrance = clare && /OLD375_Clare_|enamel|granite|stone_joint|pale_paving|stainless_steel/.test(name);
-  const preserve = entrance || timber || code === 'CONTEXT' && contextFrontageRole(name) ||
+  const fields = code === 'CKK' && /^WEB_CKK(?:376_Fields_|377_Portico_|291_name_dark_lettering$)/.test(name);
+  const preserve = entrance || fields || timber || code === 'CONTEXT' && contextFrontageRole(name) ||
     code === 'SITE' && (pavingDisc.test(name) || name === streetGrout) ||
     code === 'LANDSCAPE' && (name === courtPosts || ['grass','gravel'].includes(outdoorSurfaceKind(name)));
   if (faces.length > 72 && scale > 0 && !preserve) {
