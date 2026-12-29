@@ -464,6 +464,8 @@ test.describe('phone navigation', () => {
       ['世界颠倒', 'saw-globe'], ['大地球', 'saw-globe'], ['林肯公园', 'LIF-park-public'],
       ["Lincoln's Inn Fields", 'LIF-park-public'], ['Houghton Street', 'houghton-aldwych-gateway'],
       ['林肯公园入口', 'lincoln-northwest-gate'], ['球场入口', 'LIF-court-entry'],
+      ['校标', 'old-clare-approach'], ['LSE letters', 'old-clare-approach'],
+      ['坡道', 'old-clare-ramp'], ['Clare Market ramp', 'old-clare-ramp'],
       ['葡萄牙街', 'portugal-serle-roadway'], ['谢菲尔德街', 'sheffield-street'],
       ['Portsmouth Street', 'portsmouth-street'],
       ['John Watkins Plaza', 'watkins-plaza'], ['LSE Square', 'lse-square-paving'],
