@@ -1840,6 +1840,42 @@
   },
   {
     "code": "CAMPUS",
+    "name": "white-horse",
+    "label": "Ye Old White Horse",
+    "view": {
+      "position": [
+        -38.22797,
+        1.795,
+        3.63267
+      ],
+      "target": [
+        -35.473794,
+        2.389,
+        -0.782211
+      ],
+      "fov": 57
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "clements-lane",
+    "label": "St Clement’s Lane",
+    "view": {
+      "position": [
+        -47.567017,
+        1.732,
+        -1.261686
+      ],
+      "target": [
+        -37.202741,
+        2.017,
+        0.831377
+      ],
+      "fov": 52
+    }
+  },
+  {
+    "code": "CAMPUS",
     "name": "sheffield-street",
     "view": {
       "position": [
