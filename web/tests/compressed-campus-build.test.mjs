@@ -187,6 +187,29 @@ test('mesh-aligned requests survive a resized first building on desktop and mobi
   }
 });
 
+test('facade and pavement edits leave contiguous campus ranges reusable on both devices', async () => {
+  const models = new URL('../public/models/', import.meta.url);
+  const mobile = JSON.parse(await readFile(new URL('mobile-campus.json', models)));
+  for (const [path, limitMiB] of [['campus.glb', 18], [mobile.url.slice('/models/'.length), 9]]) {
+    const bytes = await readFile(new URL(path, models));
+    const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
+    const mesh = code => gltf.nodes.find(node => node.extras?.buildingCode === code).mesh;
+    const parts = campusSegments(bytes, limitMiB === 9);
+    assert.ok(parts.length >= 3 && parts.length <= 4);
+    assert.equal(parts[1].firstMesh, mesh('CONTEXT') + 1);
+    assert.equal(parts.at(-1).firstMesh, mesh('SITE'));
+    let offset = 0;
+    for (const part of parts) {
+      assert.ok(part.bytes.length <= limitMiB * 1024 * 1024);
+      assert.ok(bytes.subarray(offset, offset + part.bytes.length).equals(part.bytes));
+      offset += part.bytes.length;
+    }
+    assert.equal(offset, bytes.length);
+    const reusable = parts.slice(1, -1).reduce((sum, part) => sum + part.bytes.length, 0);
+    assert.ok(reusable > bytes.length * 0.45);
+  }
+});
+
 test('mobile packing absorbs short tails and bounds every retry', () => {
   const mib = 1024 * 1024;
   for (const [bytes, expected] of [
