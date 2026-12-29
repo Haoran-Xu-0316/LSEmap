@@ -125,6 +125,8 @@ assert(shell && release.assets[shell[1]], 'Missing bundled map styles');
 assert.equal(shell[2], await readFile(join(output, shell[1]), 'utf8'), 'Embedded map styles differ from Vite output');
 assert.equal(html.match(/<meta name="lse-campus-revision" content="([a-f0-9]{64})"/)?.[1],
   release.sourceModelSha256, 'Startup HTML refers to a different campus release');
+assert.equal(html.match(/<meta name="lse-model-assets" content="([a-f0-9]{64})"/)?.[1], release.modelAssetsSha256,
+  'Startup images must identify the current model export');
 const inlineTransport = html.match(/<script id="campus-transport" type="application\/json">([^<]*)<\/script>/)?.[1];
 assert(inlineTransport, 'Startup HTML is missing the verified transport descriptors');
 assert(html.includes(`'/models/campus.glb?overview=${overviewTransport.sha256.slice(0,16)}'`),
