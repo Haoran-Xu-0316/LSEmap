@@ -247,6 +247,39 @@ test('Clare Market keeps the same risers, rails, threshold panels, side door and
   checkEntrance(triangles(navigation, masonry));
 });
 
+test("Sheffield Street lettering, the angled tablet and rail cover survive every model change", async () => {
+  const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
+  const navigation = await modelFromNavigation();
+  const theatre = await model(catalogue.buildings.find(b => b.code === 'PEA').detailedExterior.url);
+  for (const code of ['PEA', 'SITE']) {
+    const panels = asset => surfaces(asset, code).filter(p => p.material.name.includes('_GlobeCourt_'));
+    const originals = panels(campus);
+    assert.ok(originals.length >= 4, code);
+    const points = originals.flatMap(p => triangles(campus, p).flat());
+    // Navigation combines enamel, metal and paint in larger colour batches.
+    // Compare actual letter outlines in world space regardless of vertex order.
+    const zones = code === 'PEA'
+      ? [[-55.9, -55.4, 3.71, 4.12, 22.47, 23.41]]
+      : [[-47.84, -47.2, .055, .15, 22.09, 22.64], [-54.8, -54.58, .16, .87, 22.37, 23.66]];
+    for (const asset of code === 'PEA' ? [mobile, navigation, theatre] : [mobile, navigation]) {
+      const candidates = asset === navigation ? surfaces(asset, code) : panels(asset);
+      const actual = candidates.flatMap(p => triangles(asset, p).flat());
+      for (const [left,right,low,high,near,far] of zones) {
+        const inside = ([x,y,z]) => x >= left && x <= right && y >= low && y <= high && z >= near && z <= far;
+        const reference = points.filter(inside);
+        assert.ok(reference.length >= 100);
+        const available = actual.filter(inside);
+        assert.equal(available.length, reference.length, code);
+        for (const axis of [0,1,2]) {
+          const ordered = list => list.map(point => point[axis]).sort((a,b) => a-b);
+          const copy = ordered(available);
+          assert.ok(ordered(reference).every((x,i) => Math.abs(x-copy[i]) < .001), code);
+        }
+      }
+    }
+  }
+});
+
 test("The White Horse and the paired yellow returns stay in place across all three models", async () => {
   const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
   const navigation = await modelFromNavigation();
