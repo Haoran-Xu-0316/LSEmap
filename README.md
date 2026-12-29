@@ -37,11 +37,11 @@ A direct building link such as `/#SAR` loads its exterior alongside the campus. 
 
 The [Centre Building](https://rshp.com/projects/education/lse-centre-building/) opens at an oblique angle to show the glazing and red and orange fins across both wings. Select the square view in its gallery to see the approach from LSE Square.
 
-Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes one overview, 187 exterior views, 44 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level.
+Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes one overview, 187 exterior views, 46 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level.
 
 Search for 大地球 to see the sculpture from Sheffield Street. The position of the camera and the orientation of the globe follow a street photograph and are approximate. The map on the sphere sharpens as you approach.
 
-Use 楼宇 to browse 32 buildings, 街景 for 44 campus viewpoints, or 房间 for 65 rooms and venues. The street list fetches small previews as they approach the visible rows. Search covers all three lists and clearing it restores the previous category. Try 林肯公园入口 for the north-west gate or 球场入口 for the courts. A street search such as Portsmouth Street keeps the buildings on that street in the results. Building codes also work in lower-case links such as `/#old`.
+Use 楼宇 to browse 32 buildings, 街景 for 46 campus viewpoints, or 房间 for 65 rooms and venues. The street list fetches small previews as they approach the visible rows. Search covers all three lists and clearing it restores the previous category. Try 林肯公园入口 for the north-west gate or 球场入口 for the courts. A street search such as Portsmouth Street keeps the buildings on that street in the results. Building codes also work in lower-case links such as `/#old`.
 
 Beyond campus, the model uses mapped footprints and floor counts where available. The spacing of windows and the stone trim on neighbouring blocks are estimates. The new window rows on the five- and eight-storey blocks fade at close range.
 
@@ -73,11 +73,19 @@ Both models keep the original openings. Recessed sills and staggered blinds behi
 give the windows depth as you move. The positions of the blinds and lights are estimates.
 The existing classroom studies remain separate.
 
-Edition 373 contains 32 building records, 31 building exteriors, a construction-site
+Edition 374 follows the [Student Services Centre entrance guide](https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london)
+and two LSE photographs of the [lettering](https://www.lse.ac.uk/all-images/lse-logo-on-campus.x349a9977.JPEG)
+and [garden](https://www.lse.ac.uk/all-images/lse-logo.xe14ef098.jpg). Five risers lead from Clare Market
+to the blue doorway. A sloping path runs behind a granite planter, with
+handrails along both edges. The sign proportions, planting and surface
+finishes are visual estimates. The [university page](https://www.lse.ac.uk/international-relations/news/2026/lse-politics-and-international-relations-ranked-fifth-in-2026-world-university-rankings-by-subject)
+is dated March 2026. The photographs have no confirmed capture dates.
+
+The campus contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v373-verified/LSE_campus_detailed_v373.blend`. GitHub contains
+model is kept locally at `result/blender/v374-verified/LSE_campus_detailed_v374.blend`. GitHub contains
 the most recently published browser models, presentation assets and authoring/export scripts.
-The `stage373` acceptance records beside the native file accompany the model. Integration
+The `stage374` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -325,7 +333,7 @@ On a slow or metered connection the district downloads after the campus is
 usable. Otherwise its streets can load alongside the first view.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 395 gallery images use the
+finishes and public structural elements. All 397 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
