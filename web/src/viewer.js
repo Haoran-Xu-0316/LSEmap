@@ -577,7 +577,7 @@ export class CampusViewer {
   // compileAsync only prepares shader programs. The first actual draw still
   // allocates every vertex/index buffer and uploads the textures. Run that
   // work in small idle batches, without rendering the full campus over the map.
-  async warmCampus(campus) {
+  async warmCampus(campus, syncDaylight) {
     const {renderer, camera} = this;
     const meshes = [];
     campus.traverse(object => {
@@ -587,26 +587,22 @@ export class CampusViewer {
     const sun = this.sun.clone();
     stage.add(sun, this.fill.clone(), this.hemisphere.clone());
     const target = new THREE.WebGLRenderTarget(1, 1, {depthBuffer:false});
-    let environment = this.environmentTarget.texture;
     try {
-      await compileCampusShaders(this, campus, {target});
-      const limit = (this.budget.mobile ? 3 : 6) * 1024 * 1024;
+      // Compilation queues GPU work asynchronously, but Three still walks
+      // every material on the main thread. Compile the next upload batch
+      // against the live lights, without adding a second set of stage lights.
+      const uploads = new THREE.Group();
+      stage.add(uploads);
+      const baseBytes = (this.budget.mobile ? 3 : 6) * 1024 * 1024;
+      let limit = baseBytes;
       // The first few batches tend to contain many distinct shader variants.
       let batchSize = 16;
+      if (!await this.waitForBackgroundFrame()) return false;
+      syncDaylight();
       for (let index = 0; index < meshes.length;) {
-        if (!await this.waitForBackgroundFrame()) return false;
-        // An arriving sky can retire the original reflection map while
-        // the detached campus is waiting for the next available frame.
-        if (environment !== this.environmentTarget.texture) {
-          for (const {material} of meshes) {
-            if (material.envMap === environment) material.envMap = this.environmentTarget.texture;
-          }
-          environment = this.environmentTarget.texture;
-        }
         const started = performance.now();
-        const batch = [];
         let bytes = 0;
-        while (index < meshes.length && batch.length < batchSize && bytes < limit) {
+        while (index < meshes.length && uploads.children.length < batchSize && bytes < limit) {
           const {geometry, material} = meshes[index++];
           for (const attr of Object.values(geometry.attributes)) bytes += attr.array.byteLength;
           bytes += geometry.index?.array.byteLength ?? 0;
@@ -615,9 +611,16 @@ export class CampusViewer {
           const proxy = new THREE.Mesh(geometry, material);
           proxy.frustumCulled = false;
           proxy.receiveShadow = true;
-          batch.push(proxy);
-          stage.add(proxy);
+          uploads.add(proxy);
         }
+        const ready = compileCampusShaders(this, uploads, {target});
+        const setupMs = performance.now() - started;
+        const [, canUpload] = await Promise.all([ready, this.waitForBackgroundFrame()]);
+        if (!canUpload || this.disposed || this.loadController.signal.aborted) return false;
+        if (this.navigationIsBusy() && !await this.waitForBackgroundFrame()) return false;
+        // A gesture or daylight update may have interrupted GPU compilation.
+        syncDaylight();
+        const drawStart = performance.now();
         const previous = renderer.getRenderTarget();
         const pendingShadow = renderer.shadowMap.needsUpdate;
         stage.environment = this.scene.environment;
@@ -625,7 +628,7 @@ export class CampusViewer {
         const ranges = new Map();
         try {
           // A single triangle binds the full VAO. Keep the visible shadow map.
-          for (const {geometry} of batch) {
+          for (const {geometry} of uploads.children) {
             if (ranges.has(geometry)) continue;
             ranges.set(geometry, geometry.drawRange.count);
             geometry.drawRange.count = 3;
@@ -637,11 +640,17 @@ export class CampusViewer {
           renderer.setRenderTarget(previous);
           renderer.shadowMap.needsUpdate = pendingShadow;
           for (const [geometry, count] of ranges) geometry.drawRange.count = count;
-          stage.remove(...batch);
+          uploads.clear();
         }
-        const cost = performance.now() - started;
-        if (cost > 10) batchSize = Math.max(8, batchSize >> 1);
-        else if (cost < 5) batchSize = Math.min(112, batchSize + 16);
+        const cost = performance.now() - drawStart + setupMs;
+        // Grow only when the previous upload left most of a frame free.
+        if (cost > 7) {
+          batchSize = Math.max(8, batchSize >> 1);
+          limit = Math.max(baseBytes / 2, limit / 2);
+        } else if (cost < 4) {
+          batchSize = Math.min(80, batchSize + 12);
+          limit = Math.min(2 * baseBytes, limit + baseBytes / 4);
+        }
       }
       return true;
     } finally { target.dispose(); }
@@ -669,10 +678,9 @@ export class CampusViewer {
         environment = current;
       };
       const groups = await this.prepareCampus(campus, false, {background:true});
-      syncDaylight();
       if (groups.size !== this.groups.size || [...this.groups.keys()].some(code => !groups.has(code)))
         throw Error("Campus groups differ from the navigation layer");
-      if (!await this.warmCampus(campus) || !await this.waitForBackgroundFrame()) return;
+      if (!await this.warmCampus(campus, syncDaylight) || !await this.waitForBackgroundFrame()) return;
       syncDaylight();
       // The retained orbit layer is only ever shown without a selection.
       if (this.activeCode) this.tintBuildings(null);
