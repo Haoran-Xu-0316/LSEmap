@@ -1987,17 +1987,19 @@
     "code": "OLD",
     "view": {
       "position": [
-        1.732876,
-        2.45,
-        33.718669
+        2.724346,
+        1.77,
+        33.677958
       ],
       "target": [
-        -0.941004,
-        2.12,
-        41.10866
+        -0.2664,
+        1.985,
+        39.836193
       ],
-      "fov": 31
-    }
+      "fov": 46
+    },
+    "label": "学生服务中心蓝门与台阶",
+    "context": true
   },
   {
     "name": "shf-roof",
@@ -6216,20 +6218,56 @@
   {
     "code": "OLD",
     "name": "old-clare-sign",
-    "label": "Clare Market立体校标与蓝窗",
+    "label": "Clare Market立体校标与花池",
     "context": true,
     "view": {
       "position": [
-        -2.0197,
-        1.6,
-        30.3961
+        -1.772283,
+        1.68,
+        29.461481
       ],
       "target": [
-        -2.5415,
-        2.5,
-        40.2311
+        -1.116934,
+        1.946,
+        36.982303
       ],
-      "fov": 47
+      "fov": 43
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "old-clare-approach",
+    "label": "Old Building立体校标",
+    "view": {
+      "position": [
+        4.728447,
+        1.69,
+        31.717702
+      ],
+      "target": [
+        -1.459563,
+        2.155,
+        38.187751
+      ],
+      "fov": 45
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "old-clare-ramp",
+    "label": "Clare Market花池与坡道",
+    "view": {
+      "position": [
+        -14.902762,
+        2.46,
+        29.918688
+      ],
+      "target": [
+        -9.261067,
+        1.548,
+        34.777965
+      ],
+      "fov": 43
     }
   },
   {
