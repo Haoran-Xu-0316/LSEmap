@@ -2,6 +2,38 @@ import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 
 const {buildings} = JSON.parse(await readFile('web/tools/building-metadata.json', 'utf8'));
+test('a selected street keeps a compact result and a stable full-width canvas', async ({page}) => {
+  await page.setViewportSize({width: 1360, height: 760});
+  await page.goto('/');
+  const search = page.getByRole('searchbox');
+  const sidebar = page.locator('#sidebar');
+  const canvas = page.locator('canvas').first();
+  const result = page.locator('[data-landmark="ckk-forecourt"]');
+  await search.fill('CKK forecourt');
+  await expect(result).toBeEnabled({timeout: 45000});
+  await search.press('Enter');
+  await expect(result).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('#view-mode')).toHaveText('CKK前庭');
+  await expect(canvas).toBeFocused();
+  const visibleWidth = () => canvas.evaluate(el => el.getBoundingClientRect().width);
+  await expect.poll(visibleWidth).toBe(1360);
+  const panel = await sidebar.boundingBox();
+  expect(panel.height).toBeLessThan(200);
+  expect(panel.height).toBeGreaterThan(100);
+  expect(await page.evaluate(({x, y}) => document.elementFromPoint(x + 80, y + 300)?.closest('.stage') != null, panel)).toBe(true);
+  await page.locator('#clear-search').click();
+  await expect(page.locator('.building-row')).toHaveCount(buildings.length);
+  const list = page.locator('#building-list');
+  expect(await list.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+  await search.fill('OLD');
+  await expect(page.locator('.building-row[data-code="OLD"]')).toBeVisible();
+  expect(await visibleWidth()).toBe(1360);
+  await search.press('Enter');
+  await expect(page).toHaveURL(/#OLD$/);
+  await expect(page.locator('#detail-panel')).toBeVisible();
+  await expect.poll(visibleWidth).toBeLessThan(1360);
+});
+
 for(const width of [1440,724,390])test(`clean glass interface at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -464,6 +496,7 @@ test.describe('phone navigation', () => {
       ['世界颠倒', 'saw-globe'], ['大地球', 'saw-globe'], ['林肯公园', 'LIF-park-public'],
       ["Lincoln's Inn Fields", 'LIF-park-public'], ['Houghton Street', 'houghton-aldwych-gateway'],
       ['林肯公园入口', 'lincoln-northwest-gate'], ['球场入口', 'LIF-court-entry'],
+      ['前庭', 'ckk-forecourt'], ['CKK forecourt', 'ckk-forecourt'],
       ['校标', 'old-clare-approach'], ['LSE letters', 'old-clare-approach'],
       ['坡道', 'old-clare-ramp'], ['Clare Market ramp', 'old-clare-ramp'],
       ['葡萄牙街', 'portugal-serle-roadway'], ['谢菲尔德街', 'sheffield-street'],
