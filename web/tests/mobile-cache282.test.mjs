@@ -141,6 +141,43 @@ test('mobile cache format follows the overview transport even above 16 MiB', asy
   assert.equal(store.record.blob, undefined);
 });
 
+test('only Blob-specific write errors retry once with the original desktop bytes', async t => {
+  const {store, requests, tab} = storage(t);
+  for (const [name, message, retry] of [
+    ['UnknownError', 'Error preparing Blob/File data to be stored in object store', true],
+    ['DataCloneError', 'Value could not be cloned', true],
+    ['QuotaExceededError', 'Storage is full', false],
+    ['UnknownError', 'Storage unavailable', false],
+    ['NotAllowedError', 'Private storage disabled', false],
+  ]) {
+    tab.clear();
+    const writes = [];
+    let failed;
+    store.put = (record, key) => {
+      writes.push(record);
+      if (writes.length === 1) {
+        failed = {error:new DOMException(message, name)};
+        return failed;
+      }
+      return {result:key};
+    };
+    const before = requests.length;
+    const write = campusByteCache.write(sha, good.buffer);
+    requests[before].onsuccess();
+    assert.ok(writes[0].blob instanceof Blob);
+    failed.onerror();
+    await Promise.resolve();
+    assert.equal(requests.length - before, retry ? 2 : 1);
+    if (retry) {
+      requests[before + 1].onsuccess();
+      requests[before + 1].commit();
+      assert.deepEqual(writes[1], {sha256:sha, buffer:good.buffer});
+    }
+    await write;
+    assert.equal(tab.get('lsemap-model-bytes'), retry ? sha : undefined);
+  }
+});
+
 test('the first idle window stores verified bytes and skips cancelled writes', async t => {
   const callbacks = [], writes = [];
   replaceGlobal(t, 'requestIdleCallback', (callback, options) => {
