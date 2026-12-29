@@ -174,8 +174,7 @@ if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</hea
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
 const assetTag = `<meta name="lse-model-assets" content="${modelAssetsSha256}" />`;
 const galleryTag = `<meta name="lse-gallery-renderer" content="${rendererSha256}" />`;
-// Start only what makes the cover interactive. Vite already preloads the
-// renderer and its dependencies together on the application's first import.
+// Cover, navigation and directory always have first claim on the connection.
 const directoryTag = '<link rel="preload" as="fetch" href="/runtime/models/catalogue.json" fetchpriority="high" />';
 // Use the picture's own media query and Vite URLs. Only preload the initial
 // orientation, so rotating a hidden cover never downloads a second image.
@@ -222,7 +221,32 @@ for (const file of await readdir(join(root, 'assets'))) {
 const startupTransport = JSON.stringify({desktop:campusTransport,mobile,navigation}).replaceAll('<','\\u003c');
 const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
 if (modules.length !== 2) throw Error('Missing startup module recovery URLs');
-const startupTags = [revisionTag, assetTag, galleryTag, transportTag, directoryTag, ...modules].join('\n    ');
+// Start the same three dynamic imports during a long network round trip,
+// after parsing the critical resources. Only a fast, measured response on a
+// multiplexed connection merits overlap. Static previews and metered links
+// keep the ordinary Vite import path. Durations here are in milliseconds.
+const renderer = paths.filter(path => /^assets\/(viewer|three|campus-decoder)-[\w-]+\.js$/.test(path));
+if (renderer.length !== 3) throw Error('Incomplete set of renderer imports');
+const earlyRenderer = `<script>
+      document.addEventListener('readystatechange', () => {
+        const connection = navigator.connection;
+        if (connection?.saveData || /[23]g/.test(connection?.effectiveType)) return;
+        const nav = performance.getEntriesByType?.('navigation')?.[0];
+        if (!nav || !/^h[23]$/.test(nav.nextHopProtocol) || !(nav.transferSize > 0 && nav.encodedBodySize >= 8192)) return;
+        const duration = nav.responseEnd - nav.responseStart;
+        const latency = nav.responseStart - nav.requestStart;
+        if (!(latency >= 120 && duration > 0 && nav.encodedBodySize * 8 / duration >= 10000)) return;
+        for (const file of ${JSON.stringify(renderer.map(path => '/' + path))}) {
+          const link = document.createElement('link');
+          link.rel = 'modulepreload';
+          link.crossOrigin = '';
+          link.fetchPriority = 'low';
+          link.href = file;
+          document.head.append(link);
+        }
+      }, {once:true});
+    </script>`;
+const startupTags = [revisionTag, assetTag, galleryTag, transportTag, directoryTag, ...modules, earlyRenderer].join('\n    ');
 // Begin the matching cover and geometry requests before evaluating the application.
 const entryTag = '<script type="module"';
 if (!navigationPreload || !html.includes(entryTag)) throw Error('Missing campus startup tags');
