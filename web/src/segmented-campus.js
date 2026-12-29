@@ -1,5 +1,17 @@
-/** Parse the embedded glTF with binary views supplied by verified transport segments. */
-export async function parseSegmentedCampus(segments, loader, waitForCamera, signal) {
+// Offsets are hints only. No bytes enter the parser until their current
+// segment digest has passed, even if both exports use the same mesh order.
+export function campusMeshOffsets(json, binaryStart) {
+  return json.meshes.map(mesh => {
+    let first = Infinity;
+    for (const primitive of mesh.primitives) {
+      const index = primitive.extensions?.KHR_draco_mesh_compression?.bufferView;
+      if (index != null) first = Math.min(first, json.bufferViews[index].byteOffset ?? 0);
+    }
+    return binaryStart + first;
+  });
+}
+
+export async function readCampusLayout(segments, waitForCamera) {
   const header = new DataView(await segments.read(0, 20));
   if (header.getUint32(0, true) !== 0x46546c67 || header.getUint32(4, true) !== 2 ||
       header.getUint32(8, true) !== segments.byteLength || header.getUint32(16, true) !== 0x4e4f534a)
@@ -29,6 +41,14 @@ export async function parseSegmentedCampus(segments, loader, waitForCamera, sign
       }))
     return null;
 
+  return {json, binaryStart};
+}
+
+/** Parse the embedded glTF with binary views supplied by verified transport segments. */
+export async function parseSegmentedCampus(segments, loader, waitForCamera, signal) {
+  const layout = await readCampusLayout(segments, waitForCamera);
+  if (!layout) return null;
+  const {json, binaryStart} = layout;
   // A verified Draco view takes a slot immediately before its transferable
   // copy. Release it on decode completion. Images never consume a slot.
   const source = loader.dracoLoader;
