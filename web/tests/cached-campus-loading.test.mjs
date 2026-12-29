@@ -79,3 +79,95 @@ test('verified cache hits expose independent decoder views without a second full
   controller.abort();
   await assert.rejects(views.read(0, 20), {name:'AbortError'});
 });
+
+// Deliberately vary both JSON and BIN offsets. The previous client only
+// saved the complete GLB, with no range table or compressed data.
+function campusFile(firstLength, mobile) {
+  const lengths = [firstLength, 16, 16];
+  const size = firstLength + 32;
+  const binaryLength = Math.ceil(size / 4) * 4;
+  const json = JSON.stringify({
+    asset:{version:'2.0', generator:'export '.repeat(firstLength - 15)},
+    buffers:[{byteLength:size}],
+    bufferViews:lengths.map((byteLength, index) => ({
+      buffer:0, byteOffset:index ? firstLength + (index - 1) * 16 : 0, byteLength,
+    })),
+    meshes:lengths.map((_, bufferView) => ({
+      primitives:[{extensions:{KHR_draco_mesh_compression:{bufferView}}}],
+    })),
+  });
+  const jsonLength = Math.ceil(json.length / 4) * 4;
+  const start = jsonLength + 28;
+  const data = Buffer.alloc(start + binaryLength);
+  data.write('glTF');
+  data.writeUInt32LE(2, 4);
+  data.writeUInt32LE(data.length, 8);
+  data.writeUInt32LE(jsonLength, 12);
+  data.write('JSON', 16);
+  data.write(json.padEnd(jsonLength), 20);
+  data.writeUInt32LE(binaryLength, start - 8);
+  data.write('BIN', start - 4);
+  data.fill(1, start, start + firstLength);
+  data.fill(2, start + firstLength, start + firstLength + 16);
+  data.fill(3, start + firstLength + 16, start + size);
+  const edges = [0, start + firstLength, start + firstLength + 16, data.length];
+  const parts = lengths.map((_, i) => {
+    const chunk = data.subarray(edges[i], edges[i + 1]);
+    const sha256 = hash(chunk);
+    return {sha256, bytes:chunk.length, data:chunk, ...(i ? {firstMesh:i} : {}),
+      path:`/models/campus-${mobile ? 'mobile-' : ''}${i}-${sha256.slice(0,12)}.bin`};
+  });
+  const manifest = {bytes:data.length, sha256:hash(data), sourceModelSha256:'b'.repeat(64),
+    parts:parts.map(({data,...descriptor}) => descriptor)};
+  return {data, parts, manifest};
+}
+
+async function upgrade(mobile, previous, options = {}) {
+  const {parts, data, manifest} = campusFile(17, mobile);
+  const requests = [];
+  const result = await downloadCampusModel('/models/campus.glb', {
+    mobile, expectedSourceModel:manifest.sourceModelSha256, embeddedManifest:manifest,
+    byteCache:{read:async (_, mode) => {
+      assert.deepEqual(mode, {mobile, allowPrevious:true});
+      return {previous};
+    }},
+    fetchModel:async path => {
+      const id = parts.findIndex(p => p.path === path);
+      requests.push(id);
+      return new Response(parts[id].data);
+    },
+    ...options,
+  });
+  assert.ok(Buffer.from(result).equals(data));
+  return requests.sort();
+}
+
+for (const mobile of [false, true]) {
+  test(`a ${mobile ? 'mobile buffer' : 'desktop blob'} upgrades verified ranges across header and padding changes`, async () => {
+    const previous = campusFile(16, mobile);
+    const store = () => mobile ? previous.data.buffer : new Blob([previous.data]);
+    assert.deepEqual(await upgrade(mobile, store()), [0]);
+    // A corrupt middle range must never be accepted alongside a valid tail.
+    previous.parts[1].data[3] ^= 1;
+    assert.deepEqual(await upgrade(mobile, store()), [0, 1]);
+    previous.data.writeUInt32LE(0xfffffff0, 12);
+    assert.deepEqual(await upgrade(mobile, store()), [0, 1, 2]);
+  });
+}
+
+test('a stalled legacy file cannot block the new header or keep a cancelled request alive', async () => {
+  const file = new Blob([campusFile(16, false).data]);
+  file.slice = () => ({arrayBuffer:() => new Promise(() => {})});
+  const controller = new AbortController();
+  let started;
+  const ready = new Promise(resolve => { started = resolve; });
+  const transfer = upgrade(false, file, {
+    signal:controller.signal, onSegments:views => started(views),
+  });
+  const segments = await ready;
+  const header = await segments.read(0, 4);
+  assert.equal(new TextDecoder().decode(header), 'glTF');
+  controller.abort();
+  await assert.rejects(transfer, {name:'AbortError'});
+  assert.deepEqual(await upgrade(false, file), [0, 1, 2]);
+});
