@@ -184,6 +184,49 @@ test('Clare Market entrance retains matching frames and glazing in the campus an
   }
 });
 
+test('Clare Market keeps the same five risers, rails and red letter profiles at each scale', async () => {
+  const detail = await model(catalogue.buildings.find(b => b.code === 'OLD').detailedExterior.url);
+  const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
+  const bytes = await readFile('web/src/campus-low-bandwidth.glb');
+  const navigation = {bytes, ...validateBinaryGltf(bytes, 'campus-low-bandwidth.glb')};
+
+  // Work in metres along the Clare Market frontage, out onto the street and up.
+  function local([x, y, z]) {
+    const east = x + 6.698913, north = 37.838875 - z;
+    return [-.8917354 * east + .4525572 * north, .4525572 * east + .8917354 * north, y];
+  }
+  function near(value, expected) {
+    return Math.abs(value - expected) < .003;
+  }
+  function checkEntrance(faces) {
+    const points = faces.flat().map(local);
+    const sign = points.filter(([x, d]) => x > -5.19 && x < -3.19 && d > 4.026 && d < 4.04);
+    const span = values => Math.max(...values) - Math.min(...values);
+    assert(near(span(sign.map(([x]) => x)), 1.96));
+    assert(near(span(sign.map(([, , z]) => z)), 2.45));
+    for (let i = 0; i < 5; i++) {
+      const d = 3.04 - i * .28, z = .05 + (i + 1) * .151;
+      const edge = points.filter(([, depth, height]) => near(depth, d) && near(height, z));
+      assert(span(edge.map(([x]) => x)) > 3.7, 'riser ' + (i + 1));
+    }
+    // Both rails run horizontally beyond the bottom edge of the stairs.
+    for (const side of [-7.826, -4.621])
+      assert(points.some(([x, d, z]) => Math.abs(x - side) < .03 && d > 3.16 && near(z, .95)));
+  }
+  function entrance(asset) {
+    return surfaces(asset, 'OLD')
+      .filter(p => /OLD374_Clare_(?:.*granite.*|.*enamel|pale_paving|brushed_stainless_steel)$/.test(p.material.name))
+      .flatMap(p => triangles(asset, p));
+  }
+  const geometry = entrance(campus);
+  checkEntrance(geometry);
+  const signature = faces => createHash('sha256').update(faces.map(triangleKey).sort().join(';')).digest('hex');
+  for (const asset of [detail, mobile]) assert.equal(signature(entrance(asset)), signature(geometry));
+  // Navigation bakes material colours into a single indexed masonry draw.
+  const masonry = surfaces(navigation, 'OLD').find(p => p.material.name === 'Masonry');
+  checkEntrance(triangles(navigation, masonry));
+});
+
 test('CBG design evidence keeps the inherited six bays distinct from the seven bays in the plans and photographs', async () => {
   const {cbgGridReview200:plan, cbgBuiltGridReview201:survey} = await json('web/tools/building-metadata.json');
   assert.equal(plan.designGridSpansMetres.length, 7);
