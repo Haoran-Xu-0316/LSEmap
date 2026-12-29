@@ -109,8 +109,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "375",
-  "sourceModelSha256": "4a24a6b9e66f2390647f3bedcd4a4ea145012cfdfbf8179e8c198e36bf9cbcdd",
+  "version": "377",
+  "sourceModelSha256": "b18130a2bb2969d18a68c48f9c4720ae7e97acc411e1a11c74724a73a7f39073",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -1326,16 +1326,17 @@
       "detailView": {
         "label": "入口细节",
         "position": [
-          -73,
-          8,
-          -93
+          -72.064584,
+          1.68,
+          -93.020732
         ],
         "target": [
-          -89,
-          4,
-          -86
+          -89.31414,
+          2.92,
+          -86.116165
         ],
-        "fov": 38
+        "fov": 40,
+        "context": true
       },
       "localRefinement": {
         "description": "Glazed rooftop meeting pavilion with pale V braces, dark metal joinery, fourteen silver sun-shading louvres and a low terrace parapet, replacing the previous opaque rooftop block",
@@ -1343,6 +1344,34 @@
         "scope": "Fixed roof architecture guided by Grimshaw and Jens Willebrand project photographs. Precise capture date and 2026 furniture arrangement unverified. Pavilion footprint, placement and height retained as estimates; terrace depth photo-estimated. Historic frontage, mansard, atrium and all other buildings retained. Full meeting-room interiors and remaining elevations require review."
       },
       "latestReview": {
+        "version": 377,
+        "scope": "校准中央放射拱券、窗顶平拱、柱头柱础、檐下齿饰与楼名。保留玻璃、柱身和两侧卷帘。",
+        "audit": "result/blender/v377-verified/stage377/ckk/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-260nw-2846553105.jpg",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-9-the-cheng-kin-ku-building-to-holborn-station"
+        ],
+        "limitations": [
+          "Name width, stone colours, joint depths and column profiles follow the front photograph and September views. The original fanlight, door glazing and columns remain in place."
+        ]
+      },
+      "forecourtReview376": {
+        "version": 376,
+        "scope": "Lincoln’s Inn Fields门前的中央通路、两侧坐凳、三级踏步、玻璃护栏和四根路桩。",
+        "audit": "result/blender/v376-verified/stage376/ckk/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-260nw-2846553105.jpg",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-9-the-cheng-kin-ku-building-to-holborn-station"
+        ],
+        "limitations": [
+          "The LSE property handbook, two September street views and the AccessAble route guide inform the arrangement of the bollards, seating and three risers. The grade, paving, side returns and dimensions are estimates. This is not an accessibility survey."
+        ]
+      },
+      "recessReview363": {
         "version": 363,
         "scope": "Lincoln’s Inn Fields门厅内侧的木饰面和灯光、两侧窗洞与上层卷帘。",
         "audit": "result/blender/v363-verified/stage363/ckk/audit.json",
@@ -1488,54 +1517,54 @@
         "min": [
           -138.37171936035156,
           -0.15000000596046448,
-          -101.81769561767578
+          -106.39826965332031
         ],
         "max": [
-          -82.27122497558594,
+          -70.46383666992188,
           32.14500045776367,
           -53.928897857666016
         ]
       },
       "exteriorFramingCorners": [
         [
-          -125.26999800265345,
+          -82.26807589826544,
           -0.15000000596046448,
-          -52.86514737329854
+          -108.01959077833799
         ],
         [
-          -138.53583568390596,
+          -68.91853597433573,
           -0.15000000596046448,
-          -84.0613310639925
+          -76.78352441392111
         ],
         [
-          -125.26999800265345,
+          -82.26807589826544,
           32.14500045776367,
-          -52.86514737329854
+          -108.01959077833799
         ],
         [
-          -138.53583568390596,
+          -68.91853597433573,
           32.14500045776367,
-          -84.0613310639925
+          -76.78352441392111
         ],
         [
-          -81.68030941403507,
+          -138.50429103022446,
           -0.15000000596046448,
-          -71.40118816361652
+          -83.98559141630588
         ],
         [
-          -94.94614709528756,
+          -125.15475110629475,
           -0.15000000596046448,
-          -102.5973718543105
+          -52.74952505188901
         ],
         [
-          -81.68030941403507,
+          -138.50429103022446,
           32.14500045776367,
-          -71.40118816361652
+          -83.98559141630588
         ],
         [
-          -94.94614709528756,
+          -125.15475110629475,
           32.14500045776367,
-          -102.5973718543105
+          -52.74952505188901
         ]
       ],
       "interiorBounds": {
@@ -1551,18 +1580,18 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/ckk-exterior-548b88f405d5.glb",
-        "bytes": 3152600,
-        "triangles": 265893,
-        "sha256": "548b88f405d55a69970cc6fa04bef12a9d4187ccef10bc8858d7c0a8f8848434",
+        "url": "/models/details/ckk-exterior-20a4acac2c96.glb",
+        "bytes": 3185028,
+        "triangles": 268249,
+        "sha256": "20a4acac2c9693eb8cc9f0b695fc21fde0611d53649dced8fb5bdbc399d34faa",
         "bounds": {
           "min": [
             -138.37171936035156,
             -0.15000000596046448,
-            -101.81769561767578
+            -106.39826965332031
           ],
           "max": [
-            -82.27122497558594,
+            -70.46383666992188,
             32.14500045776367,
             -53.928897857666016
           ]
