@@ -87,6 +87,9 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
     // A collapsed centre bar or blind makes the old three-light pattern
     // reappear. The new folded profiles already use fewer faces than before.
     if (code==='OLD' && /^WEB_OLD371_(?:steel|lining|glass|portland)$/.test(material)) continue;
+    // The landing ribs share an alloy batch with the door trim. Simplifying
+    // these or the adjacent granite can leave the panels floating on phones.
+    if (code === 'OLD' && /^WEB_OLD(?:375_Clare_|374_Clare_(?:flamed_granite|granite_lighter|honed_granite|granite_coping|pale_paving|stone_joint|brushed_stainless_steel|red_enamel|white_enamel)$)/.test(material)) continue;
     // The six folded sheets share the same metric weave as the full campus.
     // Collapsing a UV seam here cuts through the figure behind the glass.
     if (code==='OLD' && p.getMaterial().getExtras().wireMesh) continue;
