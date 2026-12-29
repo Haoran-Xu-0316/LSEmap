@@ -27,11 +27,14 @@ function streetscapeCuts(nodes, cuts, length, limit) {
   const min = limit / 5;
   if (!(start >= min && start <= limit && end - start >= min &&
         length - end >= min && length - end <= limit)) return;
-  if (end - start <= limit) return [0, start, end, length];
+  // A street edit may also affect one adjacent building. Keep the opposite
+  // group reusable on mobile even when both would fit a single transfer.
   const middle = (start + end) / 2;
-  const split = cuts.filter(c => c - start <= limit && end - c <= limit)
+  const fits = size => size >= min && size <= limit;
+  const split = cuts.filter(c => fits(c - start) && fits(end - c))
     .sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle))[0];
   if (split !== undefined) return [0, start, split, end, length];
+  if (end - start <= limit) return [0, start, end, length];
 }
 
 /**
