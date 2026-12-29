@@ -128,6 +128,9 @@ function setSidebar(open) {
   if (!open || current) search.blur();
   sidebar.classList.toggle("closed", !open);
   sidebar.classList.toggle("show-detail", open && Boolean(current));
+  // Apply the street framing on selection, never on each keystroke. The
+  // result list can then grow or shrink without re-sizing the WebGL buffer.
+  sidebar.classList.toggle("street-results", !current && Boolean(activeStreet) && Boolean(search.value.trim()));
   indexToggle.setAttribute("aria-expanded", String(open && !current));
   stage.classList.toggle("detail-open", open && Boolean(current));
   stage.inert = sheetLayout.matches && open && !current;
