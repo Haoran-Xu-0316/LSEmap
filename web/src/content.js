@@ -18,6 +18,7 @@ export const campusLandmarks = [
   { image: "LIF-bandstand", host: "MAR", name: "林肯公园八角亭", aliases: ["Bandstand"] },
   { image: "LIF-courts", host: "MAR", name: "林肯公园球场", aliases: ["球场", "LIF Courts"] },
   { image: "LIF-court-entry", host: "MAR", name: "林肯公园球场入口", aliases: ["球场入口", "LIF Court Entrance"] },
+  { image: "ckk-forecourt", host: "CKK", name: "CKK前庭", aliases: ["前庭", "CKK广场", "CKK forecourt", "Cheng Kin Ku forecourt", "Lincoln’s Inn Fields benches"] },
   { image: "old-clare-approach", host: "OLD", name: "Old Building立体校标", aliases: ["校标", "LSE校标", "立体校标", "LSE大字", "LSE letters", "LSE sign", "Clare Market sign", "Old Building sign"] },
   { image: "old-clare-ramp", host: "OLD", name: "Clare Market花池与坡道", aliases: ["花池", "坡道", "Clare Market ramp", "Student Services Centre ramp"] },
   { image: "houghton-aldwych-gateway", host: "COL", name: "Houghton Street", aliases: ["霍顿街", "豪顿街"] },
@@ -388,9 +389,9 @@ export const buildingDetails = {
   },
   CKK: {
     description:
-      "面向Lincoln’s Inn Fields的主入口有两根石柱和半圆形采光窗。向上看，双排老虎窗嵌在深色坡顶，玻璃会议亭退到露台后方。",
+      "从Lincoln’s Inn Fields经过银色路桩，两侧是花池和石凳。门廊上方的13块拱石围着半圆形采光窗，双排老虎窗嵌在深色坡顶。",
     note: "K54首层餐厅依据2026年校方开业实拍建模，家具摆位和室内尺度为照片估算。",
-    images: [["ckk-exterior", "Cheng Kin Ku正立面与坡屋顶"], ["ckk-entrance", "中央拱形采光窗与柱式门厅"], ["ckk-stone-arch", "中央放射石拱与内收玻璃"], ["ckk-roof-pavilion", "玻璃会议亭与遮阳露台"], ["ckk-roof-terrace", "八楼露台石板与白色座椅"], ["ckk-space-house", "Kingsway对街的Space House"], ["ckk-space-house-bridge", "圆塔支柱与双层玻璃连桥"], ["ckk-interior", "Cheng Kin Ku公共中庭"], ["ckk-sounding-board-interior", "公共中庭木墙与双层廊桥"], ["ckk-115-rear-windows-interior", "CKK.1.15排式座位与转角窗"],
+    images: [["ckk-exterior", "Cheng Kin Ku正立面与坡屋顶"], ["ckk-entrance", "中央拱形采光窗与柱式门厅"], ["ckk-forecourt", "CKK前庭"], ["ckk-stone-arch", "窗顶平拱与门廊石饰"], ["ckk-roof-pavilion", "玻璃会议亭与遮阳露台"], ["ckk-roof-terrace", "八楼露台石板与白色座椅"], ["ckk-space-house", "Kingsway对街的Space House"], ["ckk-space-house-bridge", "圆塔支柱与双层玻璃连桥"], ["ckk-interior", "Cheng Kin Ku公共中庭"], ["ckk-sounding-board-interior", "公共中庭木墙与双层廊桥"], ["ckk-115-rear-windows-interior", "CKK.1.15排式座位与转角窗"],
       ["ckk-110-teaching-interior", "CKK.1.10十八席U形桌与教学端"],
       ["ckk-110-seating-interior", "CKK.1.10来源椅位、两窗湾与完整天花"],
       ["ckk-lg08-theatre-interior", "Sheikh Zayed Theatre座席与舞台"],
