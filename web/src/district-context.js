@@ -2,7 +2,7 @@ import * as THREE from "three";
 
 import { throwIfAborted } from "./abort-utils.js";
 import { decodeDistrict } from "./district-data.js";
-import { fetchEnvironmentPack, DAYLIGHT_DIRECTION, DISTANT_GROUND_GLSL, OUTDOOR_ATMOSPHERE } from "./outdoor-environment.js";
+import { fetchEnvironmentPack, warmNavigationShaders, DAYLIGHT_DIRECTION, DISTANT_GROUND_GLSL, OUTDOOR_ATMOSPHERE } from "./outdoor-environment.js";
 
 export const DISTRICT_URL = "/environment/london-district.json";
 const districtPack = import.meta.env?.PROD ? __PACKED_DISTRICT__ : null;
@@ -289,7 +289,10 @@ export async function loadDistrictContext(viewer) {
     if (!await viewer.waitForBackgroundFrame()) return;
     const district = await createDistrictMesh(data, () => viewer.waitForBackgroundFrame());
     if (!district) return;
-    if (signal.aborted) {
+    // Compile the skyline before attaching it. Otherwise the first visible
+    // frame synchronously waits for the driver to link its facade shader.
+    if (!signal.aborted) await warmNavigationShaders(viewer, district);
+    if (signal.aborted || !await viewer.waitForBackgroundFrame()) {
       district.geometry.dispose();
       district.material.dispose();
       return;
