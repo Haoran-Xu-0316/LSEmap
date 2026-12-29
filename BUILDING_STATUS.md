@@ -1,8 +1,10 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v374-verified/LSE_campus_detailed_v374.blend。
+当前合并原生模型为result/blender/v375-verified/LSE_campus_detailed_v375.blend。
 
 ### 2026年12月29日Old Building学生服务中心
+
+v375依据[学生服务中心入口照片](https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london)补齐五块金属防滑板、蓝色侧门、石材转角、门槛及两处按钮。板面纹路、构件尺寸与金属光泽按照片估计，未核实拍摄日期。入口近景从台阶外侧向门厅取景。轻量模型与完整模型都保留板面凸棱和侧门轮廓。
 
 v374按[无障碍入口记录](https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london)重建Clare Market一侧的五级台阶、双侧扶手和花池后方的缓坡。左侧固定座沿斜墙定位，右侧扶手连续绕过花池。保留原门槛、窗台和墙面石材的360个三角面。该段模型共减少2,888个三角面。
 
