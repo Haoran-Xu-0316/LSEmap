@@ -1,9 +1,87 @@
 """Shared metric facade primitives for the local Blender study builders."""
 import math
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
 materials = {}
+
+
+def exterior_finish(role, linear, roughness, metallic=0, *, prefix):
+    mat = bpy.data.materials.new(prefix + role)
+    mat.use_nodes = True
+    mat.diffuse_color = (*linear, 1)
+    inputs = mat.node_tree.nodes['Principled BSDF'].inputs
+    inputs['Base Color'].default_value = mat.diffuse_color
+    inputs['Roughness'].default_value = roughness
+    inputs['Metallic'].default_value = metallic
+    return mat
+
+
+class ExteriorMesh:
+    """Each feature has one indexed mesh with closed solids and named finishes."""
+    def __init__(self, project, prefix):
+        self.project = project
+        self.prefix = prefix
+        self.vertices, self.faces, self.roles, self.smooth = [], [], [], []
+
+    def solid(self, material, verts, faces, rounded=False):
+        offset = len(self.vertices)
+        self.vertices.extend(self.project(point) for point in verts)
+        for face in faces:
+            self.faces.append(tuple(offset + i for i in face))
+            self.roles.append(material)
+            self.smooth.append(rounded and len(face) <= 4)
+
+    def loft(self, role, rings, rounded=False):
+        size = len(rings[0])
+        count = size * (len(rings) - 1)
+        faces = [tuple(reversed(range(size))), tuple(range(count, count + size))]
+        for start in range(0, count, size):
+            for i in range(size):
+                a, b = start + i, start + (i + 1) % size
+                faces.append((a, b, b + size, a + size))
+        self.solid(role, [v for row in rings for v in row], faces, rounded)
+
+    def block(self, role, x0, x1, d0, d1, z0, z1, high_end=None):
+        self.loft(role, [[(x, d0, z0), (x, d1, z0), (x, d1, z), (x, d0, z)]
+                         for x, z in [(x0, z1), (x1, z1 if high_end is None else high_end)]])
+
+    def pipe(self, role, path, radius, sides=6):
+        points = list(map(Vector, path))
+        rings = []
+        for i, point in enumerate(points):
+            axis = (points[min(len(points) - 1, i + 1)] - points[max(i - 1, 0)]).normalized()
+            if i == 0:
+                u = axis.cross(Vector((0, 0, 1)) if abs(axis.z) < .96 else Vector((1, 0, 0))).normalized()
+            else:
+                u = (u - axis * u.dot(axis)).normalized()
+            v = axis.cross(u)
+            rings.append([point + radius * (u * math.cos(math.tau * j / sides) + v * math.sin(math.tau * j / sides))
+                          for j in range(sides)])
+        self.loft(role, rings, rounded=True)
+
+    def link(self, name, collection, *, prefix=None):
+        prefix = prefix or self.prefix
+        mesh = bpy.data.meshes.new(prefix + name)
+        mesh.from_pydata(self.vertices, [], self.faces)
+        slots = list(dict.fromkeys(self.roles))
+        for mat in slots:
+            mesh.materials.append(mat)
+        for f, material, rounded in zip(mesh.polygons, self.roles, self.smooth, strict=True):
+            f.material_index = slots.index(material)
+            f.use_smooth = rounded
+        normals = bmesh.new()
+        normals.from_mesh(mesh)
+        assert all(edge.is_manifold for edge in normals.edges)
+        bmesh.ops.recalc_face_normals(normals, faces=list(normals.faces))
+        normals.to_mesh(mesh)
+        normals.free()
+        assert not mesh.validate()
+        obj = bpy.data.objects.new(prefix + name, mesh)
+        collection.objects.link(obj)
+        return obj
+
 
 class Geometry:
     """One mesh per material/component family, with metric face coordinates."""
@@ -94,4 +172,3 @@ class Facade:
         # Text's local right direction must point right when viewed from the street.
         right = Vector((-self.n.y,self.n.x,0))
         obj.rotation_euler = Matrix((right,Vector((0,0,1)),Vector((*self.n,0)))).transposed().to_euler()
-
