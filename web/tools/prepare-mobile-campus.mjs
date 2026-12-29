@@ -74,6 +74,9 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
     const name=p.getMaterial()?.getName()??'';
     const material=name.replace(/\.\d+$/, '');
     let error=.008;
+    // Keep the 13 fanlight stones, nameplate and the 55 mm bollard radius
+    // consistent with the street-level camera on touch devices.
+    if (code === 'CKK' && /^WEB_CKK(?:376_Fields_|377_Portico_|291_name_dark_lettering$)/.test(material)) continue;
     // The six window seats share a batch with the precast fins. At the
     // campus tolerance they collapse into the glass behind the seat.
     if(code==='MAR' && material==='WEB_MAR314_precast_fins') error=.001;
