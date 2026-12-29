@@ -243,6 +243,45 @@ test('Clare Market keeps the same risers, rails, threshold panels, side door and
   checkEntrance(triangles(navigation, masonry));
 });
 
+test("The CKK forecourt and portico stay registered from navigation to detail", async () => {
+  const ckk = catalogue.buildings.find(b => b.code === 'CKK');
+  const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
+  const detail = await model(ckk.detailedExterior.url);
+  const bytes = await readFile('web/src/campus-low-bandwidth.glb');
+  const navigation = {bytes, ...validateBinaryGltf(bytes, 'campus-low-bandwidth.glb')};
+  function front(asset) {
+    return surfaces(asset, 'CKK')
+      .filter(p => /CKK(?:376_Fields_|377_Portico_|291_name_dark_lettering)/.test(p.material.name))
+      .flatMap(p => triangles(asset, p));
+  }
+  const faces = front(campus);
+  const signature = input => createHash('sha256').update(input.map(triangleKey).sort().join(';')).digest('hex');
+  for (const asset of [mobile, detail]) assert.equal(signature(front(asset)), signature(faces));
+  function local([x, h, z]) {
+    x += 89.351227;
+    z += 86.101181;
+    return [-.374607*x - .927184*z, .927184*x - .374607*z, h];
+  }
+  const low = surfaces(navigation, 'CKK').flatMap(p => triangles(navigation, p));
+  for (const mesh of [faces, low]) {
+    const points = mesh.flat().map(local);
+    const has = (x, d, z) => points.some(([a, b, c]) =>
+      Math.abs(a-x) < .003 && Math.abs(b-d) < .003 && Math.abs(c-z) < .003);
+    for (const side of [-1, 1]) {
+      assert(has(side*3.94, 1.38, .572), 'approach at sill');
+      assert(has(side*3.94, 12, .032), 'uninterrupted central approach');
+      for (let i = 0; i < 3; i++)
+        assert(has(side*3.94, 8.78 + i*.355, .572 - i*.18), 'step ' + (i+1));
+      for (const x of [.905, 2.715])
+        assert(has(side*x + .055, 11.79, .032 + .21*.54/10.62 + .828), 'reflective bollard band');
+      assert(has(side*1.6 + .352, 1.111, .924), 'column base');
+    }
+    const name = points.filter(([, d, h]) => d > 1.052 && d < 1.071 && h > 4.59 && h < 4.81);
+    const edges = name.map(p => p[0]);
+    assert(Math.abs(Math.max(...edges) - Math.min(...edges) - 2.67) < .003, 'frieze lettering');
+  }
+});
+
 test('CBG design evidence keeps the inherited six bays distinct from the seven bays in the plans and photographs', async () => {
   const {cbgGridReview200:plan, cbgBuiltGridReview201:survey} = await json('web/tools/building-metadata.json');
   assert.equal(plan.designGridSpansMetres.length, 7);
