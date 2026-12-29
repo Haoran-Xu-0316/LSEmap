@@ -4070,6 +4070,17 @@
     {
       "code": "PAR",
       "name": "Parish Hall",
+      "streetReview": {
+        "version": 378,
+        "scope": "St Clement’s Lane at Sheffield Street. The pub belongs to the surrounding streetscape and is not a teaching building.",
+        "sources": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=59",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-new-2848813329",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-aerial-2848876823"
+        ],
+        "limitations": "Street and junction views dated 21 September 2026. The handbook does not date the shopfront photo. Details and furniture positions are visual estimates.",
+        "audit": "result/blender/v378-verified/stage378/clements-lane/audit.json"
+      },
       "address": "Sheffield Street",
       "status": "facade",
       "interior": true,
@@ -5033,6 +5044,17 @@
     {
       "code": "SHF",
       "name": "Sheffield Street",
+      "streetReview": {
+        "version": 378,
+        "scope": "St Clement’s Lane at Sheffield Street. The pub belongs to the surrounding streetscape and is not a teaching building.",
+        "sources": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=59",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-new-2848813329",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-aerial-2848876823"
+        ],
+        "limitations": "Street and junction views dated 21 September 2026. The handbook does not date the shopfront photo. Details and furniture positions are visual estimates.",
+        "audit": "result/blender/v378-verified/stage378/white-horse/audit.json"
+      },
       "address": "9-10 Sheffield Street",
       "status": "facade",
       "interior": true,
@@ -7526,7 +7548,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 377,
+  "sourceVersion": 378,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -7673,8 +7695,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 377,
-    "folder": "v377-verified"
+    "version": 378,
+    "folder": "v378-verified"
   },
   "roomReview295": {
     "id": "mar-204",
