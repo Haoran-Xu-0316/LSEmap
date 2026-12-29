@@ -73,19 +73,22 @@ Both models keep the original openings. Recessed sills and staggered blinds behi
 give the windows depth as you move. The positions of the blinds and lights are estimates.
 The existing classroom studies remain separate.
 
-Edition 374 follows the [Student Services Centre entrance guide](https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london)
+The Clare Market approach follows the [Student Services Centre entrance guide](https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london)
 and two LSE photographs of the [lettering](https://www.lse.ac.uk/all-images/lse-logo-on-campus.x349a9977.JPEG)
 and [garden](https://www.lse.ac.uk/all-images/lse-logo.xe14ef098.jpg). Five risers lead from Clare Market
-to the blue doorway. A sloping path runs behind a granite planter, with
+to the blue doorway. On the landing, five ribbed panels face the doors. Look
+left for the narrow blue side door in the stone return. Panel dimensions,
+rib spacing and door hardware are estimates from the entrance photographs.
+A sloping path runs behind a granite planter, with
 handrails along both edges. The sign proportions, planting and surface
 finishes are visual estimates. The [university page](https://www.lse.ac.uk/international-relations/news/2026/lse-politics-and-international-relations-ranked-fifth-in-2026-world-university-rankings-by-subject)
 is dated March 2026. The photographs have no confirmed capture dates.
 
 The campus contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v374-verified/LSE_campus_detailed_v374.blend`. GitHub contains
+model is kept locally at `result/blender/v375-verified/LSE_campus_detailed_v375.blend`. GitHub contains
 the most recently published browser models, presentation assets and authoring/export scripts.
-The `stage374` acceptance records beside the native file accompany the model. Integration
+The `stage375` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
