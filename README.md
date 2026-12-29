@@ -8,6 +8,13 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
+Search for **CKK forecourt** to see the approach from Lincoln’s Inn Fields.
+The [LSE property handbook](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17) shows the four bollards and the central opening.
+A [street view dated 18 September 2026](https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239) informed the fanlight, window heads,
+name lettering and stone benches. The [AccessAble route guide](https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-9-the-cheng-kin-ku-building-to-holborn-station) describes
+the direct path and three steps beside the seating. The slopes, rail positions
+and stone profiles are estimates. The model does not establish accessible routes.
+
 In Lincoln’s Inn Fields, 50 trees keep their registered ground positions. The
 [August](https://flif.org/2026/08/30/tree-of-the-month-august-2026/),
 [September](https://flif.org/2026/10/01/tree-of-the-month-september-2026/) and
@@ -86,9 +93,9 @@ is dated March 2026. The photographs have no confirmed capture dates.
 
 The campus contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v375-verified/LSE_campus_detailed_v375.blend`. GitHub contains
+model is kept locally at `result/blender/v377-verified/LSE_campus_detailed_v377.blend`. GitHub contains
 the most recently published browser models, presentation assets and authoring/export scripts.
-The `stage375` acceptance records beside the native file accompany the model. Integration
+The `stage377` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -336,7 +343,7 @@ On a slow or metered connection the district downloads after the campus is
 usable. Otherwise its streets can load alongside the first view.
 
 The overview and selected-building views share authored exterior objects,
-finishes and public structural elements. All 397 gallery images use the
+finishes and public structural elements. All 398 gallery images use the
 production viewer, explicitly capture its settled four-sample output and are
 checked against model and renderer signatures.
 
@@ -368,9 +375,13 @@ every decoded triangle corner, including colours and normals, to the source. Dra
 decoding starts as verified buffer ranges arrive. Background transfers into
 decoder workers pause during gestures. The complete campus digest must pass
 before the full scene replaces the overview in the current camera position.
-Brotli requests carry the compressed segment's checksum so that browser caches
-can distinguish two packages of the same model. Local HTTP previews use gzip
-directly. Roboto is served as WOFF2.
+The packer splits near building boundaries and keeps the first download smaller
+so decoding can begin early. A browser can reuse unchanged segments even when
+a facade in another segment grows. The Worker matches each Brotli checksum
+against the current index. The loader can also recover unchanged ranges from the
+single older GLB in browser storage. It checks each range against the new model
+and fetches any missing or damaged bytes from the server. Local HTTP previews
+use gzip directly. Roboto is served as WOFF2.
 Labels pass drag gestures to the map while stationary taps and keyboard activation
 still select the building. Wheel zoom and the start of a touch pinch use the actual
 surface distance, so a nearby facade can be approached without crossing it or
