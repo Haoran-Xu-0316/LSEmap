@@ -24,6 +24,8 @@ export const campusLandmarks = [
   { image: "houghton-aldwych-gateway", host: "COL", name: "Houghton Street", aliases: ["霍顿街", "豪顿街"] },
   { image: "portsmouth-street", host: "MAR", name: "Portsmouth Street", aliases: ["朴茨茅斯街", "朴次茅斯街"] },
   { image: "portugal-serle-roadway", host: "CLM", name: "Portugal Street与Serle Street街角", aliases: ["葡萄牙街", "Portugal Street", "Serle Street"] },
+  { image: "white-horse", host: "SHF", name: "Ye Old White Horse", aliases: ["白马酒吧", "白马酒馆", "White Horse", "Ye Olde White Horse", "2 St Clement’s Lane"] },
+  { image: "clements-lane", host: "PAR", name: "St Clement’s Lane", aliases: ["克莱门特巷", "圣克莱门特巷", "Clements Lane"] },
   { image: "sheffield-street", host: "SAW", name: "Sheffield Street", aliases: ["谢菲尔德街"] },
   { image: "carey-telephone-kiosks", host: "LRB", name: "Carey Street红色电话亭", aliases: ["Carey Street", "红色电话亭"] },
   { image: "clements-inn-gateway", host: "PEL", name: "Clement’s Inn南口", aliases: ["Clement’s Inn", "克莱门特巷南口"] },
@@ -195,7 +197,7 @@ export const buildingDetails = {
   "PAR": {
     description: "尖拱砖券与石质题字横梁下，左侧是深绿木门，右侧单扇玻璃门内可见地垫与台阶。红瓦坡屋顶上排列四座带扇形斜撑的屋顶窗和两个通风帽。",
     note: "入口参照公开踏勘记录，玻璃门净宽0.76米。地下层PAR.LG.03按同室照片及校方布局资料重建十组案例桌，家具尺寸为估算。",
-    images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall玻璃入口与深绿木门"], ["par-roof", "红瓦屋顶窗与扇形斜撑"], ["par-203-dual-screens-interior", "PAR.2.03双投影、讲台与原有窗洞"], ["par-lg03-teaching-wall-interior", "PAR.LG.03双投影、木门与原窗"]],
+    images: [["par-exterior", "Parish Hall低门厅与红瓦坡屋顶"], ["par-entrance", "Parish Hall玻璃入口与深绿木门"], ["par-roof", "红瓦屋顶窗与扇形斜撑"], ["clements-lane", "St Clement’s Lane"], ["par-203-dual-screens-interior", "PAR.2.03双投影、讲台与原有窗洞"], ["par-lg03-teaching-wall-interior", "PAR.LG.03双投影、木门与原窗"]],
   },
   "PEA": {
     "description": "Peacock Theatre入口以三组双扇玻璃门、14枚铜色星芒、立体剧院名和悬挑双面招牌展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
@@ -248,6 +250,7 @@ export const buildingDetails = {
       ["shf-portsmouth-landing-interior", "坡道至三楼转角"],
       ["shf-street-entrance", "Sheffield Street木门、上亮窗及室外饮水器"],
       ["shf-entry-and-clay-setts", "入口石门槛与红砖铺地"],
+      ["white-horse", "Ye Old White Horse"],
         [
             "shf-exterior",
             "Sheffield Street四开间立面"
