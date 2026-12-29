@@ -16,13 +16,7 @@ export function seatGlobe(site) {
   if (!globe) return;
   globe.castShadow = true;
   globe.geometry.computeBoundingSphere();
-  // Approximate the photographed alignment of the Indian Ocean with the
-  // Sheffield Street entrance. Turn the static mesh about its own centre
-  // so the texture, the inverted poles and the mounting point stay intact.
-  const pivot = globe.geometry.boundingSphere.center;
-  const turn = new Matrix4().makeRotationY(-Math.PI / 3);
-  turn.setPosition(pivot.clone().sub(pivot.clone().applyMatrix4(turn)));
-  globe.matrix.multiply(turn);
+  // Keep the Sheffield Street orientation authored in the shared model.
   globe.updateMatrixWorld(true);
   const bounds = globe.geometry.boundingSphere.clone().applyMatrix4(globe.matrixWorld);
   const {center, radius} = bounds;
