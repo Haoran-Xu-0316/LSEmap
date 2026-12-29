@@ -8,6 +8,14 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
+Search for **St Clement’s Lane** to look east from Sheffield Street or **White Horse**
+to face the pub at number 2. The [September 2026 street view](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-new-2848813329)
+and [view from above](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-aerial-2848876823)
+show the hanging sign, tables and the double yellow lines turning across the lane.
+The [LSE property handbook](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=59)
+shows the window and door in detail, without a capture date. The upper storeys,
+joinery and seating positions are estimates. The study covers the exterior only.
+
 Search for **CKK forecourt** to see the approach from Lincoln’s Inn Fields.
 The [LSE property handbook](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17) shows the four bollards and the central opening.
 A [street view dated 18 September 2026](https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239) informed the fanlight, window heads,
@@ -93,9 +101,9 @@ is dated March 2026. The photographs have no confirmed capture dates.
 
 The campus contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v377-verified/LSE_campus_detailed_v377.blend`. GitHub contains
+model is kept locally at `result/blender/v378-verified/LSE_campus_detailed_v378.blend`. GitHub contains
 the most recently published browser models, presentation assets and authoring/export scripts.
-The `stage377` acceptance records beside the native file accompany the model. Integration
+The `stage378` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -375,9 +383,10 @@ every decoded triangle corner, including colours and normals, to the source. Dra
 decoding starts as verified buffer ranges arrive. Background transfers into
 decoder workers pause during gestures. The complete campus digest must pass
 before the full scene replaces the overview in the current camera position.
-The packer splits near building boundaries and keeps the first download smaller
-so decoding can begin early. A browser can reuse unchanged segments even when
-a facade in another segment grows. The Worker matches each Brotli checksum
+The packer cuts around the street frontage and paving layers when the request
+budget allows. Most school buildings then occupy independent ranges. The first
+range carries the header so the decoder can begin while the others download.
+A browser can reuse unchanged segments even when a frontage grows. The Worker matches each Brotli checksum
 against the current index. The loader can also recover unchanged ranges from the
 single older GLB in browser storage. It checks each range against the new model
 and fetches any missing or damaged bytes from the server. Local HTTP previews
