@@ -8,6 +8,19 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
+Search for **大地球**, **Globe plaque** or **Sheffield Street sign**. The three
+views share the globe's orientation in Blender, the overview and the close-up.
+The map on the sphere sharpens as you approach. The street plate and bike
+stand cover follow an undated street photograph. The inclined tablet uses
+the artist, title and year from [LSE’s sculpture announcement](https://www.lse.ac.uk/news/latest-news-from-lse/03-mar-19/lse-unveils-new-sculpture-by-mark-wallinger).
+Its position, slope and typography are estimates.
+
+The [2026 student union guide](https://www.lsesu.com/welcomeback-2026/venues/)
+lists Denning as a learning space and The Three Tuns as the student bar.
+The [union](https://www.lsesu.com/events/our-spaces/) reports the café closure.
+The room views preserve the 2014 café corner and an earlier plan of the bar.
+The current furniture layout remains unverified.
+
 Search for **St Clement’s Lane** to look east from Sheffield Street or **White Horse**
 to face the pub at number 2. The [September 2026 street view](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-new-2848813329)
 and [view from above](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-aerial-2848876823)
@@ -52,9 +65,7 @@ A direct building link such as `/#SAR` loads its exterior alongside the campus. 
 
 The [Centre Building](https://rshp.com/projects/education/lse-centre-building/) opens at an oblique angle to show the glazing and red and orange fins across both wings. Select the square view in its gallery to see the approach from LSE Square.
 
-Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes one overview, 187 exterior views, 46 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level.
-
-Search for 大地球 to see the sculpture from Sheffield Street. The position of the camera and the orientation of the globe follow a street photograph and are approximate. The map on the sphere sharpens as you approach.
+Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes one overview, 187 exterior views, 51 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level.
 
 Use 楼宇 to browse 32 buildings, 街景 for 46 campus viewpoints, or 房间 for 65 rooms and venues. The street list fetches small previews as they approach the visible rows. Search covers all three lists and clearing it restores the previous category. Try 林肯公园入口 for the north-west gate or 球场入口 for the courts. A street search such as Portsmouth Street keeps the buildings on that street in the results. Building codes also work in lower-case links such as `/#old`.
 
@@ -101,9 +112,9 @@ is dated March 2026. The photographs have no confirmed capture dates.
 
 The campus contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v378-verified/LSE_campus_detailed_v378.blend`. GitHub contains
+model is kept locally at `result/blender/v379-verified/LSE_campus_detailed_v379.blend`. GitHub contains
 the most recently published browser models, presentation assets and authoring/export scripts.
-The `stage378` acceptance records beside the native file accompany the model. Integration
+The `stage379` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -383,8 +394,9 @@ every decoded triangle corner, including colours and normals, to the source. Dra
 decoding starts as verified buffer ranges arrive. Background transfers into
 decoder workers pause during gestures. The complete campus digest must pass
 before the full scene replaces the overview in the current camera position.
-The packer cuts around the street frontage and paving layers when the request
-budget allows. Most school buildings then occupy independent ranges. The first
+The packer groups the buildings into two ranges between the street frontage
+and the paving, within the four-request budget. A sign attached to one building
+can change alongside the street without invalidating both ranges. The first
 range carries the header so the decoder can begin while the others download.
 A browser can reuse unchanged segments even when a frontage grows. The Worker matches each Brotli checksum
 against the current index. The loader can also recover unchanged ranges from the
