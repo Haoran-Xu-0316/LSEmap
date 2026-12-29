@@ -4188,6 +4188,16 @@
     {
       "code": "PEA",
       "name": "Peacock Theatre",
+      "globeCourtReview": {
+        "version": 379,
+        "scope": "Sheffield Street enamel lettering, wall panel and fixings aligned with the concrete return.",
+        "sources": [
+          "https://www.lse.ac.uk/Events/arts-and-music/art-on-campus/art-on-campus",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=39"
+        ],
+        "limitations": "Undated user-supplied photograph. Typography, colours and sizes are approximations. The artwork attribution identifies the work and does not transcribe the small print.",
+        "audit": "result/blender/v379-verified/stage379/sheffield-signs/audit.json"
+      },
       "closeupImage": "pea-paired-entrance",
       "detailView": {
         "label": "剧院门头",
@@ -4592,6 +4602,16 @@
     {
       "code": "SAW",
       "name": "Saw Swee Hock Student Centre",
+      "globeCourtReview": {
+        "version": 379,
+        "scope": "Globe heading aligned to the previous web view, sloped tablet inside the five steel rings and removable screen on two cycle stands.",
+        "sources": [
+          "https://www.lse.ac.uk/Events/arts-and-music/art-on-campus/art-on-campus",
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=39"
+        ],
+        "limitations": "Undated user-supplied photograph. Typography, colours and sizes are approximations. The artwork attribution identifies the work and does not transcribe the small print.",
+        "audit": "result/blender/v379-verified/stage379/artwork-setting/audit.json"
+      },
       "address": "1 Sheffield Street",
       "status": "detailed",
       "interior": true,
@@ -4724,7 +4744,12 @@
       "currentInteriorEvidenceReview": {
         "publicationDate": "July2026",
         "source": "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/Cap-Dev/2026-July-CD-Newsletter-V5.pdf",
-        "scope": "Three Tuns改造当时计划2026年8月施工、9月重开；现有室内为历史研究，未获取竣工照片确认2026年改造后布局。"
+        "operatorSources": [
+          "https://www.lsesu.com/welcomeback-2026/venues/",
+          "https://www.lsesu.com/events/our-spaces/",
+          "https://www.lsesu.com/events/three-tuns/"
+        ],
+        "scope": "LSESU在2026年迎新指南中将一层列为Denning学习空间，旧咖啡厅已关闭。Three Tuns仍为学生酒吧，尚未核实改造后的空间布置。"
       },
       "interiorSections": [
         {
@@ -5653,8 +5678,8 @@
     },
     {
       "id": "saw-denning",
-      "label": "Denning咖啡厅，2014局部",
-      "scope": "依据2014年LSE使用指南中明确标注的Denning Learning Café照片建立的第一层咖啡厅建筑角落。仅复原照片可见的红柱、吸声云、黄色电梯门框、玻璃墙、砖墙及售卖卷帘；尺度、相对位置和不可见构造估算，非全厅或2026年现状。",
+      "label": "Denning旧咖啡厅",
+      "scope": "LSESU已关闭这里的咖啡厅，2026年迎新指南将一楼列为Denning学习空间。这里按2014年校方照片复原旧咖啡厅一角，保留红柱、吸声板和黄色电梯门框。",
       "interiorView": {
         "position": [
           12.2,
@@ -5671,16 +5696,16 @@
       "gallery": "saw-denning-interior",
       "interiorStudy": {
         "kind": "room-sample",
-        "label": "Denning咖啡厅，2014局部",
-        "scope": "依据2014年LSE使用指南中明确标注的Denning Learning Café照片建立的第一层咖啡厅建筑角落。仅复原照片可见的红柱、吸声云、黄色电梯门框、玻璃墙、砖墙及售卖卷帘；尺度、相对位置和不可见构造估算，非全厅或2026年现状。"
+        "label": "Denning旧咖啡厅",
+        "scope": "LSESU已关闭这里的咖啡厅，2026年迎新指南将一楼列为Denning学习空间。这里按2014年校方照片复原旧咖啡厅一角，保留红柱、吸声板和黄色电梯门框。"
       },
       "code": "SAW",
       "collection": "SAW_DENNING_ROOM_study"
     },
     {
       "id": "saw-three-tuns",
-      "label": "Three Tuns入口与2014平面",
-      "scope": "依据LSE2014使用指南第32页复原Three Tuns首层区域轮廓，并按官方餐饮照片制作木框玻璃标识。尺寸和入口在样本内的位置估算；未添加无照片支持的吧台家具，也不代表2026翻新后的内部。254版玻璃复用已接受的SAW Denning中性材质与浏览器透明度0.30，原几何、木框、文字、墙面及历史平面保持；光学参数为显示估计。",
+      "label": "The Three Tuns",
+      "scope": "LSESU在2026年迎新指南中列出这间学生酒吧。入口木框参考校方照片，室内轮廓取自2014年平面图。尚未核实翻新后的布局。",
       "interiorView": {
         "position": [
           1.0,
@@ -5697,8 +5722,8 @@
       "gallery": "saw-three-tuns-interior",
       "interiorStudy": {
         "kind": "room-sample",
-        "label": "Three Tuns入口与2014平面",
-        "scope": "依据LSE2014使用指南第32页复原Three Tuns首层区域轮廓，并按官方餐饮照片制作木框玻璃标识。尺寸和入口在样本内的位置估算；未添加无照片支持的吧台家具，也不代表2026翻新后的内部。254版玻璃复用已接受的SAW Denning中性材质与浏览器透明度0.30，原几何、木框、文字、墙面及历史平面保持；光学参数为显示估计。"
+        "label": "The Three Tuns",
+        "scope": "LSESU在2026年迎新指南中列出这间学生酒吧。入口木框参考校方照片，室内轮廓取自2014年平面图。尚未核实翻新后的布局。"
       },
       "code": "SAW",
       "collection": "SAW_THREE_TUNS_study"
@@ -5707,12 +5732,12 @@
       "id": "con-methodology",
       "code": "CON",
       "collection": "CON_METHOD_ROOM_study",
-      "label": "CON一层学习区2025",
+      "label": "一层学习区",
       "scope": "依据LSE2026年1月简报中2025年秋翻新空间照片建立的局部样本。尺寸、家具位置和不可见构造估算，未连接为完整楼层。吸音板拼缝与折线纹样按照片估算，不代表实测板块尺寸。玻璃后方开口贯通；相邻办公室与室外环境未建模，透明度和玻璃颜色为表现估算。",
       "gallery": "con-methodology-interior",
       "interiorStudy": {
         "kind": "room-sample",
-        "label": "CON一层学习区2025",
+        "label": "一层学习区",
         "scope": "依据LSE2026年1月简报中2025年秋翻新空间照片建立的局部样本。尺寸、家具位置和不可见构造估算，未连接为完整楼层。吸音板拼缝与折线纹样按照片估算，不代表实测板块尺寸。玻璃后方开口贯通；相邻办公室与室外环境未建模，透明度和玻璃颜色为表现估算。"
       },
       "interiorView": {
@@ -5733,12 +5758,12 @@
       "id": "con-tea-point",
       "code": "CON",
       "collection": "CON_TEA_ROOM_study",
-      "label": "CON一层茶水间2025",
+      "label": "一层茶水间",
       "scope": "依据LSE2026年1月简报中2025年秋翻新空间照片建立的局部样本。尺寸、家具位置和不可见构造估算，未连接为完整楼层。吸音板拼缝与折线纹样按照片估算，不代表实测板块尺寸。玻璃后方开口贯通；相邻办公室与室外环境未建模，透明度和玻璃颜色为表现估算。",
       "gallery": "con-tea-point-interior",
       "interiorStudy": {
         "kind": "room-sample",
-        "label": "CON一层茶水间2025",
+        "label": "一层茶水间",
         "scope": "依据LSE2026年1月简报中2025年秋翻新空间照片建立的局部样本。尺寸、家具位置和不可见构造估算，未连接为完整楼层。吸音板拼缝与折线纹样按照片估算，不代表实测板块尺寸。玻璃后方开口贯通；相邻办公室与室外环境未建模，透明度和玻璃颜色为表现估算。"
       },
       "interiorView": {
@@ -6090,7 +6115,7 @@
     {
       "code": "61A",
       "id": "61a-reception",
-      "label": "2021历史接待厅",
+      "label": "原接待厅",
       "collection": "61A_PUBLIC_INTERIOR_study",
       "gallery": "61a-reception-interior",
       "scope": "依据2021年5月61 Aldwych租赁册页的主接待厅实景照片制作的独立历史样本。仅表达照片可见接待、候客和闸机局部；尺寸估算，不代表当前LSE内部，不与尚未校准的校园外壳连接。",
@@ -6109,7 +6134,7 @@
       },
       "interiorStudy": {
         "kind": "room-sample",
-        "label": "2021历史接待厅",
+        "label": "原接待厅",
         "scope": "依据2021年5月61 Aldwych租赁册页的主接待厅实景照片制作的独立历史样本。仅表达照片可见接待、候客和闸机局部；尺寸估算，不代表当前LSE内部，不与尚未校准的校园外壳连接。"
       }
     },
@@ -6745,12 +6770,12 @@
     {
       "code": "49L",
       "id": "coopers-dining-2026",
-      "label": "Coopers餐厅2026年翻修用餐区",
+      "label": "Coopers餐厅",
       "collection": "COOPERS_DINING317_study",
       "scope": "按官方翻修后照片还原首层一角的橄榄绿护墙、白柱、暖色壁灯和座席。家具摆位、尺寸和未显示边界为照片估算。",
       "interiorStudy": {
         "kind": "room-sample",
-        "label": "Coopers餐厅2026年翻修用餐区",
+        "label": "Coopers餐厅",
         "scope": "按官方翻修后照片还原首层一角的橄榄绿护墙、白柱、暖色壁灯和座席。家具摆位、尺寸和未显示边界为照片估算。"
       },
       "interiorView": {
@@ -7548,7 +7573,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 378,
+  "sourceVersion": 379,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -7695,8 +7720,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 378,
-    "folder": "v378-verified"
+    "version": 379,
+    "folder": "v379-verified"
   },
   "roomReview295": {
     "id": "mar-204",
