@@ -9,8 +9,14 @@ test('all three campus models embed the same four-metre globe above the paving',
  const bounds=[];
  for (const path of ['/models/campus.glb',mobile.url,overview])
    bounds.push(await globeBounds('dist'+path));
- expect(bounds[1]).toEqual(bounds[0]);
- expect(bounds[2]).toEqual(bounds[0]);
+ // Re-encoding the aligned sphere can move a bound by a single float32
+ // step. Reject any larger shift in its centre, diameter or ground contact.
+ for (const other of bounds.slice(1)) {
+   for (const [i,value] of bounds[0].flat().entries()) {
+     const step=2 ** (Math.floor(Math.log2(Math.abs(value)))-23);
+     expect(Math.abs(value-other.flat()[i])).toBeLessThanOrEqual(step);
+   }
+ }
 });
 
 async function globeBounds(path) {
@@ -43,6 +49,7 @@ test('the globe stays centred and its contact shadow obeys logarithmic paving de
    const globe=new THREE.Mesh(new THREE.SphereGeometry(2,32,16).translate(6,2.05,-4),material);
    globe.matrixAutoUpdate=false;
    scene.add(globe);
+   const authored=globe.matrix.clone();
    const {bounds}=seatGlobe(scene);
    globe.visible=false; // Isolate the ground immediately under the sphere.
    const ground=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.MeshBasicMaterial());
@@ -67,8 +74,9 @@ test('the globe stays centred and its contact shadow obeys logarithmic paving de
    scene.traverse(object=>{object.geometry?.dispose();object.material?.dispose();});
    material.map.dispose();
    renderer.dispose();
-   return {shadow,occluded,centre:bounds.center.toArray()};
+   return {shadow,occluded,unaltered:globe.matrix.equals(authored),centre:bounds.center.toArray()};
   });
+  expect(result.unaltered).toBe(true);
   expect(result.shadow).toBeLessThan(120);
   expect(result.occluded).toBeGreaterThan(250);
   [6,2.05,-4].forEach((value,i)=>expect(result.centre[i]).toBeCloseTo(value,4));
@@ -82,8 +90,17 @@ test('SAW gallery exposes the globe view from the current release',async({page})
  expect(globe.view.position[1]).toBeLessThan(2);
  await page.goto('/#SAW');
  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-SAW',{timeout:60000});
- const image=page.locator('.detail-gallery img[src*="saw-globe"]');
- await expect(image).toHaveAttribute('src',new RegExp('v='+manifest.version+'-[a-f0-9]{12}$'));
+ const image=page.locator('.detail-gallery img[data-gallery-name="saw-globe"]');
+ const release=JSON.parse(await readFile('dist/release.json','utf8'));
+ const key=globe.sha256.slice(0,12);
+ // A direct building visit can paint the strip before the image index.
+ // Accept only the current photo hash or the exact early model signature.
+ const early=[release.sourceModelSha256,release.modelAssetsSha256,release.rendererSha256]
+   .map(hash=>hash.slice(0,12)).join('-');
+ const prefix='/images/previews/saw-globe-strip.webp?v='+manifest.version+'-';
+ await expect(image).toHaveAttribute('src',/^\/images\/previews\/saw-globe-strip\.webp\?v=/);
+ expect([prefix+key, prefix+early]).toContain(await image.getAttribute('src'));
  await image.click();
- await expect(page.locator('#gallery-image')).toHaveAttribute('src',/saw-globe/);
+ await expect(page.locator('#gallery-image')).toHaveAttribute('src',
+   '/images/saw-globe.webp?v='+manifest.version+'-'+key);
 });
