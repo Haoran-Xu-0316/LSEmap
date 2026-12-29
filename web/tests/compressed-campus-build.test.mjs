@@ -195,7 +195,12 @@ test('facade and pavement edits leave contiguous campus ranges reusable on both 
     const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
     const mesh = code => gltf.nodes.find(node => node.extras?.buildingCode === code).mesh;
     const parts = campusSegments(bytes, limitMiB === 9);
-    assert.ok(parts.length >= 3 && parts.length <= 4);
+    assert.equal(parts.length, 4);
+    // A new sign attached to PEA and a new SITE plate still leave a
+    // complete building range available in the previous GLB.
+    const split = parts[2].firstMesh;
+    assert.ok(split > parts[1].firstMesh && split < parts[3].firstMesh);
+    assert.ok(mesh('PEA') >= parts[1].firstMesh && mesh('PEA') < parts[3].firstMesh);
     assert.equal(parts[1].firstMesh, mesh('CONTEXT') + 1);
     assert.equal(parts.at(-1).firstMesh, mesh('SITE'));
     let offset = 0;
