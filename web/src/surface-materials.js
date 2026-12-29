@@ -56,6 +56,8 @@ export function outdoorSurfaceKind(name) {
   if (/PARK233_estimated_gravel/i.test(name)) return 'gravel';
   // MAR25 terrace slabs already have joints modelled in their geometry.
   if (/Pale campus paving|CKK_V80_paving|COW368_pavement$|SAR369_flags$/i.test(name)) return 'paving-grid';
+  if (/(?:^|_)CKK376_Fields_(?:granite|kerb|tactile_paving)(?:\.\d+)?$/i.test(name)) return 'paving-grid';
+  if (/(?:^|_)CKK376_Fields_(?:granite_riser|seat_granite)(?:\.\d+)?$/i.test(name)) return 'stone';
   // These paths already have modelled joints. Reuse the stone finish without a second grid.
   if (/(?:^|_)(?:OLD293_HOUGHTON_(?:gray|tactile)_stone|CBG348_paving(?:_lighter|_warmer|_shaded)?)(?:\.\d+)?$/i.test(name)) return 'stone';
   if (/(?:^|_)(?:LincolnSquare324_(?:Yorkstone_paving|street_granite)|SITE321_Remnant_(?:paving_[012]|granite_kerb))(?:\.\d+)?$/i.test(name)) return 'stone';
@@ -567,7 +569,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   const houghtonPaving = /SITE(?:172_SITE_V47_slab_\d+_Houghton|173_SITE_V47_slab_Houghton_paving_continuation)/i.test(material.name);
   const oldLimestone = /^WEB_(?:DETAIL_)?OLD313_limestone_/.test(material.name);
   const paving = pavingGrid || kind === 'stone' || asphalt;
-  const granite = kind === 'stone' && /granite/i.test(material.name);
+  const granite = paving && /granite/i.test(material.name);
   const grass = kind === 'grass', gravel = kind === 'gravel';
   let detail = material.userData.surfaceDetail;
   // An approved authored map already supplies the visible finish. Do not
@@ -647,6 +649,16 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
     surfaceMortar: { value: houghtonPaving ? new THREE.Color(.125, .133, .128) : color(detail.mortarColor) },
     surfaceBrick: { value: new THREE.Vector3(detail.brickWidth || .225, detail.rowHeight || .078, detail.mortarSize || .007) },
   };
+  if (pavingGrid) {
+    // One shader for all slab courses. Rows in the forecourt run parallel
+    // to CKK's frontage. The library uses the 5.22 degree Watkins approach.
+    const fields = material.name.includes('_CKK376_Fields_');
+    const tactile = fields && material.name.endsWith('_tactile_paving');
+    const rotation = fields ? [-.374607, .927184] : watkinsApproach ? [.995853, .090981] : [.52992, .84805];
+    const size = fields ? (tactile ? [.74, .042] : [.984, .59]) : watkinsApproach ? [.86, .60] : [.60, .40];
+    uniforms.slabProjection = {value: new THREE.Vector4(...rotation, ...size)};
+    uniforms.slabOrigin = {value: fields ? new THREE.Vector2(-89.351227, -86.101181) : new THREE.Vector2()};
+  }
   const groundAsset = groundTextures && paving ? GROUND_FINISHES.find(asset => asset.kind === (asphalt ? 'asphalt' : 'stone')) : null;
   const projectedPavers = paving && (brick || edgeCourse || pavingGrid);
   const sampleGround = name => projectedPavers
@@ -673,7 +685,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   // a shader. Otherwise the textured foyer is lit as an outdoor pavement.
   const previous = material.onBeforeCompile;
   const previousKey = previous === THREE.Material.prototype.onBeforeCompile ? "" : material.customProgramCacheKey();
-  material.customProgramCacheKey = () => previousKey + `lse-surface-finish20-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : planeBark ? "plane-bark" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.customProgramCacheKey = () => previousKey + `lse-surface-finish21-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : planeBark ? "plane-bark" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -690,6 +702,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       varying vec2 vSurfaceUv;
       uniform float surfaceScale, surfaceBump, surfaceMobileFilter, surfaceFleck;
       uniform vec3 surfaceColorA, surfaceColorB, surfaceMortar, surfaceBrick;
+      ${pavingGrid ? 'uniform vec4 slabProjection; uniform vec2 slabOrigin;' : ''}
       ${groundAsset ? 'uniform sampler2D groundFinish, groundRelief; uniform float groundReady, groundReliefReady, groundMetres, groundMean, groundHeight, groundRoughnessMean;' : ''}
       ${uniforms.groundOffset ? 'uniform vec2 groundOffset;' : ''}
       ${projectedPavers ? pavingJointGLSL : ''}
@@ -790,14 +803,8 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       ` : pavingGrid ? `
       // Some continuous paving also supplies the material for vertical edges.
       // Project the seams onto walking surfaces and leave the stone sides clear.
-      ${watkinsApproach ? `
-      // Follow the existing 600 mm courses, rotated 5.22 degrees in plan.
-      vec2 slabPoint = mat2(.995853, .090981, -.090981, .995853) * vSurfacePosition.xz;
-      vec2 slabSize = vec2(.86, .60);
-      ` : `
-      vec2 slabPoint = mat2(.52992, .84805, -.84805, .52992) * vSurfacePosition.xz;
-      vec2 slabSize = vec2(.60, .40);
-      `}
+      vec2 slabPoint = mat2(slabProjection.xy, -slabProjection.y, slabProjection.x) * (vSurfacePosition.xz - slabOrigin);
+      vec2 slabSize = slabProjection.zw;
       vec2 slabFootprint = fwidth(slabPoint);
       vec3 pavingNormal = normalize(cross(dFdx(vSurfacePosition), dFdy(vSurfacePosition)));
       float slabVisibility = smoothstep(.65, .95, abs(pavingNormal.y)) * (1.0 - smoothstep(.32, .85,
