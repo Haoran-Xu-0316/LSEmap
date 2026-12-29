@@ -149,7 +149,8 @@ function append(batch, p, rgb, code) {
   // tolerance. Preserve their outlines, with the same vertex-colour batches.
   const lane = (code === 'CONTEXT' && name.includes('_WhiteHorse_')) ||
     (code === 'SITE' && name.includes('_ClementsLane_'));
-  const preserve = entrance || fields || lane || timber || code === 'CONTEXT' && contextFrontageRole(name) ||
+  const globeCourt = (code === 'SITE' || code === 'PEA') && name.includes('_GlobeCourt_');
+  const preserve = entrance || fields || lane || globeCourt || timber || code === 'CONTEXT' && contextFrontageRole(name) ||
     code === 'SITE' && (pavingDisc.test(name) || name === streetGrout) ||
     code === 'LANDSCAPE' && (name === courtPosts || ['grass','gravel'].includes(outdoorSurfaceKind(name)));
   if (faces.length > 72 && scale > 0 && !preserve) {
