@@ -1007,7 +1007,7 @@
   {
     "code": "49L",
     "name": "49l-interior",
-    "label": "Coopers餐厅用餐区样本"
+    "label": "Coopers餐厅"
   },
   {
     "code": "50L",
@@ -1824,18 +1824,55 @@
   {
     "code": "CAMPUS",
     "name": "saw-globe",
+    "label": "大地球",
     "view": {
       "position": [
-        -42.6727,
-        1.48,
-        23.2872
+        -42.75,
+        1.63,
+        23.6
       ],
       "target": [
         -48.9262,
-        2.48,
+        2.42,
         20.3711
       ],
-      "fov": 55
+      "fov": 59
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "saw-artwork-tablet",
+    "label": "地球铭牌",
+    "view": {
+      "position": [
+        -47.3,
+        1,
+        23.2
+      ],
+      "target": [
+        -47.532,
+        0.108,
+        22.36
+      ],
+      "fov": 37
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "pea-sheffield-plate",
+    "label": "谢菲尔德街路牌",
+    "view": {
+      "position": [
+        -50.12,
+        1.56,
+        22.2
+      ],
+      "target": [
+        -55.48,
+        2.1,
+        23.05
+      ],
+      "fov": 54
     }
   },
   {
@@ -2438,13 +2475,13 @@
     "code": "CON",
     "name": "con-methodology-interior",
     "spaceId": "con-methodology",
-    "label": "CON一层学习区2025"
+    "label": "一层学习区"
   },
   {
     "code": "CON",
     "name": "con-tea-point-interior",
     "spaceId": "con-tea-point",
-    "label": "CON一层茶水间2025"
+    "label": "一层茶水间"
   },
   {
     "code": "OLD",
@@ -2765,7 +2802,7 @@
   {
     "code": "61A",
     "name": "61a-reception-interior",
-    "label": "2021历史接待厅",
+    "label": "原接待厅",
     "spaceId": "61a-reception"
   },
   {
