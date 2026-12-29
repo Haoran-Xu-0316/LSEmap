@@ -63,20 +63,31 @@ async function loadCatalogue(signal) {
 
 /** On retry, keep verified metadata but restart any unfinished gallery request. */
 export function loadStartupMetadata({
-  signal, needCatalogue = true, needGallery = true, galleryAfter, earlyRevision, earlyRenderer,
+  signal, needCatalogue = true, needGallery = true, galleryAfter, earlyRevision, earlyAssets, earlyRenderer, currentRevision,
 } = {}) {
   const catalogue = needCatalogue ? loadCatalogue(signal) : null;
-  // The same native model can receive new camera poses and stills. If
-  // an edge serves the previous lighting pass, request the current one
-  // once. Preserve the existing path and cost for the common case.
+  // A direct link can reach a new catalogue and an old gallery at different
+  // edges. Only bind poses to the active model. Keep the catalogue and map
+  // independent of this optional request, including during a rollout.
   const requestGallery = async () => {
     const options = {signal, timeout:12000, attempts:1, priority:'low'};
     const path = '/gallery-manifest.json';
     const data = await fetchStartupJson(path, options);
-    if (!earlyRenderer || data?.sourceModelSha256 !== earlyRevision || data.rendererSha256 === earlyRenderer) return data;
-    const fresh = await fetchStartupJson(path + '?v=' + earlyRenderer.slice(0,12), options);
-    if (fresh?.sourceModelSha256 === earlyRevision && fresh.rendererSha256 !== earlyRenderer)
-      throw Error('Gallery renderer has not reached this edge');
+    const revision = (await catalogue)?.sourceModelSha256 || currentRevision || earlyRevision;
+    const expected = {sourceModelSha256: revision};
+    if (revision === earlyRevision) {
+      expected.modelAssetsSha256 = earlyAssets;
+      expected.rendererSha256 = earlyRenderer;
+    }
+    const mismatch = entry => Object.entries(expected)
+      .find(([field, value]) => value && entry?.[field] !== value);
+    const stale = mismatch(data);
+    if (!stale) return data;
+
+    // Key the single recovery request by the field that changed.
+    const [, key] = stale;
+    const fresh = await fetchStartupJson(path + '?v=' + key.slice(0, 12), options);
+    if (mismatch(fresh)) throw Error('Gallery has not reached this edge');
     return fresh;
   };
   // One optional retry per startup, consumed only by a landmark or gallery action.
