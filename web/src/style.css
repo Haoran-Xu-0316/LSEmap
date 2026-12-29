@@ -520,17 +520,19 @@ canvas {
   position: absolute;
   left: 24px;
   bottom: calc(8px + var(--safe-bottom));
-  display: flex;
-  gap: 16px;
-  font-size: 10px;
-  color: var(--muted);
-  pointer-events: none;
-  background: #e9e8e3e8;
-  padding: 4px 6px;
-  border-radius: 3px;
-}
-.map-caption > span:first-child {
+  max-width: calc(100% - 188px - 2 * var(--safe-sides));
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.3;
   color: var(--ink);
+  pointer-events: none;
+  background: rgb(247 250 252 / 88%);
+  box-shadow: inset 0 1px 0 #ffffffdb, 0 1px 3px #182c3c17;
+  padding: 4px 9px;
+  border-radius: var(--pill);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .attribution {
   position: absolute;
@@ -539,9 +541,9 @@ canvas {
   font-size: 9px;
   color: #455b67;
   text-decoration: none;
-  background: #e9e8e3e8;
-  padding: 4px 6px;
-  border-radius: 3px;
+  background: rgb(247 250 252 / 84%);
+  padding: 4px 8px;
+  border-radius: var(--pill);
 }
 .attribution:hover {
   text-decoration: underline;
@@ -566,21 +568,34 @@ canvas {
   justify-content: center;
   padding: 5px 6px;
   color: var(--ink);
-  background: rgb(255 255 255 / 94%);
-  box-shadow: 0 1px 2px #11283521, 0 3px 8px #10283916;
+  --marker: rgb(249 252 255 / 92%);
+  background-color: var(--marker);
+  background-image: linear-gradient(170deg, #ffffff55, transparent 66%);
+  box-shadow: inset 0 1px 0 #ffffffbf, 0 1px 2px #11283521, 0 3px 8px #10283916;
   font-size: 11px;
-  border-radius: var(--pill);
+  border-radius: 11px;
   line-height: 1.2;
   display: flex;
   gap: 5px;
   align-items: center;
   min-height: 27px;
 }
+/* The point follows the roof anchor. It doesn't enlarge the tap target. */
+.map-label::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 4px);
+  border: 4px solid transparent;
+  border-top-color: var(--marker);
+  pointer-events: none;
+}
 .map-label b {
   font-weight: 700;
 }
 .map-label:is(.is-selected, .is-linked) {
-  background: var(--control-active);
+  --marker: var(--control-active);
+  background-image: none;
   color: white;
   z-index: 3;
 }
@@ -1525,7 +1540,7 @@ dialog::backdrop {
     background-color: var(--glass-hover);
     color: var(--ink);
   }
-  .map-label:hover { color: white; background: var(--control-active); }
+  .map-label:hover { --marker: var(--control-active); color: white; background-image: none; }
 }
 /* Only the small, visible controls move every frame. Let desktop browsers
    reuse their pixels while orbiting, then release the temporary layers. */
@@ -1558,5 +1573,6 @@ dialog::backdrop {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .map-label:not(.is-selected, :hover) { background: white; }
+  .map-label:not(.is-selected, .is-linked, :hover) { --marker: white; }
+  .map-caption, .attribution { background: white; }
 }
