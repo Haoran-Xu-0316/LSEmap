@@ -146,6 +146,39 @@ for (const cause of ['abort','worker error']) test(`background ${cause} drops qu
   assert.deepEqual([...jobs.keys()], [10]);
 });
 
+test('a cold overview can transfer before its idle gate without attaching a model', async () => {
+  const media = globalThis.matchMedia;
+  globalThis.matchMedia ??= () => ({matches:false});
+  try {
+    const {CampusViewer} = await import('../src/viewer.js');
+    for (const immediate of [true, false]) {
+      const idle = Promise.withResolvers();
+      const started = [];
+      const viewer = {
+        draco:{decoderPending:Promise.resolve()}, loadController:new AbortController(),
+        waitForBackgroundFrame:() => idle.promise,
+        readCampus:async (value, background) => {
+          assert.equal(value, 'transfer');
+          assert.equal(background, true);
+          throw new Error('offline');
+        },
+      };
+      const result = CampusViewer.prototype.refineCampus.call(viewer, signal => {
+        started.push(signal);
+        return 'transfer';
+      }, immediate);
+      const done = assert.rejects(result, /offline/);
+      await nextTurn();
+      assert.equal(started.length, Number(immediate));
+      idle.resolve(true);
+      await done;
+      assert.deepEqual(started, [viewer.loadController.signal]);
+    }
+  } finally {
+    if (media === undefined) delete globalThis.matchMedia;
+  }
+});
+
 test('a failed refinement never replays the entire campus during a gesture', async () => {
   const {segments, decoder, copied, jobs} = await decoderFixture(1);
   const media = globalThis.matchMedia;
