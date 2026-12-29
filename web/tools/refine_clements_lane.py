@@ -5,25 +5,17 @@ from pathlib import Path
 from types import SimpleNamespace
 import sys
 
-import bmesh
 import bpy
 from mathutils import Vector
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'web/tools'))
-from facade_geometry import ExteriorMesh, exterior_finish
-from integrate_campus284 import read, sha, write
-from integrate_campus299 import verify_model_integration
-from integrate_exterior_round194 import integrate, object_fingerprint, update_scene
-from refine_portsmouth_exterior207 import material_fingerprint
+from facade_geometry import ExteriorMesh, exterior_finish, raised_letters
+from integrate_campus284 import read
+from street_study import StreetStudy
 
-BASE = ROOT/'result/blender/v377-verified/LSE_campus_detailed_v377.blend'
 BASE_SHA = 'b18130a2bb2969d18a68c48f9c4720ae7e97acc411e1a11c74724a73a7f39073'
-BASE_PROOF = BASE.parent/'stage377'
-TARGET = BASE.parent.with_name('v378-verified')
-DESTINATION = TARGET/'LSE_campus_detailed_v378.blend'
-OUTPUT = TARGET/'stage378'
 COLLECTIONS = {'CONTEXT': '01_CITY_CONTEXT_estimated_heights', 'SITE': '00_SITE'}
 PARTS = {'CONTEXT': 'WhiteHorse_', 'SITE': 'ClementsLane_'}
 SCOPE = '2 St Clement’s Lane shopfront and upper windows, Sheffield Street junction, inlaid street edges and outdoor tables.'
@@ -94,35 +86,6 @@ def post(g, role, x, d, sections, sides=8):
     g.loft(role, [[(x + r*cos(a), d + r*sin(a), z) for a in angles] for z, r in sections])
 
 
-def letters(g, role, line, x, d, z, width, height):
-    # Bake Blender's built-in outlines as small raised metal faces.
-    curve = bpy.data.curves.new('Sign lettering', 'FONT')
-    curve.body = line
-    curve.space_character = 1.12
-    curve.resolution_u = 3
-    curve.extrude = .027
-    obj = bpy.data.objects.new('Typesetting', curve)
-    bpy.context.scene.collection.objects.link(obj)
-    bpy.context.view_layer.update()
-    outlines = obj.to_mesh()
-    try:
-        # Join the cap and side rings before the solid is audited.
-        joined = bmesh.new()
-        joined.from_mesh(outlines)
-        bmesh.ops.remove_doubles(joined, verts=list(joined.verts), dist=1e-5)
-        joined.to_mesh(outlines)
-        joined.free()
-        pts = [v.co for v in outlines.vertices]
-        a, b = [min(p[i] for p in pts) for i in (0, 1)]
-        w, h = max(p.x for p in pts)-a, max(p.y for p in pts)-b
-        g.solid(role, [(x+width*((p.x-a)/w-.5), d+p.z*height, z+height*((p.y-b)/h-.5)) for p in pts],
-                [tuple(f.vertices) for f in outlines.polygons])
-    finally:
-        obj.to_mesh_clear()
-        bpy.data.objects.remove(obj, do_unlink=True)
-        bpy.data.curves.remove(curve)
-
-
 def shopfront(m):
     g = mesh('CONTEXT')
     block = g.block
@@ -186,7 +149,7 @@ def shopfront(m):
     block(m.enamel, .008, 4.58, .174, .543, 4.143, 4.252)
     for z in (3.538, 4.078):
         block(m.ochre, .102, 4.49, .448, .456, z, z+.015)
-    letters(g, m.ochre, 'YE OLD WHITE HORSE', WIDTH/2, .454, 3.818, 3.73, .266)
+    raised_letters(g, m.ochre, 'YE OLD WHITE HORSE', WIDTH/2, .454, 3.818, 3.73, .266)
     return g.link('joinery', bpy.data.collections[COLLECTIONS['CONTEXT']])
 
 
@@ -407,64 +370,19 @@ def component(code):
     return [roadway(m), outdoor_tables(m)]
 
 
-
-def baseline():
-    prior = read(BASE_PROOF/'building-refinement.json')
-    opened = read(BASE_PROOF/'independent-verification.json')
-    assert sha(BASE) == BASE_SHA == prior['sourceModelSha256'] == opened['sourceModelSha256']
-    assert opened['roomMembershipsProtected'] == 65
-    for path, digest in REFERENCES.items():
-        assert sha(ROOT/'data/collections'/path) == digest
-    parcel = next(f for f in read(ROOT/'data/collections/streets/derived/buildings.geojson')['features']
-                  if f['id'] == 'way/309646651')['properties']
-    assert parcel['addr:housenumber'] == '2' and parcel['amenity'] == 'pub'
-    return prior
+class LaneStudy(StreetStudy):
+    def baseline(self):
+        prior = super().baseline()
+        parcel = next(f['properties'] for f in read(ROOT / 'data/collections/streets/derived/buildings.geojson')['features']
+                      if f['id'] == 'way/309646651')
+        assert parcel['addr:housenumber'] == '2' and parcel['amenity'] == 'pub'
+        return prior
 
 
-def audit_path(code):
-    return OUTPUT/('white-horse' if code == 'CONTEXT' else 'clements-lane')/'audit.json'
-
-
-def build():
-    prior = baseline()
-    assert not DESTINATION.exists()
-    bpy.ops.wm.open_mainfile(filepath=str(BASE), load_ui=False)
-    update_scene()
-    reports = []
-    for code, collection in COLLECTIONS.items():
-        objects = component(code)
-        update_scene()
-        audit = audit_path(code)
-        native = audit.with_name('component.blend')
-        native.parent.mkdir(parents=True, exist_ok=True)
-        bpy.data.libraries.write(str(native), set(objects), compress=True, fake_user=True)
-        added = {obj.name: object_fingerprint(obj) for obj in objects}
-        materials = {mat.name: material_fingerprint(mat) for obj in objects for mat in obj.data.materials}
-        write(audit, {'version':378, 'building':code, 'destinationCollection':collection,
-                      'baselineSha256':BASE_SHA, 'componentPath':native.relative_to(ROOT).as_posix(),
-                      'componentSha256':sha(native), 'archivedObjects':[], 'addedObjects':list(added),
-                      'changedObjects':[], 'addedFingerprints':added, 'newMaterialGraphs':materials,
-                      'sourceHashes':REFERENCES, 'sources':SOURCES, 'scope':SCOPE, 'fit':fit(code)})
-        reports.append((code, audit.relative_to(ROOT).as_posix(), collection))
-    integrate(base=BASE, destination=DESTINATION, proof=OUTPUT, baseline_proof=BASE_PROOF,
-              reports=reports, version=378, scope=SCOPE)
-    path = OUTPUT/'building-refinement.json'
-    record = read(path)
-    for key in ('libraryNativeViewRouting', 'librarySourceArchiveScene', 'retainedIndependentRooms'):
-        record[key] = prior[key]
-    write(path, record)
-
-
-def verify_campus():
-    from functools import partial
-    prior = baseline()
-    audits = {code: read(audit_path(code)) for code in COLLECTIONS}
-    components = []
-    for code, audit in audits.items():
-        assert audit['sourceHashes'] == REFERENCES and audit['componentSha256'] == sha(ROOT/audit['componentPath'])
-        components.append((code, SimpleNamespace(verify_fit=partial(fit, code)), None))
-    verify_model_integration(BASE, BASE_SHA, DESTINATION, OUTPUT, components, audits,
-                             protected_independent_rooms=prior['retainedIndependentRooms'])
+study = LaneStudy(378, BASE_SHA, SCOPE, SOURCES, REFERENCES, COLLECTIONS,
+                  {'CONTEXT': 'white-horse', 'SITE': 'clements-lane'}, component, fit)
+build = study.build
+verify_campus = study.verify
 
 
 if __name__ == '__main__':
