@@ -60,8 +60,8 @@ def ramp(x):
     return LANDING - (LANDING - PAVEMENT) * u
 
 
-def finish(role, linear, roughness, metallic=0):
-    mat = bpy.data.materials.new(PREFIX + role)
+def finish(role, linear, roughness, metallic=0, *, prefix=PREFIX):
+    mat = bpy.data.materials.new(prefix + role)
     mat.use_nodes = True
     mat.diffuse_color = (*linear, 1)
     inputs = mat.node_tree.nodes['Principled BSDF'].inputs
@@ -112,8 +112,8 @@ class Mesh:
                           for j in range(sides)])
         self.loft(role, rings, rounded=True)
 
-    def link(self, name, collection):
-        mesh = bpy.data.meshes.new(PREFIX + name)
+    def link(self, name, collection, *, prefix=PREFIX):
+        mesh = bpy.data.meshes.new(prefix + name)
         mesh.from_pydata(self.vertices, [], self.faces)
         slots = list(dict.fromkeys(self.roles))
         for mat in slots:
@@ -128,7 +128,7 @@ class Mesh:
         normals.to_mesh(mesh)
         normals.free()
         assert not mesh.validate()
-        obj = bpy.data.objects.new(PREFIX + name, mesh)
+        obj = bpy.data.objects.new(prefix + name, mesh)
         collection.objects.link(obj)
         return obj
 
@@ -505,10 +505,188 @@ class Clare:
                     signHeightM=SIGN_HEIGHT, granitePanels=22)
 
 
-EDITION = EntranceEdition(
+APPROACH = EntranceEdition(
     374, PRIOR / 'LSE_campus_detailed_v373.blend', '7acf3a8921d6221a4d7e9b755c90bcae8b15687ec6636e61941aa93e911e61d2',
     PRIOR / 'stage373', OUTPUT / 'LSE_campus_detailed_v374.blend', OUTPUT / 'stage374',
     'Old Building, Clare Market Student Services Centre steps, slope, planter and letters', (Clare,),
+)
+
+
+# Local landing coordinates are shared with the five steps above. The entrance
+# survey shows a separate return door and five groups of transverse metal ribs.
+THRESHOLD = 'OLD375_Clare_'
+PLATE_X = -7.688
+PLATE_PITCH = .515
+PLATE_D = 1.276
+PLATE_LENGTH = .438
+PLATES = 5
+RIBS = 8
+
+
+def plate_centres():
+    for panel in range(PLATES):
+        yield PLATE_X + panel * PLATE_PITCH + .245
+
+
+def landing_plates(g, alloy, backing):
+    # Continue the existing perpendicular joints without cutting the metal
+    # panels. On the exposed riser the joints line up with the courses below.
+    joints = bpy.data.materials[PREFIX + 'stone_joint']
+    edging = bpy.data.materials[PREFIX + 'flamed_granite']
+    for x in (LEFT + .84, LEFT + 1.82, LEFT + 2.8):
+        g.block(joints, x - .003, x + .003, TOP - .004, TOP + .003,
+                LANDING - RISE + .001, LANDING - .002)
+    for i in range(11):
+        x = -7.895 + i * .292
+        g.block(edging, x, x + .005, .225, PLATE_D - .003, LANDING - .004, LANDING + .0016)
+        g.block(edging, x, x + .005, PLATE_D + PLATE_LENGTH + .002, TOP - .002,
+                LANDING - .004, LANDING + .0016)
+
+    # Embed the backing below the exposed steel. The two raised levels sit
+    # above the 1 mm landing joints and share no coplanar faces with them.
+    for x in plate_centres():
+        g.block(backing, x - .245, x + .245, PLATE_D, PLATE_D + PLATE_LENGTH,
+                LANDING - .005, LANDING + .004)
+        for row in range(RIBS):
+            d = PLATE_D + (row + .5) * PLATE_LENGTH / RIBS
+            g.block(alloy, x - .23, x + .23, d - .012, d + .012,
+                    LANDING + .003, LANDING + .009)
+
+
+def side_door(g, stone, alloy, trim, blue, glass, dark, red):
+    # Return bay conceals the generic inset. Its stone pier bears on the
+    # landing and its back edge meets the ashlar of the blue front portal.
+    g.block(trim, -8.315, -8.137, .014, 1.736, .795, 3.81)
+    g.block(stone, -8.27, -8.048, .018, .737, .796, 1.242)
+    for i in range(5):
+        z = 1.242 + i * .418
+        g.block(stone, -8.268, -8.055, .018, .735, z + .004, z + .416)
+    g.block(stone, -8.268, -8.055, .018, 1.736, 3.336, 3.81)
+    for z, height, x, d in [(1.227, .047, -8.029, .737), (3.302, .074, -8.012, 1.736)]:
+        g.block(stone, -8.078, x, .021, d, z, z + height)
+
+    # Do not bury the wall handrail or its brackets under the new reveal.
+    # Follow the existing offset and end at the next solid pier.
+    for i in range(6):
+        start, end = 1.712, 2.525
+        z = 1.385 + i * .402
+        corners = []
+        for d in (start, end):
+            x = wall_face(d) - .017
+            corners.append([(x, d, z + .002), (x, d, z + .4),
+                            (x - .27, d, z + .4), (x - .27, d, z + .002)])
+        g.loft(stone, corners)
+
+    # Aluminium returns and kick plate frame a narrow cobalt leaf. The
+    # wired pane and the small centre plate are represented without invented text.
+    g.block(blue, -8.168, -8.003, .741, 1.712, .799, 3.303)
+    for d in (.745, 1.652):
+        g.block(alloy, -8.038, -7.984, d, d + .059, .806, 3.29)
+    g.block(alloy, -8.018, -7.982, .804, 1.652, .815, .978)
+    g.block(alloy, -8.062, -7.94, .747, 1.707, 3.085, 3.198)
+    g.block(trim, -8.005, -7.996, .81, 1.647, 3.057, 3.087)
+    g.block(trim, -8.009, -7.989, .894, 1.215, 1.046, 2.96)
+    g.block(glass, -7.994, -7.98, .914, 1.195, 1.067, 2.943)
+    g.block(alloy, -7.983, -7.97, .902, 1.207, 1.733, 1.973)
+    g.pipe(trim, [(-7.973, 1.054, 1.828), (-7.966, 1.054, 1.828)], .04, 12)
+    g.pipe(alloy, [(-8.009, .846, 1.636), (-7.927, .846, 1.636), (-7.927, .846, 2.112),
+                   (-8.009, .846, 2.112)], .013, 8)
+
+    # Small plaque, two controls and the red indicator on the stone return.
+    g.block(trim, -8.068, -8.023, .149, .603, 2.025, 2.229)
+    g.block(alloy, -8.028, -8.018, .16, .592, 2.034, 2.219)
+    g.block(dark, -8.021, -8.012, .414, .583, 2.042, 2.212)
+    g.block(red, -8.016, -8.007, .53, .57, 2.154, 2.195)
+    for d in (.329, .476):
+        g.block(trim, -8.072, -8.018, d - .054, d + .054, 1.529, 1.666)
+        g.pipe(alloy, [(-8.021, d, 1.596), (-8.006, d, 1.596)], .039, 10)
+        g.pipe(dark, [(-8.01, d, 1.596), (-7.997, d, 1.596)], .026, 10)
+    g.block(trim, -8.076, -8.029, .122, .239, 2.787, 2.88)
+    g.block(red, -8.036, -7.986, .128, .233, 2.796, 2.871)
+
+    # Cover the reveal joints beside the recessed glass frame.
+    for x in (-7.701, -6.048):
+        g.block(trim, x, x + .061, -.407, -.378, .792, 2.844)
+    for x in (-7.705, -6.078):
+        g.block(alloy, x, x + .099, -.519, -.129, .768, .799)
+
+    # Recessed right-hand reader and push plate next to the full-height pull.
+    g.block(trim, -5.94, -5.863, .021, .055, 1.49, 1.623)
+    g.block(dark, -5.934, -5.869, .054, .061, 1.499, 1.617)
+    g.block(alloy, -5.823, -5.718, .02, .054, 1.483, 1.628)
+    g.pipe(trim, [(-5.77, .051, 1.554), (-5.77, .062, 1.554)], .039, 12)
+    g.pipe(alloy, [(-5.77, .06, 1.554), (-5.77, .069, 1.554)], .03, 12)
+
+
+class Threshold:
+    code = 'OLD'
+    public_study = None
+    archive = ()
+    evidence = {key: value for key, value in Clare.evidence.items() if value == SURVEY}
+    references = ('https://www.lse.ac.uk/marshall-institute/emsbe/emsbe-2026-offer-holder-hub',)
+    limits = ('Five metal panels, blue side door and controls follow the two AccessAble entrance '
+              'photographs. Dimensions, rib count, material finish and plate faces are estimates. '
+              'No access, signage or opening information is inferred.')
+
+    def __init__(self, version):
+        assert version == 375
+        self.collection = bpy.data.collections['OLD_EXTERIOR']
+
+    def build(self):
+        def material(name, colour, roughness, metallic=0):
+            return finish(name, colour, roughness, metallic, prefix=THRESHOLD)
+
+        alloy = material('brushed_alloy', (.581, .612, .647), .32, .55)
+        trim = material('anodised_trim', (.148, .17, .189), .55, .31)
+        paving, fittings = Mesh(), Mesh()
+        landing_plates(paving, alloy, material('ribbed_plate', (.33, .361, .389), .5, .26))
+        side_door(fittings, material('return_limestone', (.684, .636, .562), .82), alloy, trim,
+                  material('blue_enamel', (.011, .084, .316), .44, .08),
+                  material('wired_pane', (.338, .419, .467), .43, .18),
+                  material('graphite', (.03, .037, .046), .44),
+                  material('red_indicator', (.558, .012, .014), .37))
+        return [paving.link('landing_plates', self.collection, prefix=THRESHOLD),
+                fittings.link('return_door', self.collection, prefix=THRESHOLD)]
+
+    def verify_fit(self):
+        def tree(name):
+            obj = self.collection.objects[THRESHOLD + name]
+            assert not obj.hide_render and all(t.area > 1e-9 for t in obj.data.loop_triangles)
+            return surface_lookup(obj)
+
+        entry = surface_lookup(self.collection.objects[PREFIX + 'entry'])
+        plates = tree('landing_plates')
+        for x in plate_centres():
+            for row in range(RIBS):
+                d = PLATE_D + (row + .5) * PLATE_LENGTH / RIBS
+                check_height(entry, x, d, LANDING)
+                check_height(plates, x, d, LANDING + .009, .0008)
+                check_height(plates, x, d - .018, LANDING + .004, .0008)
+            assert x - .245 > WALL_RAIL + .08 and x + .245 < CORNER - .1
+        assert TOP - PLATE_D - PLATE_LENGTH > .18
+        door = tree('return_door')
+        for d, x, z in [(.24, -8.055, 1.577), (.41, -8.018, 2.063), (1.076, -7.98, 2.231),
+                        (1.42, -8.003, 2.168), (1.48, -7.982, .921), (1.5, -7.94, 3.111)]:
+            p, _, _, _ = door.ray_cast(world((-7.395, d, z)), -RIGHT, 1.)
+            assert p and abs(local(p).x - x) < .001, (d, x, z, p)
+        for x, d in [(-5.903, .061), (-5.77, .069)]:
+            p, _, _, _ = door.ray_cast(world((x, .295, 1.554)), -OUT, .4)
+            assert p and abs(local(p).y - d) < .001
+        for x in (-7.654, -6.024):
+            check_height(door, x, -.277, .799)
+        # The original clearances, retained stone, planting and sign remain intact.
+        baseline = Clare(374).verify_fit()
+        assert baseline['stepCount'] == 5 and baseline['bracketSeats'] == 2
+        return dict(plates=PLATES, ribsPerPlate=RIBS, surfaceChecks=PLATES * RIBS * 2,
+                    plateSetbackM=round(TOP - PLATE_D - PLATE_LENGTH, 3),
+                    returnChecks=6, jambChecks=2, sillChecks=2, stepCount=baseline['stepCount'])
+
+
+FINAL = BASE / 'v375-verified'
+EDITION = EntranceEdition(
+    375, APPROACH.model, 'ffcc7d148457e6d79e1f5f54113cbdb214844f9ba5ae8e2a76da31e112192b72',
+    APPROACH.stage, FINAL / 'LSE_campus_detailed_v375.blend', FINAL / 'stage375',
+    'Old Building, Student Services Centre landing plates and side entrance', (Threshold,),
 )
 
 
@@ -517,4 +695,6 @@ def verify():
 
 
 if __name__ == '__main__':
+    if not APPROACH.model.exists():
+        build(APPROACH)
     build(EDITION)
