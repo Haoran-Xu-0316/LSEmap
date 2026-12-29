@@ -35,6 +35,30 @@ test('the navigation base and full streets meet the horizon at the same boundary
   assert.equal(roof.onBeforeCompile, THREE.Material.prototype.onBeforeCompile);
 });
 
+test('Forecourt paving follows the CKK frontage and reuses the filtered slab program', () => {
+  const textures = createGroundTextureState();
+  const plaza = compileFinish('WEB_Pale campus paving', {textures});
+  for (const prefix of ['WEB_', 'WEB_DETAIL_']) {
+    const field = compileFinish(prefix + 'CKK376_Fields_granite', {textures});
+    const tactile = compileFinish(prefix + 'CKK376_Fields_tactile_paving', {textures});
+    assert.deepEqual(field.uniforms.slabProjection.value.toArray(), [-.374607, .927184, .984, .59]);
+    assert.deepEqual(field.uniforms.slabOrigin.value.toArray(), [-89.351227, -86.101181]);
+    assert.equal(tactile.uniforms.slabProjection.value.w, .042);
+    for (const material of [field, tactile]) {
+      assert.equal(material.key, plaza.key);
+      assert.equal(material.fragmentShader, plaza.fragmentShader);
+      assert.match(material.fragmentShader, /slabFootprint = fwidth/);
+    }
+    for (const key of ['seat_granite', 'granite_riser']) {
+      const seat = compileFinish(prefix + 'CKK376_Fields_' + key, {textures});
+      assert.equal(seat.uniforms.groundFinish, textures.stone);
+      assert.equal(seat.uniforms.slabProjection, undefined);
+    }
+    for (const key of ['edge_glass', 'stainless_steel', 'graphite', 'amber'])
+      assert.equal(outdoorSurfaceKind(prefix + 'CKK376_Fields_' + key), null);
+  }
+});
+
 test('Jointed steps and paths retain filtered aggregate on both sides of the detail swap', () => {
   const textures = createGroundTextureState();
   for (const name of ['OLD374_Clare_flamed_granite', 'OLD374_Clare_granite_lighter', 'OLD374_Clare_honed_granite',
@@ -98,7 +122,9 @@ test('Watkins ramp courses meet the plaza without double seams on the original s
   const keys=[];
   for (const code of ['LRB','SITE']) {
     const shader = compileFinish('WEB_SITE172_SITE_V47_slab_2_Watkins.001', {front:{code}});
-    assert.equal(shader.fragmentShader.includes('vec2(.86, .60)'),code==='LRB');
+    assert.deepEqual(shader.uniforms.slabProjection?.value.toArray(),
+      code === 'LRB' ? [.995853, .090981, .86, .60] : undefined);
+    assert.deepEqual(shader.uniforms.slabOrigin?.value.toArray(), code === 'LRB' ? [0, 0] : undefined);
     assert.equal(shader.fragmentShader.includes('slabVisibility'),code==='LRB');
     keys.push(shader.key);
   }
