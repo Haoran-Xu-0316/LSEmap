@@ -674,16 +674,17 @@
       "detailView": {
         "label": "入口细节",
         "position": [
-          -73,
-          8,
-          -93
+          -72.064584,
+          1.68,
+          -93.020732
         ],
         "target": [
-          -89,
-          4,
-          -86
+          -89.31414,
+          2.92,
+          -86.116165
         ],
-        "fov": 38
+        "fov": 40,
+        "context": true
       },
       "localRefinement": {
         "description": "Glazed rooftop meeting pavilion with pale V braces, dark metal joinery, fourteen silver sun-shading louvres and a low terrace parapet, replacing the previous opaque rooftop block",
@@ -691,6 +692,34 @@
         "scope": "Fixed roof architecture guided by Grimshaw and Jens Willebrand project photographs. Precise capture date and 2026 furniture arrangement unverified. Pavilion footprint, placement and height retained as estimates; terrace depth photo-estimated. Historic frontage, mansard, atrium and all other buildings retained. Full meeting-room interiors and remaining elevations require review."
       },
       "latestReview": {
+        "version": 377,
+        "scope": "校准中央放射拱券、窗顶平拱、柱头柱础、檐下齿饰与楼名。保留玻璃、柱身和两侧卷帘。",
+        "audit": "result/blender/v377-verified/stage377/ckk/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-260nw-2846553105.jpg",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-9-the-cheng-kin-ku-building-to-holborn-station"
+        ],
+        "limitations": [
+          "Name width, stone colours, joint depths and column profiles follow the front photograph and September views. The original fanlight, door glazing and columns remain in place."
+        ]
+      },
+      "forecourtReview376": {
+        "version": 376,
+        "scope": "Lincoln’s Inn Fields门前的中央通路、两侧坐凳、三级踏步、玻璃护栏和四根路桩。",
+        "audit": "result/blender/v376-verified/stage376/ckk/audit.json",
+        "sourceUrls": [
+          "https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239",
+          "https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-260nw-2846553105.jpg",
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-9-the-cheng-kin-ku-building-to-holborn-station"
+        ],
+        "limitations": [
+          "The LSE property handbook, two September street views and the AccessAble route guide inform the arrangement of the bollards, seating and three risers. The grade, paving, side returns and dimensions are estimates. This is not an accessibility survey."
+        ]
+      },
+      "recessReview363": {
         "version": 363,
         "scope": "Lincoln’s Inn Fields门厅内侧的木饰面和灯光、两侧窗洞与上层卷帘。",
         "audit": "result/blender/v363-verified/stage363/ckk/audit.json",
@@ -7497,7 +7526,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 375,
+  "sourceVersion": 377,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -7644,8 +7673,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 375,
-    "folder": "v375-verified"
+    "version": 377,
+    "folder": "v377-verified"
   },
   "roomReview295": {
     "id": "mar-204",
