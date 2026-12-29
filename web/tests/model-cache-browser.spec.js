@@ -67,6 +67,7 @@ for (const mobile of [false, true]) {
         else await page.goto('/');
         await expect(canvas).toHaveAttribute('data-ready', 'true', {timeout: 70000});
         await expect(canvas).toHaveAttribute('data-resource-profile', profile);
+        await expect(canvas).toHaveAttribute('data-campus-quality', 'full', {timeout: 70000});
         await expect(page.locator('#fallback')).toBeHidden();
         return Date.now() - start;
       };
@@ -74,7 +75,7 @@ for (const mobile of [false, true]) {
       const coldCampusSegments = requests.length;
       expect(coldCampusSegments).toBe(descriptor.parts.length);
 
-      // Reload as soon as the first campus is usable, without waiting for IndexedDB.
+      // Reload as soon as the complete campus appears, without waiting for IndexedDB.
       const warmMs = await open(true);
       const slices = await page.evaluate(() => window.modelSlices);
       expect(slices.count).toBeGreaterThan(3);
@@ -118,7 +119,7 @@ test('mobile remains usable when optional sky and persistent storage are unavail
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.setViewportSize({width:390,height:844});
  await page.addInitScript(()=>{Object.defineProperty(window,'indexedDB',{value:undefined});});
- await page.route('**/environment/*.hdr',route=>route.abort());
+ await page.route(/\/daylight[^/]*\.hdr(?:\.delta\.gz)?(?:\?.*)?$/,route=>route.abort());
  await page.goto('/#MAR');
  await expect(page.locator('canvas')).toHaveAttribute('data-ready','true',{timeout:70000});
  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-MAR',{timeout:70000});
