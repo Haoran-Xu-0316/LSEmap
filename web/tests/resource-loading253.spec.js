@@ -39,6 +39,63 @@ async function roomState(page,id) {
     pending:viewer.interiorLoads.size,cachedDetailCopies:viewer.detailCache.models.size}),id);
 }
 
+test('background shaders yield to a drag and preserve live geometry on cancellation', async ({page}) => {
+  await openViewer(page);
+  const result = await page.evaluate(async () => {
+    const {campus, renderer} = viewer;
+    const before = new Map();
+    campus.traverse(mesh => {
+      if (mesh.isMesh && !/globe_cartography/.test(mesh.material.name)) {
+        before.set(mesh, [mesh.parent, mesh.geometry.drawRange.count]);
+      }
+    });
+    async function run(cancel) {
+      const stage = Object.create(viewer);
+      stage.loadController = new AbortController();
+      let busy = false, pauses = 0, largest = 0, compiled = 0, drawn = 0;
+      stage.navigationIsBusy = () => busy;
+      stage.waitForBackgroundFrame = async () => {
+        if (busy) {
+          pauses++;
+          if (cancel) stage.loadController.abort();
+          busy = false;
+        }
+        return !stage.loadController.signal.aborted;
+      };
+      // Hold the first shader promise past the idle slot. A gesture can
+      // start during the wait even on a driver with synchronous compilation.
+      stage.renderer = Object.create(renderer);
+      stage.renderer.extensions = {has: key => key === 'KHR_parallel_shader_compile'};
+      stage.renderer.compileAsync = async group => {
+        if (!compiled) {
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          busy = true;
+        }
+        largest = Math.max(largest, group.children.length);
+        compiled += group.children.length;
+      };
+      stage.renderer.render = scene => {
+        if (busy || stage.loadController.signal.aborted) throw Error('Upload during input or after cancellation');
+        scene.traverse(mesh => {
+          if (!mesh.isMesh) return;
+          if (mesh.geometry.drawRange.count !== 3) throw Error('Full geometry uploaded as a visible draw');
+          drawn++;
+        });
+      };
+      const finished = await stage.warmCampus(campus, () => {});
+      for (const [mesh, [parent, count]] of before) {
+        if (mesh.parent !== parent || mesh.geometry.drawRange.count !== count) throw Error('Mutated live mesh');
+      }
+      return {finished, drawn, compiled, largest, pauses};
+    }
+    return {meshes:before.size, cancelled:await run(true), complete:await run(false)};
+  });
+  expect(result.meshes).toBeGreaterThan(80);
+  expect(result.cancelled).toMatchObject({finished:false, drawn:0, pauses:1});
+  expect(result.complete).toMatchObject({finished:true, drawn:result.meshes, compiled:result.meshes, pauses:1});
+  expect(result.complete.largest).toBeLessThanOrEqual(80);
+});
+
 test('a room entry and repeated selection share one transfer, decode and scene',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   const room=catalogue.buildings.find(b=>b.code==='MAR').interiorSpaces.find(s=>s.id==='mar-104');
