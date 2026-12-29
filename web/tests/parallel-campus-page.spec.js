@@ -19,6 +19,12 @@ async function networkProfile(page, connection, duration) {
 }
 
 test('navigate before the full campus arrives, then restore the full still without resetting the orbit', async ({page}) => {
+  const manifest = await page.request.get('/models/campus-parts.json');
+  expect(manifest.ok()).toBe(true);
+  const expected = (await manifest.json()).parts.map(part => part.compressed.path).sort();
+  expect(expected.length).toBeGreaterThan(0);
+  expect(new Set(expected).size).toBe(expected.length);
+  const requested = () => requests.filter(p => segment.test(p)).sort();
   // A fast transfer should override a stale estimate below 2 Mbps.
   await networkProfile(page, {effectiveType:'4g', downlink:1.75}, 800);
   const requests = [], errors = [];
@@ -41,7 +47,7 @@ test('navigate before the full campus arrives, then restore the full still witho
     await expect(canvas).toHaveAttribute('data-campus-quality','navigation');
     await expect(page.locator('#zoom-in')).toBeEnabled();
     await expect(page.locator('#loading')).toBeHidden();
-    await expect.poll(() => requests.filter(p => segment.test(p)).length).toBe(3);
+    await expect.poll(requested).toEqual(expected);
     expect(requests.filter(p => overview.test(p))).toHaveLength(1);
     expect(requests.includes('/models/campus.glb')).toBe(false);
     for (const file of ['draco_decoder.wasm', 'draco_wasm_wrapper.js'])
@@ -67,6 +73,7 @@ test('navigate before the full campus arrives, then restore the full still witho
     release();
     await expect(canvas).toHaveAttribute('data-campus-quality','full',{timeout:45000});
     await expect.poll(bearing).toBe(rotated);
+    expect(requested()).toEqual(expected);
     await expect(page.locator('#fallback')).toBeHidden();
     expect(errors).toEqual([]);
   } finally { release(); }
