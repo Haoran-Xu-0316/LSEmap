@@ -82,10 +82,13 @@ const galleryRetry = $("#gallery-retry");
 // Short landscape phones use a side panel, leaving the map its full height.
 const sheetLayout = matchMedia("(max-width: 700px) and (min-height: 481px), (max-width: 519px)");
 const compactLayout = matchMedia("(max-width: 700px), (max-height: 480px)");
-const packagedRevision = $('meta[name="lse-campus-revision"]')?.content;
-const earlyRevision = /^[a-f0-9]{64}$/.test(packagedRevision ?? "") ? packagedRevision : null;
-const rendererRevision = $('meta[name="lse-gallery-renderer"]')?.content;
-const earlyRenderer = /^[a-f0-9]{64}$/.test(rendererRevision ?? "") ? rendererRevision : null;
+function releaseDigest(name) {
+  const value = document.querySelector(`meta[name="${name}"]`)?.content;
+  return /^[a-f0-9]{64}$/.test(value ?? "") ? value : null;
+}
+const earlyRevision = releaseDigest("lse-campus-revision");
+const earlyAssets = releaseDigest("lse-model-assets");
+const earlyRenderer = releaseDigest("lse-gallery-renderer");
 const startupTransport = readStartupTransport(document);
 const navigation = __NAVIGATION_MODEL__;
 const preferred = navigationTransport(startupTransport?.navigation, navigation.sha256);
@@ -219,9 +222,6 @@ function addStreet({name, image, host, terms, capture}, query) {
     if (!capture || !viewer?.ready || !$("#fallback").hidden) return;
     search.blur();
     overview(false, true, {...capture, landmarkHost: host});
-    activeStreet = image;
-    row.setAttribute("aria-current", "location");
-    $("#view-mode").textContent = name;
     viewer.canvas.focus({preventScroll: true});
   });
   row.dataset.landmark = image;
@@ -323,10 +323,11 @@ function galleryImageUrl(name, variant) {
   const path = variant ? galleryPreviewPath(name, variant) : `/images/${name}.webp`;
   if (earlyImageUrls.has(path)) return earlyImageUrls.get(path);
   const digest = galleryRecords.get(name)?.sha256;
-  // A new camera or lighting pass can change the still without changing
-  // the Blender revision. Cover both until the per-image digest arrives.
-  const renderKey = earlyRenderer && earlyRevision === modelRevision ? "-" + earlyRenderer.slice(0, 12) : "";
-  const key = digest ? digest.slice(0, 12) : modelRevision.slice(0, 12) + renderKey;
+  // Previews can appear before the gallery index. A new export or lighting
+  // pass must invalidate them even when the native Blender file is unchanged.
+  const revisions = earlyRevision === modelRevision
+    ? [modelRevision, earlyAssets, earlyRenderer] : [modelRevision];
+  const key = digest?.slice(0, 12) ?? revisions.filter(Boolean).map(value => value.slice(0, 12)).join("-");
   const url = `${path}?v=${modelEdition}-${key}`;
   if (!digest) earlyImageUrls.set(path, url);
   return url;
@@ -783,7 +784,8 @@ function updateDetailQuality({ code, kind, state }) {
   $("#detail-quality-retry").hidden = state !== "error";
 }
 
-function setSceneCopy(building) {
+function setSceneCopy(building, street = null) {
+  $(".map-caption").hidden = !(building || street);
   $("#scene-kicker").textContent = building
     ? `${building.code} / ARCHITECTURE`
     : "LSE CAMPUS";
@@ -798,7 +800,7 @@ function setSceneCopy(building) {
     ? building.bounds
       ? "建筑外观"
       : "轮廓待确认"
-    : "校园全景";
+    : street?.name ?? "校园全景";
 }
 
 function selectBuilding(code, updateHash = true, roomId = null) {
@@ -831,8 +833,12 @@ function selectBuilding(code, updateHash = true, roomId = null) {
 
 function overview(keepIndex = false, updateHash = true, capture = null) {
   clearGallery();
-  activeStreet = null;
+  const street = capture && landmarkIndex.find(item => item.image === capture.name);
+  activeStreet = street?.image ?? null;
   list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  if (activeStreet) {
+    list.querySelector(`[data-landmark="${CSS.escape(activeStreet)}"]`)?.setAttribute("aria-current", "location");
+  }
   current = null;
   pendingRoom = null;
   $("#index-panel").hidden = false;
@@ -841,7 +847,7 @@ function overview(keepIndex = false, updateHash = true, capture = null) {
   setSidebar(keepIndex || (!compactLayout.matches && desktopIndexOpen));
   syncMobileDetailLayout();
   $("#context-toggle").setAttribute("aria-pressed", "true");
-  setSceneCopy(null);
+  setSceneCopy(null, street);
   viewer?.home(!capture, capture);
   syncStartupControls();
   document.title = "LSEmap — LSE校园地图";
@@ -1008,7 +1014,7 @@ async function start() {
       needCatalogue: !buildings.length,
       needGallery: !galleryRecords.size,
       galleryAfter: galleryOpportunity(startupSignal),
-      earlyRevision, earlyRenderer,
+      earlyRevision, earlyAssets, earlyRenderer, currentRevision: modelRevision,
     });
     if (catalogue) {
       const data = await catalogue;
