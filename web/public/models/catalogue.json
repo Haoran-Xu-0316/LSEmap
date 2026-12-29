@@ -109,8 +109,8 @@
       "nativeImage": "SITE_NEXT_globe_map_India_green"
     }
   ],
-  "version": "373",
-  "sourceModelSha256": "7acf3a8921d6221a4d7e9b755c90bcae8b15687ec6636e61941aa93e911e61d2",
+  "version": "374",
+  "sourceModelSha256": "ffcc7d148457e6d79e1f5f54113cbdb214844f9ba5ae8e2a76da31e112192b72",
   "coordinateSystem": "Local metres; X east, Y up, Z south",
   "origin": [
     -0.1167,
@@ -7733,6 +7733,18 @@
         "scope": "Supplied frontal photograph confirms ordinary four-column windows and heavier upper central transoms. Eight ordinary windows corrected on retained estimated openings; lower five-row divisions retained where the photograph is obscured. All original meshes preserved, other blue frame parts unchanged. Roof massing, unseen elevations and full interiors still require review. Five main frontage relief panels interpreted from the supplied frontal photograph and Jeremy Haslam architectural sculpture study photos C-H, publication 2010-01, image capture dates unknown. Photo C establishes frontage order G,E,F,D,H. Contours and shallow depth are authored estimates, not scans; sixth side panel remains unillustrated and unresolved. Original architecture and finishes preserved; no source photo textures exported. User entrance photograph received 1 October 2026 guides reduced stone projections and door finish; capture date unknown. Stone depth and glazing optical values estimated, not surveyed or calibrated. Closed stone backing fills the formerly concealed support gaps; entry plaques and lettering moved with their support. Original objects and all other buildings preserved; no photo textures or speculative interior layout exported. Final Sale mesh anatomy remains coarse and unresolved. User entrance photograph received 2 October 2026 guides a photographic strand-density estimate. Two owned mesh copies widen existing figure ribbons and product strands without adding faces; poses, materials, open mesh and all original objects retained. This is not an artwork scan or measured weave specification. Figure silhouettes guided by artist front photograph and supplied entrance photograph; strand cross sections approximated by double-sided ribbons. Anatomy, cloth, lattice spacing and unseen artwork depth remain estimates. Project logo SVG contours used for three closed extruded letters on retained supports, with original emblem padding. Plaque dimensions and locations remain photo estimates; facade geometry and interiors unchanged. October 2026 user-supplied entrance photograph guides finish only; capture date unknown. Existing vertices, joints and openings retained. Analytic curve normals remove faceted shading without extra triangles; exact stone weathering, artwork, roof and full interiors remain unresolved. July 2024 HawkinsBrown proposed south elevation 080251 P2 guides frontage order and labelled AOD levels. GIS horizontal registration, window edges, roof depths and mouldings estimated; proposal is not an as-built or 2026 condition survey. Original entry and lattice meshes relocated in owned copies. Other elevations and full interior levels remain under review. July 2024 roof plan 080160 P3 and AA/BB/DD sections guide roof topology, labelled level datums, skylight type and plant enclosure layout. Roof outlines, registration, unlabelled springs, plant dimensions and optics estimated. This is a planning-based interpretation, not an as-built plant survey. Historic side elevations and full interiors remain under review. Four external and four foyer steps meet at a lowered threshold with coordinated glass, frame, true opening and handrails. Native street0.05m, threshold0.69m and GF1.245m anchor the model; dimensions are estimates. Continuous side approach and platform lift remain unresolved. Eight near Houghton boxes follow the undated supplied street photograph, using retained native window axes and sills. Box dimensions, sparse planting silhouettes and seasonal condition are estimates. Added in three shared meshes with existing finishes; entrance, glazing, attic, courtyard and all original architecture remain unchanged. Four closed metal notice cabinets retain recessed inserts, thin clear covers and actual wall fixings. One photographed white camera housing follows the retained quoin plane. Only legible Welcome to LSE text is transcribed; other insert fields are non-semantic colour estimates. Source photograph date, exact stations and fine sections are unverified estimates. Original walls, windows and rooms remain unchanged."
       },
       "latestReview": {
+        "version": 374,
+        "scope": "Five risers and a sloping approach meet the blue Student Services Centre entrance. Stainless rails, a jointed granite bed, clustered shrubs and folded leaves frame the red and white letters.",
+        "sourceUrls": [
+          "https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london",
+          "https://www.lse.ac.uk/international-relations/news/2026/lse-politics-and-international-relations-ranked-fifth-in-2026-world-university-rankings-by-subject",
+          "https://www.lse.ac.uk/all-images/lse-logo-on-campus.x349a9977.JPEG",
+          "https://www.lse.ac.uk/all-images/lse-logo.xe14ef098.jpg"
+        ],
+        "audit": "result/blender/v374-verified/stage374/old/audit.json",
+        "limitations": "The step count and rail positions follow the entrance guide. Photographs establish relative proportions only. Heights, slope, planting and finishes are estimates. The school publication date is not the capture date."
+      },
+      "clareMarketLetteringReview297": {
         "version": 297,
         "scope": "Match the two lines of Student Services Centre entrance lettering to the photographed width and finishes, mount them against the original blue panel and restore the satin-metal head flashing.",
         "sourceUrls": [
@@ -8162,24 +8174,24 @@
           82.29424517939933
         ],
         [
-          18.327994974439736,
+          18.330995198318035,
           -0.10000000149011612,
-          44.66407291775843
+          44.65726376543877
         ],
         [
-          -35.38950468791286,
+          -35.386504464034566,
           -0.10000000149011612,
-          20.995263996545997
+          20.988454844226332
         ],
         [
-          18.327994974439736,
+          18.330995198318035,
           32.04999923706055,
-          44.66407291775843
+          44.65726376543877
         ],
         [
-          -35.38950468791286,
+          -35.386504464034566,
           32.04999923706055,
-          20.995263996545997
+          20.988454844226332
         ]
       ],
       "interiorBounds": {
@@ -8195,10 +8207,10 @@
         ]
       },
       "detailedExterior": {
-        "url": "/models/details/old-exterior-fafd4a73abe5.glb",
-        "bytes": 10047376,
-        "triangles": 883120,
-        "sha256": "fafd4a73abe5d43df75302a47fa3fa77e8d203b29627256bf209c704c7886bd8",
+        "url": "/models/details/old-exterior-22b223b99f28.glb",
+        "bytes": 9903580,
+        "triangles": 872248,
+        "sha256": "22b223b99f2820c88645162040d90f80e5e18a2f04416354df3120e463731b09",
         "bounds": {
           "min": [
             -39.1646614074707,
