@@ -1368,12 +1368,12 @@ dialog::backdrop {
   }
   .workspace { height: 100dvh; }
   .stage { margin-left: calc(312px + var(--safe-sides)); }
-  .sidebar.closed + .stage { margin-left: 0; }
-  .workspace:has(.sidebar:not(.closed)) {
+  .sidebar:is(.closed, .street-results) + .stage { margin-left: 0; }
+  .workspace:has(.sidebar:not(.closed, .street-results)) {
     --rail: #dddfde;
     background-color: var(--rail);
   }
-  .sidebar:not(.closed) + .stage::before {
+  .sidebar:not(.closed, .street-results) + .stage::before {
     content: "";
     position: absolute;
     pointer-events: none;
@@ -1396,7 +1396,23 @@ dialog::backdrop {
   .index-panel h1 { font-size: 25px; margin-bottom: 16px; }
   .north { top: calc(84px + var(--safe-top)); }
   .map-caption { left: 24px; }
-  .sidebar.closed + .stage .map-caption { left: calc(32px + var(--safe-sides)); }
+  .sidebar:is(.closed, .street-results) + .stage .map-caption { left: calc(32px + var(--safe-sides)); }
+
+  /* A selected street keeps the search within reach without reserving a
+     full-height rail. Longer lists scroll clear of the navigation toolbar. */
+  .sidebar.street-results {
+    bottom: auto;
+    max-height: calc(100dvh - 190px - var(--safe-top) - var(--safe-bottom));
+    border-radius: 22px;
+  }
+  .street-results .index-panel {
+    height: auto;
+    max-height: inherit;
+    padding: 12px 18px 10px;
+  }
+  .street-results .index-heading { display: none; }
+  .street-results .building-list { flex: 0 1 auto; margin-top: 8px; }
+  .street-results .building-row { min-height: 60px; }
 }
 /* In landscape the sheet and its toolbar would consume most of a phone's
    vertical travel. Keep actions beside the model and fit the camera above the bar. */
