@@ -175,6 +175,7 @@ for (const [path, payload] of [
 if (!/^[a-f0-9]{64}$/.test(catalogue.sourceModelSha256) || !html.includes('</head>'))
   throw new Error('Unable to bind the campus revision to the release HTML');
 const revisionTag = `<meta name="lse-campus-revision" content="${catalogue.sourceModelSha256}" />`;
+const assetTag = `<meta name="lse-model-assets" content="${modelAssetsSha256}" />`;
 const galleryTag = `<meta name="lse-gallery-renderer" content="${rendererSha256}" />`;
 // Start only what makes the cover interactive. Vite already preloads the
 // renderer and its dependencies together on the application's first import.
@@ -224,7 +225,7 @@ for (const file of await readdir(join(root, 'assets'))) {
 const startupTransport = JSON.stringify({desktop:campusTransport,mobile,navigation}).replaceAll('<','\\u003c');
 const transportTag = `<script id="campus-transport" type="application/json">${startupTransport}</script>`;
 if (modules.length !== 2) throw Error('Missing startup module recovery URLs');
-const startupTags = [revisionTag, galleryTag, transportTag, directoryTag, ...modules].join('\n    ');
+const startupTags = [revisionTag, assetTag, galleryTag, transportTag, directoryTag, ...modules].join('\n    ');
 // Begin the matching cover and geometry requests before evaluating the application.
 const entryTag = '<script type="module"';
 if (!navigationPreload || !html.includes(entryTag)) throw Error('Missing campus startup tags');
