@@ -69,7 +69,7 @@ for (const phone of [false, true]) {
       await expect(page.locator('#street-view')).toHaveAttribute('aria-pressed', 'true');
       const disclosure = page.locator('#detail-disclosure');
       if (phone && await disclosure.getAttribute('aria-expanded') === 'false') await disclosure.click();
-      for (const name of ['old-houghton-entrance', 'old-relief']) {
+      for (const name of ['old-houghton-entrance', 'old-relief', 'old-clare-doors', 'old-clare-sign']) {
         await page.locator('.detail-gallery img[data-gallery-name="' + name + '"]').click();
         const image = page.locator('#gallery-image');
         await expect(image).toBeVisible();
@@ -79,6 +79,14 @@ for (const phone of [false, true]) {
         await image.evaluate(img => img.decode());
         await page.locator('#gallery-dialog [data-close]').click();
       }
+      await page.locator('.detail-gallery img[data-gallery-name="old-clare-approach"]').click();
+      await page.locator('#gallery-explore').click();
+      await expect(page.locator('#detail-panel')).toBeHidden();
+      await expect(page.locator('#view-mode')).toBeVisible();
+      await expect(page.locator('#view-mode')).toHaveText('Old Building立体校标');
+      await page.locator('#overview').click();
+      await expect(page.locator('.map-caption')).toBeHidden();
+      await expect(page.locator('.attribution')).toBeVisible();
       expect(errors).toEqual([]);
     });
   });
