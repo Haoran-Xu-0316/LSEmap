@@ -380,11 +380,15 @@ export async function downloadCampusModel(url, options = {}) {
     signal,
     allowMissing: true,
     fetchResource: (path, request) => fetchModel(path, {...request, priority}),
+    // During a rollout a fallback descriptor can briefly lag behind HTML.
+    // Retry just the small index before scheduling any binary transfers.
+    validate(index) {
+      if (expectedSourceModel && index?.sourceModelSha256 !== expectedSourceModel)
+        throw Error('Campus segment revision differs');
+    },
   });
   // Development serves the original GLB without the release-only segment index.
   if (manifest === undefined) return downloadVerifiedModel(url, options);
-  if (expectedSourceModel && manifest?.sourceModelSha256 !== expectedSourceModel)
-    throw Error('Campus segment revision differs');
   if (!validCampusManifest(manifest,mobile))
     throw new Error('Invalid campus segment index');
 
