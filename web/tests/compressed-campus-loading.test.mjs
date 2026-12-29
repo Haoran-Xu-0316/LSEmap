@@ -27,6 +27,33 @@ function transport(f, requests, override=()=>undefined) {
     return override(url,part) ?? new Response(url.endsWith('.gz')?part.gzip:part.raw);
   };
 }
+test('rollouts refresh only the stale descriptor and never mix campus revisions', async () => {
+  const current = 'a'.repeat(64), prior = 'b'.repeat(64);
+  for (const mobile of [false, true]) {
+    const f = fixture(mobile);
+    const requests = [], reads = [];
+    const serve = transport(f, requests);
+    const descriptor = mobile ? '/models/mobile-campus.json' : '/models/campus-parts.json';
+    const fetchModel = async (url, options) => {
+      if (!url.startsWith(descriptor)) return serve(url, options);
+      assert.equal(url, descriptor + '?v=' + current);
+      reads.push(options.cache);
+      const sourceModelSha256 = reads.length === 2 ? current : prior;
+      return Response.json({...f.manifest, sourceModelSha256});
+    };
+    const load = () => downloadCampusModel('/models/campus.glb?v=' + current, {
+      fetchModel, mobile, expectedSourceModel:current, byteCache:null,
+    });
+    assert.deepEqual(new Uint8Array(await load()), f.bytes);
+    assert.deepEqual(reads, ['no-cache', 'reload']);
+    assert.equal(requests.length, f.parts.length);
+    requests.length = 0;
+    await assert.rejects(load(), /segment revision differs/);
+    assert.equal(reads.length, 4);
+    assert.equal(requests.length, 0);
+  }
+});
+
 test('gzip streams reconstruct every original byte and use no raw segment requests',async()=>{
   const f=fixture(),requests=[],progress=[];
   const actual=await downloadCampusModel('/models/campus.glb',{fetchModel:transport(f,requests),onProgress:e=>progress.push(e.loaded)});
