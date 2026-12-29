@@ -169,6 +169,55 @@ test('the map and directory get priority over renderer imports', async ({page}) 
   } finally { release(); }
 });
 
+test('only a fast multiplexed response can overlap renderer downloads with a delayed entry', async ({page}) => {
+  const entry = /\/assets\/index-[\w-]+\.js$/;
+  const renderer = /\/assets\/(viewer|three|campus-decoder)-[\w-]+\.js$/;
+  const requests = [];
+  page.on('request', request => {
+    if (renderer.test(request.url())) requests.push(request.url());
+  });
+  await page.addInitScript(() => {
+    const profile = new URLSearchParams(location.search).get('network');
+    const native = performance.getEntriesByType.bind(performance);
+    performance.getEntriesByType = type => type === 'navigation' ? [{
+      nextHopProtocol: profile === 'http1' ? 'http/1.1' : 'h2',
+      transferSize: profile === 'cached' ? 0 : 15300, encodedBodySize: 15000,
+      requestStart: 10, responseStart: 210, responseEnd: profile === 'slow' ? 245 : 217,
+    }] : native(type);
+    Object.defineProperty(navigator, 'connection', {value:{
+      saveData:profile === 'metered', effectiveType:'4g', downlink:10,
+    }});
+  });
+  for (const profile of ['metered','slow','cached','http1','fast']) {
+    const gate = Promise.withResolvers();
+    const blocked = async route => {
+      await gate.promise;
+      await route.continue().catch(() => {});
+    };
+    await page.route(entry, blocked);
+    try {
+      await page.goto('/?network='+profile, {waitUntil:'commit'});
+      await page.waitForFunction(() => document.readyState === 'interactive');
+      const links = page.locator('link[rel=modulepreload][fetchpriority=low]');
+      if (profile !== 'fast') {
+        await expect(links).toHaveCount(0);
+        expect(requests).toHaveLength(0);
+        await page.goto('about:blank');
+        continue;
+      }
+      await expect(links).toHaveCount(3);
+      await expect.poll(() => requests.length).toBe(3);
+      expect(new Set(requests).size).toBe(3);
+      gate.resolve();
+      await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+      expect(requests).toHaveLength(3);
+    } finally {
+      gate.resolve();
+      await page.unroute(entry, blocked);
+    }
+  }
+});
+
 test('a direct building loads campus and decoder bytes while the renderer is still loading', async ({page}) => {
   let releaseRenderer;
   const holdRenderer = new Promise(resolve => { releaseRenderer = resolve; });
