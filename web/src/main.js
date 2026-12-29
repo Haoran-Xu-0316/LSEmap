@@ -265,8 +265,10 @@ function renderList() {
     if (galleryPending || galleryRecords.size)
       for (const view of matches) addStreet(view, query);
   }
+  // A partial landmark match (for example 白马酒吧 for 酒吧) must not
+  // suppress room results such as Three Tuns when the gallery arrives.
   if (findRooms && (section === "rooms" ||
-      query.length >= 2 && !list.querySelector("[data-exact], [data-landmark]"))) {
+      query.length >= 2 && !list.querySelector("[data-exact]"))) {
     const listed = new Set(Array.from(list.children, row => row.dataset.code));
     for (const {code, id, label} of findRooms(query || undefined)) {
       if (listed.has(code)) continue;
