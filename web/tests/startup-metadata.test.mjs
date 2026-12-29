@@ -42,6 +42,27 @@ test('a camera-only release retries stale poses once using its renderer key', as
   assert.deepEqual(requests, [path, retry, path, retry, path]);
 });
 
+test('a stale HTML identity yields to the catalogue without accepting old poses', async t => {
+  const earlyRevision = 'a'.repeat(64);
+  const stale = {sourceModelSha256:earlyRevision, modelAssetsSha256:'b'.repeat(64), rendererSha256:'c'.repeat(64)};
+  const current = {sourceModelSha256:'d'.repeat(64), modelAssetsSha256:'e'.repeat(64), rendererSha256:'f'.repeat(64)};
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    requests.push(url);
+    if (url.endsWith('catalogue.json')) return Response.json(current);
+    return Response.json(url.includes('?v=') ? current : stale);
+  });
+  const startup = loadStartupMetadata({
+    earlyRevision, earlyAssets:stale.modelAssetsSha256, earlyRenderer:stale.rendererSha256,
+  });
+  assert.deepEqual(await startup.gallery, current);
+  assert.equal(startup.retryGallery(), null);
+  assert.deepEqual(requests, [
+    '/models/catalogue.json', '/gallery-manifest.json',
+    '/gallery-manifest.json?v=' + current.sourceModelSha256.slice(0,12),
+  ]);
+});
+
 test('the catalogue is usable before a slow gallery response', async t => {
   t.mock.timers.enable({apis: ['setTimeout']});
   const wait = Promise.withResolvers();
