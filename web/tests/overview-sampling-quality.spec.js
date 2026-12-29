@@ -63,8 +63,17 @@ test('measure actual overview motion with and without shadows at equal camera an
     import {CampusViewer} from '/src/viewer.js';
     const catalogue=await(await fetch('/models/catalogue.json')).json();
     const viewer=new CampusViewer(document.querySelector('#stage'),document.querySelector('#labels'),catalogue.buildings,()=>{},()=>{throw Error('Context lost')},()=>{},catalogue.sourceModelSha256);
-    await viewer.load();await Promise.all(catalogue.buildings.filter(b=>b.detailedExterior).map(b=>viewer.loadExterior(b)));
-    cancelAnimationFrame(viewer.frame);viewer.transition=null;viewer.controls.enableDamping=false;viewer.home(false);viewer.camera.position.lerp(viewer.controls.target,.35);viewer.controls.update();
+    await viewer.load();
+    // A streamed facade, sky change or district fade between samples would
+    // otherwise be counted as subpixel shimmer. Measure the same settled scene.
+    await Promise.all([viewer.refinement, viewer.environmentReady,
+      ...catalogue.buildings.filter(b=>b.detailedExterior).map(b=>viewer.loadExterior(b))]);
+    viewer.controls.enableDamping=false;
+    viewer.home(false);
+    viewer.camera.position.lerp(viewer.controls.target,.35);
+    viewer.controls.update();
+    while(viewer.frame!==null) await new Promise(requestAnimationFrame);
+    if(viewer.canvas.dataset.campusQuality!=='full') throw Error('Full campus missing');
     const {renderer,camera,renderPipeline:pipeline}=viewer;
     ${measurement}
     window.defaults={samples:2**pipeline.scenePass.sampleLevel,ratio:renderer.getPixelRatio()};
@@ -72,6 +81,7 @@ test('measure actual overview motion with and without shadows at equal camera an
     window.measure=async(shadows,level)=>{
       renderer.shadowMap.enabled=shadows;renderer.shadowMap.needsUpdate=true;
       viewer.scene.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])m.needsUpdate=true;});
+      pipeline.resetHistory();
       pipeline.scenePass.sampleLevel=level;
       const frames=[];const times=[];
       for(const offset of [0,.02,.04,.06,.08,.10]){
