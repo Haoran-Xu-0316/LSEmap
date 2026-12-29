@@ -1,6 +1,14 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v373-verified/LSE_campus_detailed_v373.blend。
+当前合并原生模型为result/blender/v374-verified/LSE_campus_detailed_v374.blend。
+
+### 2026年12月29日Old Building学生服务中心
+
+v374按[无障碍入口记录](https://www.accessable.co.uk/london-school-of-economics/access-guides/student-services-centre-london)重建Clare Market一侧的五级台阶、双侧扶手和花池后方的缓坡。左侧固定座沿斜墙定位，右侧扶手连续绕过花池。保留原门槛、窗台和墙面石材的360个三角面。该段模型共减少2,888个三角面。
+
+校标红面、白色侧壁和花池参考[LSE正面照片](https://www.lse.ac.uk/all-images/lse-logo-on-campus.x349a9977.JPEG)、[另一侧照片](https://www.lse.ac.uk/all-images/lse-logo.xe14ef098.jpg)及用户提供的近景。[LSE页面](https://www.lse.ac.uk/international-relations/news/2026/lse-politics-and-international-relations-ranked-fifth-in-2026-world-university-rankings-by-subject)发布于2026年3月，照片拍摄日期未确认。坡度、尺寸和植被为建模估计，不能用作无障碍通行测量。
+
+街景搜索支持校标和坡道。总览、OLD详情和手机版采用同一套入口几何，轻量地图保留校标、花岗岩和扶手轮廓。
 
 ### 2026年12月29日林肯公园
 
