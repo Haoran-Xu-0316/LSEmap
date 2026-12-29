@@ -1,11 +1,18 @@
 import {test,expect} from '@playwright/test';
 
 test('failed campus transfer recovers to OLD without a stale error or broken logo',async({page})=>{
- // Production uses verified segments. Lose both representations of one
- // segment and the optional gallery, then recover without losing the hash.
+ // The compact GLB is interactive on its own. Only an outage of BOTH
+ // overview paths should trigger manual retry on a direct building link.
  let outage=true;
+ const lostOverview = new Set();
  let failedSegments=0;
  let galleryRequests=0;
+ await page.route(url => /^\/assets\/campus-low-bandwidth-[\w-]+\.glb(?:\.gz)?$/.test(url.pathname), route => {
+  if(!outage)return route.continue();
+  const path=new URL(route.request().url()).pathname;
+  lostOverview.add(path.endsWith('.gz') ? 'packed' : 'glb');
+  return route.abort('failed');
+ });
  await page.route(/\/models\/campus-0-[a-f0-9]+\.bin(\.gz)?$/, async route=>{
   if(!outage)return route.continue();
   failedSegments++;
@@ -17,6 +24,7 @@ test('failed campus transfer recovers to OLD without a stale error or broken log
  });
  await page.goto('/#OLD');
  await expect(page.locator('#fallback')).toBeVisible();
+ expect([...lostOverview].sort()).toEqual(['glb','packed']);
  expect(failedSegments).toBe(2);
  outage=false;
  await page.locator('#retry').click();
@@ -26,7 +34,7 @@ test('failed campus transfer recovers to OLD without a stale error or broken log
  await expect(page.locator('#fallback')).toBeHidden();
  await expect(page.locator('canvas')).toHaveCount(1);
  expect(await page.locator('.brand-mark').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
- await page.locator('.detail-gallery img[src*="old-houghton-entrance"]').click();
+ await page.locator('.detail-gallery img[data-gallery-name="old-houghton-entrance"]').click();
  await expect(page.locator('#gallery-image')).toBeVisible();
  await expect.poll(()=>page.locator('#gallery-image').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
  await expect(page.locator('#gallery-explore')).toBeVisible();
