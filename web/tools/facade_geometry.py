@@ -18,6 +18,35 @@ def exterior_finish(role, linear, roughness, metallic=0, *, prefix):
     return mat
 
 
+def raised_letters(g, role, line, x, d, z, width, height):
+    # Bake Blender's built-in outlines as small raised metal faces.
+    curve = bpy.data.curves.new('Sign lettering', 'FONT')
+    curve.body = line
+    curve.space_character = 1.12
+    curve.resolution_u = 3
+    curve.extrude = .027
+    obj = bpy.data.objects.new('Typesetting', curve)
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.context.view_layer.update()
+    outlines = obj.to_mesh()
+    try:
+        # Join the cap and side rings before the solid is audited.
+        joined = bmesh.new()
+        joined.from_mesh(outlines)
+        bmesh.ops.remove_doubles(joined, verts=list(joined.verts), dist=1e-5)
+        joined.to_mesh(outlines)
+        joined.free()
+        pts = [v.co for v in outlines.vertices]
+        a, b = [min(p[i] for p in pts) for i in (0, 1)]
+        w, h = max(p.x for p in pts)-a, max(p.y for p in pts)-b
+        g.solid(role, [(x+width*((p.x-a)/w-.5), d+p.z*height, z+height*((p.y-b)/h-.5)) for p in pts],
+                [tuple(f.vertices) for f in outlines.polygons])
+    finally:
+        obj.to_mesh_clear()
+        bpy.data.objects.remove(obj, do_unlink=True)
+        bpy.data.curves.remove(curve)
+
+
 class ExteriorMesh:
     """Each feature has one indexed mesh with closed solids and named finishes."""
     def __init__(self, project, prefix):
