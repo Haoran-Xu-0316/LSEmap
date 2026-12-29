@@ -57,8 +57,11 @@ export function outdoorSurfaceKind(name) {
   // MAR25 terrace slabs already have joints modelled in their geometry.
   if (/Pale campus paving|CKK_V80_paving|COW368_pavement$|SAR369_flags$/i.test(name)) return 'paving-grid';
   // These paths already have modelled joints. Reuse the stone finish without a second grid.
-  if (/(?:^|_)(?:OLD293_HOUGHTON_gray_stone|CBG348_paving(?:_lighter|_warmer|_shaded)?)(?:\.\d+)?$/i.test(name)) return 'stone';
-  if (/(?:^|_)(?:LincolnSquare324_Yorkstone_paving|SITE321_Remnant_(?:paving_[012]|granite_kerb))(?:\.\d+)?$/i.test(name)) return 'stone';
+  if (/(?:^|_)(?:OLD293_HOUGHTON_(?:gray|tactile)_stone|CBG348_paving(?:_lighter|_warmer|_shaded)?)(?:\.\d+)?$/i.test(name)) return 'stone';
+  if (/(?:^|_)(?:LincolnSquare324_(?:Yorkstone_paving|street_granite)|SITE321_Remnant_(?:paving_[012]|granite_kerb))(?:\.\d+)?$/i.test(name)) return 'stone';
+  if (/(?:^|_)OLD374_Clare_(?:(?:flamed|honed)_granite|granite_(?:lighter|coping)|pale_paving)(?:\.\d+)?$/i.test(name)) return 'stone';
+  if (/(?:^|_)(?:WEBSTER314_paving(?:_lighter)?|BUSH326_paving|SITE322_Clement_kerb|KGS324_worn_pale_granite_steps_stone)(?:\.\d+)?$/i.test(name)) return 'stone';
+  if (/(?:^|_)(?:CrownHouse346|WestKingsway347|SpaceHouse353_silver|CON_V30_fine_grey|CON208_neutral_gray|SAR298_charcoal)_granite(?:\.\d+)?$/i.test(name)) return 'stone';
   if (/(?:^|_)MAR25_paving(?:\.\d+)?$|SITE_V47_(?:slab|yorkstone|edge)|PORTSMOUTH_estimated_yorkstone|(?:^|_)pale_gray_stone_\d+(?:\.|$)|CBG(?:203_ROOF|205_PODIUM)_paving|LRB_NEXT_PLAZA155_stone|GIV367_(stone|edge|step)|COW368_(kerb|stone)|COW217_COW_V118_stone$|SAR_V119_stone$|SAR369_(kerb|bathstone|honey)$/i.test(name)) return 'stone';
   if (/SITE_V47_wood/i.test(name)) return 'timber';
   if (/(?:^|_)soil$/i.test(name)) return 'soil';
@@ -248,7 +251,8 @@ export function refineMaterialFinish(material, environmentMap = null, streetFron
   // Clare Market has painted blue steel with two distinct satin metal legends.
   // Keep the silver service sign above the darker Old Building lettering.
   if (streetFront?.code === "OLD") {
-    if (name.endsWith("_old321_clare_cobalt_steel")) material.color.setRGB(.018, .113, .344);
+    if (name.endsWith("_old321_clare_cobalt_steel") || name.endsWith("_old375_clare_blue_enamel"))
+      material.color.setRGB(.018, .113, .344);
     if (name.endsWith("_old297_ssc_satin_gunmetal")) material.color.setRGB(.38, .405, .425);
     if (name.endsWith("_old297_ssc_satin_silver")) material.color.setRGB(.73, .75, .76);
   }
@@ -563,6 +567,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   const houghtonPaving = /SITE(?:172_SITE_V47_slab_\d+_Houghton|173_SITE_V47_slab_Houghton_paving_continuation)/i.test(material.name);
   const oldLimestone = /^WEB_(?:DETAIL_)?OLD313_limestone_/.test(material.name);
   const paving = pavingGrid || kind === 'stone' || asphalt;
+  const granite = kind === 'stone' && /granite/i.test(material.name);
   const grass = kind === 'grass', gravel = kind === 'gravel';
   let detail = material.userData.surfaceDetail;
   // An approved authored map already supplies the visible finish. Do not
@@ -596,8 +601,8 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
     // Preserve mapped geometry and palette; resolve aggregate and foliage tones
     // in the shared renderer rather than adding subpixel blades or leaf meshes.
     detail = {
-      kind: "noise", scale: /foliage|grass/i.test(material.name) ? 1.8 : bark ? 5 : gravel ? 32 : asphalt ? 28 : 9,
-      bump: /foliage|grass/.test(material.name) ? 0 : bark ? 0.0012 : gravel ? .001 : /asphalt|soil/.test(material.name) ? 0.0008 : 0.00035,
+      kind: "noise", scale: /foliage|grass/i.test(material.name) ? 1.8 : bark ? 5 : gravel ? 32 : asphalt ? 28 : granite ? 22 : 9,
+      bump: /foliage|grass/.test(material.name) ? 0 : bark ? 0.0012 : gravel ? .001 : granite ? .00048 : /asphalt|soil/.test(material.name) ? 0.0008 : 0.00035,
       colorA: material.color.clone().multiplyScalar(0.82).toArray(),
       colorB: material.color.clone().multiplyScalar(1.10).toArray(),
     };
@@ -633,6 +638,9 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   const uniforms = {
     surfaceScale: { value: detail.scale },
     surfaceMobileFilter: { value: deviceBudget().mobile ? 1 : 0 },
+    // The photographed ground map only covers upwards-facing slabs. Resolve
+    // the same mineral flecks on risers and copings with the filtered 3D grain.
+    surfaceFleck: { value: granite ? (/flamed|granite_lighter/i.test(material.name) ? .34 : .22) : .08 },
     surfaceBump: { value: Math.min(0.006, Math.max(brick ? 0.0008 : 0, detail.bump || 0)) },
     surfaceColorA: { value: color(detail.colorA) },
     surfaceColorB: { value: color(detail.colorB) },
@@ -665,7 +673,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   // a shader. Otherwise the textured foyer is lit as an outdoor pavement.
   const previous = material.onBeforeCompile;
   const previousKey = previous === THREE.Material.prototype.onBeforeCompile ? "" : material.customProgramCacheKey();
-  material.customProgramCacheKey = () => previousKey + `lse-surface-finish19-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : planeBark ? "plane-bark" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.customProgramCacheKey = () => previousKey + `lse-surface-finish20-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : watkinsApproach ? "watkins-grade" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : planeBark ? "plane-bark" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -680,7 +688,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
     shader.fragmentShader = `
       varying vec3 vSurfacePosition;
       varying vec2 vSurfaceUv;
-      uniform float surfaceScale, surfaceBump, surfaceMobileFilter;
+      uniform float surfaceScale, surfaceBump, surfaceMobileFilter, surfaceFleck;
       uniform vec3 surfaceColorA, surfaceColorB, surfaceMortar, surfaceBrick;
       ${groundAsset ? 'uniform sampler2D groundFinish, groundRelief; uniform float groundReady, groundReliefReady, groundMetres, groundMean, groundHeight, groundRoughnessMean;' : ''}
       ${uniforms.groundOffset ? 'uniform vec2 groundOffset;' : ''}
@@ -867,7 +875,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
         }
       }
       ` : ''}
-      diffuseColor.rgb = surfaceColor * (1.0 + fineGrain * 0.08);
+      diffuseColor.rgb = surfaceColor * (1.0 + fineGrain * surfaceFleck);
       surfaceHeight += fineGrain * 0.00018;
     `);
     shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>", `
