@@ -517,6 +517,8 @@ test.describe('phone navigation', () => {
     } finally { release(); }
     await expect(match).toBeEnabled();
     for (const [query, image] of [
+      ['地球铭牌', 'saw-artwork-tablet'], ['Globe plaque', 'saw-artwork-tablet'],
+      ['谢菲尔德街路牌', 'pea-sheffield-plate'], ['Sheffield Street sign', 'pea-sheffield-plate'],
       ['世界颠倒', 'saw-globe'], ['大地球', 'saw-globe'], ['林肯公园', 'LIF-park-public'],
       ["Lincoln's Inn Fields", 'LIF-park-public'], ['Houghton Street', 'houghton-aldwych-gateway'],
       ['林肯公园入口', 'lincoln-northwest-gate'], ['球场入口', 'LIF-court-entry'],
@@ -593,7 +595,11 @@ test.describe('phone navigation', () => {
     await expect(page.locator('.detail-code')).toHaveText('OLD');
     await expect(page.locator('html')).toHaveAttribute('data-model-asset-revision', /.+/);
     await page.locator('.back-button').tap();
-    await page.locator('#building-search').fill('Globe');
+    const search = page.locator('#building-search');
+    await search.fill('Globe');
+    await expect(page.locator('[data-landmark="saw-globe"]')).toHaveCount(0);
+    await expect(page.locator('[data-landmark]')).toHaveAttribute('data-landmark','saw-artwork-tablet');
+    await search.fill('世界颠倒');
     await expect(page.locator('[data-landmark]')).toHaveCount(0);
     await expect(page.locator('#empty-search')).toBeVisible();
   });
