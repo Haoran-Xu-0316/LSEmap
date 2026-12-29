@@ -1,6 +1,12 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v377-verified/LSE_campus_detailed_v377.blend。
+当前合并原生模型为result/blender/v378-verified/LSE_campus_detailed_v378.blend。
+
+### 2026年12月29日St Clement’s Lane
+
+v378依据9月21日的[巷口实拍](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-new-2848813329)和[俯视街景](https://www.shutterstock.com/image-photo/london-uk-sep-21-2026-aerial-2848876823)，在Parish Hall和Sheffield Street之间补入约20米路面、双黄线弯头、排水槽和户外高桌。小块铺石与两侧石板按各自尺寸错缝排布。
+
+[校方2026/27物业手册](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=59)确认2号为Ye Old White Horse。参考其中未注明拍摄日期的正面照片，按现有约4.59米临街面恢复门楣、金字、窗格、灯笼和花篮。上层窗距、挑牌图案和座位位置按图估算。酒吧保留为街景，未增加教学楼或室内记录。
 
 ### 2026年12月29日Cheng Kin Ku Building
 
