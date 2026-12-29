@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { compressCampusBrotli, compressCampusSegment, mobileSegmentSize } from './campus_transport.mjs';
+import { compressCampusBrotli, compressCampusSegment, campusSegments } from './campus_transport.mjs';
 import { detailFor } from '../src/content.js';
 import { galleryImagesForRelease, galleryPreviewPath, previewWidths } from '../src/gallery-images.js';
 import { compressedDetailUrl } from '../src/model-loading.js';
@@ -40,8 +40,7 @@ const mobileBytes=await readFile(join(root,mobile.url));
 if(mobileBytes.length!==mobile.bytes||createHash('sha256').update(mobileBytes).digest('hex')!==mobile.sha256)
   throw Error('Mobile overview integrity mismatch');
 const models = new Set(['campus.glb','catalogue.json','mobile-campus.json',mobile.url.replace('/models/','')]);
-const mobilePartSize = mobileSegmentSize(mobileBytes.length);
-Object.assign(mobile, await packCampusTransport(mobileBytes,'campus-mobile',mobilePartSize));
+Object.assign(mobile, await packCampusTransport(mobileBytes,'campus-mobile'));
 await writeFile(join(root,'models/mobile-campus.json'),JSON.stringify(mobile,null,2)+'\n');
 const detailTransports = new Map();
 for (const building of catalogue.buildings) {
@@ -81,12 +80,9 @@ for (const [name, variants] of images) {
   }
 }
 // Keep both representations byte-identical while fitting the host asset limit.
-async function packCampusTransport(campus, name, partSize) {
-  const segments = [];
-  for (let offset = 0; offset < campus.length; offset += partSize) {
-    segments.push(campus.subarray(offset, offset + partSize));
-  }
-  const parts = await Promise.all(segments.map(async (bytes, index) => {
+async function packCampusTransport(campus, name) {
+  const segments = campusSegments(campus, name === 'campus-mobile');
+  const parts = await Promise.all(segments.map(async ({bytes, firstMesh}, index) => {
     const stem = `${name}-${index}`;
     const hash = createHash('sha256').update(bytes).digest('hex');
     const raw = `${stem}-${hash.slice(0,12)}.bin`;
@@ -100,6 +96,7 @@ async function packCampusTransport(campus, name, partSize) {
     ]);
     const part = {path:'/models/'+raw, bytes:bytes.length, sha256:hash,
       compressed:{path:'/models/'+gzip, bytes:compressed.length, sha256:compressedHash, encoding:'gzip'}};
+    if (firstMesh !== undefined) part.firstMesh = firstMesh;
     if (brotli.length < compressed.length) {
       const sha256 = createHash('sha256').update(brotli).digest('hex');
       const compressedBrotli = `${stem}-${sha256.slice(0,12)}.bin.br`;
@@ -123,7 +120,7 @@ async function packCampusTransport(campus, name, partSize) {
   };
 }
 const campus = await readFile(join(root,'models/campus.glb'));
-const campusTransport = await packCampusTransport(campus,'campus',16*1024*1024);
+const campusTransport = await packCampusTransport(campus,'campus');
 await writeFile(join(root, 'models/campus-parts.json'), JSON.stringify(campusTransport)+'\n');
 models.delete('campus.glb');models.add('campus-parts.json');
 const paths = [
