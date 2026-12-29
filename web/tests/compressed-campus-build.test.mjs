@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
 import {readFile} from 'node:fs/promises';
-import {compressCampusSegment, mobileSegmentSize} from '../tools/campus_transport.mjs';
+import {campusSegments, compressCampusSegment, mobileSegmentSize} from '../tools/campus_transport.mjs';
 import {packNavigation, verifyNavigation} from '../tools/navigation-transport.mjs';
 import {restoreNavigationGeometry, visitNavigationGeometry} from '../src/navigation-geometry.js';
 
@@ -130,6 +130,61 @@ test('release gzip keeps exact model bytes and has a reproducible platform-neutr
   assert.deepEqual(gunzipSync(platformHeader),original);
   platformHeader[9]=255;assert.deepEqual(platformHeader,first);
  }
+});
+
+test('mesh-aligned requests survive a resized first building on desktop and mobile', () => {
+  // Synthetic GLB with eleven independent, equally sized Draco ranges.
+  const mib = 1024 * 1024;
+  const primitive = bufferView => ({extensions:{KHR_draco_mesh_compression:{bufferView}}});
+  function pack(mobile, growth, single = false) {
+    const width = (mobile ? 2 : 4) * mib;
+    const bufferViews = Array.from({length:11}, (_, i) => ({
+      buffer:0, byteOffset:i ? width * i + growth : 0, byteLength:i ? width : width + growth,
+    }));
+    const meshes = single ? [{primitives:bufferViews.map((_, i) => primitive(i))}] :
+      bufferViews.map((_, i) => ({primitives:[primitive(i)]}));
+    const json = JSON.stringify({meshes, bufferViews});
+    const length = Math.ceil(json.length / 4) * 4;
+    const base = length + 28;
+    const binSize = bufferViews.length * width + growth;
+    const bytes = Buffer.alloc(base + binSize);
+    bytes.write("glTF");
+    bytes.writeUInt32LE(2, 4);
+    bytes.writeUInt32LE(bytes.length, 8);
+    bytes.writeUInt32LE(length, 12);
+    bytes.write("JSON", 16);
+    bytes.write(json.padEnd(length), 20);
+    bytes.writeUInt32LE(binSize, base - 8);
+    bytes.write("BIN", base - 4);
+    for (const [i, view] of bufferViews.entries())
+      bytes.fill(i + 1, base + view.byteOffset, base + view.byteOffset + view.byteLength);
+    const segments = campusSegments(bytes, mobile);
+    for (const [i, part] of segments.entries()) {
+      if (i > 0 && !single)
+        assert.equal(part.bytes.byteOffset - bytes.byteOffset, base + bufferViews[part.firstMesh].byteOffset);
+      else assert.equal(part.firstMesh, undefined);
+    }
+    const parts = segments.map(part => part.bytes);
+    assert.equal(parts.length, 3);
+    let offset = 0;
+    for (const part of parts) {
+      assert.ok(part.length <= (mobile ? 9 : 18) * mib);
+      assert.ok(part.equals(bytes.subarray(offset, offset + part.length)));
+      if (offset && !single) assert.ok(bufferViews.some(v => offset === base + v.byteOffset));
+      offset += part.length;
+    }
+    assert.equal(offset, bytes.length);
+    return parts;
+  }
+  for (const mobile of [false, true]) {
+    const before = pack(mobile, 0);
+    const after = pack(mobile, 4096);
+    assert.ok(after[0].length < after[1].length);
+    assert.ok(!before[0].equals(after[0]));
+    assert.ok(before[1].equals(after[1]));
+    assert.ok(before[2].equals(after[2]));
+    pack(mobile, 0, true);
+  }
 });
 
 test('mobile packing absorbs short tails and bounds every retry', () => {
