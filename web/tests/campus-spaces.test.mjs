@@ -15,6 +15,11 @@ async function model(url) {
   return {bytes, ...gltf};
 }
 
+async function modelFromNavigation() {
+  const bytes = await readFile('web/src/campus-low-bandwidth.glb');
+  return {bytes, ...validateBinaryGltf(bytes, 'campus-low-bandwidth.glb')};
+}
+
 function surfaces(asset, code) {
   const node = asset.nodes.find(n => n.extras?.buildingCode === code);
   assert(node, code);
@@ -187,8 +192,7 @@ test('Clare Market entrance retains matching frames and glazing in the campus an
 test('Clare Market keeps the same risers, rails, threshold panels, side door and red letter profiles at each scale', async () => {
   const detail = await model(catalogue.buildings.find(b => b.code === 'OLD').detailedExterior.url);
   const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
-  const bytes = await readFile('web/src/campus-low-bandwidth.glb');
-  const navigation = {bytes, ...validateBinaryGltf(bytes, 'campus-low-bandwidth.glb')};
+  const navigation = await modelFromNavigation();
 
   // Work in metres along the Clare Market frontage, out onto the street and up.
   function local([x, y, z]) {
@@ -243,12 +247,65 @@ test('Clare Market keeps the same risers, rails, threshold panels, side door and
   checkEntrance(triangles(navigation, masonry));
 });
 
+test("The White Horse and the paired yellow returns stay in place across all three models", async () => {
+  const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
+  const navigation = await modelFromNavigation();
+  const local = ([east, z, south]) => {
+    const x = east + 37.555302, y = south + 1.847023;
+    return [.939887*x + .341485*y, -.341485*x + .939887*y, z];
+  };
+  for (const [code, name, anchors] of [
+    ['CONTEXT', '_WhiteHorse_', [
+      [.13, .632, 4.617], [.38, 1.696, 4.617], // projecting sign
+      [1.114, .303, .969], [2.784, .303, .969], // red sash panel
+      [.102, .456, 4.093], [4.49, .456, 4.093], // gilt fascia rule
+    ]],
+    ['SITE', '_ClementsLane_', [
+      [-5.185, 2.286, .062], [-5.059, 2.286, .062], // two curved returns
+      [14.6, 1.907, .062], [14.6, 2.033, .062],
+      [14.6, 3.79, .062], [14.6, 3.664, .062],
+    ]],
+  ]) {
+    const feature = asset => surfaces(asset, code).filter(p => p.material.name.includes(name));
+    for (const p of feature(campus)) {
+      const name = p.material.name;
+      const twin = feature(mobile).find(q => q.material.name === name);
+      assert.ok(twin, name);
+      // A second Draco encode may round a coordinate by one float32 step
+      // at this distance from the origin. Check every corner and winding.
+      const copy = triangles(mobile, twin);
+      const faces = triangles(campus, p);
+      assert.equal(copy.length, faces.length, name);
+      const samePoint = (a,b) => a.every((x,i) => Math.abs(x-b[i]) < .000005);
+      for (const face of faces) {
+        const match = copy.findIndex(f => f.some((origin, i) =>
+          samePoint(face[0],origin) && samePoint(face[1],f[(i+1)%3]) && samePoint(face[2],f[(i+2)%3])));
+        assert.notEqual(match, -1, name);
+        copy.splice(match, 1);
+      }
+    }
+    const low = surfaces(navigation, code);
+    const section = low.filter(p => {
+      const box = navigation.accessors[p.attributes.POSITION];
+      return box.min[0] < -23 && box.max[0] > -46 && box.min[2] < 11 && box.max[2] > -3;
+    });
+    for (const [asset, parts] of [[campus, feature(campus)], [navigation, section]]) {
+      const matches = new Set();
+      for (const p of parts) for (const face of triangles(asset, p)) for (const point of face) {
+        if (point[0] < -46 || point[0] > -23 || point[2] < -3 || point[2] > 11) continue;
+        const v = local(point);
+        for (const a of anchors) if (a.every((n,i)=>Math.abs(n-v[i]) < .003)) matches.add(a);
+      }
+      assert.deepEqual(anchors.filter(p => !matches.has(p)), [], code);
+    }
+  }
+});
+
 test("The CKK forecourt and portico stay registered from navigation to detail", async () => {
   const ckk = catalogue.buildings.find(b => b.code === 'CKK');
   const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
   const detail = await model(ckk.detailedExterior.url);
-  const bytes = await readFile('web/src/campus-low-bandwidth.glb');
-  const navigation = {bytes, ...validateBinaryGltf(bytes, 'campus-low-bandwidth.glb')};
+  const navigation = await modelFromNavigation();
   function front(asset) {
     return surfaces(asset, 'CKK')
       .filter(p => /CKK(?:376_Fields_|377_Portico_|291_name_dark_lettering)/.test(p.material.name))
