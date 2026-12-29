@@ -163,15 +163,15 @@
   "streetReflections": {
     "path": "/environment/street-reflections.webp",
     "source": "/models/campus.glb",
-    "inputSha256": "3ac2a4b6068ab23aeb1022880fdcda0316c0bcc6e2a8153e8db46660af23990a",
+    "inputSha256": "9f89ee8549a2fba68383ea00d3626a03157875483e54e23aaaa7478b157e93ec",
     "layoutSha256": "b6219ce154924739a45e685a4eb6d2eaa57e05531997520d9095e197a5964704",
     "generatorSha256": "843ca1b31c25fb99be2cea242f1f64b370d8f9f1dab97b032acb32882246b2c2",
     "dimensions": [
       1280,
       1200
     ],
-    "bytes": 175650,
-    "sha256": "504fd80fef8d3babad20861da532493b236d6d579045e5faad158cb18dee5d96",
+    "bytes": 175870,
+    "sha256": "8d1082243a4c7b7ac40b00194a6bfa919aeda34c6867071a2f97e839a71e7c19",
     "views": 72,
     "buildings": 31,
     "scope": "Campus elevations with model-based sun direction and estimated recess shading and street depths."
