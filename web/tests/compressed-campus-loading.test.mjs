@@ -112,6 +112,37 @@ test('the campus Worker serves the verified Brotli bytes for the requested relea
   assert.equal(legacy.status,200);
 });
 
+test('a segment pin follows identical bytes across releases and rejects stale or absent pins', async () => {
+  for (const mobile of [false, true]) {
+    const f = withBrotli(fixture(mobile));
+    const part = f.manifest.parts[1].brotli;
+    const env = {ASSETS:{fetch:async request => {
+      const {pathname} = new URL(request.url);
+      if (pathname === part.path) return new Response(f.parts[1].brotli);
+      assert.equal(pathname, mobile ? '/models/mobile-campus.json' : '/models/campus-parts.json');
+      return Response.json(f.manifest);
+    }}};
+    const url = 'https://campus.test/models/campus.glb?br=' + (mobile ? 'mobile-1' : '1');
+    const pin = '&h=' + part.sha256;
+    const get = (query, headers) => worker.fetch(new Request(url + query, {
+      headers:{'Accept-Encoding':'br', ...headers},
+    }), env);
+    const response = await get(pin);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('ETag'), '"' + part.sha256 + '"');
+    assert.match(response.headers.get('Cache-Control'), /immutable/);
+    assert.ok(Buffer.from(await response.arrayBuffer()).equals(f.parts[1].brotli));
+    const oldRevision = f.manifest.sourceModelSha256;
+    f.manifest.sourceModelSha256 = 'b'.repeat(64);
+    assert.equal((await get(pin, {'If-None-Match':response.headers.get('ETag')})).status, 304);
+    for (const query of ['', '&h=', '&h=broken', pin + '&v=', pin + '&v=' + oldRevision, '&h=' + 'e'.repeat(64)]) {
+      const denied = await get(query);
+      assert.equal(denied.status, 404);
+      assert.equal(denied.headers.get('Cache-Control'), 'no-store');
+    }
+  }
+});
+
 test('HTTP-decoded Brotli uses gzip only for the segment a static preview cannot serve',async()=>{
   const f = withBrotli(fixture());
   const requests = [];
@@ -126,6 +157,7 @@ test('HTTP-decoded Brotli uses gzip only for the segment a static preview cannot
   assert.equal(requests.filter(url=>url.includes('?br=')).length,3);
   for (const url of requests.filter(path=>path.includes('?br='))) {
     const query = new URL(url,'https://campus.test').searchParams;
+    assert.equal(query.has('v'), false);
     assert.equal(query.get('h'),f.manifest.parts[Number(query.get('br'))].brotli.sha256);
   }
   assert.deepEqual(requests.filter(url=>url.endsWith('.gz')),[f.parts[1].compressed.path]);
