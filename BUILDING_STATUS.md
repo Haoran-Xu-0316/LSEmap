@@ -1,6 +1,12 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v375-verified/LSE_campus_detailed_v375.blend。
+当前合并原生模型为result/blender/v377-verified/LSE_campus_detailed_v377.blend。
+
+### 2026年12月29日Cheng Kin Ku Building
+
+v376根据[校方物业手册第17页](https://info.lse.ac.uk/staff/divisions/estates-division/Assets/Documents/WEB-150dpi-26-0097-Property-Handbook-web-v11.pdf#page=17)、9月18日的两张[街景照片](https://www.shutterstock.com/image-photo/london-uk-sep-18-2026-entrance-2846554239)和[AccessAble路线记录](https://www.accessable.co.uk/london-school-of-economics/access-guides/route-plan-9-the-cheng-kin-ku-building-to-holborn-station)重建前庭。入口正前方保留连续通路，金属路桩净距按1.70米建模。靠近座椅的三级台阶接上人行道，铺装走向与立面一致。路径坡度、板材分缝、座椅位置及两侧高差为估计，手册照片的拍摄日期未确认。
+
+v377重建采光窗外侧13块放射拱石及4扇窗上方的平拱。楼名宽度从约1.19米改为2.67米，补齐柱脚、柱头和檐下齿饰。两次更新合计增加2,356个三角面。原有玻璃、立柱和窗内卷帘保留。
 
 ### 2026年12月29日Old Building学生服务中心
 
