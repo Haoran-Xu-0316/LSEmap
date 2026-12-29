@@ -35,6 +35,27 @@ test('the navigation base and full streets meet the horizon at the same boundary
   assert.equal(roof.onBeforeCompile, THREE.Material.prototype.onBeforeCompile);
 });
 
+test('Jointed steps and paths retain filtered aggregate on both sides of the detail swap', () => {
+  const textures = createGroundTextureState();
+  for (const name of ['OLD374_Clare_flamed_granite', 'OLD374_Clare_granite_lighter', 'OLD374_Clare_honed_granite',
+    'OLD374_Clare_granite_coping', 'OLD374_Clare_pale_paving', 'OLD293_HOUGHTON_tactile_stone',
+    'WEBSTER314_paving_lighter', 'BUSH326_paving', 'LincolnSquare324_street_granite', 'CrownHouse346_granite',
+    'WestKingsway347_granite', 'SpaceHouse353_silver_granite', 'SITE322_Clement_kerb', 'KGS324_worn_pale_granite_steps_stone',
+    'CON_V30_fine_grey_granite', 'CON208_neutral_gray_granite', 'SAR298_charcoal_granite']) {
+    for (const prefix of ['WEB_', 'WEB_DETAIL_']) {
+      assert.equal(outdoorSurfaceKind(prefix + name), 'stone', name);
+      const {uniforms, fragmentShader} = compileFinish(prefix + name, {textures});
+      assert.equal(uniforms.groundFinish, textures.stone);
+      assert.equal(uniforms.surfaceFleck.value > .08, name.includes('granite'));
+      assert.match(fragmentShader, /grainVisibility.*fwidth/);
+      assert.doesNotMatch(fragmentShader, /slabVisibility/);
+    }
+  }
+  for (const name of ['OLD374_Clare_stone_joint', 'OLD375_Clare_brushed_alloy', 'OLD375_Clare_ribbed_plate',
+    'SAR298_smoked_pavement_glass', 'SITE_V48_globe_paving_inlay', 'OLD293_HOUGHTON_tactile'])
+    assert.equal(outdoorSurfaceKind('WEB_' + name), null, name);
+});
+
 test('Old Building keeps its carved stone courses and the same filtered finish in both layers', () => {
   const campus = compileFinish('WEB_OLD313_limestone_1');
   const detail = compileFinish('WEB_DETAIL_OLD313_limestone_1');
