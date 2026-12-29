@@ -12,6 +12,7 @@ export const statusNames = {
 // carries the original camera, not a building to isolate when a match opens.
 export const campusLandmarks = [
   { image: "saw-globe", host: "SAW", name: "大地球", aliases: ["Globe", "The World Turned Upside Down", "世界颠倒", "颠倒的世界", "地球仪"] },
+  { image: "saw-artwork-tablet", host: "SAW", name: "地球铭牌", aliases: ["Globe plaque", "大地球铭牌", "Mark Wallinger"] },
   { image: "LIF-park-public", host: "MAR", name: "Lincoln’s Inn Fields", aliases: ["林肯公园", "Lincoln Inn Fields", "LIF"] },
   { image: "lincoln-northwest-gate", host: "MAR", name: "林肯公园西北入口", aliases: ["林肯公园入口", "林肯公园西北门", "LIF Northwest Gate"] },
   { image: "lincoln-southwest-crossing", host: "MAR", name: "林肯公园西南门斑马线", aliases: ["林肯公园西南入口", "LIF Southwest Crossing"] },
@@ -27,6 +28,7 @@ export const campusLandmarks = [
   { image: "white-horse", host: "SHF", name: "Ye Old White Horse", aliases: ["白马酒吧", "白马酒馆", "White Horse", "Ye Olde White Horse", "2 St Clement’s Lane"] },
   { image: "clements-lane", host: "PAR", name: "St Clement’s Lane", aliases: ["克莱门特巷", "圣克莱门特巷", "Clements Lane"] },
   { image: "sheffield-street", host: "SAW", name: "Sheffield Street", aliases: ["谢菲尔德街"] },
+  { image: "pea-sheffield-plate", host: "PEA", name: "谢菲尔德街路牌", aliases: ["Sheffield Street sign", "谢菲尔德街街牌"] },
   { image: "carey-telephone-kiosks", host: "LRB", name: "Carey Street红色电话亭", aliases: ["Carey Street", "红色电话亭"] },
   { image: "clements-inn-gateway", host: "PEL", name: "Clement’s Inn南口", aliases: ["Clement’s Inn", "克莱门特巷南口"] },
   { image: "watkins-plaza", host: "LRB", name: "John Watkins Plaza", aliases: ["沃特金斯广场", "图书馆广场", "John Watkins广场"] },
@@ -51,6 +53,9 @@ const roomKey = value => value.normalize("NFKD").toLowerCase().replace(/[^\p{L}\
 const roomAliases = {
   "old-ssc": ["学生服务中心"],
   "old-foyer": ["Old Building foyer", "老楼门厅"],
+  "saw-denning": ["Denning Learning Space", "Denning Learning Café", "Denning学习空间", "原咖啡厅"],
+  "con-methodology": ["CON一层学习区"],
+  "con-tea-point": ["CON一层茶水间"],
   "saw-three-tuns": ["Three Tuns Bar", "酒吧"],
 };
 
@@ -202,7 +207,7 @@ export const buildingDetails = {
   "PEA": {
     "description": "Peacock Theatre入口以三组双扇玻璃门、14枚铜色星芒、立体剧院名和悬挑双面招牌展开。上部浅色三列窗与临街浅挑格架相接，右侧低翼保留屋顶百叶，侧面为深色砖墙。",
     "note": "观众厅依据2022年图纸和2023年技术规格建模。池座入口局部依据2026年场馆导览和踏勘照片，未实测的楼梯标高和家具尺寸为估算。",
-    "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"], ["pea-ticket-foyer-interior", "售票门厅与圆形吊顶"], ["pea-ticket-stair-interior", "红地毯楼梯与候场座席"], ["pea-stalls-bar-threshold", "池座酒吧、升降台与门槛"]]
+    "images": [["pea-exterior", "Peacock Theatre外观"], ["pea-paired-entrance", "Peacock三组双扇入口"], ["pea-frontage", "剧院入口、路桩与双黄线"], ["pea-side", "砖墙侧面与低位百叶"], ["pea-sheffield-plate", "谢菲尔德街路牌"], ["pea-interior", "Peacock观众厅与舞台"], ["pea-stalls-interior", "Peacock Stalls与舞台口"], ["pea-circle-interior", "Peacock楼座与池座"], ["pea-ticket-foyer-interior", "售票门厅与圆形吊顶"], ["pea-ticket-stair-interior", "红地毯楼梯与候场座席"], ["pea-stalls-bar-threshold", "池座酒吧、升降台与门槛"]]
 },
   "PEL": {
     "description": "Pethick-Lawrence House银色门楣下，左边是旋转玻璃门，右边的单门通往接待台和客梯。",
@@ -344,7 +349,7 @@ export const buildingDetails = {
     entranceImage: "saw-sheffield-entrance",
     description:
       "Sheffield Street转角的红砖屏风顺着街道折转。入口处，两组红色钢撑托起雨篷，木格栅后是挑高门厅和夹层。",
-    note: "内部按2014指南区分七层轮廓，保留主楼梯并协调平台连接。绝对尺度、层高和楼梯位置为估算，未复原完整房间及2026年布局。",
+    note: "地球与街牌按现场照片定位，铭牌按作品信息复原。室内参考2014年指南，层高和楼梯位置为估算。Denning原咖啡厅现为学习空间。",
     images: [
       ["saw-exterior", "Saw Swee Hock折面立面"],
       ["saw-sheffield-entrance", "Sheffield Street入口"],
@@ -353,6 +358,7 @@ export const buildingDetails = {
       ["saw-sixth-arrival-interior", "六层梯孔与到达平台"],
       ["saw-public-interior", "公共楼层与主楼梯"],
       ["saw-globe", "The World Turned Upside Down"],
+      ["saw-artwork-tablet", "地球铭牌"],
       ["sheffield-street", "Sheffield Street"],
       ["sheffield-clay-setts", "Sheffield Street树池旁红砖铺面"],
       ["sheffield-shop-frontage", "Sheffield Street店前红砖与约克石步道"],
