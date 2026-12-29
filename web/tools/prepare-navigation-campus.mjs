@@ -140,10 +140,10 @@ function append(batch, p, rgb, code) {
   // tolerance can remove a whole trunk or a pavilion support at once.
   const timber = (code === 'LANDSCAPE' || code === 'SITE') &&
     (/Oak public interior$/.test(name) || name === 'WEB_PARK233_estimated_timber' || isPlaneBark(name));
-  // A single street view spans both sides of the red enamel and the edge of
-  // each riser. Losing either makes the letters or steps pop in on upgrade.
-  const clare = code === 'OLD' && name.startsWith('WEB_OLD374_Clare_');
-  const entrance = clare && /enamel|granite|stone_joint|pale_paving|stainless_steel/.test(name);
+  // Retain the sign, risers and metal strips through the first model swap.
+  // The simplifier's 75 mm tolerance would erase the 24 mm landing ribs.
+  const clare = code === 'OLD' && /^WEB_OLD37[45]_Clare_/.test(name);
+  const entrance = clare && /OLD375_Clare_|enamel|granite|stone_joint|pale_paving|stainless_steel/.test(name);
   const preserve = entrance || timber || code === 'CONTEXT' && contextFrontageRole(name) ||
     code === 'SITE' && (pavingDisc.test(name) || name === streetGrout) ||
     code === 'LANDSCAPE' && (name === courtPosts || ['grass','gravel'].includes(outdoorSurfaceKind(name)));
