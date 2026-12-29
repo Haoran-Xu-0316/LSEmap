@@ -503,7 +503,7 @@ export class CampusViewer {
         : [object.material];
       let owner = object;
       while (owner && !owner.userData.buildingCode) owner = owner.parent;
-      const front = this.streetReflections.fronts.get(owner?.userData.buildingCode);
+      const buildingFront = this.streetReflections.fronts.get(owner?.userData.buildingCode);
       object.material = materials.map((material) => {
         const copy = material.clone();
         prepareGlazingSides(copy);
@@ -522,8 +522,12 @@ export class CampusViewer {
           }
           return copy;
         }
+        // The pub's shopfront continues the Sheffield Street side elevation
+        // on St Clement's Lane. The same atlas tile faces Parish Hall.
+        const pub = contextMeshes.has(object) && copy.name.startsWith("WEB_WhiteHorse_");
+        const front = pub ? this.streetReflections.fronts.get("SHF") : buildingFront;
         refineMaterialFinish(copy, this.environmentTarget.texture, front);
-        if (contextMeshes.has(object) && !isGlazingMaterial(copy)) {
+        if (contextMeshes.has(object) && !pub && !isGlazingMaterial(copy)) {
           // Calm opaque surroundings without overwriting the same glass
           // reflection finish used by selected campus buildings.
           // Retain authored wall/roof colour roles before shader uniforms exist.
@@ -1807,12 +1811,19 @@ export class CampusViewer {
       sheetTop: mobileLayout.matches && this.activeCode ? height * this.mobileDetailFraction() : null,
     });
     const projected = new THREE.Vector3();
+    // Below the roofline, remote tags otherwise sit over the shopfront in
+    // front of the camera. Limit them to the current focus distance plus
+    // one short street frontage. No depth readback or per-tag raycast.
+    const eye = this.camera.position;
+    const nearRoofs = (eye.distanceTo(this.controls.target) + 22) ** 2;
     const ordered = !this.activeCode ? this.labels : [...this.labels].sort(
       (a, b) => Number(b.code === this.activeCode) - Number(a.code === this.activeCode),
     );
     for (const label of ordered) {
       projected.copy(label.position).project(this.camera);
-      const visible = this.labelsVisible && this.mode === "campus" &&
+      const inFocus = label.code === this.activeCode || eye.y >= label.position.y ||
+        label.position.distanceToSquared(eye) <= nearRoofs;
+      const visible = this.labelsVisible && this.mode === "campus" && inFocus &&
         projected.z > -1 && projected.z < 1 &&
         (this.groups.get(label.code)?.visible || this.exteriors.get(label.code)?.visible ||
           this.activeDetail?.code === label.code);
