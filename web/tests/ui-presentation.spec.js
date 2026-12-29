@@ -2,6 +2,27 @@ import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 
 const {buildings} = JSON.parse(await readFile('web/tools/building-metadata.json', 'utf8'));
+test('street views clear distant roof tags and restore them in the overview', async ({page}) => {
+  await page.setViewportSize({width: 1360, height: 760});
+  await page.goto('/');
+  const search = page.getByRole('searchbox');
+  const visibleLabels = page.locator('.map-label:visible');
+  await expect(visibleLabels.first()).toBeVisible({timeout: 45000});
+  for (const [query, title] of [['白马酒吧', 'Ye Old White Horse'], ['圣克莱门特巷', 'St Clement’s Lane']]) {
+    await search.fill(query);
+    await expect(page.locator('[data-landmark][data-exact]')).toBeEnabled();
+    await search.press('Enter');
+    await expect(page.locator('#view-mode')).toHaveText(title);
+    await expect(page.locator('.building-row').first()).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('#labels-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#context-toggle')).toHaveAttribute('aria-pressed', 'true');
+    await expect(visibleLabels).toHaveCount(0);
+    await page.locator('#overview').click();
+    await expect(page.locator('#view-mode')).toHaveText('校园全景');
+    await expect(visibleLabels.first()).toBeVisible();
+  }
+});
+
 test('a selected street keeps a compact result and a stable full-width canvas', async ({page}) => {
   await page.setViewportSize({width: 1360, height: 760});
   await page.goto('/');
@@ -397,8 +418,11 @@ test.describe('phone navigation', () => {
     await page.locator('#index-toggle').tap();
     const search = page.getByRole('searchbox');
     await search.fill('酒吧');
+    const pub = page.locator('[data-landmark="white-horse"]');
+    await expect(pub).toBeEnabled();
     await expect(page.locator('.building-row[data-code="GIV"]')).toBeVisible();
     await expect(page.locator('[data-space="saw-three-tuns"]')).toBeVisible();
+    await expect(pub).toBeVisible();
     const room = /\/models\/details\/saw-three-tuns-interior-[\w-]+\.glb(?:\.gz)?$/;
     await page.route(room, route => route.abort());
     await search.fill('Three Tuns');
@@ -497,6 +521,8 @@ test.describe('phone navigation', () => {
       ["Lincoln's Inn Fields", 'LIF-park-public'], ['Houghton Street', 'houghton-aldwych-gateway'],
       ['林肯公园入口', 'lincoln-northwest-gate'], ['球场入口', 'LIF-court-entry'],
       ['前庭', 'ckk-forecourt'], ['CKK forecourt', 'ckk-forecourt'],
+      ['白马酒吧', 'white-horse'], ['Ye Olde White Horse', 'white-horse'],
+      ['圣克莱门特巷', 'clements-lane'], ["St Clement's Lane", 'clements-lane'],
       ['校标', 'old-clare-approach'], ['LSE letters', 'old-clare-approach'],
       ['坡道', 'old-clare-ramp'], ['Clare Market ramp', 'old-clare-ramp'],
       ['葡萄牙街', 'portugal-serle-roadway'], ['谢菲尔德街', 'sheffield-street'],
