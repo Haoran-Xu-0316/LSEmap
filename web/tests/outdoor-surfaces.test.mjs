@@ -35,6 +35,24 @@ test('the navigation base and full streets meet the horizon at the same boundary
   assert.equal(roof.onBeforeCompile, THREE.Material.prototype.onBeforeCompile);
 });
 
+test('St Clement’s Lane has smaller staggered setts on the same axis as its footways', () => {
+  const textures = createGroundTextureState();
+  const footway = compileFinish('WEB_ClementsLane_stone', {textures});
+  const middle = compileFinish('WEB_ClementsLane_setts', {textures});
+  const base = compileFinish('WEB_Pale campus paving', {textures});
+  assert.equal(footway.key, base.key);
+  assert.equal(middle.key, base.key);
+  for (const finish of [footway, middle]) {
+    const {x, y} = finish.uniforms.slabProjection.value;
+    assert.ok(Math.abs(4.31781 * y + 1.56877 * x) < .00001);
+    assert.deepEqual(finish.uniforms.slabOrigin.value.toArray(), [-37.555302, -1.847023]);
+  }
+  assert.deepEqual(middle.uniforms.slabProjection.value.toArray().slice(2), [.219, .13]);
+  assert.deepEqual(footway.uniforms.slabProjection.value.toArray().slice(2), [.614, .40]);
+  assert.equal(outdoorSurfaceKind('WEB_ClementsLane_paint'), null);
+  assert.equal(outdoorSurfaceKind('WEB_ClementsLane_iron'), null);
+});
+
 test('Forecourt paving follows the CKK frontage and reuses the filtered slab program', () => {
   const textures = createGroundTextureState();
   const plaza = compileFinish('WEB_Pale campus paving', {textures});
