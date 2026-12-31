@@ -601,7 +601,33 @@ export class CampusViewer {
       let limit = baseBytes;
       // The first few batches tend to contain many distinct shader variants.
       let batchSize = 16;
-      if (!await this.waitForBackgroundFrame()) return false;
+      // Reuse an idle slot only while the browser reports enough headroom.
+      // Timers and timed-out callbacks keep the single-batch fallback.
+      let deadline, slotStart;
+      const signal = this.loadController.signal;
+      // On an idle canvas the browser may not present another frame. Submit
+      // only outstanding programs and let disposal release the temporary target.
+      function waitForPrograms(ready) {
+        if (!ready) return;
+        const submit = setTimeout(() => {
+          if (!signal.aborted) renderer.getContext().flush();
+        }, 32);
+        let cancel;
+        const cancelled = new Promise(resolve => {
+          cancel = resolve;
+          if (signal.aborted) resolve();
+          else signal.addEventListener("abort", cancel, {once:true});
+        });
+        return Promise.race([ready, cancelled]).finally(() => {
+          clearTimeout(submit);
+          signal.removeEventListener("abort", cancel);
+        });
+      }
+      const idleSlot = () => this.waitForBackgroundFrame(undefined, signal, slot => {
+        deadline = slot;
+        slotStart = performance.now();
+      });
+      if (!await idleSlot()) return false;
       syncDaylight();
       for (let index = 0; index < meshes.length;) {
         const started = performance.now();
@@ -619,9 +645,10 @@ export class CampusViewer {
         }
         const ready = compileCampusShaders(this, uploads, {target});
         const setupMs = performance.now() - started;
-        const [, canUpload] = await Promise.all([ready, this.waitForBackgroundFrame()]);
-        if (!canUpload || this.disposed || this.loadController.signal.aborted) return false;
-        if (this.navigationIsBusy() && !await this.waitForBackgroundFrame()) return false;
+        const reuseSlot = deadline && performance.now() - slotStart < 3 && deadline.timeRemaining() > 7;
+        const [, canUpload] = await Promise.all([waitForPrograms(ready), reuseSlot || idleSlot()]);
+        if (!canUpload || this.disposed || signal.aborted) return false;
+        if (this.navigationIsBusy() && !await idleSlot()) return false;
         // A gesture or daylight update may have interrupted GPU compilation.
         syncDaylight();
         const drawStart = performance.now();
@@ -746,17 +773,17 @@ export class CampusViewer {
     });
     this.environmentReady = Promise.all([loadOutdoorEnvironment(this), loadGroundTextures(this),
       district ?? loadDistrictContext(this), loadStreetReflections(this)]);
-    const refine = navigation && transfer.refine;
-    // Keep the same measured network budget for the nearby facade queue.
-    // Explicitly selected buildings always load, even on a metered link.
-    this.allowNearbyExteriors = Boolean(refine) || (!navigation && !this.budget.mobile);
-    if (refine) {
+    // Explicit selections stay available on metered connections. Let the
+    // transfer enable background detail when the measured link recovers.
+    this.allowNearbyExteriors = !navigation && !this.budget.mobile;
+    if (navigation) transfer.whenRefinable?.(this.loadController.signal, refine => {
+      this.allowNearbyExteriors = true;
       const startTransfer = !deferDistrict && !this.activeCode && !document.hidden && !this.interacting;
       this.refinement = this.refineCampus(refine, startTransfer).catch(error => {
         if (!this.disposed && error.name !== "AbortError")
           console.warn("Keeping the navigation model while detail is unavailable", error);
       });
-    }
+    });
   }
 
   // Explicit desktop preloads belong to the caller (e.g. the full gallery renderer).
@@ -830,7 +857,7 @@ export class CampusViewer {
 
   // Download/decode off the navigation path; attach only after inertia settles.
   // An explicitly selected building keeps priority over background decoration.
-  waitForBackgroundFrame(isPriority = () => false, signal = this.loadController.signal) {
+  waitForBackgroundFrame(isPriority = () => false, signal = this.loadController.signal, onIdle) {
     return new Promise((resolve) => {
       let timer = null, idle = null;
       const finish = (ready) => {
@@ -841,11 +868,12 @@ export class CampusViewer {
       };
       const aborted = () => finish(false);
       const busy = () => !isPriority() && this.navigationIsBusy();
-      const completeIfCurrent = () => {
+      const completeIfCurrent = deadline => {
         idle = null;
         if (signal.aborted || this.disposed) return finish(false);
         // A wheel start/end can occur between the idle request and its callback.
         if (busy()) return check();
+        onIdle?.(deadline);
         finish(true);
       };
       const check = () => {
