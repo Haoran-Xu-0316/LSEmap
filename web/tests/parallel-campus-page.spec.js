@@ -8,7 +8,7 @@ const overview = /^\/assets\/campus-low-bandwidth-[\w-]+\.glb\.gz$/;
 // throttled transfer. Unrelated Resource Timing entries remain untouched.
 async function networkProfile(page, connection, duration) {
   await page.addInitScript(({connection, duration}) => {
-    Object.defineProperty(navigator, 'connection', {value:connection});
+    Object.defineProperty(navigator, 'connection', {value:Object.assign(new EventTarget(), connection)});
     if (duration === undefined) return;
     const original = performance.getEntriesByName.bind(performance);
     performance.getEntriesByName = (url, type) => {
@@ -77,6 +77,37 @@ test('navigate before the full campus arrives, then restore the full still witho
     await expect(page.locator('#fallback')).toBeHidden();
     expect(errors).toEqual([]);
   } finally { release(); }
+});
+
+test('network recovery upgrades once, respecting data saver and the current bearing', async ({page}) => {
+  await networkProfile(page, {saveData:false, effectiveType:'3g', downlink:1}, 800);
+  const requests = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (segment.test(path)) requests.push(path);
+  });
+  const update = profile => page.evaluate(value => {
+    Object.assign(navigator.connection, value).dispatchEvent(new Event('change'));
+  }, profile);
+  const canvas = page.locator('canvas');
+  await page.goto('/');
+  await expect(canvas).toHaveAttribute('data-campus-quality', 'navigation');
+  await update({saveData:true, effectiveType:'4g', downlink:10});
+  await expect(canvas).toHaveAttribute('data-district-ready', 'true');
+  expect(requests).toEqual([]);
+  const bearing = () => page.locator('#north svg').evaluate(el => el.style.transform);
+  const initial = await bearing();
+  await page.mouse.move(880, 475);
+  await page.mouse.down();
+  await page.mouse.move(650, 470, {steps:10});
+  await page.mouse.up();
+  await expect.poll(bearing).not.toBe(initial);
+  await update({saveData:false});
+  await update({downlink:14});
+  await expect(canvas).toHaveAttribute('data-campus-quality', 'full', {timeout:60000});
+  expect(await bearing()).not.toBe(initial);
+  const manifest = await (await page.request.get('/models/campus-parts.json')).json();
+  expect(requests.sort()).toEqual(manifest.parts.map(part => part.compressed.path).sort());
 });
 
 test('a failed refinement keeps the interactive overview and detailed selection', async ({page}) => {
