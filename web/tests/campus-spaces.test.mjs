@@ -247,25 +247,54 @@ test('Clare Market keeps the same risers, rails, threshold panels, side door and
   checkEntrance(triangles(navigation, masonry));
 });
 
-test("Sheffield Street lettering, the angled tablet and rail cover survive every model change", async () => {
+test("library entry and upper glazing retain distinct optical properties", async () => {
+  const library = await model(catalogue.buildings.find(b => b.code === 'LRB').detailedExterior.url);
+  const panes = surfaces(library, 'LRB').filter(p => p.material.name.includes('LRB233_'));
+  assert.equal(panes.filter(p => p.material.name.includes('entry_dielectric')).length, 1);
+  assert.ok(panes.some(p => p.material.name.includes('limited_transmission')));
+  for (const {material} of panes) {
+    assert.equal(material.alphaMode, 'BLEND');
+    assert.equal(material.extras.webSurfaceRole, 'glazing');
+    assert.equal(material.pbrMetallicRoughness.metallicFactor, 0);
+    const alpha = material.name.includes('entry_dielectric') ? .30 : .76;
+    assert.ok(Math.abs(material.pbrMetallicRoughness.baseColorFactor[3] - alpha) < .00001);
+  }
+});
+
+test("street signs and window graphics keep their outlines through every model swap", async () => {
   const mobile = await model((await json('web/public/models/mobile-campus.json')).url);
   const navigation = await modelFromNavigation();
-  const theatre = await model(catalogue.buildings.find(b => b.code === 'PEA').detailedExterior.url);
-  for (const code of ['PEA', 'SITE']) {
-    const panels = asset => surfaces(asset, code).filter(p => p.material.name.includes('_GlobeCourt_'));
+  // The library window runs diagonally across the plaza. Work in metres
+  // along and out from the facade so the glass behind the film is excluded.
+  function watkins([east, height, south]) {
+    const x = east - 33.98667048, z = south + 8.98161177;
+    return [.76127046*x + .64843446*z, height, -.64843446*x + .76127046*z];
+  }
+  const studies = [
+    {code:'PEA', tag:'_GlobeCourt_', zones:[[-55.9, -55.4, 3.71, 4.12, 22.47, 23.41]]},
+    {code:'SITE', tag:'_GlobeCourt_', zones:[
+      [-47.84, -47.2, .055, .15, 22.09, 22.64], [-54.8, -54.58, .16, .87, 22.37, 23.66],
+    ]},
+    {code:'LRB', tag:'_WatkinsLibrary_', local:watkins, zones:[
+      [-6.56, -4.83, .73, 1.65, .122, .15], [-4.41, -3.35, .83, 2.19, .134, .195],
+    ]},
+  ];
+  for (const {code, tag, zones, local} of studies) {
+    const panels = asset => surfaces(asset, code).filter(p => p.material.name.includes(tag));
     const originals = panels(campus);
     assert.ok(originals.length >= 4, code);
     const points = originals.flatMap(p => triangles(campus, p).flat());
-    // Navigation combines enamel, metal and paint in larger colour batches.
-    // Compare actual letter outlines in world space regardless of vertex order.
-    const zones = code === 'PEA'
-      ? [[-55.9, -55.4, 3.71, 4.12, 22.47, 23.41]]
-      : [[-47.84, -47.2, .055, .15, 22.09, 22.64], [-54.8, -54.58, .16, .87, 22.37, 23.66]];
-    for (const asset of code === 'PEA' ? [mobile, navigation, theatre] : [mobile, navigation]) {
+    const variants = [mobile, navigation];
+    if (code !== 'SITE') variants.push(await model(catalogue.buildings.find(b => b.code === code).detailedExterior.url));
+    // Navigation combines paint and metal in larger vertex colour batches.
+    for (const asset of variants) {
       const candidates = asset === navigation ? surfaces(asset, code) : panels(asset);
       const actual = candidates.flatMap(p => triangles(asset, p).flat());
       for (const [left,right,low,high,near,far] of zones) {
-        const inside = ([x,y,z]) => x >= left && x <= right && y >= low && y <= high && z >= near && z <= far;
+        const inside = point => {
+          const [x,y,z] = local ? local(point) : point;
+          return x >= left && x <= right && y >= low && y <= high && z >= near && z <= far;
+        };
         const reference = points.filter(inside);
         assert.ok(reference.length >= 100);
         const available = actual.filter(inside);
