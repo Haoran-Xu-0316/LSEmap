@@ -529,6 +529,8 @@ test.describe('phone navigation', () => {
       ['坡道', 'old-clare-ramp'], ['Clare Market ramp', 'old-clare-ramp'],
       ['葡萄牙街', 'portugal-serle-roadway'], ['谢菲尔德街', 'sheffield-street'],
       ['Portsmouth Street', 'portsmouth-street'],
+      ['图书馆入口', 'lrb-watkins-front'], ['Library entrance', 'lrb-watkins-front'],
+      ['图书馆展厅', 'lrb-gallery-window'], ['Library Gallery', 'lrb-gallery-window'],
       ['John Watkins Plaza', 'watkins-plaza'], ['LSE Square', 'lse-square-paving'],
     ]) {
       if (!(await search.isVisible())) await toggle.tap();
