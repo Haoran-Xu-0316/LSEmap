@@ -49,7 +49,9 @@ for (const mobile of [false, true]) {
       // warm load. Count only copies made directly from the verified GLB.
       await page.addInitScript(bytes => {
         // Exercise a full transfer independently of Chromium's current network estimate.
-        Object.defineProperty(navigator, 'connection', {value:{effectiveType:'4g', downlink:10}});
+        const limited = sessionStorage.getItem('testLimitedLink');
+        const profile = limited ? {effectiveType:'3g', downlink:0.7} : {effectiveType:'4g', downlink:10};
+        Object.defineProperty(navigator, 'connection', {value:profile});
         window.modelSlices = {count:0, largest:0};
         const slice = ArrayBuffer.prototype.slice;
         ArrayBuffer.prototype.slice = function (...args) {
@@ -110,10 +112,16 @@ for (const mobile of [false, true]) {
       expect(await page.evaluate(() => window.delayedCacheOpen)).toBe(true);
       expect(requests).toEqual([]);
       await expect(canvas).toHaveAttribute('data-sky-ready', 'true');
+      // A slow estimate still permits the local full model. Keep the delayed
+      // database open in place to test the same bounded warm read.
+      await page.evaluate(() => sessionStorage.setItem('testLimitedLink','1'));
+      const limitedMs = await open(true);
+      expect(await page.evaluate(() => window.delayedCacheOpen)).toBe(true);
+      expect(requests).toEqual([]);
       expect(errors).toEqual([]);
       await mkdir(output, {recursive: true});
       const file = mobile ? 'mobile-measurement.json' : 'measurement.json';
-      const measurement = {coldMs, warmMs, delayedMs, slices, coldCampusSegments, warmCampusSegments: requests.length, errors};
+      const measurement = {coldMs, warmMs, delayedMs, limitedMs, slices, coldCampusSegments, warmCampusSegments: requests.length, errors};
       await writeFile(output + '/' + file, JSON.stringify(measurement, null, 2) + '\n');
       await page.screenshot({path: output + '/' + profile + '.png'});
     });
