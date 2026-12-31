@@ -359,7 +359,22 @@ export class CampusViewer {
       if (document.hidden) this.cancelFrame();
       else this.needsRender = true;
     }, { signal: this.loadController.signal });
-    this.resizeObserver = new ResizeObserver(() => this.resize());
+    if (this.budget.mobile) {
+      // A suspended frame must not carry the previous viewport's drag into
+      // the next orientation. Keep live gestures and camera flights intact.
+      matchMedia("(orientation: portrait)").addEventListener("change", () => {
+        if (!this.inertiaMoving || this.interacting || this.transition) return;
+        stopControlInertia(this.controls);
+        this.inertiaMoving = false;
+        this.needsRender = true;
+      }, {signal:this.loadController.signal});
+    }
+    // WebKit can deliver an intermediate viewport while CSS switches between
+    // the side panel and bottom sheet. Resize once before the next draw.
+    this.resizeObserver = new ResizeObserver(() => {
+      this.resizePending = true;
+      this.requestFrame();
+    });
     this.resizeObserver.observe(container);
     this.configureNavigation();
     this.resize();
@@ -776,14 +791,14 @@ export class CampusViewer {
     // Explicit selections stay available on metered connections. Let the
     // transfer enable background detail when the measured link recovers.
     this.allowNearbyExteriors = !navigation && !this.budget.mobile;
-    if (navigation) transfer.whenRefinable?.(this.loadController.signal, refine => {
-      this.allowNearbyExteriors = true;
+    if (navigation) transfer.whenRefinable?.(this.loadController.signal, (refine, {cacheOnly = false} = {}) => {
+      this.allowNearbyExteriors = !cacheOnly;
       const startTransfer = !deferDistrict && !this.activeCode && !document.hidden && !this.interacting;
       this.refinement = this.refineCampus(refine, startTransfer).catch(error => {
         if (!this.disposed && error.name !== "AbortError")
           console.warn("Keeping the navigation model while detail is unavailable", error);
       });
-    });
+    }, this.environmentReady);
   }
 
   // Explicit desktop preloads belong to the caller (e.g. the full gallery renderer).
@@ -968,10 +983,11 @@ export class CampusViewer {
   }
 
   resize() {
+    this.resizePending = false;
     const width = this.container.clientWidth;
     const height = this.container.clientHeight;
     if (!width || !height) return;
-    // Read layout only on ResizeObserver notifications, not every orbit frame.
+    // Read layout only when the container changed or a view explicitly refits.
     const ratio = stablePixelRatio(width, height);
     if (width === this.viewportWidth && height === this.viewportHeight && ratio === this.renderer.getPixelRatio()) return;
     this.viewportWidth = width;
@@ -1871,6 +1887,7 @@ export class CampusViewer {
   }
 
   drawFrame(time) {
+    if (this.resizePending) this.resize();
     if (this.transition) {
       const state = this.transition;
       const progress = Math.min(1, (time - state.start) / state.duration);
