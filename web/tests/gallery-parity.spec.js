@@ -44,6 +44,7 @@ test('all gallery views use the current production renderer and source model', a
 
 // Multiple gallery cameras can share a room, so identify each comparison by its asset name.
 const streetViews = new Set([
+  'mar-roof-garden', 'ckk-roof-terrace', 'cbg-level2-terrace',
   'old-houghton-entrance', 'old-houghton-glazing', 'old-side-approach', 'old-approach', 'old-heraldry',
   'old-houghton-bays', 'old-houghton-planters', 'old-houghton-notices',
   'pan-office-windows', 'faw-folded-windows',
@@ -65,6 +66,7 @@ const galleryEntries = [
   { code: '61A', name: '61a-interior', detail: 'interior-61A' },
   { code: '61A', name: '61a-lobby6-interior', detail: 'interior-61A', section: 'lobby-6' },
   { code: 'SAW', name: 'saw-globe', detail: 'campus' },
+  ...['LIF-tree-contour', 'LIF-park-public', 'LIF-bandstand'].map(name => ({code:'MAR', name, detail:'campus'})),
 ];
 for (const { code, name, spaceId, context, detail, section } of [...comparisonViews, ...galleryEntries]) test(`${code}${spaceId ? ' '+spaceId : ''} enlarged image matches the live building canvas (${name})`, async ({ page }) => {
   await page.goto(`/#${code}`);
