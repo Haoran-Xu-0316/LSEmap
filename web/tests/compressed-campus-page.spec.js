@@ -14,9 +14,12 @@ for (const mobile of [false, true]) {
     for (const compressed of [true, false]) {
       const mode = compressed ? "gzip" : "raw fallback";
       test(`loads the full ${profile} campus once via ${mode}`, async ({page}) => {
-        if (!compressed) await page.addInitScript(() => {
-          Object.defineProperty(window, "DecompressionStream", { value: undefined });
-        });
+        // Compression and fallback both require a link eligible for full detail.
+        // Metered links and changes of network are tested in parallel-campus-page.
+        await page.addInitScript(useCompression => {
+          Object.defineProperty(navigator, "connection", { value: {effectiveType: "4g", downlink: 10} });
+          if (!useCompression) Object.defineProperty(window, "DecompressionStream", { value: undefined });
+        }, compressed);
         const requests = [], errors = [];
         page.on("request", request => {
           const path = new URL(request.url()).pathname;
