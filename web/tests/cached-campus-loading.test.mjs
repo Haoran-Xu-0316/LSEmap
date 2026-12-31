@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {downloadCampusModel} from '../src/model-loading.js';
+import {cachedCampusTransfer, downloadCampusModel} from '../src/model-loading.js';
 
 const hash = data => createHash('sha256').update(new Uint8Array(data)).digest('hex');
 function fixture() {
@@ -29,6 +29,38 @@ async function load(f, cached) {
   });
   return {output, requests};
 }
+
+test('cache-only refinement exposes verified ranges and rejects stale, malformed or unreadable records', async()=>{
+  const {buffer,manifest} = fixture();
+  const sourceModelSha256 = hash(new Uint8Array([1,2,3]));
+  const startupTransport = {desktop:{...manifest, sourceModelSha256}};
+  const controller = new AbortController();
+  const lookup = read => cachedCampusTransfer({
+    startupTransport, sourceModelSha256, signal:controller.signal, byteCache:{read},
+  });
+  const transfer = await lookup(async (key, options) => {
+    assert.equal(key, manifest.sha256);
+    assert.equal(options.allowPrevious, false);
+    return buffer;
+  });
+  assert.equal((await transfer.promise).bytes, buffer);
+  const views = await transfer.segments;
+  assert.deepEqual(await views.read(12,20), buffer.slice(12,32));
+  const corrupt = buffer.slice(0);
+  new Uint8Array(corrupt)[30] ^= 1;
+  for (const record of [null, {previous:buffer}, corrupt, buffer.slice(0,64)])
+    assert.equal(await lookup(async () => record), null);
+  assert.equal(await lookup(async () => { throw Error('blocked'); }), null);
+  controller.abort();
+  await assert.rejects(views.read(0,16), {name:'AbortError'});
+  await assert.rejects(lookup(async () => buffer), {name:'AbortError'});
+  let reads = 0;
+  const wrong = await cachedCampusTransfer({
+    startupTransport, sourceModelSha256:manifest.sha256, byteCache:{read(){ reads++; }},
+  });
+  assert.equal(wrong, null);
+  assert.equal(reads, 0);
+});
 
 test('verified cached bytes need only the fresh release index, with no segment downloads', async()=>{
   const f=fixture(), {output,requests}=await load(f,f.buffer);
