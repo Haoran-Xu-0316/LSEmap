@@ -108,6 +108,7 @@ let modelRevision = "";
 let modelEdition = "";
 let galleryRecords = new Map();
 let galleryPending = true;
+let pendingLandmark;
 let retryGallery;
 let resumeGallery;
 let viewer;
@@ -249,6 +250,26 @@ function addStreet({name, image, host, terms, capture}, query) {
   } else list.append(row);
 }
 
+// Enter can precede the first 3D frame or the gallery's camera data.
+function cancelLandmark() {
+  if (!pendingLandmark) return;
+  list.querySelector('[data-landmark][aria-busy]')?.removeAttribute("aria-busy");
+  pendingLandmark = undefined;
+}
+
+function resolveLandmark() {
+  if (!pendingLandmark) return;
+  const row = list.querySelector(`[data-landmark="${CSS.escape(pendingLandmark)}"]`);
+  if (!row || document.activeElement !== search || current || !$("#fallback").hidden)
+    return cancelLandmark();
+  if (row.disabled) {
+    row.setAttribute("aria-busy", "true");
+    return;
+  }
+  cancelLandmark();
+  row.click();
+}
+
 function renderList() {
   const query = searchKey(search.value);
   const section = query ? "search" : directoryMode;
@@ -301,6 +322,7 @@ function renderList() {
   const empty = $("#empty-search");
   empty.hidden = Boolean(list.childElementCount) || !buildings.length;
   empty.textContent = section === "streets" ? "街景暂时无法加载" : "未找到匹配结果。";
+  resolveLandmark();
 }
 
 directoryModes.addEventListener("click", event => {
@@ -773,6 +795,7 @@ function syncStartupControls() {
     action.disabled = !ready || (action.id === "street-view" && !streetCapture(action));
   for (const row of list.querySelectorAll("[data-landmark]"))
     row.disabled = !ready || !galleryRecords.has(row.dataset.landmark);
+  resolveLandmark();
 
   // A directory selection can precede the first frame. Only the latest
   // sheet can open a room, and it needs no exterior download or camera flight.
@@ -1193,6 +1216,7 @@ linkBuildings(list, $("#labels"));
 linkBuildings($("#labels"), list);
 
 function updateSearch() {
+  cancelLandmark();
   resumeGallery?.();
   list.scrollTop = 0;
   renderList();
@@ -1204,6 +1228,8 @@ function clearSearch() {
 }
 $("#clear-search").addEventListener("click", clearSearch);
 search.addEventListener("input", updateSearch);
+search.addEventListener("blur", cancelLandmark);
+search.addEventListener("compositionstart", cancelLandmark);
 search.addEventListener("keydown", event => {
   if (event.isComposing) return;
   if (event.key === "ArrowDown") {
@@ -1216,7 +1242,11 @@ search.addEventListener("keydown", event => {
   }
   if (event.key !== "Enter") return;
   const row = list.childElementCount === 1 ? list.firstElementChild : list.querySelector("[data-exact]");
-  if (row && !row.disabled) {
+  if (row?.disabled && row.dataset.landmark && row.hasAttribute("data-exact")) {
+    event.preventDefault();
+    pendingLandmark = row.dataset.landmark;
+    resolveLandmark();
+  } else if (row && !row.disabled) {
     event.preventDefault();
     row.click();
     if (row.dataset.code) detailPanel.querySelector(".back-button").focus({preventScroll: true});
