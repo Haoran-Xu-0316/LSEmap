@@ -20,8 +20,12 @@ function storageFailure(error) {
   return null;
 }
 
-// A successful write in this tab only changes the open deadline. The loader
-// still checks the complete GLB and its digest before using any stored bytes.
+// A refresh can close the writer before its completion callback runs.
+// A verified read restores the same hint. This only changes the open deadline.
+export function rememberVerifiedCampus(sha256) {
+  try { sessionStorage.setItem(DATABASE, sha256); } catch { /* Optional hint. */ }
+}
+
 function openBudget(sha256) {
   try {
     if (sessionStorage.getItem(DATABASE) === sha256) return WARM_OPEN_MS;
@@ -92,9 +96,7 @@ export const campusByteCache = {
     let key = mobile ? BLOB_UNAVAILABLE :
       await save({sha256, blob:new Blob([bytes], {type:'model/gltf-binary'})});
     if (key === BLOB_UNAVAILABLE) key = await save({sha256, buffer:bytes});
-    if (key === SLOT) {
-      try { sessionStorage.setItem(DATABASE, sha256); } catch { /* Optional hint. */ }
-    }
+    if (key === SLOT) rememberVerifiedCampus(sha256);
   },
 };
 
