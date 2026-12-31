@@ -4,7 +4,7 @@ import { detailFor } from "../src/content.js";
 import { galleryCaptureFor, isEntranceView } from "../src/gallery-images.js";
 
 const { buildings } = JSON.parse(await readFile("dist/models/catalogue.json", "utf8"));
-const { images } = JSON.parse(await readFile("dist/gallery-manifest.json", "utf8"));
+const { images, version } = JSON.parse(await readFile("dist/gallery-manifest.json", "utf8"));
 const records = new Map(images.map(image => [image.name, image]));
 
 test("every displayed photo has a matching building, room, floor or campus camera", () => {
@@ -47,6 +47,58 @@ test("entrance state follows camera and street context, including both shared to
   }
   expect(isEntranceView(buildings.find(b => b.code === "CBG"), records.get("cbg-revolving-doors"))).toBe(false);
 });
+
+// Exercise the strip, the full-size image and floor selection on the
+// published edition. A slow catalogue can give the first image a model key.
+for (const width of [1440, 390]) {
+  test(`library doors, street views and public stair landings open at ${width}px`, async ({page}) => {
+    test.setTimeout(155000);
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.setViewportSize({width, height: width === 390 ? 844 : 1000});
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    const canvas = page.locator("canvas");
+    const open = async name => {
+      const record = records.get(name);
+      const disclosure = page.locator('#detail-disclosure[aria-expanded="false"]');
+      if (width === 390 && await disclosure.isVisible()) await disclosure.click();
+      const strip = page.locator(`.detail-gallery img[data-gallery-name="${name}"]`);
+      await strip.click();
+      const image = page.locator("#gallery-image");
+      await expect(image).toBeVisible();
+      const url = new URL(await image.getAttribute("src"), page.url());
+      expect(url.pathname).toBe(`/images/${name}.webp`);
+      const early = [record.sourceModelSha256, record.modelAssetsSha256, record.rendererSha256]
+        .map(value => value.slice(0,12)).join("-");
+      expect([record.sha256.slice(0,12), early, record.sourceModelSha256.slice(0,12)]
+        .map(key => `${version}-${key}`)).toContain(url.searchParams.get("v"));
+      await expect(page.locator("#gallery-explore")).toBeVisible();
+      await page.locator("#gallery-dialog [data-close]").click();
+    };
+    for (const [code, views] of [
+      ["LRB", ["lrb-watkins-front", "lrb-gallery-window", "lrb-watkins-entrance"]],
+      ["OLD", ["old-entablature"]],
+      ["MAR", ["LIF-park-public", "LIF-bandstand"]],
+      ["SAW", []],
+    ]) {
+      await page.goto("/#" + code);
+      await expect(canvas).toHaveAttribute("data-detail-ready", "exterior-" + code, {timeout:60000});
+      for (const name of views) await open(name);
+    }
+    await page.locator("#interior-view").click();
+    await expect(canvas).toHaveAttribute("data-detail-ready", "interior-SAW", {timeout:60000});
+    const landings = images.filter(record => record.code === "SAW" && record.sectionId);
+    expect(landings.map(image => image.sectionId).sort())
+      .toEqual(["6", "stair-1-2", "stair-2-3", "stair-3-4", "stair-4-5", "stair-5-6"]);
+    for (const record of landings) {
+      await page.locator("#interior-level").selectOption(record.sectionId);
+      await expect(canvas).toHaveAttribute("data-interior-section", record.sectionId);
+      await open(record.name);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}
 
 async function enter(page, name) {
   const card = page.locator(".detail-gallery button").filter({ has: page.locator(`img[src*="/${name}-strip.webp"]`) });
