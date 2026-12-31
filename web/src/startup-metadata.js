@@ -38,7 +38,7 @@ export async function fetchStartupJson(url, {
       }
       const result = await response.json();
       throwIfAborted(cancellation.signal);
-      validate?.(result);
+      validate?.(result, attempt);
       return result;
     } catch (error) {
       throwIfAborted(signal);
@@ -50,12 +50,19 @@ export async function fetchStartupJson(url, {
   }
 }
 
-async function loadCatalogue(signal) {
+async function loadCatalogue(signal, earlyRevision) {
   const options = {signal, priority:'high'};
   if (import.meta.env?.PROD) {
-    // During a rollout an edge may serve the new entry before the compact
-    // catalogue. The authoring register also supports older open tabs.
-    const data = await fetchStartupJson('/runtime/models/catalogue.json', {...options, allowMissing:true, preloaded:true});
+    // WebKit may carry a previous page's preload across navigation. On a
+    // mismatch, bypass that preload once before choosing the model. A fresh
+    // catalogue still takes priority if the HTML itself is an older release.
+    const data = await fetchStartupJson('/runtime/models/catalogue.json', {
+      ...options, allowMissing:true, preloaded:true,
+      validate(record, attempt) {
+        if (attempt === 0 && earlyRevision && record?.sourceModelSha256 !== earlyRevision)
+          throw Error('Revalidate the preloaded campus catalogue');
+      },
+    });
     if (data) return data;
   }
   return fetchStartupJson('/models/catalogue.json', options);
@@ -65,7 +72,7 @@ async function loadCatalogue(signal) {
 export function loadStartupMetadata({
   signal, needCatalogue = true, needGallery = true, galleryAfter, earlyRevision, earlyAssets, earlyRenderer, currentRevision,
 } = {}) {
-  const catalogue = needCatalogue ? loadCatalogue(signal) : null;
+  const catalogue = needCatalogue ? loadCatalogue(signal, earlyRevision) : null;
   // A direct link can reach a new catalogue and an old gallery at different
   // edges. Only bind poses to the active model. Keep the catalogue and map
   // independent of this optional request, including during a rollout.
