@@ -1,5 +1,5 @@
 import { createStreetReflections, loadStreetReflections, disposeStreetReflections } from "./street-reflections.js";
-import { applyFoliageDetail, isFoliageMaterial, isPlaneBark } from "./foliage-materials.js";
+import { prepareCrownGeometry, applyFoliageDetail, isFoliageMaterial, isPlaneBark } from "./foliage-materials.js";
 import * as THREE from "three";
 import {deviceBudget} from "./device-budget.js";
 import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
@@ -512,6 +512,7 @@ export class CampusViewer {
         started = performance.now();
       }
       const object = meshes[index];
+      prepareCrownGeometry(object);
       prepareMeshShadows(object);
       const materials = Array.isArray(object.material)
         ? object.material
@@ -598,10 +599,18 @@ export class CampusViewer {
   // work in small idle batches, without rendering the full campus over the map.
   async warmCampus(campus, syncDaylight) {
     const {renderer, camera} = this;
-    const meshes = [];
-    campus.traverse(object => {
-      if (object.isMesh && !/globe_cartography/.test(object.material.name)) meshes.push(object);
+    // Queue a representative from each shader family first, then keep
+    // related uploads together. Only the offscreen queue changes order.
+    // Every mesh still compiles with its own geometry and materials.
+    const families = new Map();
+    campus.traverse(mesh => {
+      if (!mesh.isMesh || /globe_cartography/.test(mesh.material.name)) return;
+      const key = mesh.material.customProgramCacheKey?.() ?? mesh.material;
+      if (!families.has(key)) families.set(key, []);
+      families.get(key).push(mesh);
     });
+    const meshes = Array.from(families.values(), family => family.pop());
+    for (const family of families.values()) meshes.push(...family);
     const stage = new THREE.Scene();
     const sun = this.sun.clone();
     stage.add(sun, this.fill.clone(), this.hemisphere.clone());
