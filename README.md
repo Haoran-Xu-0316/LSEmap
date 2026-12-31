@@ -384,10 +384,12 @@ The sky photo can appear while the browser prepares the reflection lighting.
 Foreground models request high network priority. On a fast desktop connection,
 up to four nearby facades load at low priority once the camera settles.
 The selected landmark's building takes precedence if it is visible and nearby.
-Data Saver and 2G or 3G estimates keep the compact map interactive and
-reserve bandwidth for explicit selections. If the browser reports a change,
-the viewer checks the transfer budget again. A qualifying connection starts
-one background upgrade without resetting the camera.
+Data Saver and 2G reserve bandwidth for explicit selections. On other slow
+links the map can restore a verified full model from the device without
+requesting any campus segments. A persistent 3G estimate allows a background
+transfer only when the reported downlink is at least 1 Mbps and both the
+overview and daylight downloads exceed 4 Mbps. Cached responses do not count
+as speed measurements. The upgrade runs once and keeps the current camera.
 All 29 default interiors and 65 room studies load the final model directly.
 The browser verifies each compressed transfer against the original model. If both
 transports for a default interior fail, the matching campus revision supplies a
