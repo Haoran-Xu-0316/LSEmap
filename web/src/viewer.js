@@ -790,9 +790,9 @@ export class CampusViewer {
       district ?? loadDistrictContext(this), loadStreetReflections(this)]);
     // Explicit selections stay available on metered connections. Let the
     // transfer enable background detail when the measured link recovers.
-    this.allowNearbyExteriors = !navigation && !this.budget.mobile;
+    this.prefetchNearbyExteriors = !navigation && !this.budget.mobile;
     if (navigation) transfer.whenRefinable?.(this.loadController.signal, (refine, {cacheOnly = false} = {}) => {
-      this.allowNearbyExteriors = !cacheOnly;
+      this.prefetchNearbyExteriors = !cacheOnly && !this.budget.mobile;
       const startTransfer = !deferDistrict && !this.activeCode && !document.hidden && !this.interacting;
       this.refinement = this.refineCampus(refine, startTransfer).catch(error => {
         if (!this.disposed && error.name !== "AbortError")
@@ -923,11 +923,11 @@ export class CampusViewer {
       // Near views can resolve fine trim. Distant buildings already use the
       // detailed facade and materials carried by the campus asset.
       const detailDistance = this.exteriorDetailDistance;
-      // On a phone only the explicitly visited street's host can upgrade.
-      // Apply the same distance and frustum checks as the desktop queue.
-      const candidates = this.budget.mobile
-        ? this.exteriorBounds.filter(({building}) => building.code === this.landmarkHost)
-        : this.exteriorBounds;
+      // A cached overview on a slow link and a phone both limit close-ups
+      // to the requested landmark. Never enqueue its neighbours in that case.
+      const candidates = this.prefetchNearbyExteriors
+        ? this.exteriorBounds
+        : this.exteriorBounds.filter(({building}) => building.code === this.landmarkHost);
       const nearby = candidates.map(({building, bounds}) => ({
         building, bounds, distance: bounds.distanceToPoint(this.camera.position),
       })).filter(({bounds, distance}) => distance <= detailDistance && frustum.intersectsBox(bounds))
@@ -952,11 +952,10 @@ export class CampusViewer {
   }
 
   get needsNearbyExteriors() {
-    // The mobile refinement already holds both GLBs temporarily. Let it
-    // finish before starting a single street facade, even on a fast link.
-    if (this.budget.mobile && (!this.landmarkHost || this.canvas.dataset.campusQuality !== "full")) return false;
+    // Wait for the two-model swap to finish before loading an on-demand facade.
+    const landmarkReady = this.landmarkHost && this.canvas.dataset.campusQuality === "full";
     return this.ready && this.exteriorViewChanged && !this.loadingNearbyExteriors &&
-      this.allowNearbyExteriors && !this.activeCode && this.mode === "campus";
+      (this.prefetchNearbyExteriors || Boolean(landmarkReady)) && !this.activeCode && this.mode === "campus";
   }
 
   // A previously visited facade is a separate scene root. At a distance it
