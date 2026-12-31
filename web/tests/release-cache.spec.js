@@ -4,6 +4,26 @@ import {readFile} from 'node:fs/promises';
 const catalogue = JSON.parse(await readFile('dist/runtime/models/catalogue.json', 'utf8'));
 const release = JSON.parse(await readFile('dist/runtime/release.json', 'utf8'));
 
+test('a preloaded catalogue from the previous tab is revalidated before starting a full model', async ({page}) => {
+  const stale = '1'.repeat(64);
+  const requests = [];
+  let reads = 0;
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith('/models/')) requests.push(url.searchParams.get('v'));
+  });
+  await page.route('**/runtime/models/catalogue.json', route => route.fulfill({
+    json: ++reads === 1 ? {...catalogue, sourceModelSha256:stale} : catalogue,
+  }));
+  await page.goto('/#LRB');
+  await expect(page.locator('canvas')).toHaveAttribute('data-ready','true');
+  await expect(page.locator('canvas')).toHaveAttribute('data-detail-ready','exterior-LRB');
+  await expect(page.locator('html')).toHaveAttribute('data-model-revision', catalogue.sourceModelSha256);
+  expect(reads).toBe(2);
+  expect(requests).not.toContain(stale);
+  await expect(page.locator('#fallback')).toBeHidden();
+});
+
 test('a new catalogue invalidates both fixed-name models while hashed rooms keep their identity', async ({page}) => {
   const requests = [];
   let revision;
