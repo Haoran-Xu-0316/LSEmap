@@ -115,13 +115,26 @@ for (const mobile of [false, true]) {
       // A slow estimate still permits the local full model. Keep the delayed
       // database open in place to test the same bounded warm read.
       await page.evaluate(() => sessionStorage.setItem('testLimitedLink','1'));
+      const facades = [];
+      page.on('request', request => {
+        const match = new URL(request.url()).pathname.match(/^\/models\/details\/([a-z0-9]+)-exterior-/);
+        if (match) facades.push(match[1]);
+      });
       const limitedMs = await open(true);
       expect(await page.evaluate(() => window.delayedCacheOpen)).toBe(true);
+      expect(facades).toEqual([]);
+
+      // A slow link defers automatic neighbours, not the selected landmark.
+      if (mobile) await page.locator('#index-toggle').tap();
+      await page.locator('#building-search').fill('图书馆入口');
+      await page.locator('[data-landmark="lrb-watkins-front"][data-exact]').click();
+      await expect(canvas).toHaveAttribute('data-campus-details', 'LRB', {timeout: 45000});
+      expect(facades).toEqual(['lrb']);
       expect(requests).toEqual([]);
       expect(errors).toEqual([]);
       await mkdir(output, {recursive: true});
       const file = mobile ? 'mobile-measurement.json' : 'measurement.json';
-      const measurement = {coldMs, warmMs, delayedMs, limitedMs, slices, coldCampusSegments, warmCampusSegments: requests.length, errors};
+      const measurement = {coldMs, warmMs, delayedMs, limitedMs, facades, slices, coldCampusSegments, warmCampusSegments: requests.length, errors};
       await writeFile(output + '/' + file, JSON.stringify(measurement, null, 2) + '\n');
       await page.screenshot({path: output + '/' + profile + '.png'});
     });
