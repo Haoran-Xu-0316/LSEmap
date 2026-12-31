@@ -193,6 +193,36 @@ test('the interface font covers campus names and loads extended characters on de
 for (const phone of [false, true]) {
   test.describe(phone ? 'portrait directory' : 'desktop directory', () => {
     if (phone) test.use({viewport:{width:320, height:640}, hasTouch:true, isMobile:true});
+    test('Enter waits for a verified landmark and discards a replaced search', async ({page}) => {
+      const gate = Promise.withResolvers();
+      await page.route('**/gallery-manifest.json*', async route => {
+        await gate.promise;
+        await route.continue();
+      });
+      const search = page.getByRole('searchbox');
+      const exact = page.locator('[data-landmark][data-exact]');
+      try {
+        await page.goto('/');
+        await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
+        if (phone) await page.locator('#index-toggle').tap();
+        await search.fill('大地球');
+        await search.press('Enter');
+        await expect(exact).toHaveAttribute('aria-busy', 'true');
+        await expect(exact).toBeDisabled();
+        await search.press('Escape');
+        await expect(page.locator('[data-landmark][aria-busy]')).toHaveCount(0);
+        await search.fill('图书馆入口');
+        await expect(exact).toHaveAttribute('data-landmark', 'lrb-watkins-front');
+        await search.press('Enter');
+        await expect(exact).toHaveAttribute('aria-busy', 'true');
+        await expect(page.locator('#view-mode')).toHaveText('校园全景');
+      } finally { gate.resolve(); }
+      await expect(page.locator('#view-mode')).toHaveText('图书馆正门');
+      await expect(page.locator('[data-landmark][aria-busy]')).toHaveCount(0);
+      await expect(page.locator('canvas')).toBeFocused();
+      if (phone) await expect(page.locator('#sidebar')).toBeHidden();
+    });
+
     test('street search keeps nearby paths, defers previews and survives a missing thumbnail', async ({page}) => {
       const images = [];
       page.on('request', request => {
