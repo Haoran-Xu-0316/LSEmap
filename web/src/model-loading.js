@@ -1,5 +1,5 @@
 import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
-import {campusByteCache, persistCampusBytes, previousCampusSegments} from "./model-byte-cache.js";
+import {campusByteCache, persistCampusBytes, previousCampusSegments, rememberVerifiedCampus} from "./model-byte-cache.js";
 import {fetchStartupJson} from "./startup-metadata.js";
 
 const modelIdleTimeout = 45000;
@@ -241,6 +241,7 @@ export async function downloadVerifiedModel(url, {
     throwIfAborted(signal);
     if (validHeader(cached, expectedBytes) && await digest(cached) === cacheHash) {
       throwIfAborted(signal);
+      if (byteCache === campusByteCache) rememberVerifiedCampus(cacheHash);
       onProgress?.({loaded:cached.byteLength,total:cached.byteLength,lengthComputable:true});
       return cached;
     }
@@ -409,6 +410,7 @@ export async function downloadCampusModel(url, options = {}) {
   if (validHeader(cached) && await digest(cached) === manifest.sha256) {
     throwIfAborted(signal);
     onProgress?.({loaded:manifest.bytes, total:manifest.bytes, lengthComputable:true});
+    if (byteCache === campusByteCache) rememberVerifiedCampus(manifest.sha256);
     onSegments?.(campusViews(url, cached, signal));
     return cached;
   }
