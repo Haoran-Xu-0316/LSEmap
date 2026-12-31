@@ -48,6 +48,8 @@ for (const mobile of [false, true]) {
       // The binary parser must not allocate another full BIN chunk on a
       // warm load. Count only copies made directly from the verified GLB.
       await page.addInitScript(bytes => {
+        // Exercise a full transfer independently of Chromium's current network estimate.
+        Object.defineProperty(navigator, 'connection', {value:{effectiveType:'4g', downlink:10}});
         window.modelSlices = {count:0, largest:0};
         const slice = ArrayBuffer.prototype.slice;
         ArrayBuffer.prototype.slice = function (...args) {
@@ -76,7 +78,10 @@ for (const mobile of [false, true]) {
       expect(coldCampusSegments).toBe(descriptor.parts.length);
 
       // Reload as soon as the complete campus appears, without waiting for IndexedDB.
+      // A tab that missed the writer's completion event can still read the record.
+      await page.evaluate(() => sessionStorage.removeItem('lsemap-model-bytes'));
       const warmMs = await open(true);
+      expect(await page.evaluate(() => sessionStorage.getItem('lsemap-model-bytes'))).toBe(descriptor.sha256);
       const slices = await page.evaluate(() => window.modelSlices);
       expect(slices.count).toBeGreaterThan(3);
       expect(slices.largest).toBeLessThan(descriptor.bytes / 2);
