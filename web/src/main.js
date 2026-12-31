@@ -3,7 +3,7 @@ import {homeDirection, portraitDirection} from "./camera-framing.js";
 import {labelCover} from "./map-labels.js";
 import {deviceBudget} from "./device-budget.js";
 import {loadStartupMetadata, readStartupTransport} from "./startup-metadata.js";
-import {downloadVerifiedModel, startCampusDownload} from "./model-loading.js";
+import {cachedCampusTransfer, downloadVerifiedModel, startCampusDownload} from "./model-loading.js";
 import {combineAbortSignals, throwIfAborted} from "./abort-utils.js";
 import compactCampusUrl from "./campus-low-bandwidth.glb?url";
 import {restoreNavigationGeometry} from "./navigation-geometry.js";
@@ -11,15 +11,15 @@ import { startReleaseSync } from "./release-sync.js";
 import { buildingAliases, campusLandmarks, detailFor, roomSearch } from "./content.js";
 import { galleryCaptureFor, galleryCards, galleryPreviewPath, isEntranceView, streetDirectory } from "./gallery-images.js";
 
-function isMetered() {
+function reserveBandwidth() {
   const connection = navigator.connection;
-  return connection?.saveData || /2g|3g/.test(connection?.effectiveType);
+  return connection?.saveData || /2g/.test(connection?.effectiveType);
 }
 
 // WebKit need not expose network information. A slow cold directory transfer
 // is also evidence that the map should have the connection to itself.
 function deferDistrict() {
-  if (isMetered()) return true;
+  if (reserveBandwidth() || navigator.connection?.effectiveType === '3g') return true;
   const url = new URL("/runtime/models/catalogue.json", location.href);
   const timing = performance.getEntriesByName(url.href, "resource").at(-1);
   if (timing?.transferSize > 0 && timing.responseStart > 0 &&
@@ -40,19 +40,27 @@ function navigationTransport(pack, source) {
   return {...pack, url, restore:restoreNavigationGeometry};
 }
 
-// Browser downlink estimates fluctuate even during a single page load.
-// Prefer the actual overview transfer, leaving metered and 3G links alone.
+function transferMbps(url) {
+  const entries = performance.getEntriesByName(new URL(url, location.href).href, "resource");
+  for (let i = entries.length - 1; i >= 0; --i) {
+    const {transferSize, encodedBodySize, duration} = entries[i];
+    // A preload can be followed by a zero-byte reuse or a 304. Neither
+    // measures bandwidth. Include latency in both full transfer timings.
+    if (transferSize > 300 && encodedBodySize >= 256 * 1024 && duration > 0)
+      return encodedBodySize * 8 / (duration * 1000);
+  }
+}
+
 function canRefineCampus(url) {
   const connection = navigator.connection;
-  if (isMetered()) return false;
-  const resource = performance.getEntriesByName(new URL(url, location.href).href, "resource").at(-1);
-  const minimumMbps = 2;
-  if (resource?.transferSize > 0 && resource.encodedBodySize > 0 && resource.duration > 0) {
-    const mbps = resource.encodedBodySize * 8 / (resource.duration * 1000);
-    return mbps > minimumMbps;
+  const speed = transferMbps(url);
+  if (connection?.effectiveType === '3g') {
+    // A high RTT can keep Chromium on 3G. Require two substantial downloads
+    // already used by the map to clear twice the usual threshold.
+    return connection.downlink >= 1 && speed > 4 && transferMbps(__PACKED_DAYLIGHT__.url) > 4;
   }
-  // A memory/disk cache hit does not measure bandwidth.
-  return !(connection?.downlink > 0 && connection.downlink <= minimumMbps);
+  if (speed !== undefined) return speed > 2;
+  return !(connection?.downlink > 0 && connection.downlink <= 2);
 }
 
 const $ = (selector) => document.querySelector(selector);
@@ -990,17 +998,29 @@ async function start() {
     promise.catch(() => {});
     return {
       promise, cancel:() => controller.abort(), navigationUrl:compactCampusUrl,
-      // Chromium can report 3G during startup and then revise its estimate.
-      // Keep the small model interactive until the connection permits a single upgrade.
-      whenRefinable(signal, begin) {
+      whenRefinable(signal, begin, environmentReady) {
         if (!supportsDraco || signal.aborted) return;
         const connection = navigator.connection;
-        const check = () => {
-          if (!canRefineCampus(transportUrl)) return;
+        // Recheck the budget after the lighting arrives or the link changes.
+        // One read owns the decision while IndexedDB is opening.
+        let phase = "initial";
+        const check = async () => {
+          if (signal.aborted || reserveBandwidth() || phase === "reading" || phase === "started") return;
+          let cached;
+          if (phase === "initial" && !canRefineCampus(transportUrl)) {
+            phase = "reading";
+            cached = await cachedCampusTransfer({...options, signal}).catch(() => null);
+            phase = "waiting";
+            if (signal.aborted || reserveBandwidth()) return;
+          }
+          const cacheOnly = !canRefineCampus(transportUrl);
+          if (cacheOnly && !cached) return;
+          phase = "started";
           connection?.removeEventListener?.("change", check);
-          begin(refine);
+          begin(cached ? () => cached : refine, {cacheOnly});
         };
         connection?.addEventListener?.("change", check, {signal});
+        environmentReady.then(check, check);
         check();
       },
     };
