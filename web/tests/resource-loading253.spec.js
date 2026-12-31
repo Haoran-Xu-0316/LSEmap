@@ -96,6 +96,50 @@ test('background shaders yield to a drag and preserve live geometry on cancellat
   expect(result.complete.largest).toBeLessThanOrEqual(80);
 });
 
+test('idle uploads reuse spare time, flush only stalled shaders and release cancelled work', async ({ page }) => {
+  await openViewer(page);
+  const result = await page.evaluate(async () => {
+    let mesh;
+    viewer.campus.traverse(node => {
+      if (!mesh && node.isMesh && !/globe_cartography/.test(node.material.name)) mesh = node;
+    });
+    const source = {traverse: visit => visit(mesh)};
+    async function run(mode) {
+      const stage = Object.create(viewer);
+      stage.loadController = new AbortController();
+      const renderer = stage.renderer = Object.create(viewer.renderer);
+      renderer.extensions = {has: name => name === 'KHR_parallel_shader_compile'};
+      let flushes = 0, frames = 0, draws = 0, release;
+      stage.navigationIsBusy = () => false;
+      stage.waitForBackgroundFrame = async (_, signal, onIdle) => {
+        frames++;
+        if (mode !== 'timer') onIdle({timeRemaining: () => mode === 'limited' || mode === 'ready' ? 1 : 20});
+        if (mode === 'ready' && frames === 2) await new Promise(resolve => setTimeout(resolve, 60));
+        return !signal.aborted;
+      };
+      renderer.compileAsync = () => {
+        if (mode === 'cancel' || mode === 'stalled') {
+          if (mode === 'cancel') queueMicrotask(() => stage.loadController.abort());
+          return new Promise(resolve => { release = resolve; });
+        }
+        return Promise.resolve();
+      };
+      renderer.getContext = () => ({flush() { flushes++; release?.(); }});
+      renderer.render = () => { draws++; };
+      const completed = await stage.warmCampus(source, () => {});
+      release?.();
+      return {completed, flushes, frames, draws};
+    }
+    return {idle:await run('idle'), limited:await run('limited'), timer:await run('timer'),
+      stalled:await run('stalled'), cancelled:await run('cancel'), ready:await run('ready')};
+  });
+  expect(result.idle).toEqual({completed:true, flushes:0, frames:1, draws:1});
+  for (const pass of [result.limited, result.timer, result.ready])
+    expect(pass).toEqual({completed:true, flushes:0, frames:2, draws:1});
+  expect(result.cancelled).toMatchObject({completed:false, flushes:0, draws:0});
+  expect(result.stalled).toMatchObject({completed:true, flushes:1, draws:1});
+});
+
 test('a room entry and repeated selection share one transfer, decode and scene',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   const room=catalogue.buildings.find(b=>b.code==='MAR').interiorSpaces.find(s=>s.id==='mar-104');
