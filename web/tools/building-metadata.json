@@ -2650,18 +2650,15 @@
         "scope": "April2025 As Existing elevations guide Carey, Portugal and Watkins Plaza facade rhythms and visible roof contours. Current source-backed controls remain registered to the retained GIS boundary; global datum, hidden roof returns and unlabelled sections remain estimates. Independent low service annex footprint, full current interiors and complete plant details remain unresolved. Exterior exports now identify the current public interior collection from metadata or its semantic role and trim only temporary underground public meshes. The blue strip previously visible below the isolated building was underground carpet within the GIS boundary, not an outside platform. Native LG geometry and interior derivatives are retained."
       },
       "latestReview": {
-        "version": 363,
-        "scope": "John Watkins Plaza缓坡、入口门槛、门厅和第二道双扇玻璃门，保留外层五扇门及雨篷。",
-        "audit": "result/blender/v363-verified/stage363/lrb/audit.json",
+        "version": 380,
+        "scope": "John Watkins Plaza侧墙新增Library Gallery橱窗导向、入口告示框、五扇门的玻璃贴、落水管和一层窗下花箱。保留门头、三组上部窗格与既有雨篷。",
+        "audit": "result/blender/v380-verified/stage380/watkins-library/audit.json",
         "sourceUrls": [
-          "https://www.flickr.com/photos/199177136@N04/55587234361/",
-          "https://info.lse.ac.uk/current-students/estates-division/facilities-guide/social-and-green-space",
           "https://unsplash.com/photos/lse-library-entrance-with-glass-doors-3WV1exEnfck",
-          "https://www.accessable.co.uk/london-school-of-economics/access-guides/lionel-robbins-building"
+          "https://www.flickr.com/photos/199177136@N04/55587234361/",
+          "https://www.lse.ac.uk/library/whats-on/exhibitions"
         ],
-        "limitations": [
-          "AccessAble describes slight slopes, a central automatic door between two manual pairs and an inner pair with a 1.80 m clear opening. The approach gradient, lobby depth, side lights, threshold details and shrubs are estimates. No access certification or route guidance."
-        ]
+        "limitations": "正面照片于2026年9月22日发布，拍摄日期未标注。展览宣传画、楼层导向图与告示小字未逐字复原。花箱长度、管道直径与面板尺寸按照片估算。"
       },
       "interiorSections": [
         {
@@ -2822,6 +2819,20 @@
           ],
           "limitations": [
             "Canopy depth and small fixtures are photo-fitted. The April 2025 elevation controls the entrance aperture and bay registration."
+          ]
+        },
+        {
+          "version": 363,
+          "scope": "John Watkins Plaza缓坡、入口门槛、门厅和第二道双扇玻璃门，保留外层五扇门及雨篷。",
+          "audit": "result/blender/v363-verified/stage363/lrb/audit.json",
+          "sourceUrls": [
+            "https://www.flickr.com/photos/199177136@N04/55587234361/",
+            "https://info.lse.ac.uk/current-students/estates-division/facilities-guide/social-and-green-space",
+            "https://unsplash.com/photos/lse-library-entrance-with-glass-doors-3WV1exEnfck",
+            "https://www.accessable.co.uk/london-school-of-economics/access-guides/lionel-robbins-building"
+          ],
+          "limitations": [
+            "AccessAble describes slight slopes, a central automatic door between two manual pairs and an inner pair with a 1.80 m clear opening. The approach gradient, lobby depth, side lights, threshold details and shrubs are estimates. No access certification or route guidance."
           ]
         }
       ],
@@ -7573,7 +7584,7 @@
     ],
     "photographicBoundary": "Physical corrections do not establish new facade dimensions or current photograph capture dates."
   },
-  "sourceVersion": 379,
+  "sourceVersion": 380,
   "requiredBuildingCodes": [
     "61A",
     "CBG",
@@ -7720,8 +7731,8 @@
     "daylight": "Balance outdoor diffuse light and receive building shadows on the cropped street surfaces. Keep interior light stable during optional HDR loading."
   },
   "nativeSource": {
-    "version": 379,
-    "folder": "v379-verified"
+    "version": 380,
+    "folder": "v380-verified"
   },
   "roomReview295": {
     "id": "mar-204",
