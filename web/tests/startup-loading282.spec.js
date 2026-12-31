@@ -652,6 +652,41 @@ test.describe('phone overview', () => {
     expect(await bearing()).toBe(manual);
   });
 
+  test('a phone turn during a paused animation frame keeps the last manual bearing', async ({page}) => {
+    // Simulate missing frames between the last drag and an orientation change.
+    // Let resize events and media queries run on the native browser clock.
+    await page.addInitScript(() => {
+      const frame = requestAnimationFrame.bind(window);
+      let paused = false;
+      window.requestAnimationFrame = callback => frame(function run(time) {
+        if (paused) frame(run);
+        else callback(time);
+      });
+      window.pauseAfterPaint = () => new Promise(resolve => frame(() => { paused = true; resolve(); }));
+      window.resumePaint = () => { paused = false; };
+    });
+    await page.setViewportSize({width:844, height:390});
+    await page.goto('/');
+    const canvas = page.locator('#canvas-container canvas');
+    await expect(canvas).toHaveAttribute('data-ready','true');
+    const bearing = () => page.locator('#north svg').evaluate(svg => svg.style.transform);
+    const before = await bearing();
+    const box = await canvas.boundingBox();
+    const x = box.x + box.width * .5, y = box.y + box.height * .3;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+100,y,{steps:4});
+    await page.mouse.up();
+    await page.evaluate(() => window.pauseAfterPaint());
+    const manual = await bearing();
+    expect(manual).not.toBe(before);
+    await page.setViewportSize({width:390, height:844});
+    await expect.poll(async () => (await canvas.boundingBox()).height).toBeGreaterThan(550);
+    await page.evaluate(() => window.resumePaint());
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    expect(await bearing()).toBe(manual);
+  });
+
   test('a partially downloaded cover never shows floating labels', async ({page}) => {
     const resumeMap = await delayRequest(page);
     const resumeCover = await delayRequest(page, /\/assets\/campus-portrait-[\w-]+\.webp$/);
