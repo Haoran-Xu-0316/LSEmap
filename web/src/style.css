@@ -442,6 +442,19 @@ input::placeholder {
 .building-row:disabled .row-arrow {
   visibility: hidden;
 }
+.building-row[aria-busy="true"] .row-arrow {
+  visibility: visible;
+  flex-basis: 14px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .building-row[aria-busy="true"] .row-arrow { animation: spin .85s linear infinite; }
+}
 .empty-state {
   font-size: 13px;
   color: var(--muted);
