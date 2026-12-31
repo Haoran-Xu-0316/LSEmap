@@ -79,6 +79,7 @@ export async function prepareMobileCampus({publicRoot='web/public',reviewRoot}={
     if (code === 'CKK' && /^WEB_CKK(?:376_Fields_|377_Portico_|291_name_dark_lettering$)/.test(material)) continue;
     // Pruning a few millimetres erases the letters above the cycle hoops.
     if (code === 'PEA' && material.startsWith('WEB_GlobeCourt_PEA_')) continue;
+    if (code === 'LRB' && material.startsWith('WEB_WatkinsLibrary_')) continue;
     // The six window seats share a batch with the precast fins. At the
     // campus tolerance they collapse into the glass behind the seat.
     if(code==='MAR' && material==='WEB_MAR314_precast_fins') error=.001;
