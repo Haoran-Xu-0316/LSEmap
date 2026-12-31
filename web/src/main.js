@@ -990,8 +990,19 @@ async function start() {
     promise.catch(() => {});
     return {
       promise, cancel:() => controller.abort(), navigationUrl:compactCampusUrl,
-      // Read timing only after navigation bytes are available and decoded.
-      get refine() { return supportsDraco && canRefineCampus(transportUrl) ? refine : null; },
+      // Chromium can report 3G during startup and then revise its estimate.
+      // Keep the small model interactive until the connection permits a single upgrade.
+      whenRefinable(signal, begin) {
+        if (!supportsDraco || signal.aborted) return;
+        const connection = navigator.connection;
+        const check = () => {
+          if (!canRefineCampus(transportUrl)) return;
+          connection?.removeEventListener?.("change", check);
+          begin(refine);
+        };
+        connection?.addEventListener?.("change", check, {signal});
+        check();
+      },
     };
   };
   // Only import failures poison the browser's module cache. Keep network
