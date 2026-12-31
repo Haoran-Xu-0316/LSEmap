@@ -1,6 +1,10 @@
 # LSEmap模型状态
 
-当前合并原生模型为result/blender/v379-verified/LSE_campus_detailed_v379.blend。
+当前合并原生模型为result/blender/v380-verified/LSE_campus_detailed_v380.blend。
+
+### 2026年12月29日John Watkins Plaza
+
+v380依据[9月22日发布的图书馆正面照片](https://unsplash.com/photos/lse-library-entrance-with-glass-doors-3WV1exEnfck)和[学生会迎新街景](https://www.flickr.com/photos/199177136@N04/55587234361/)，补齐展厅导向、入口告示、五扇玻璃门上的标记、窗台花箱与落水管，共增加4,368个三角面。照片未标明拍摄日期。尺寸依据既有立面估算，橱窗图案与导览牌为示意，展览安排见[图书馆官网](https://www.lse.ac.uk/library/whats-on/exhibitions)。
 
 ### 2026年12月29日Sheffield Street
 
