@@ -49,10 +49,14 @@ test('background shaders yield to a drag and preserve live geometry on cancellat
         before.set(mesh, [mesh.parent, mesh.geometry.drawRange.count]);
       }
     });
+    const family = mesh => mesh.material.customProgramCacheKey?.() ?? mesh.material;
+    const families = new Set([...before.keys()].map(family));
     async function run(cancel) {
       const stage = Object.create(viewer);
       stage.loadController = new AbortController();
       let busy = false, pauses = 0, largest = 0, compiled = 0, drawn = 0;
+      const pending = new Set(families);
+      const materials = new Set([...before.keys()].map(mesh => mesh.material));
       stage.navigationIsBusy = () => busy;
       stage.waitForBackgroundFrame = async () => {
         if (busy) {
@@ -71,6 +75,10 @@ test('background shaders yield to a drag and preserve live geometry on cancellat
           await new Promise(resolve => requestAnimationFrame(resolve));
           busy = true;
         }
+        for (const mesh of group.children) {
+          if (pending.size && !pending.delete(family(mesh))) throw Error('Repeated shader before all families were queued');
+          if (!materials.delete(mesh.material)) throw Error('Unexpected or duplicate material');
+        }
         largest = Math.max(largest, group.children.length);
         compiled += group.children.length;
       };
@@ -86,11 +94,14 @@ test('background shaders yield to a drag and preserve live geometry on cancellat
       for (const [mesh, [parent, count]] of before) {
         if (mesh.parent !== parent || mesh.geometry.drawRange.count !== count) throw Error('Mutated live mesh');
       }
+      if (finished && (pending.size || materials.size)) throw Error('Incomplete shader warmup');
       return {finished, drawn, compiled, largest, pauses};
     }
-    return {meshes:before.size, cancelled:await run(true), complete:await run(false)};
+    return {meshes:before.size, families:families.size, cancelled:await run(true), complete:await run(false)};
   });
   expect(result.meshes).toBeGreaterThan(80);
+  expect(result.families).toBeGreaterThan(1);
+  expect(result.families).toBeLessThan(result.meshes);
   expect(result.cancelled).toMatchObject({finished:false, drawn:0, pauses:1});
   expect(result.complete).toMatchObject({finished:true, drawn:result.meshes, compiled:result.meshes, pauses:1});
   expect(result.complete.largest).toBeLessThanOrEqual(80);
