@@ -20,6 +20,19 @@ try{
  assert.equal(await page.locator('canvas').getAttribute('data-resource-profile'),'mobile');
  assert(!requests.includes('/models/campus.glb'));assert.equal(requests.filter(p=>/exterior-/.test(p)).length,0);
  await page.screenshot({path:out+'/webkit-mobile-overview.png'});
+ // Check the real map shell. Its landscape toolbar and portrait sheet use
+ // different canvas insets, even before the user has selected a building.
+ const portrait=page.viewportSize();
+ for(const size of [{width:844,height:390},portrait]){
+  await page.setViewportSize(size);
+  await page.waitForFunction(({width,height})=>{
+   const canvas=document.querySelector('#canvas-container canvas');
+   const rect=canvas.getBoundingClientRect();
+   return Math.abs(rect.width-width)<1 && (rect.height>rect.width)===(height>width) &&
+    Math.abs(canvas.width/canvas.height-rect.width/rect.height)<0.03;
+  },size);
+ }
+ assert.deepEqual(errors,[]);
  await page.locator('#index-toggle').click();await page.locator('#building-search').fill('OLD');await page.locator('#building-list button').filter({hasText:'Old Building'}).click();
  await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.detailReady==='exterior-OLD',null,{timeout:60000});
  await page.locator('#interior-view').click();await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.detailReady==='interior-OLD',null,{timeout:60000});
