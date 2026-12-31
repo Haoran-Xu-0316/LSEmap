@@ -3675,9 +3675,45 @@
     }
   },
   {
+    "code": "CAMPUS",
+    "name": "lrb-watkins-front",
+    "label": "图书馆正门",
+    "view": {
+      "position": [
+        27.482045,
+        1.72,
+        -0.913288
+      ],
+      "target": [
+        33.921827,
+        3.61,
+        -8.905485
+      ],
+      "fov": 56.8
+    }
+  },
+  {
+    "code": "CAMPUS",
+    "name": "lrb-gallery-window",
+    "label": "图书馆展厅橱窗",
+    "view": {
+      "position": [
+        27.9596,
+        1.57,
+        -9.596584
+      ],
+      "target": [
+        30.09715,
+        1.6,
+        -12.110722
+      ],
+      "fov": 49
+    }
+  },
+  {
     "code": "LRB",
     "name": "lrb-watkins-entrance",
-    "label": "Watkins广场入口与台阶",
+    "label": "广场缓坡与玻璃门",
     "context": true,
     "view": {
       "position": [
