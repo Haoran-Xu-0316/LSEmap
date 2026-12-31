@@ -6,16 +6,21 @@ const overview = /^\/assets\/campus-low-bandwidth-[\w-]+\.glb\.gz$/;
 
 // Control both signals without making the test suite spend seconds on a
 // throttled transfer. Unrelated Resource Timing entries remain untouched.
-async function networkProfile(page, connection, duration) {
-  await page.addInitScript(({connection, duration}) => {
+async function networkProfile(page, connection, duration, daylightDuration) {
+  await page.addInitScript(({connection, duration, daylightDuration}) => {
     Object.defineProperty(navigator, 'connection', {value:Object.assign(new EventTarget(), connection)});
     if (duration === undefined) return;
     const original = performance.getEntriesByName.bind(performance);
     performance.getEntriesByName = (url, type) => {
-      if (type !== 'resource' || !url.includes('campus-low-bandwidth-')) return original(url, type);
+      if (type !== 'resource') return original(url, type);
+      if (url.includes('/assets/daylight-') && daylightDuration !== undefined) {
+        if (!original(url, type).length) return [];
+        return [{duration:daylightDuration, encodedBodySize:800000, transferSize:daylightDuration ? 800300 : 0}];
+      }
+      if (!url.includes('campus-low-bandwidth-')) return original(url, type);
       return [{duration, encodedBodySize:1500000, transferSize:duration ? 1500300 : 0}];
     };
-  }, {connection, duration});
+  }, {connection, duration, daylightDuration});
 }
 
 test('navigate before the full campus arrives, then restore the full still without resetting the orbit', async ({page}) => {
@@ -80,7 +85,9 @@ test('navigate before the full campus arrives, then restore the full still witho
 });
 
 test('network recovery upgrades once, respecting data saver and the current bearing', async ({page}) => {
-  await networkProfile(page, {saveData:false, effectiveType:'3g', downlink:1}, 800);
+  // Keep the initial link constrained even on a fast localhost. The second
+  // transfer must not qualify for the independent two-fast-download path.
+  await networkProfile(page, {saveData:false, effectiveType:'3g', downlink:1}, 800, 3500);
   const requests = [];
   page.on('request', request => {
     const path = new URL(request.url()).pathname;
@@ -110,6 +117,32 @@ test('network recovery upgrades once, respecting data saver and the current bear
   expect(requests.sort()).toEqual(manifest.parts.map(part => part.compressed.path).sort());
 });
 
+test('two fast transfers upgrade a persistent 3G estimate once without a connection event', async ({page}) => {
+  await networkProfile(page, {effectiveType:'3g', downlink:1.35}, 1600, 900);
+  const requested = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (segment.test(path)) requested.push(path);
+  });
+  const gate = Promise.withResolvers();
+  await page.route('**/assets/daylight-*.gz', async route => {
+    await gate.promise;
+    await route.continue();
+  });
+  const canvas = page.locator('canvas');
+  try {
+    await page.goto('/', {waitUntil:'domcontentloaded'});
+    await expect(canvas).toHaveAttribute('data-district-ready','true');
+    await expect(canvas).toHaveAttribute('data-campus-quality','navigation');
+    expect(requested).toEqual([]);
+    gate.resolve();
+    await expect(canvas).toHaveAttribute('data-campus-quality','full',{timeout:60000});
+    await page.evaluate(() => navigator.connection.dispatchEvent(new Event('change')));
+    const manifest = await (await page.request.get('/models/campus-parts.json')).json();
+    expect(requested.sort()).toEqual(manifest.parts.map(p => p.compressed.path).sort());
+  } finally { gate.resolve(); }
+});
+
 test('a failed refinement keeps the interactive overview and detailed selection', async ({page}) => {
   await networkProfile(page, {effectiveType:'4g', downlink:10});
   await page.route(url => url.pathname.startsWith('/models/campus-'), route => route.fulfill({status:503,body:'Unavailable'}));
@@ -122,19 +155,26 @@ test('a failed refinement keeps the interactive overview and detailed selection'
   await expect(page.locator('#fallback')).toBeHidden();
 });
 
-for (const [profile, connection, duration] of [
+for (const [profile, connection, duration, daylightDuration] of [
   ['data saver', {saveData:true}],
+  ['data saver despite two fast timings', {saveData:true, effectiveType:'3g', downlink:1.4}, 900, 700],
   ['3G', {effectiveType:'3g'}],
+  ['3G with cached lighting', {effectiveType:'3g', downlink:1.4}, 900, 0],
+  ['3G with slow lighting', {effectiveType:'3g', downlink:1.4}, 900, 3500],
+  ['3G with a slow overview', {effectiveType:'3g', downlink:1.4}, 4600, 700],
+  ['2G despite two fast timings', {effectiveType:'2g', downlink:1.4}, 900, 700],
   ['cache hit with limited downlink', {effectiveType:'4g', downlink:2}, 0],
   ['slow transfer despite a fast estimate', {effectiveType:'4g', downlink:10}, 7500],
 ]) {
   test(`${profile} reserves bandwidth for the selected building`, async ({page}) => {
-    await networkProfile(page, connection, duration);
+    await networkProfile(page, connection, duration, daylightDuration);
     const paths = [];
     page.on('request', request => paths.push(new URL(request.url()).pathname));
     await page.goto('/');
     await expect(page.locator('canvas')).toHaveAttribute('data-campus-quality','navigation');
     await expect(page.locator('canvas')).toHaveAttribute('data-district-ready','true');
+    if (daylightDuration !== undefined)
+      await expect(page.locator('canvas')).toHaveAttribute('data-sky-ready','true');
     await expect(page.locator('#zoom-in')).toBeEnabled();
     const decoder = () => paths.filter(path => path.startsWith('/draco/')).sort();
     expect(decoder()).toEqual([]);
