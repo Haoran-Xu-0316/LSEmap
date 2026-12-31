@@ -5,6 +5,18 @@ import {fetchStartupJson} from "./startup-metadata.js";
 const modelIdleTimeout = 45000;
 const preferredTransportIdleTimeout = 12000;
 
+async function digest(bytes) {
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map(n => n.toString(16).padStart(2, '0')).join('');
+}
+
+function validHeader(buffer, length) {
+  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < 20) return false;
+  const header = new DataView(buffer);
+  return header.getUint32(0,true) === 0x46546c67 && header.getUint32(4,true) === 2 &&
+    header.getUint32(8,true) === buffer.byteLength && (!length || buffer.byteLength === length);
+}
+
 /** A progressing download has no fixed deadline. Decoding has its own budget. */
 export function loadModelInStages(download, decode, {
   signal,
@@ -225,14 +237,6 @@ export async function downloadVerifiedModel(url, {
   mobile = /^\/models\/details\/campus-mobile-[a-f0-9]{12}\.glb(?:\.gz)?$/.test(url),
   byteCache = mobile ? campusByteCache : null,
 } = {}) {
-  const digest = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
-    .map(n => n.toString(16).padStart(2, '0')).join('');
-  const validHeader = (buffer, length) => {
-    if (!(buffer instanceof ArrayBuffer) || buffer.byteLength < 20) return false;
-    const header = new DataView(buffer);
-    return header.getUint32(0,true) === 0x46546c67 && header.getUint32(4,true) === 2 &&
-      header.getUint32(8,true) === buffer.byteLength && (!length || buffer.byteLength === length);
-  };
   const cacheHash = /^[a-f0-9]{64}$/i.test(expectedSha256 || '') ? expectedSha256.toLowerCase() : null;
   throwIfAborted(signal);
   if (byteCache && cacheHash) {
@@ -365,6 +369,34 @@ function campusViews(url, buffer, signal, segments) {
   };
 }
 
+async function readCampusRecord(manifest, byteCache, signal, mobile, allowPrevious) {
+  throwIfAborted(signal);
+  let record;
+  try { record = await byteCache?.read(manifest.sha256, {mobile, allowPrevious}); }
+  catch { /* Unavailable storage is a cache miss. */ }
+  throwIfAborted(signal);
+  if (allowPrevious && record?.previous) return {previous:record.previous};
+  if (!validHeader(record, manifest.bytes) || await digest(record) !== manifest.sha256) return {};
+  throwIfAborted(signal);
+  if (byteCache === campusByteCache) rememberVerifiedCampus(manifest.sha256);
+  return {bytes:record};
+}
+
+// A constrained connection can still use a full scene already on disk.
+// A miss must never fetch a descriptor, a replacement part or the raw GLB.
+export async function cachedCampusTransfer({mobile, sourceModelSha256, startupTransport, signal, byteCache = campusByteCache}) {
+  const manifest = mobile ? startupTransport?.mobile : startupTransport?.desktop;
+  if (!sourceModelSha256 || manifest?.sourceModelSha256 !== sourceModelSha256 || !manifest.parts) return null;
+  if (mobile ? !validMobileTransport(manifest, sourceModelSha256) : !validCampusManifest(manifest, false)) return null;
+  const {bytes} = await readCampusRecord(manifest, byteCache, signal, mobile, false);
+  if (!bytes) return null;
+  const url = mobile ? manifest.url : '/models/campus.glb?v=' + encodeURIComponent(sourceModelSha256);
+  return {
+    promise:Promise.resolve({url, bytes}),
+    segments:Promise.resolve(campusViews(url, bytes, signal)),
+  };
+}
+
 /** Download lossless compressed campus segments concurrently into the final GLB. */
 export async function downloadCampusModel(url, options = {}) {
   const {signal, onProgress, onSegments, fetchModel = fetch, priority = "high", mobile = false,
@@ -393,26 +425,13 @@ export async function downloadCampusModel(url, options = {}) {
   if (!validCampusManifest(manifest,mobile))
     throw new Error('Invalid campus segment index');
 
-  const digest = async data => [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))]
-    .map(value => value.toString(16).padStart(2, '0')).join('');
-  const validHeader = buffer => {
-    if (!(buffer instanceof ArrayBuffer) || buffer.byteLength !== manifest.bytes) return false;
-    const header = new DataView(buffer);
-    return header.getUint32(0, true) === 0x46546c67 && header.getUint32(4, true) === 2 &&
-      header.getUint32(8, true) === manifest.bytes;
-  };
   // The fresh index selects the cache by content hash, never by a mutable URL.
-  let cached;
   const allowPrevious = manifest.parts.some(part => Number.isSafeInteger(part.firstMesh));
-  try { cached = await byteCache?.read(manifest.sha256, {mobile, allowPrevious}); }
-  catch { /* Network fallback. */ }
-  throwIfAborted(signal);
-  if (validHeader(cached) && await digest(cached) === manifest.sha256) {
-    throwIfAborted(signal);
+  let cached = await readCampusRecord(manifest, byteCache, signal, mobile, allowPrevious);
+  if (cached.bytes) {
     onProgress?.({loaded:manifest.bytes, total:manifest.bytes, lengthComputable:true});
-    if (byteCache === campusByteCache) rememberVerifiedCampus(manifest.sha256);
-    onSegments?.(campusViews(url, cached, signal));
-    return cached;
+    onSegments?.(campusViews(url, cached.bytes, signal));
+    return cached.bytes;
   }
   const controller = new AbortController();
   const previous = allowPrevious && cached?.previous
