@@ -78,6 +78,22 @@ test('an open taking 240 ms still allows the next 12 ms record read', async t =>
   assert.equal(requests[1].closed, true);
 });
 
+test('a verified read restores the warm deadline if the writer left before commit', async t => {
+  const {store, requests, tab} = storage(t);
+  store.record = {sha256:sha, buffer:good.buffer};
+  const pending = downloadVerifiedModel(url, {...options, byteCache:campusByteCache,
+    fetchModel: () => assert.fail('A verified record should prevent a new transfer')});
+  requests[0].onsuccess();
+  requests[0].commit();
+  assert.equal(await pending, good.buffer);
+  assert.equal(tab.get('lsemap-model-bytes'), sha);
+  const next = campusByteCache.read(sha);
+  t.mock.timers.tick(340);
+  requests[1].onsuccess();
+  requests[1].commit();
+  assert.equal(await next, good.buffer);
+});
+
 test('only a committed matching model gets extra open time and it stays bounded', async t => {
   const {store, requests, tab} = storage(t);
   const write = campusByteCache.write(sha, good.buffer, {mobile: true});
