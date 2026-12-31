@@ -8,6 +8,12 @@ An interactive architectural study of the London School of Economics campus.
 
 ## Current model
 
+Search for **图书馆入口** or **Library Gallery** to approach the Library from
+John Watkins Plaza. The five glazed doors, signs, flower box and downpipe
+follow [MChe Lee’s photograph](https://unsplash.com/photos/lse-library-entrance-with-glass-doors-3WV1exEnfck)
+published on 22 September 2026. The capture date is unknown. The graphic in
+the window is illustrative. See [LSE Library](https://www.lse.ac.uk/library/whats-on/exhibitions) for current exhibitions.
+
 Search for **大地球**, **Globe plaque** or **Sheffield Street sign**. The three
 views share the globe's orientation in Blender, the overview and the close-up.
 The map on the sphere sharpens as you approach. The street plate and bike
@@ -65,7 +71,7 @@ A direct building link such as `/#SAR` loads its exterior alongside the campus. 
 
 The [Centre Building](https://rshp.com/projects/education/lse-centre-building/) opens at an oblique angle to show the glazing and red and orange fins across both wings. Select the square view in its gallery to see the approach from LSE Square.
 
-Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes one overview, 187 exterior views, 51 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level.
+Open a gallery image and select 进入3D to use the same viewpoint. The gallery includes one overview, 187 exterior views, 53 campus and street views and 163 interior views, including the 65 individual spaces. A room opens directly, and a floor view keeps its section until you select another level.
 
 Use 楼宇 to browse 32 buildings, 街景 for 46 campus viewpoints, or 房间 for 65 rooms and venues. The street list fetches small previews as they approach the visible rows. Search covers all three lists and clearing it restores the previous category. Try 林肯公园入口 for the north-west gate or 球场入口 for the courts. A street search such as Portsmouth Street keeps the buildings on that street in the results. Building codes also work in lower-case links such as `/#old`.
 
@@ -112,9 +118,9 @@ is dated March 2026. The photographs have no confirmed capture dates.
 
 The campus contains 32 building records, 31 building exteriors, a construction-site
 exterior, 29 interior views and 65 selectable room studies. The combined editable
-model is kept locally at `result/blender/v379-verified/LSE_campus_detailed_v379.blend`. GitHub contains
+model is kept locally at `result/blender/v380-verified/LSE_campus_detailed_v380.blend`. GitHub contains
 the most recently published browser models, presentation assets and authoring/export scripts.
-The `stage379` acceptance records beside the native file accompany the model. Integration
+The `stage380` acceptance records beside the native file accompany the model. Integration
 and export compare loaded objects with the accepted fingerprint snapshots before
 writing a release.
 
@@ -268,7 +274,9 @@ other unverified dimensions remain estimates.
 
 Edition 319 restores 84 Houghton Street window panes with translucent glass and
 recessed backing, and adds Parish Hall’s 56-seat PAR.2.03 case teaching room.
-A stalled browser cache now yields to the verified network transfer within 250ms.
+A cold database open has a 250ms deadline. A verified cache hit or a committed
+write gives that same model up to 750ms to reopen in the tab. The loader
+still validates its full digest before displaying it.
 
 Edition 318 connects the Old Building entrance stair courses and left apron, restores the
 Pethick-Lawrence entrance screen and recessed glass, adds the 36-seat STC.S08 study, and
@@ -376,7 +384,10 @@ The sky photo can appear while the browser prepares the reflection lighting.
 Foreground models request high network priority. On a fast desktop connection,
 up to four nearby facades load at low priority once the camera settles.
 The selected landmark's building takes precedence if it is visible and nearby.
-On metered or slow connections the viewer leaves this bandwidth for explicit selections.
+Data Saver and 2G or 3G estimates keep the compact map interactive and
+reserve bandwidth for explicit selections. If the browser reports a change,
+the viewer checks the transfer budget again. A qualifying connection starts
+one background upgrade without resetting the camera.
 All 29 default interiors and 65 room studies load the final model directly.
 The browser verifies each compressed transfer against the original model. If both
 transports for a default interior fail, the matching campus revision supplies a
@@ -1022,13 +1033,10 @@ About138m of upper-roof safety handrails follow the supported source trace;
 SAL and CON exterior reviews retain existing geometry where the sources do not
 establish a reliable further correction.
 
-Lossless gzip segments reduce first-load transfer; one verified browser cache
-replaces the previous campus edition. The outdoor renderer uses a sharp2048px photographic sky alongside independent
-HDR reflections. Asphalt uses the source3m scale and shallow2mm presentation
-relief; packed roughness/height data removes unnecessary download noise.
-These CC0 materials are self-hosted and do not add animated clouds or scene meshes.
-A60KB partly cloudy backdrop replaces the sparse sky; its matching1k HDR
-shares the48-degree sun direction with direct light and glass reflections.
+The renderer uses a self-hosted 2048px sky photograph and separate HDR
+reflections. The clouds, directional light and window reflections share a
+48-degree sun direction. The asphalt uses a 3m tile with 2mm of relief.
+A single texture carries both roughness and height.
 The small sky transfers alongside HDR lighting. Road colour pairs transfer in
 parallel and refresh before optional relief finishes; a disposed viewer releases
 late decoded pixels. CBG terrace paving and the LRB plaza reuse the same stone
