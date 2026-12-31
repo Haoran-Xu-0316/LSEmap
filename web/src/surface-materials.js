@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { applyGlassOptics, isMarshallEntranceGlass } from "./street-reflections.js";
 import {deviceBudget} from "./device-budget.js";
 import { GROUND_FINISHES } from "./ground-textures.js";
-import { applyFoliageDetail, isPlaneBark } from "./foliage-materials.js";
+import { applyFoliageDetail, isPlaneBark, isPlanterFoliage, prepareCrownGeometry } from "./foliage-materials.js";
 import { OUTDOOR_ATMOSPHERE, DISTANT_GROUND_GLSL } from "./outdoor-environment.js";
 import { prepareWireGrid } from "./wire-grid-materials.js";
 
@@ -545,6 +545,7 @@ export function applyNavigationBoundary(material) {
 // Apply after the surface finish so a textured floor retains its grain.
 export function applySurfaceDetail(material, groundTextures = null, streetFront = null) {
   if (detailedMaterials.has(material)) return;
+  if (isPlanterFoliage(material.name)) return applyFoliageDetail(material);
   prepareSurfaceFinish(material, groundTextures, streetFront?.code);
   if (!streetFront || material.transparent || material.userData.webEmission) return;
   const name = material.name;
@@ -697,7 +698,7 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
   // a shader. Otherwise the textured foyer is lit as an outdoor pavement.
   const previous = material.onBeforeCompile;
   const previousKey = previous === THREE.Material.prototype.onBeforeCompile ? "" : material.customProgramCacheKey();
-  material.customProgramCacheKey = () => previousKey + `lse-surface-finish21-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : pavingGrid ? "grid" : grass ? "grass" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : planeBark ? "plane-bark" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
+  material.customProgramCacheKey = () => previousKey + `lse-surface-finish21-${groundAsset ? "captured" : "procedural"}-${oldLimestone ? "old-limestone" : roof ? kind : edgeCourse ? "edge-course" : pavingGrid ? "grid" : grass ? "grass2" : asphalt ? "asphalt" : cornerBrick ? "corner-brick" : brick ? (paving ? "footway" : "brick") : timber ? "timber" : planeBark ? "plane-bark" : bark ? "bark" : paving ? "paving" : outdoor ? "outdoor" : "noise"}`;
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -830,13 +831,12 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       surfaceColor *= mix(1.0, mix(.74, .98 + slabTone * .04, slabFace), slabVisibility);
       surfaceHeight += slabFace * .0008 * slabVisibility;
       ` : grass ? `
-      // Quiet broad turf tones, with faint maintenance bands rather than large
-      // camouflage patches. This is an estimated finish, not surveyed mowing.
+      // Broad summer turf tones with faint maintenance bands.
       float turf = surfaceNoise(vec3(vSurfacePosition.x * .045, 9.0, vSurfacePosition.z * .045));
       float mowPoint = (vSurfacePosition.x * .8 + vSurfacePosition.z * .6) / 3.5;
       float mowVisibility = 1.0 - smoothstep(.25, .8, fwidth(mowPoint));
       float mow = sin(mowPoint * 3.14159265) * .025 * mowVisibility;
-      surfaceColor *= .94 + turf * .12 + mow;
+      surfaceColor *= vec3(1.10, 1.02, .9) * (.885 + turf * .23 + mow);
       ` : asphalt ? `
       surfaceColor *= .97 + coarseGrain * .06;
       ` : ""}
@@ -905,6 +905,19 @@ function prepareSurfaceFinish(material, groundTextures, buildingCode) {
       roughnessFactor = clamp(roughnessFactor + fineGrain * ${timber ? "0.22" : paving ? "0.18" : "0.12"}
         ${!brick && (timber || paving) ? "+ (grain - 0.5) * 0.08" : ""}, 0.04, 1.0);
     `);
+    if (grass) {
+      // Estimate transmitted leaf light only within lawn shadows. Reuse the
+      // filtered turf sample and the sun already resolved by the shadow pass.
+      shader.fragmentShader = shader.fragmentShader.replace("#include <lights_fragment_end>", `
+        #include <lights_fragment_end>
+        #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+          float direct = reflectedLight.directDiffuse.g / max(diffuseColor.g, .0001);
+          float shade = 1.0 - smoothstep(.14, .46, direct);
+          float fleck = smoothstep(.58, .86, resolvedGrain + .24 * fineGrain);
+          reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.04, 1., .74) * shade * fleck * .30;
+        #endif
+      `);
+    }
     shader.fragmentShader = shader.fragmentShader.replace("#include <normal_fragment_maps>", `
       #include <normal_fragment_maps>
       vec3 surfaceDx = dFdx(-vViewPosition), surfaceDy = dFdy(-vViewPosition);
@@ -957,6 +970,7 @@ export function prepareDetailedModel(group, environmentMap = null, groundTexture
   group.visible = false;
   group.traverse((object) => {
     if (!object.isMesh) return;
+    prepareCrownGeometry(object);
     prepareMeshShadows(object);
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
       prepareGlazingSides(material);
